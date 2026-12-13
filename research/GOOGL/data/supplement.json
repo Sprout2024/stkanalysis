@@ -1,0 +1,378 @@
+{
+  "ticker": "GOOGL",
+  "as_of": "2026-12-10",
+  "price": 271.98,
+  "valuation_lenses": {
+    "policy_8.5_3.0": {
+      "bear": {
+        "per_share": 166.5556365301367,
+        "mos_at_current": -0.6329678518612474,
+        "buy_30": 116.58894557109568,
+        "buy_20": 133.24450922410935,
+        "terminal_share": 0.7315463763065175,
+        "irr_at_current": 0.06454701468268398
+      },
+      "base": {
+        "per_share": 297.3123284555353,
+        "mos_at_current": 0.08520443328781724,
+        "buy_30": 208.1186299188747,
+        "buy_20": 237.84986276442825,
+        "terminal_share": 0.7129014977428748,
+        "irr_at_current": 0.08963236222852436
+      },
+      "bull": {
+        "per_share": 359.88761020074,
+        "mos_at_current": 0.244264063860677,
+        "buy_30": 251.921327140518,
+        "buy_20": 287.910088160592,
+        "terminal_share": 0.725082263633196,
+        "irr_at_current": 0.10034647852924011
+      }
+    },
+    "quality_8.0_3.0": {
+      "bear": {
+        "per_share": 184.2301811141315,
+        "mos_at_current": -0.4763053390883172,
+        "buy_30": 128.96112677989206,
+        "buy_20": 147.38414489130523,
+        "terminal_share": 0.7525204785669818,
+        "irr_at_current": 0.06454701468268398
+      },
+      "base": {
+        "per_share": 330.031637168002,
+        "mos_at_current": 0.17589718872451887,
+        "buy_30": 231.0221460176014,
+        "buy_20": 264.0253097344016,
+        "terminal_share": 0.7348315242647937,
+        "irr_at_current": 0.08963236222852436
+      },
+      "bull": {
+        "per_share": 400.51004788740556,
+        "mos_at_current": 0.32091591350921334,
+        "buy_30": 280.3570335211839,
+        "buy_20": 320.40803830992445,
+        "terminal_share": 0.7463228473900708,
+        "irr_at_current": 0.10034647852924011
+      }
+    },
+    "quality_8.0_3.5": {
+      "bear": {
+        "per_share": 198.70447087085162,
+        "mos_at_current": -0.36876638360479563,
+        "buy_30": 139.09312960959613,
+        "buy_20": 158.96357669668132,
+        "terminal_share": 0.772468670950512,
+        "irr_at_current": 0.06454701468268398
+      },
+      "base": {
+        "per_share": 356.6479628363005,
+        "mos_at_current": 0.23739926106114517,
+        "buy_30": 249.65357398541033,
+        "buy_20": 285.31837026904043,
+        "terminal_share": 0.755742739959007,
+        "irr_at_current": 0.08963236222852436
+      },
+      "bull": {
+        "per_share": 433.67071501122194,
+        "mos_at_current": 0.37284213439922476,
+        "buy_30": 303.56950050785537,
+        "buy_20": 346.9365720089776,
+        "terminal_share": 0.7666156696748646,
+        "irr_at_current": 0.10034647852924011
+      }
+    },
+    "conservative_9.0_3.0": {
+      "bear": {
+        "per_share": 151.89407162727716,
+        "mos_at_current": -0.7905899623745276,
+        "buy_30": 106.325850139094,
+        "buy_20": 121.51525730182173,
+        "terminal_share": 0.7111802964110051,
+        "irr_at_current": 0.06454701468268398
+      },
+      "base": {
+        "per_share": 270.14048575211854,
+        "mos_at_current": -0.006809472644427883,
+        "buy_30": 189.09834002648296,
+        "buy_20": 216.11238860169485,
+        "terminal_share": 0.6916905686518685,
+        "irr_at_current": 0.08963236222852436
+      },
+      "bull": {
+        "per_share": 326.1724156897514,
+        "mos_at_current": 0.1661465319657751,
+        "buy_30": 228.32069098282597,
+        "buy_20": 260.9379325518011,
+        "terminal_share": 0.7044967354935354,
+        "irr_at_current": 0.10034647852924011
+      }
+    }
+  },
+  "expected_value": {
+    "probabilities": {
+      "bear": 0.2,
+      "base": 0.5,
+      "bull": 0.3
+    },
+    "per_share": 289.933574594017,
+    "mos_at_current": 0.06192306158111105,
+    "buy_at_required_buffer": 246.44353840491442,
+    "buy_30": 202.95350221581188,
+    "buy_20": 231.9468596752136
+  },
+  "policy": {
+    "predictability": "high",
+    "effective_tier": "high",
+    "error_buffer": 0.15,
+    "capital_profile": "permanent",
+    "capital_premium": 0.0,
+    "required_buffer": 0.15,
+    "quality_gate_applied": false,
+    "hurdle": 0.085,
+    "base_intrinsic_value": 297.3123284555353,
+    "buy_price_at_required_buffer": 252.715479187205,
+    "margin_of_safety": 0.08520443328781724,
+    "implied_irr_base": 0.0896323624975048,
+    "implied_irr_bull": 0.10034647846827283,
+    "price_status": "close"
+  },
+  "owner_earnings": {
+    "core_net_income": 127800000000.0,
+    "da": 28500000000.0,
+    "maintenance_capex": 28500000000.0,
+    "working_capital_delta": 2000000000.0,
+    "owner_earnings": 125800000000.0,
+    "market_cap": 3343722120000.0,
+    "p_owner_earnings": 26.57966709062003,
+    "owner_earnings_yield": 0.03762274360286853,
+    "dcf": {
+      "growth_6pct": 237.77465285800284,
+      "growth_8pct": 278.2738815099168,
+      "growth_10pct": 325.50516075052457
+    },
+    "implied_growth_at_current": 0.07708751347047793
+  },
+  "normalized_fcf": {
+    "assumptions": {
+      "nopat_margin": 0.284,
+      "da_pct_revenue": 0.11,
+      "capex_pct_revenue": 0.15,
+      "nwc_pct_revenue": 0.01,
+      "fcf_margin": 0.23399999999999996
+    },
+    "normalized_fcf_2026_revenue": 115361999999.99998,
+    "normalized_fcf_2030_revenue": 187199999999.99997,
+    "market_cap_to_normalized_fcf_2026": 28.98460602278047,
+    "normalized_fcf_yield_2026": 0.03450107271473862
+  },
+  "ai_capex_roic": {
+    "cloud_incremental_ebit_annual": 23914666666.666668,
+    "cloud_incremental_nopat": 19131733333.333336,
+    "capex_annualized": 176000000000.0,
+    "roic_by_cloud_capex_share": {
+      "50pct": 0.21740606060606063,
+      "60pct": 0.1811717171717172,
+      "70pct": 0.15529004329004334,
+      "100pct": 0.10870303030303032
+    },
+    "backlog_implied": {
+      "backlog_bn": 560.8,
+      "recognized_24m_bn": 308.44,
+      "ebit_margin": 0.35,
+      "nopat": 86.3632,
+      "capex_2026_2027_bn": 433.6,
+      "roic": 0.1991771217712177
+    }
+  },
+  "optionality": {
+    "youtube": {
+      "ads_only": {
+        "per_share": 2.7024992980655336,
+        "pv": 33429916317.07065
+      },
+      "base": {
+        "per_share": 3.468364239204071,
+        "pv": 42903665638.95436
+      },
+      "bull": {
+        "per_share": 13.216814881223252,
+        "pv": 163492000080.73163
+      },
+      "note": "YouTube ads 2026E $43.6B; YouTube subscription revenue estimated at $20B (10-Q does not break out YouTube vs Google One); ads EBIT margin 40%, subs 30%, tax 20%, discount 8.5%, terminal 3%."
+    },
+    "waymo": {
+      "low": {
+        "revenue_2030_bn": 5.0,
+        "margin": 0.15,
+        "multiple": 20,
+        "ev_bn": 15.0,
+        "pv_bn": 10.823614264019298,
+        "per_share": 0.8749890270023685
+      },
+      "mid": {
+        "revenue_2030_bn": 15.0,
+        "margin": 0.2,
+        "multiple": 25,
+        "ev_bn": 75.0,
+        "pv_bn": 54.1180713200965,
+        "per_share": 4.374945135011843
+      },
+      "high": {
+        "revenue_2030_bn": 30.0,
+        "margin": 0.25,
+        "multiple": 30,
+        "ev_bn": 225.0,
+        "pv_bn": 162.35421396028948,
+        "per_share": 13.124835405035528
+      },
+      "probability_weighted_per_share": 3.937450621510658,
+      "note": "2030 revenue / EBIT margin / exit EV/EBIT; PV at 8.5% over 4 years; probability weights 50/35/15."
+    },
+    "combined_base_per_share": 7.405814860714729,
+    "combined_bull_per_share": 26.34165028625878
+  },
+  "sotp": {
+    "low": {
+      "services_multiple": 15,
+      "cloud_multiple": 22,
+      "enterprise_value": 3452485000000.0,
+      "per_share": 298.23625707356507
+    },
+    "mid": {
+      "services_multiple": 18,
+      "cloud_multiple": 28,
+      "enterprise_value": 4331830000000.0,
+      "per_share": 369.32316087308004
+    },
+    "high": {
+      "services_multiple": 20,
+      "cloud_multiple": 32,
+      "enterprise_value": 4918060000000.0,
+      "per_share": 416.71443007275667
+    }
+  },
+  "berkshire": {
+    "filings": {
+      "2025Q3": {
+        "quarter": "2025Q3",
+        "period": "2025-09-30",
+        "class_a_shares": 17846142,
+        "class_c_shares": 0,
+        "total_shares": 17846142,
+        "value_usd": 4338397121.0,
+        "implied_price": 243.10000004482762,
+        "portfolio_total_usd": 267334501955.0,
+        "pct_portfolio": 0.01622834721771257,
+        "source": "https://www.sec.gov/Archives/edgar/data/1067983/000119312525282901/46994.xml",
+        "qoq_share_change": null
+      },
+      "2025Q4": {
+        "quarter": "2025Q4",
+        "period": "2025-12-31",
+        "class_a_shares": 17846142,
+        "class_c_shares": 0,
+        "total_shares": 17846142,
+        "value_usd": 5585842446.0,
+        "implied_price": 313.0,
+        "portfolio_total_usd": 274160086701.0,
+        "pct_portfolio": 0.020374382402687012,
+        "source": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526054580/50240.xml",
+        "qoq_share_change": 0
+      },
+      "2026Q1": {
+        "quarter": "2026Q1",
+        "period": "2026-03-31",
+        "class_a_shares": 54249798,
+        "class_c_shares": 3585215,
+        "total_shares": 57835013,
+        "value_usd": 16628526688.0,
+        "implied_price": 287.5166067309434,
+        "portfolio_total_usd": 263095703570.0,
+        "pct_portfolio": 0.06320333803389444,
+        "source": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526226661/53405.xml",
+        "qoq_share_change": 39988871
+      },
+      "2026Q2": {
+        "quarter": "2026Q2",
+        "period": "2026-06-30",
+        "class_a_shares": 78791167,
+        "class_c_shares": 27188433,
+        "total_shares": 105979600,
+        "value_usd": 37764088383.0,
+        "implied_price": 356.3335621478096,
+        "portfolio_total_usd": 299253556246.0,
+        "pct_portfolio": 0.12619428439458946,
+        "source": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526352200/56757.xml",
+        "qoq_share_change": 48144587
+      },
+      "2026Q3": {
+        "quarter": "2026Q3",
+        "period": "2026-09-30",
+        "class_a_shares": 78791167,
+        "class_c_shares": 27188433,
+        "total_shares": 105979600,
+        "value_usd": 36374651401.0,
+        "implied_price": 343.223142953927,
+        "portfolio_total_usd": 304196581325.0,
+        "pct_portfolio": 0.11957613475654993,
+        "source": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/60471.xml",
+        "qoq_share_change": 0
+      }
+    },
+    "cost_scenarios": {
+      "low": {
+        "total_cost_usd": 32540783286.8,
+        "total_shares": 105979600,
+        "avg_cost": 307.0476137558549,
+        "current_value": 28824331608.000004,
+        "pnl_pct": -0.11420904180593461
+      },
+      "mid": {
+        "total_cost_usd": 33454808215.0,
+        "total_shares": 105979600,
+        "avg_cost": 315.672150253445,
+        "current_value": 28824331608.000004,
+        "pnl_pct": -0.1384098984290052
+      },
+      "high": {
+        "total_cost_usd": 34501016323.56,
+        "total_shares": 105979600,
+        "avg_cost": 325.5439379235249,
+        "current_value": 28824331608.000004,
+        "pnl_pct": -0.16453673892741272
+      }
+    },
+    "current_price": 271.98,
+    "current_vs_mid_cost": -0.1384098984290052
+  },
+  "irr_table": {
+    "200": {
+      "base": 0.10860220975736279,
+      "bull": 0.12164889202144605
+    },
+    "209": {
+      "base": 0.10557439872822483,
+      "bull": 0.11827192510247542
+    },
+    "240": {
+      "base": 0.09676136543164826,
+      "bull": 0.10839418050244787
+    },
+    "272": {
+      "base": 0.08962839040642201,
+      "bull": 0.10034197947435869
+    },
+    "290": {
+      "base": 0.08626008563375348,
+      "bull": 0.09652007218745096
+    },
+    "310": {
+      "base": 0.08294481884645999,
+      "bull": 0.09274528619546354
+    },
+    "325": {
+      "base": 0.08070793214358696,
+      "bull": 0.09019070822934105
+    }
+  }
+}

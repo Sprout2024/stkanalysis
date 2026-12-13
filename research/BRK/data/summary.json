@@ -1,0 +1,50 @@
+{
+  "ticker": "BRK",
+  "company": "Berkshire Hathaway Inc. (BRK.B)",
+  "cik": "0001067983",
+  "as_of": "2026-09-30",
+  "source": "SEC 10-K FY2025 + 10-Q 2026Q3",
+  "shares": {
+    "class_a": 480476,
+    "class_b": 1403805594,
+    "equivalent_a": 1416346,
+    "b_equivalent": 2124519594
+  },
+  "ttm": {
+    "net_earnings": 77084000000,
+    "operating_earnings_fy2025": 44486000000,
+    "operating_earnings_9m2026_pretax": 40412000000
+  },
+  "balance": {
+    "total_assets": 1303907000000,
+    "total_liabilities": 540279000000,
+    "equity": 763628000000,
+    "cash_and_t_bills_net": 352300000000,
+    "equity_securities": 335515000000,
+    "fixed_maturities": 17082000000,
+    "equity_method": 20650000000,
+    "float": 178500000000,
+    "debt": 130783000000,
+    "deferred_tax": 92322000000,
+    "corporate_cash": 116700000000
+  },
+  "valuation": {
+    "price": 560.72,
+    "market_cap": 1191260293680,
+    "price_to_book": 1.56,
+    "sotp_low_per_share": 447.04,
+    "sotp_base_per_share": 500.05,
+    "sotp_high_per_share": 553.07,
+    "buy_price": 481.5,
+    "status": "wait",
+    "buy_price_irr_hurdle": 477.48,
+    "buy_price_very_high_buffer": 450.05,
+    "implied_irr_10y": 0.0849,
+    "central_intrinsic": 535.0,
+    "high_intrinsic": 570.0,
+    "buy_price_15pct": 454.75,
+    "price_vs_central": 0.048,
+    "policy_tier": "very_high"
+  },
+  "note": "SOTP valuation; net investments after float, non-operating debt and equity deferred tax."
+}

@@ -1,0 +1,28 @@
+{
+  "ticker": "0700",
+  "company": "Tencent Holdings Limited",
+  "as_of": "2026-09-30",
+  "source": "HKEX FY2025 annual results + 2026 Q3 results; HKD at 1 CNY = 1.1737 HKD",
+  "fx": {"CNYHKD": 1.1737, "USDHKD": 7.83},
+  "ttm": {
+    "revenue": 942500000000,
+    "operating_income": 298300000000,
+    "net_income": 277000000000,
+    "cfo": 262000000000,
+    "capex": 218100000000,
+    "da": 105000000000,
+    "sbc": 30000000000,
+    "fcf": 43900000000
+  },
+  "latest_balance": {
+    "equity": 1423070000000,
+    "cash_and_securities": 535500000000,
+    "debt": 633000000000,
+    "net_debt": 16080000000
+  },
+  "non_operating_assets": 915500000000,
+  "ytd_revenue_growth": 0.091,
+  "operating_margin": 0.3165,
+  "net_margin": 0.2938,
+  "note": "Investment portfolio: listed FV RMB505.4B + unlisted book RMB397.2B; 780B CNY after haircut, converted to HKD."
+}

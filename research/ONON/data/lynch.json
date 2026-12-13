@@ -1,0 +1,158 @@
+{
+  "ticker": "ONON",
+  "framework": "peter_lynch",
+  "as_of": "2026-12-13",
+  "price_usd": 29.46,
+  "fx_chf_per_usd": 1.1594,
+  "diluted_shares_m": 336.4,
+  "market_cap_usd_b": 9.91,
+  "category": "fast_grower",
+  "growth": {
+    "revenue_cagr_2021_2025": 0.4281,
+    "ebit_cagr_2022_2025": 0.6424,
+    "normalised_eps_growth_2026e_2027e": 0.3007,
+    "eps_cagr_2026e_2029e_targets": 0.2597
+  },
+  "earnings": {
+    "reported_ttm_eps_usd": 1.13,
+    "adjusted_ttm_eps_usd": 1.29,
+    "core_ttm_eps_usd": 1.06,
+    "fy2026e_eps_usd": 1.4,
+    "fy2026e_normalised_eps_usd": 1.1,
+    "fy2027e_normalised_eps_usd": 1.43,
+    "fy2029e_target_eps_usd": 2.2,
+    "adjusted_ttm_net_income_chf_m": 504.8,
+    "fy2026e_adjusted_net_income_chf_m": 547.0
+  },
+  "valuation": {
+    "pe_reported_ttm": 26.1,
+    "pe_adjusted_ttm": 22.8,
+    "pe_core_ttm": 27.9,
+    "pe_fy2026e_normalised": 26.8,
+    "pe_fy2027e_normalised": 20.6,
+    "peg_on_reported_ttm": 1.01,
+    "peg_on_adjusted_ttm": 0.88,
+    "peg_on_fy2027e": 0.79,
+    "peg_on_normalised_2026e": 0.89,
+    "pe_ex_net_cash_fy2026e": 25.4
+  },
+  "balance_sheet": {
+    "net_cash_chf_m": 606.4,
+    "net_cash_usd_m": 523.0,
+    "net_cash_per_share_usd": 1.55,
+    "interest_bearing_debt_chf_m": 0.0,
+    "inventory_chf_m": 495.7,
+    "inventory_pct_ttm_revenue": 0.1476,
+    "inventory_growth_yoy": 0.1808,
+    "sales_growth_9m_yoy": 0.1513
+  },
+  "retail": {
+    "dtc_share_2024": 0.407,
+    "dtc_share_2025": 0.418,
+    "dtc_share_9m2026": 0.4223,
+    "stores_2024": {
+      "own_ex_china": 19,
+      "china": 30,
+      "total": 49,
+      "wholesale_doors": 10500
+    },
+    "stores_2025": {
+      "own_ex_china": 29,
+      "china": 38,
+      "total": 67
+    },
+    "store_growth_2024_2025": 0.3673,
+    "revenue_per_store_chf_m_2025": 45.0
+  },
+  "shareholder": {
+    "insider_economic_pct": 0.168,
+    "insider_voting_pct": 0.571,
+    "largest_outside_holder": "FMR LLC 10.0% of Class A",
+    "sbc_pct_revenue": 0.0189,
+    "sbc_pct_adjusted_net_income": 0.1254,
+    "buyback_authorization_usd_b": 1.0
+  },
+  "tenbagger": {
+    "required_cagr_for_10x_in_10y": 0.2589,
+    "years_to_double_at_current_growth": 3.0
+  },
+  "fair_value_bands_usd": {
+    "peg_0.8_fy2027": 29.71,
+    "peg_1.0_fy2027": 37.14,
+    "peg_1.2_fy2027": 44.56,
+    "peg_1.0_adj_ttm": 33.61,
+    "peg_0.8_adj_ttm": 26.89
+  },
+  "peg_matrix_usd": {
+    "reported_ttm": {
+      "g16": 18.05,
+      "g20": 22.57,
+      "g26": 29.34
+    },
+    "adjusted_ttm": {
+      "g16": 20.71,
+      "g20": 25.89,
+      "g26": 33.65
+    },
+    "fy2027e_normalised": {
+      "g16": 22.88,
+      "g20": 28.6,
+      "g26": 37.18
+    }
+  },
+  "growth_cases": {
+    "g16": 0.16,
+    "g20": 0.2,
+    "g26": 0.26
+  },
+  "history": {
+    "2021": {
+      "revenue_chf_m": 724.6,
+      "operating_result_chf_m": -141.1,
+      "net_income_chf_m": -170.2,
+      "adj_ebitda_chf_m": null,
+      "adj_eps_class_a_chf": null
+    },
+    "2022": {
+      "revenue_chf_m": 1222.1,
+      "operating_result_chf_m": 85.1,
+      "net_income_chf_m": 57.7,
+      "adj_ebitda_chf_m": null,
+      "adj_eps_class_a_chf": null
+    },
+    "2023": {
+      "revenue_chf_m": 1792.1,
+      "operating_result_chf_m": 180.2,
+      "net_income_chf_m": 79.6,
+      "adj_ebitda_chf_m": 276.9,
+      "adj_eps_class_a_chf": 0.35
+    },
+    "2024": {
+      "revenue_chf_m": 2318.3,
+      "operating_result_chf_m": 211.6,
+      "net_income_chf_m": 242.3,
+      "adj_ebitda_chf_m": 387.6,
+      "adj_eps_class_a_chf": 0.98
+    },
+    "2025": {
+      "revenue_chf_m": 3014.0,
+      "operating_result_chf_m": 377.0,
+      "net_income_chf_m": 203.7,
+      "adj_ebitda_chf_m": 567.0,
+      "adj_eps_class_a_chf": 0.81
+    },
+    "TTM_2026Q3": {
+      "revenue_chf_m": 3357.4,
+      "operating_result_chf_m": 514.4,
+      "net_income_chf_m": 440.1,
+      "adj_ebitda_chf_m": 294.1,
+      "adj_eps_class_a_chf": null
+    }
+  },
+  "price_range": {
+    "high_52w": 51.08,
+    "low_52w": 26.365,
+    "off_high": -0.4233,
+    "above_low": 0.1174
+  }
+}

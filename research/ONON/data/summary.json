@@ -1,0 +1,51 @@
+{
+  "ticker": "ONON",
+  "company": "On Holding AG",
+  "cik": "0001858985",
+  "as_of": "2026-09-30",
+  "currency": "CHF",
+  "fx_chf_per_usd": 1.1594,
+  "source": "SEC IFRS company facts (CIK 0001858985) + Q3 2026 6-K (2026-11-10)",
+  "ttm": {
+    "revenue": 2895808176.643091,
+    "operating_income": 443677764.3608763,
+    "net_income": 379592892.8756253,
+    "cfo": 454027945.48904604,
+    "capex": 97636708.64240125,
+    "da": 130412282.21493876,
+    "sbc": 54597205.451095395,
+    "fcf": 356391236.8466448
+  },
+  "ttm_chf": {
+    "revenue": 3357400000.0,
+    "operating_income": 514400000.0,
+    "net_income": 440100000.0,
+    "cfo": 526400000.0,
+    "capex": 113200000.0,
+    "da": 151200000.0,
+    "sbc": 63300000.0,
+    "fcf": 413200000.0
+  },
+  "latest_balance": {
+    "equity": 1876746593.0653787,
+    "cash": 1154907710.8849404,
+    "securities": 0.0,
+    "debt": 0.0,
+    "finance_leases": 631878557.8747628,
+    "cash_and_securities": 1154907710.8849404,
+    "net_debt": -523029153.0101777
+  },
+  "latest_balance_chf": {
+    "equity": 2175900000.0,
+    "cash": 1339000000.0,
+    "securities": 0.0,
+    "debt": 0.0,
+    "lease_liabilities": 732600000.0,
+    "cash_and_securities": 1339000000.0
+  },
+  "non_operating_assets": 0,
+  "ytd_revenue_growth": 0.15126420579684607,
+  "revenue_cagr_fy2021_fy2025": -0.2997731326143487,
+  "fcf_margin": 0.12307142431643533,
+  "operating_margin": 0.15321379639006374
+}

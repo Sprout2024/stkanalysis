@@ -1,0 +1,140 @@
+{
+  "ticker": "DECK",
+  "framework": "peter_lynch",
+  "as_of": "2026-12-13",
+  "price_usd": 75.66,
+  "shares_basic_m": 133.7,
+  "shares_diluted_m": 136.9,
+  "market_cap_usd_b": 10.11,
+  "category": "stalwart_in_transition",
+  "sectors": "footwear / consumer brand",
+  "epsilon": "UGG + HOKA, both consumer-visible",
+  "earnings": {
+    "eps_fy2021_split_adj": 2.25,
+    "eps_fy2023": 3.23,
+    "eps_fy2024": 4.86,
+    "eps_fy2025": 6.33,
+    "eps_fy2026": 7.02,
+    "eps_ttm": 7.74,
+    "eps_fy2027e_guidance_mid": 7.88,
+    "eps_fy2027e_normalised": 7.36
+  },
+  "growth": {
+    "eps_cagr_5y": 0.2562,
+    "eps_cagr_3y": 0.2958,
+    "revenue_cagr_5y": 0.1654,
+    "eps_growth_fy2027e": 0.1212,
+    "eps_growth_fy2027e_normalised": 0.0471
+  },
+  "valuation": {
+    "pe_ttm": 9.8,
+    "pe_fy2027e": 9.6,
+    "pe_fy2027e_normalised": 10.3,
+    "peg_on_5y_eps_cagr": 0.38,
+    "peg_on_3y_eps_cagr": 0.33,
+    "peg_on_fy2027e": 0.79,
+    "peg_on_fy2027e_normalised": 2.18,
+    "pe_ex_net_cash": 8.6
+  },
+  "balance_sheet": {
+    "net_cash_usd_m": 1209.7,
+    "net_cash_per_share_usd": 9.05,
+    "net_cash_pct_market_cap": 0.1196,
+    "interest_bearing_debt_usd_m": 0.0,
+    "inventory_usd_m": 860.8,
+    "inventory_pct_ttm_revenue": 0.1543,
+    "inventory_yoy": 0.0302,
+    "q2_sales_yoy": 0.0348
+  },
+  "retail": {
+    "stores_uggl": 141,
+    "stores_hoka": 62,
+    "stores_total": 203,
+    "dtc_share_fy2026": 0.414,
+    "dtc_comparable_fy2027q2": -0.064,
+    "hoka_growth_fy2027q2": 0.068,
+    "ugg_growth_fy2027q2": 0.035
+  },
+  "shareholder": {
+    "sbc_pct_revenue": 0.008,
+    "buyback_fy2026_usd_m": 1075.1,
+    "buyback_h1_fy2027_usd_m": 637.5,
+    "buyback_remaining_usd_b": 4.4,
+    "buyback_remaining_pct_cap": 0.4351,
+    "h1_fy2027_avg_price": 98.77,
+    "insider_open_market_purchases": "none in Form 4s reviewed (code A grants only)",
+    "dividend": 0.0
+  },
+  "tenbagger": {
+    "required_cagr_for_10x_in_10y": 0.2589,
+    "years_to_double_at_forward_growth": 6.1
+  },
+  "peg_matrix_usd": {
+    "ttm": {
+      "g5": 38.71,
+      "g9": 69.67,
+      "g12": 92.89,
+      "g15": 116.12,
+      "g25": 193.53
+    },
+    "fy2027e": {
+      "g5": 39.38,
+      "g9": 70.88,
+      "g12": 94.5,
+      "g15": 118.12,
+      "g25": 196.88
+    }
+  },
+  "growth_cases": {
+    "g5": 0.05,
+    "g9": 0.09,
+    "g12": 0.12,
+    "g15": 0.15,
+    "g25": 0.25
+  },
+  "history": {
+    "FY2021": {
+      "revenue_usd_m": 2545.6,
+      "operating_margin": 0.1981,
+      "eps_split_adj": 2.25
+    },
+    "FY2023": {
+      "revenue_usd_m": 3627.3,
+      "operating_margin": 0.18,
+      "eps": 3.23
+    },
+    "FY2024": {
+      "revenue_usd_m": 4287.8,
+      "operating_margin": 0.2163,
+      "eps": 4.86
+    },
+    "FY2025": {
+      "revenue_usd_m": 4985.6,
+      "operating_margin": 0.2365,
+      "eps": 6.33
+    },
+    "FY2026": {
+      "revenue_usd_m": 5472.3,
+      "operating_margin": 0.2308,
+      "eps": 7.02
+    },
+    "TTM": {
+      "revenue_usd_m": 5577.0,
+      "operating_margin": 0.236,
+      "eps": 7.74
+    }
+  },
+  "price_range": {
+    "high_52w": 122.29,
+    "low_52w": 74.13,
+    "off_high": -0.3813,
+    "above_low": 0.0206
+  },
+  "judgement": {
+    "fair_value_at_9pct_growth": 69.67,
+    "fair_value_at_12pct_growth": 92.89,
+    "lynch_buy_peg_0_8_at_9pct": 55.74,
+    "dcf_buy_price_for_contrast": 104.95244007226702,
+    "dcf_base_value_for_contrast": 149.93205724609575
+  }
+}

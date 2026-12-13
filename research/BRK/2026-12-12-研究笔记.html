@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="Investment Memo report renderer">
+<title>Berkshire Hathaway（BRK.B）研究笔记 · Investment Memo</title>
+<style>
+:root {
+  --ink: #1b2430;
+  --muted: #5d6b7a;
+  --line: #d9e1ea;
+  --soft: #f4f7fa;
+  --paper: #ffffff;
+  --accent: #164b78;
+  --accent-soft: #e8f0f7;
+  --warning: #8a5a00;
+  --warning-bg: #fff6df;
+  --danger: #9b2c2c;
+  --danger-bg: #fdecec;
+  --success: #1f6b45;
+  --success-bg: #e8f5ee;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: #edf1f5;
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.page {
+  width: min(1080px, calc(100% - 32px));
+  margin: 24px auto;
+  padding: 44px 56px 36px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 18px 50px rgba(25, 45, 70, 0.08);
+}
+
+.report-header {
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: 22px;
+  margin-bottom: 26px;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+h1 {
+  font-size: clamp(26px, 4vw, 38px);
+  line-height: 1.25;
+  margin: 0 0 14px;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 24px;
+  line-height: 1.35;
+  margin: 42px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  color: var(--accent);
+}
+
+h3 {
+  font-size: 19px;
+  line-height: 1.4;
+  margin: 28px 0 10px;
+}
+
+h4 {
+  font-size: 16px;
+  margin: 22px 0 8px;
+}
+
+p { margin: 10px 0; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.6;
+  background: var(--warning-bg);
+  color: var(--warning);
+  border: 1px solid #f0d99a;
+}
+.badge.approved { background: var(--success-bg); color: var(--success); border-color: #b7dfc7; }
+.badge.rejected { background: var(--danger-bg); color: var(--danger); border-color: #efc0c0; }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+button, .button {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+button:hover, .button:hover { background: #0f3b60; text-decoration: none; }
+.button.secondary {
+  background: #fff;
+  color: var(--accent);
+}
+.button.secondary:hover { background: var(--accent-soft); }
+
+.toc {
+  margin: 26px 0 34px;
+  padding: 18px 20px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.toc-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+.toc ul { margin: 0; padding-left: 18px; }
+.toc > ul { columns: 2; column-gap: 34px; }
+.toc li { margin: 2px 0; font-size: 14px; break-inside: avoid; }
+.toc ul ul { margin-top: 2px; }
+.toc a { color: var(--muted); }
+.toc a:hover { color: var(--accent); }
+
+main > p:first-of-type { font-size: 17px; }
+
+blockquote {
+  margin: 18px 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+  color: #2a4055;
+}
+blockquote p { margin: 4px 0; }
+
+ul, ol { padding-left: 26px; }
+li { margin: 4px 0; }
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 16px 0 22px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  display: table;
+}
+th, td {
+  border: 1px solid var(--line);
+  padding: 9px 11px;
+  vertical-align: top;
+}
+th {
+  background: var(--soft);
+  color: #294056;
+  font-weight: 700;
+  text-align: left;
+}
+tr:nth-child(even) td { background: #fbfcfd; }
+td[style*="text-align: right"], th[style*="text-align: right"] { text-align: right; }
+td[style*="text-align: center"], th[style*="text-align: center"] { text-align: center; }
+
+code {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.9em;
+  background: #f1f4f8;
+  border: 1px solid #e3e9f0;
+  border-radius: 5px;
+  padding: 1px 5px;
+}
+
+pre {
+  background: #0f1b28;
+  color: #e6edf5;
+  padding: 16px 18px;
+  border-radius: 10px;
+  overflow-x: auto;
+  line-height: 1.55;
+}
+pre code { background: none; border: 0; color: inherit; padding: 0; }
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 34px 0;
+}
+
+.check {
+  display: inline-block;
+  width: 1.35em;
+  color: var(--muted);
+  font-weight: 700;
+}
+.check-on { color: var(--success); }
+
+.report-footer {
+  margin-top: 44px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.report-footer p { margin: 4px 0; }
+
+.index-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin: 22px 0 30px;
+}
+.report-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px;
+  background: #fff;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+.report-card:hover {
+  box-shadow: 0 8px 24px rgba(25, 45, 70, 0.10);
+  transform: translateY(-1px);
+}
+.report-card .kind { color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; }
+.report-card h3 { margin: 6px 0 8px; font-size: 18px; }
+.report-card p { color: var(--muted); font-size: 13px; margin: 4px 0; }
+.report-card a { font-weight: 600; }
+
+.timeline-note {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: -8px;
+}
+
+@media (max-width: 760px) {
+  .page { margin: 0; width: 100%; border-radius: 0; padding: 28px 20px; }
+  .toc > ul { columns: 1; }
+  h2 { margin-top: 34px; }
+  table { font-size: 12.5px; }
+  th, td { padding: 7px 8px; }
+}
+
+@media print {
+  body { background: #fff; }
+  .page { box-shadow: none; border: 0; margin: 0; width: 100%; padding: 0; }
+  .no-print { display: none !important; }
+  h2, h3 { break-after: avoid; }
+  table, pre, blockquote { break-inside: avoid; }
+  a { color: inherit; text-decoration: underline; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="report-header">
+    <div class="eyebrow">Investment Memo · 研究报告</div>
+    <h1>Berkshire Hathaway（BRK.B）研究笔记</h1>
+    <div class="meta">
+      <span class="badge draft">待复核</span>
+      <span class="chip">代码 BRK</span><span class="chip">研究员 lead</span><span class="chip">市场 / 行业 美股 · 保险/多元控股</span><span class="chip">生成 2026-12-13 12:18</span>
+    </div>
+    <div class="actions no-print">
+      <button type="button" onclick="window.print()">打印 / 保存 PDF</button>
+      <a class="button secondary" href="../../reports/index.html">报告索引</a>
+    </div>
+  </header>
+  <nav class="toc no-print"><div class="toc-title">目录</div><div class="toc">
+<ul>
+<li><a href="#_1">结论摘要</a></li>
+<li><a href="#_2">未解决问题</a></li>
+<li><a href="#_3">下一步</a></li>
+<li><a href="#_4">版本历史</a></li>
+</ul>
+</div>
+</nav>
+  <main>
+<blockquote>
+<p>本笔记是研究过程记录；完整估值、IRR 校验与风险见 <a href="2026-12-12-研究报告-v1.2.html">BRK 研究报告 v1.2</a>（历史版本：<a href="2026-12-12-研究报告.html">v1.0</a>、<a href="2026-12-12-研究报告-v1.1.html">v1.1</a>）。</p>
+</blockquote>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>研究日期</td>
+<td>2026-12-12</td>
+</tr>
+<tr>
+<td>研究员</td>
+<td>lead</td>
+</tr>
+<tr>
+<td>市场 / 行业</td>
+<td>美股 · 保险/多元控股</td>
+</tr>
+<tr>
+<td>当前价格 / 市值</td>
+<td>$560.72 / $1.191T</td>
+</tr>
+<tr>
+<td>股票池状态</td>
+<td>观察池（<code>wait</code>，距买入价 +16.4%）</td>
+</tr>
+<tr>
+<td>一句话生意</td>
+<td>负成本浮存金 + 多元运营 + 权益组合的复利机器</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="_1">结论摘要</h2>
+<ul>
+<li>价值评分 <strong>78/100</strong>；估值锚：保守 $500.05、<strong>中枢 $535</strong>、上端 $570（SOTP 区间 $447–553 为保守口径）；</li>
+<li>现价 $560.72 相对中枢 +4.8%，隐含 10 年 IRR <strong>8.5%</strong> ≈ hurdle（9% 增长、不假设倍数扩张）；</li>
+<li>档位上调 <code>very_high</code>（10%，护城河 24、财务 24 满足 23/24 门槛）→ 政策内买入价 <strong>$481.50</strong>；15% 缓冲 $454.75；</li>
+<li>回答“$425 是否过度”：是。$425 = 保守锚 + 15% 缓冲，隐含 11.5% 回报，且需要 -24.2% 的十年最大级别回撤；</li>
+<li>分层：≤$535 例外 1/3、≤$481.5 政策内 1/3、≤$454.75 再加 1/3、≤$425 加满；现价不追。</li>
+</ul>
+<h2 id="_2">未解决问题</h2>
+<ol>
+<li>中枢 $535 到底偏保守还是偏高（管理层回购价 $464–574 是重要旁证）；</li>
+<li>9% 的中枢增速能否维持（2015–2025 每股账面价值 CAGR 约 12%，未来受规模拖累）；</li>
+<li>Abel 接班后的资本配置能力；</li>
+<li>保险承保周期/巨灾是否构成 4/4 可预测性的反证；</li>
+<li>权益组合集中度与 $352B 现金的拖累。</li>
+</ol>
+<h2 id="_3">下一步</h2>
+<ul>
+<li><span class="check">☐</span> 2027-02-28 FY2026 10-K：运营利润、浮存金成本、回购价格；</li>
+<li><span class="check">☐</span> 复核人批准/驳回 very_high 档位与 $535 例外；</li>
+<li><span class="check">☐</span> 价格 ≤$535 启动第 1 笔（例外批准后），≤$481.5 第 2 笔。</li>
+</ul>
+<h2 id="_4">版本历史</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>版本</th>
+<th>日期</th>
+<th>作者</th>
+<th>变更</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1.2</td>
+<td>2026-12-12</td>
+<td>lead</td>
+<td>中枢 $535、very_high 档、买入价 $481.50；回答“$425 过度”</td>
+</tr>
+<tr>
+<td>v1.1</td>
+<td>2026-12-12</td>
+<td>lead</td>
+<td>§7.5 IRR 校验（IRR 6.8%）、分层入场</td>
+</tr>
+<tr>
+<td>v1.0</td>
+<td>2026-12-12</td>
+<td>lead</td>
+<td>研究笔记合并到深度报告</td>
+</tr>
+</tbody>
+</table></div>
+  </main>
+  <footer class="report-footer">
+    <p>本报告由 Markdown 源文件自动渲染生成，源文件：<code>research/BRK/2026-12-12-研究笔记.md</code>。</p>
+    <p>数据与估值有明确截止日；报告不构成投资建议。生成时间：2026-12-13 12:18。</p>
+  </footer>
+</div>
+</body>
+</html>

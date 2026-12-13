@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="Investment Memo report renderer">
+<title>On Holding（ONON）研究报告 · 彼得·林奇视角 · Investment Memo</title>
+<style>
+:root {
+  --ink: #1b2430;
+  --muted: #5d6b7a;
+  --line: #d9e1ea;
+  --soft: #f4f7fa;
+  --paper: #ffffff;
+  --accent: #164b78;
+  --accent-soft: #e8f0f7;
+  --warning: #8a5a00;
+  --warning-bg: #fff6df;
+  --danger: #9b2c2c;
+  --danger-bg: #fdecec;
+  --success: #1f6b45;
+  --success-bg: #e8f5ee;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: #edf1f5;
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.page {
+  width: min(1080px, calc(100% - 32px));
+  margin: 24px auto;
+  padding: 44px 56px 36px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 18px 50px rgba(25, 45, 70, 0.08);
+}
+
+.report-header {
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: 22px;
+  margin-bottom: 26px;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+h1 {
+  font-size: clamp(26px, 4vw, 38px);
+  line-height: 1.25;
+  margin: 0 0 14px;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 24px;
+  line-height: 1.35;
+  margin: 42px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  color: var(--accent);
+}
+
+h3 {
+  font-size: 19px;
+  line-height: 1.4;
+  margin: 28px 0 10px;
+}
+
+h4 {
+  font-size: 16px;
+  margin: 22px 0 8px;
+}
+
+p { margin: 10px 0; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.6;
+  background: var(--warning-bg);
+  color: var(--warning);
+  border: 1px solid #f0d99a;
+}
+.badge.approved { background: var(--success-bg); color: var(--success); border-color: #b7dfc7; }
+.badge.rejected { background: var(--danger-bg); color: var(--danger); border-color: #efc0c0; }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+button, .button {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+button:hover, .button:hover { background: #0f3b60; text-decoration: none; }
+.button.secondary {
+  background: #fff;
+  color: var(--accent);
+}
+.button.secondary:hover { background: var(--accent-soft); }
+
+.toc {
+  margin: 26px 0 34px;
+  padding: 18px 20px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.toc-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+.toc ul { margin: 0; padding-left: 18px; }
+.toc > ul { columns: 2; column-gap: 34px; }
+.toc li { margin: 2px 0; font-size: 14px; break-inside: avoid; }
+.toc ul ul { margin-top: 2px; }
+.toc a { color: var(--muted); }
+.toc a:hover { color: var(--accent); }
+
+main > p:first-of-type { font-size: 17px; }
+
+blockquote {
+  margin: 18px 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+  color: #2a4055;
+}
+blockquote p { margin: 4px 0; }
+
+ul, ol { padding-left: 26px; }
+li { margin: 4px 0; }
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 16px 0 22px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  display: table;
+}
+th, td {
+  border: 1px solid var(--line);
+  padding: 9px 11px;
+  vertical-align: top;
+}
+th {
+  background: var(--soft);
+  color: #294056;
+  font-weight: 700;
+  text-align: left;
+}
+tr:nth-child(even) td { background: #fbfcfd; }
+td[style*="text-align: right"], th[style*="text-align: right"] { text-align: right; }
+td[style*="text-align: center"], th[style*="text-align: center"] { text-align: center; }
+
+code {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.9em;
+  background: #f1f4f8;
+  border: 1px solid #e3e9f0;
+  border-radius: 5px;
+  padding: 1px 5px;
+}
+
+pre {
+  background: #0f1b28;
+  color: #e6edf5;
+  padding: 16px 18px;
+  border-radius: 10px;
+  overflow-x: auto;
+  line-height: 1.55;
+}
+pre code { background: none; border: 0; color: inherit; padding: 0; }
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 34px 0;
+}
+
+.check {
+  display: inline-block;
+  width: 1.35em;
+  color: var(--muted);
+  font-weight: 700;
+}
+.check-on { color: var(--success); }
+
+.report-footer {
+  margin-top: 44px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.report-footer p { margin: 4px 0; }
+
+.index-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin: 22px 0 30px;
+}
+.report-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px;
+  background: #fff;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+.report-card:hover {
+  box-shadow: 0 8px 24px rgba(25, 45, 70, 0.10);
+  transform: translateY(-1px);
+}
+.report-card .kind { color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; }
+.report-card h3 { margin: 6px 0 8px; font-size: 18px; }
+.report-card p { color: var(--muted); font-size: 13px; margin: 4px 0; }
+.report-card a { font-weight: 600; }
+
+.timeline-note {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: -8px;
+}
+
+@media (max-width: 760px) {
+  .page { margin: 0; width: 100%; border-radius: 0; padding: 28px 20px; }
+  .toc > ul { columns: 1; }
+  h2 { margin-top: 34px; }
+  table { font-size: 12.5px; }
+  th, td { padding: 7px 8px; }
+}
+
+@media print {
+  body { background: #fff; }
+  .page { box-shadow: none; border: 0; margin: 0; width: 100%; padding: 0; }
+  .no-print { display: none !important; }
+  h2, h3 { break-after: avoid; }
+  table, pre, blockquote { break-inside: avoid; }
+  a { color: inherit; text-decoration: underline; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="report-header">
+    <div class="eyebrow">Investment Memo · 研究报告</div>
+    <h1>On Holding（ONON）研究报告 · 彼得·林奇视角</h1>
+    <div class="meta">
+      <span class="badge draft">待复核</span>
+      <span class="chip">代码 ONON</span><span class="chip">报告日期 2026-12-13</span>
+    </div>
+    <div class="actions no-print">
+      <button type="button" onclick="window.print()">打印 / 保存 PDF</button>
+      <a class="button secondary" href="../../reports/index.html">报告索引</a>
+    </div>
+  </header>
+  <nav class="toc no-print"><div class="toc-title">目录</div><div class="toc">
+<ul>
+<li><a href="#1-fast-grower">1. 林奇的六分类：这是一只 fast grower</a></li>
+<li><a href="#2">2. “两分钟故事”测试</a></li>
+<li><a href="#3">3. 林奇核心指标：一张表看完</a></li>
+<li><a href="#4-peg">4. PEG：林奇唯一愿意“用一个数字”的地方，也是最容易骗人的地方</a></li>
+<li><a href="#5">5. 林奇的“完美公司”清单，逐条核对</a></li>
+<li><a href="#6">6. 零售股专用：林奇最看重的“同店销售”</a></li>
+<li><a href="#7">7. 林奇式卖出/不买信号</a></li>
+<li><a href="#8-dcf">8. 与现有 DCF 框架的交叉验证</a></li>
+<li><a href="#9">9. 风险与反方观点（林奇式）</a></li>
+<li><a href="#10-5">10. 跟踪清单（林奇式，每季度 5 个数字）</a></li>
+<li><a href="#11">11. 决策记录</a></li>
+<li><a href="#12">12. 资料来源</a></li>
+</ul>
+</div>
+</nav>
+  <main>
+<blockquote>
+<p>数据截止：2026-09-30 ｜ 价格日期：2026-12-11 ｜ 报告日期：2026-12-13 ｜ 研究员：lead ｜ 状态：待复核
+方法：Peter Lynch（《One Up on Wall Street》《Beating the Street》）的“六分类 + PEG + 故事 + 清单”框架。数值底稿：<a href="data/lynch.json">lynch.json</a>，生成脚本：<a href="../../scripts/lynch_onon.py">lynch_onon.py</a>。与 DCF 报告 <a href="2026-12-13-研究报告.html">2026-12-13-研究报告.md</a> 互为交叉验证。</p>
+</blockquote>
+<p><strong>一句话结论</strong>：On 是一只<strong>教科书式的“快速成长股”（fast grower）</strong>——收入 4 年 CAGR 42.8%、经营利润 3 年 CAGR 64.2%、净现金 CHF 606M、无有息负债、DTC 占比升到 42.2%。现价 $29.46 的 P/E（报表口径）26.1x、调整后 22.8x；用 20% 的保守增速算 PEG <strong>1.14–1.39</strong>，用 26% 的“2029 目标全兑现”增速算 PEG <strong>0.79–1.07</strong>。林奇不会在 PEG 1.1 时买入，他会等一次回撤：<strong>PEG 1.0 的买点在 $26–29，PEG 0.8 的“好球区”在 $18–23（调整后口径 $21）</strong>。现价正好卡在“公允偏贵”，与 DCF 买入价 $28.85 收敛。<strong>观察池，不建仓；≤$28.85 建 1/3，≤$26 加 1/3。</strong></p>
+<hr />
+<h2 id="1-fast-grower">1. 林奇的六分类：这是一只 fast grower</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>林奇分类</th>
+<th>特征</th>
+<th>ONON 是否属于</th>
+<th>判断依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>缓慢成长股（slow grower）</td>
+<td>成熟、增速个位数、高股息</td>
+<td>否</td>
+<td>收入 4 年 CAGR 42.8%；无股息</td>
+</tr>
+<tr>
+<td>稳健成长股（stalwart）</td>
+<td>大市值、10%–12% 增速、抗周期</td>
+<td>否（尚未）</td>
+<td>2025 年收入 CHF 3.0B，规模仍小；增速远高</td>
+</tr>
+<tr>
+<td><strong>快速成长股（fast grower）</strong></td>
+<td><strong>20%–25% 增速、小而新、扩张空间大</strong></td>
+<td><strong>是</strong></td>
+<td>2026 年 9M 不变汇率 +21.8%；门店 2 年 +36.7%；APAC +48%</td>
+</tr>
+<tr>
+<td>周期股（cyclical）</td>
+<td>收入随宏观/商品周期大起大落</td>
+<td>否</td>
+<td>运动鞋服是消费成长，非商品周期</td>
+</tr>
+<tr>
+<td>困境反转（turnaround）</td>
+<td>濒临破产或重组</td>
+<td>否</td>
+<td>净现金、无负债</td>
+</tr>
+<tr>
+<td>资产富余型（asset play）</td>
+<td>隐藏资产/地产/现金重估</td>
+<td>部分否</td>
+<td>净现金只占市值 5.3%，不构成 asset play</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>林奇对 fast grower 的原话大意</strong>：最理想的增速是 <strong>20%–25%</strong>。50% 的增速不可持续，还会把竞争对手全部吸引过来；20% 的成长股如果能持续，是“十倍股”的主要来源。</p>
+<p><strong>ONON 的增速位置</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>期间</th>
+<th style="text-align: right;">收入增速</th>
+<th style="text-align: right;">经营利润增速</th>
+<th style="text-align: right;">调整后 EPS 增速</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2021→2022</td>
+<td style="text-align: right;">+68.7%</td>
+<td style="text-align: right;">转正</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>2022→2023</td>
+<td style="text-align: right;">+46.6%</td>
+<td style="text-align: right;">+111.8%</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>2023→2024</td>
+<td style="text-align: right;">+29.4%</td>
+<td style="text-align: right;">+17.4%</td>
+<td style="text-align: right;">+180%（低基数）</td>
+</tr>
+<tr>
+<td>2024→2025</td>
+<td style="text-align: right;">+30.0%</td>
+<td style="text-align: right;">+78.2%</td>
+<td style="text-align: right;"><strong>-17.4%</strong>（CHF 升值 + 税率）</td>
+</tr>
+<tr>
+<td>2025→2026E</td>
+<td style="text-align: right;">+17.8%（9M cc）</td>
+<td style="text-align: right;">+36%</td>
+<td style="text-align: right;">约 +30%（正常化）</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>收入增速从 68.7% 一路降到 17.8%（不变汇率），<strong>正好落在林奇偏好的 20% 附近</strong>，而不是 50% 的“危险高增速”。</li>
+<li>但调整后 EPS 在 2025 年<strong>下降 17.4%</strong>：不是生意变差，而是 CHF 升值造成汇兑损失（9M 2025 有 CHF 160.5M 汇兑损失）与税率正常化。林奇会提醒：<strong>用 EPS 增速算 PEG 时，必须先把这种一次性项目剥掉</strong>，否则 PEG 会被算成 0.5（2023→2025 调整后 EPS CAGR 52%）或负数（2024→2025），两个都是假信号。</li>
+</ul>
+<hr />
+<h2 id="2">2. “两分钟故事”测试</h2>
+<p>林奇要求：<strong>能在两分钟内讲清楚“为什么这只股票会涨”，并且故事能被季度数据验证</strong>。</p>
+<blockquote>
+<p><strong>故事</strong>：On 是一个从瑞士阿尔卑斯跑出来的高端运动品牌。它用 CloudTec/LightSpray 这类真技术 + 运动员背书，把一双跑鞋卖出 $150–$200 的溢价；跑步的人每 500–800 公里就要换鞋，所以这是<strong>重复购买</strong>而不是一次性时尚。现在它把同样的品牌力搬到服装（+43%）、搬到 APAC（+48% cc）、搬进自己的门店（67 家），把批发（58%）的利润一点点转到 DTC（42%）。管理层的 2029 年目标是收入 CHF 5.6B、adj. EBITDA 22%——如果兑现，EPS 从 $1.10 涨到 $2.20，股价不需要估值扩张也能翻倍。</p>
+</blockquote>
+<p><strong>故事的可验证点</strong>（林奇式“每季度对一遍”）：DTC 占比、APAC 增速、毛利率（剔除关税退款）、门店数、库存/销售比、SBC 占收入比。</p>
+<p><strong>故事的最大漏洞</strong>：这不是“无人知晓的冷门股”。On 是全球运动品牌里最热的名字之一，Nike、HOKA、New Balance 都在同一块“厚底 + 高端 + 生活方式”的战场上。<strong>林奇最怕的正是“热门行业里的热门股”</strong>——好故事 + 高估值 + 竞争涌入，三件事同时发生。</p>
+<hr />
+<h2 id="3">3. 林奇核心指标：一张表看完</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align: right;">数值</th>
+<th>林奇的标准</th>
+<th>判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>股价</td>
+<td style="text-align: right;">$29.46</td>
+<td>—</td>
+<td>距 52 周高点 $51.08 <strong>-42.3%</strong>；距低点 $26.37 +11.7%</td>
+</tr>
+<tr>
+<td>经济市值 / EV</td>
+<td style="text-align: right;">≈$9.91B / ≈$9.4B（稀释后 336.4M 股；DCF 用 334.3M 基本股本，差异 &lt;1%）</td>
+<td>小盘到中盘</td>
+<td>中盘，仍有扩张空间</td>
+</tr>
+<tr>
+<td>P/E（报表 TTM）</td>
+<td style="text-align: right;"><strong>26.1x</strong></td>
+<td>与增速比较</td>
+<td>偏高</td>
+</tr>
+<tr>
+<td>P/E（调整后 TTM）</td>
+<td style="text-align: right;"><strong>22.8x</strong></td>
+<td>同上</td>
+<td>中性</td>
+</tr>
+<tr>
+<td>P/E（核心 EBIT 税后）</td>
+<td style="text-align: right;"><strong>27.9x</strong></td>
+<td>同上</td>
+<td>偏高</td>
+</tr>
+<tr>
+<td>P/E（2027E 正常化）</td>
+<td style="text-align: right;"><strong>20.6x</strong></td>
+<td>同上</td>
+<td>中性</td>
+</tr>
+<tr>
+<td>PEG（26% 增速）</td>
+<td style="text-align: right;"><strong>0.79–1.07</strong></td>
+<td>≤1 为好</td>
+<td>达标（若 2029 目标兑现）</td>
+</tr>
+<tr>
+<td>PEG（20% 增速）</td>
+<td style="text-align: right;"><strong>1.14–1.39</strong></td>
+<td>≤1 为好</td>
+<td>偏贵</td>
+</tr>
+<tr>
+<td>净现金</td>
+<td style="text-align: right;">CHF 606M（$523M）</td>
+<td>现金 &gt; 债务</td>
+<td>✅ 无有息负债</td>
+</tr>
+<tr>
+<td>每股净现金</td>
+<td style="text-align: right;">$1.55</td>
+<td>—</td>
+<td>占股价 5.3%</td>
+</tr>
+<tr>
+<td>P/E（剔除净现金）</td>
+<td style="text-align: right;">25.4x</td>
+<td>—</td>
+<td>略降</td>
+</tr>
+<tr>
+<td>存货 / TTM 收入</td>
+<td style="text-align: right;"><strong>14.8%</strong></td>
+<td>存货增速 ≤ 销售增速</td>
+<td>✅ 存货 +18.1% vs 销售 +15.1%</td>
+</tr>
+<tr>
+<td>应收 / 收入</td>
+<td style="text-align: right;">12.9%</td>
+<td>不应异常膨胀</td>
+<td>✅ 应收 +41.7%，但基数小、批发扩张期</td>
+</tr>
+<tr>
+<td>SBC / 收入</td>
+<td style="text-align: right;"><strong>1.9%</strong></td>
+<td>越低越好</td>
+<td>⚠️ 高于 DECK（0.8%）</td>
+</tr>
+<tr>
+<td>股息</td>
+<td style="text-align: right;">0</td>
+<td>fast grower 不要求</td>
+<td>✅ 不分红，钱用于扩张</td>
+</tr>
+<tr>
+<td>回购</td>
+<td style="text-align: right;">$1B 授权（2026-09）</td>
+<td>有回购是加分</td>
+<td>✅ 但尚未执行，需看价格纪律</td>
+</tr>
+<tr>
+<td>内部人持股</td>
+<td style="text-align: right;">经济 16.8% / 投票 57.1%</td>
+<td>内部人持股高</td>
+<td>⚠️ 投票权高、经济权低（Class B 1/10 经济权）</td>
+</tr>
+<tr>
+<td>机构持股</td>
+<td style="text-align: right;">FMR 10.0%、Morgan Stanley 6.5%、Sicupira 6.7%、Lemann 6.1%</td>
+<td>机构越少越好</td>
+<td>⚠️ 机构与 PE 背景股东占比高</td>
+</tr>
+<tr>
+<td>P/B</td>
+<td style="text-align: right;">5.3x</td>
+<td>—</td>
+<td>品牌型公司正常偏高</td>
+</tr>
+<tr>
+<td>ROE（TTM）</td>
+<td style="text-align: right;">23.1%</td>
+<td>≥15%</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="4-peg">4. PEG：林奇唯一愿意“用一个数字”的地方，也是最容易骗人的地方</h2>
+<p>林奇说 PEG 只能做<strong>粗略排序</strong>，因为分子（P/E）和分母（增速）都可以被人为挑選。ONON 正好是这种“PEG 依赖口径”的典型，所以我把三种口径全部列出来：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>EPS 口径</th>
+<th style="text-align: right;">TTM / 2027E EPS</th>
+<th style="text-align: right;">P/E</th>
+<th style="text-align: right;">用 20% 增速</th>
+<th style="text-align: right;">用 26% 增速</th>
+<th style="text-align: right;">用 30% 增速</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>报表 EPS（IFRS）</td>
+<td style="text-align: right;">$1.13</td>
+<td style="text-align: right;">26.1x</td>
+<td style="text-align: right;"><strong>1.31</strong></td>
+<td style="text-align: right;">1.01</td>
+<td style="text-align: right;">0.87</td>
+</tr>
+<tr>
+<td>调整后 EPS（剔除 SBC）</td>
+<td style="text-align: right;">$1.29</td>
+<td style="text-align: right;">22.8x</td>
+<td style="text-align: right;"><strong>1.14</strong></td>
+<td style="text-align: right;">0.88</td>
+<td style="text-align: right;">0.76</td>
+</tr>
+<tr>
+<td>核心 EPS（EBIT 税后）</td>
+<td style="text-align: right;">$1.06</td>
+<td style="text-align: right;">27.9x</td>
+<td style="text-align: right;"><strong>1.39</strong></td>
+<td style="text-align: right;">1.07</td>
+<td style="text-align: right;">0.93</td>
+</tr>
+<tr>
+<td>2027E 正常化 EPS</td>
+<td style="text-align: right;">$1.43</td>
+<td style="text-align: right;">20.6x</td>
+<td style="text-align: right;"><strong>1.03</strong></td>
+<td style="text-align: right;">0.79</td>
+<td style="text-align: right;">0.69</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>怎么读这张表</strong>：</p>
+<ul>
+<li>用最宽松的口径（调整后 EPS + 26% 增速），PEG 0.88，看起来“便宜”；</li>
+<li>用最严格的口径（核心 EPS + 20% 增速），PEG 1.39，看起来“贵”；</li>
+<li><strong>真实答案在中间</strong>：PEG 大约 <strong>1.0–1.2</strong>，即“公允、没有安全边际”。</li>
+<li>26% 增速的来源是“2029 目标全兑现 + $1B 回购”：收入 16.8% CAGR、EBITDA 22.5%、股本 -5%。这是<strong>管理层目标</strong>，不是历史事实。林奇对管理层目标的态度是：<strong>“目标可以听，但要按打八折后的数字付钱。”</strong></li>
+</ul>
+<p><strong>PEG 矩阵（每股公允价值 = 增速 × EPS）</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>增速假设</th>
+<th style="text-align: right;">报表 EPS $1.13</th>
+<th style="text-align: right;">调整后 EPS $1.29</th>
+<th style="text-align: right;">2027E EPS $1.43</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>16%（只完成收入目标，利润率不升）</td>
+<td style="text-align: right;">$18.05</td>
+<td style="text-align: right;">$20.71</td>
+<td style="text-align: right;">$22.88</td>
+</tr>
+<tr>
+<td><strong>20%（收入达标 + 部分利润率提升）</strong></td>
+<td style="text-align: right;"><strong>$22.57</strong></td>
+<td style="text-align: right;"><strong>$25.89</strong></td>
+<td style="text-align: right;"><strong>$28.60</strong></td>
+</tr>
+<tr>
+<td>26%（2029 目标全兑现 + 回购）</td>
+<td style="text-align: right;">$29.34</td>
+<td style="text-align: right;">$33.65</td>
+<td style="text-align: right;">$37.18</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>现价 $29.46 ≈ <strong>“26% 增速 + 报表 EPS”</strong> 的定价，也就是<strong>已经把 2029 目标当作基准</strong>；</li>
+<li>若增速降到 20%（林奇认为更现实的中枢），公允价值 <strong>$26–29</strong>；</li>
+<li>若只有 16%（价格战、关税、汇率三重逆风），公允价值 <strong>$18–23</strong>。</li>
+</ul>
+<p><strong>结论</strong>：现价不是泡沫，但<strong>没有折价</strong>。林奇不会买“PEG 1.1 的当红成长股”，他会把它放进观察清单，等一次让 PEG 回到 1 以下的回撤。</p>
+<hr />
+<h2 id="5">5. 林奇的“完美公司”清单，逐条核对</h2>
+<p>林奇在《One Up on Wall Street》里列了 13 条“完美公司”特征。逐条对照 ONON：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>林奇特征</th>
+<th>ONON</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>名字听起来无聊</td>
+<td>❌</td>
+<td>“On” 是极简潮牌名，不是 boring name</td>
+</tr>
+<tr>
+<td>2</td>
+<td>做的是无聊/令人沮丧的生意</td>
+<td>❌</td>
+<td>卖跑鞋，酷且性感</td>
+</tr>
+<tr>
+<td>3</td>
+<td>从母公司分拆出来</td>
+<td>❌</td>
+<td>2021 年 IPO，非分拆</td>
+</tr>
+<tr>
+<td>4</td>
+<td>机构不持股、分析师不跟踪</td>
+<td>❌</td>
+<td>FMR 10%、MS 6.5%，卖方覆盖充分</td>
+</tr>
+<tr>
+<td>5</td>
+<td>有传闻/热门行业</td>
+<td>⚠️</td>
+<td>运动生活方式是热门赛道，Nike/HOKA 环伺</td>
+</tr>
+<tr>
+<td>6</td>
+<td>令人沮丧的行业</td>
+<td>❌</td>
+<td>增长行业</td>
+</tr>
+<tr>
+<td>7</td>
+<td>低增长行业里的龙头</td>
+<td>❌</td>
+<td>行业本身在增长</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>有护城河/利基</strong></td>
+<td>✅/⚠️</td>
+<td>CloudTec/LightSpray 技术 + 高端定位；但可被模仿</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>人们必须持续购买</strong></td>
+<td>✅</td>
+<td>跑鞋 500–800 公里换新，复购属性强</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>使用技术/持续创新</strong></td>
+<td>✅</td>
+<td>LightSpray、Cloudsurfer 3，创新周期是卖点</td>
+</tr>
+<tr>
+<td>11</td>
+<td>内部人在买</td>
+<td>❌/未验证</td>
+<td>创始人持股但未见公开市场增持；只有股权激励</td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>公司在回购</strong></td>
+<td>✅ 新授权</td>
+<td>$1B（2026-09 授权，至 2029），尚未执行</td>
+</tr>
+<tr>
+<td>13</td>
+<td>有股息</td>
+<td>❌</td>
+<td>成长阶段不分红，合理</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>得分：4 条明显符合（8、9、10、12），2 条部分符合，7 条不符合。</strong> 林奇会说：这是一只“好公司，但不是‘完美公司’”；完美公司是那种“名字无聊、业务乏味、机构不碰、你在超市里发现它”的股票。ONON 恰恰相反——<strong>它是“你知道、你穿、但所有人都知道你知道”的股票</strong>。</p>
+<h3 id="51">5.1 林奇会担心的三件事</h3>
+<ol>
+<li><strong>热门行业里的热门股</strong>：On 的成功正在把 Nike、HOKA、New Balance、Brooks 全部吸引到“厚底 + 高端 + 运动生活方式”。林奇的经验是：<strong>“当竞争对手开始复制你，增速会在 2–3 年内掉一半。”</strong></li>
+<li><strong>机构与 PE 股东</strong>：FMR 10%、Morgan Stanley 6.5%、巴西 3G 系股东（Sicupira 6.7%、Lemann 6.1%）。林奇喜欢“机构不碰”的股票，因为机构一致预期会把估值推高、也会在季度不及预期时踩踏。</li>
+<li><strong>双层股权 + 低经济权</strong>：创始人投票权 56.1%、经济权只有 13.8%。林奇非常看重“管理层和你吃同一锅饭”；这里管理层用 1/10 的经济权控制公司，<strong>利益一致性打折</strong>。</li>
+</ol>
+<hr />
+<h2 id="6">6. 零售股专用：林奇最看重的“同店销售”</h2>
+<p>林奇对零售/连锁股的核心问题是：<strong>“老店的销售还在增长吗？还是只靠开新店堆收入？”</strong></p>
+<p>ONON 不披露同店（comparable store sales），只能用替代指标：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align: right;">2024</th>
+<th style="text-align: right;">2025</th>
+<th style="text-align: right;">2026 9M</th>
+<th>判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DTC 收入占比</td>
+<td style="text-align: right;">40.7%</td>
+<td style="text-align: right;">41.8%</td>
+<td style="text-align: right;"><strong>42.2%</strong></td>
+<td>✅ 持续提升</td>
+</tr>
+<tr>
+<td>DTC 增速</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">+33.7%</td>
+<td style="text-align: right;">+22.7%</td>
+<td>✅ 仍快于批发</td>
+</tr>
+<tr>
+<td>批发增速</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">+27.5%</td>
+<td style="text-align: right;">+10.2%</td>
+<td>⚠️ 明显减速（主动控 sell-in）</td>
+</tr>
+<tr>
+<td>门店总数</td>
+<td style="text-align: right;">49</td>
+<td style="text-align: right;"><strong>67</strong></td>
+<td style="text-align: right;">—</td>
+<td>✅ 2 年 +36.7%</td>
+</tr>
+<tr>
+<td>其中中国门店</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">38</td>
+<td style="text-align: right;">—</td>
+<td>✅ 中国市场加码</td>
+</tr>
+<tr>
+<td>批发门数</td>
+<td style="text-align: right;">~10,500</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td>基数已不小，靠“新门”拉动变难</td>
+</tr>
+<tr>
+<td>存货 / 收入</td>
+<td style="text-align: right;">18.1%</td>
+<td style="text-align: right;">13.9%</td>
+<td style="text-align: right;">14.8%</td>
+<td>✅ 健康</td>
+</tr>
+<tr>
+<td>收入/门店（粗略，含批发）</td>
+<td style="text-align: right;">CHF 47.3M</td>
+<td style="text-align: right;">CHF 45.0M</td>
+<td style="text-align: right;">—</td>
+<td>⚠️ 因门店口径变化，不宜直接比较</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>林奇式判断</strong>：</p>
+<ul>
+<li><strong>好消息</strong>：DTC 占比与门店数同步上升，说明品牌在“自己掌控货架”，不是单纯靠批发压货；存货/收入比从 18.1% 降到 14.8%，没有“渠道塞货”的迹象。</li>
+<li><strong>坏消息</strong>：批发增速从 +27.5% 掉到 +10.2%，公司自己说是“主动控制 sell-in 以保护品牌”。这在林奇框架里是<strong>双刃剑</strong>——短期看是纪律，长期看要确认“是主动收缩，还是需求转弱”。<strong>验证方法：看 2027 年 Q1/Q2 批发增速是否回到 15% 以上，以及 DTC 增速能否维持 20%。</strong></li>
+</ul>
+<hr />
+<h2 id="7">7. 林奇式卖出/不买信号</h2>
+<p>林奇卖出一只 fast grower 的经典理由：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>信号</th>
+<th>ONON 现状</th>
+<th>触发了吗</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>同店销售连续下滑</td>
+<td>DTC 仍 +22.7%，但公司不披露 comps</td>
+<td>❌ 未触发</td>
+</tr>
+<tr>
+<td>增速掉到 15% 以下</td>
+<td>9M cc +21.8%，Q3 cc +17.8%</td>
+<td>⚠️ 接近</td>
+</tr>
+<tr>
+<td>P/E 涨到增速的 2 倍（PEG ≥2）</td>
+<td>PEG 1.0–1.3</td>
+<td>❌ 未触发</td>
+</tr>
+<tr>
+<td>库存增速远超销售</td>
+<td>存货 +18.1% vs 销售 +15.1%</td>
+<td>❌ 未触发</td>
+</tr>
+<tr>
+<td>内部人大量卖出</td>
+<td>未见公开市场大额减持；Form 4 多为股权激励</td>
+<td>❌ 未触发</td>
+</tr>
+<tr>
+<td>机构持股继续集中</td>
+<td>FMR 10%、MS 6.5%</td>
+<td>⚠️ 已是高位</td>
+</tr>
+<tr>
+<td>故事被证伪（新品类失败/品牌降温）</td>
+<td>服装 +43%、APAC +48%</td>
+<td>❌ 未触发</td>
+</tr>
+<tr>
+<td>竞争对手推出更强产品并抢走份额</td>
+<td>Nike/HOKA 持续投入</td>
+<td>⚠️ 结构性风险</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>林奇式结论</strong>：现在<strong>没有卖出信号</strong>，但也<strong>没有买入信号</strong>——因为价格没有给 PEG &lt; 1 的折扣。</p>
+<hr />
+<h2 id="8-dcf">8. 与现有 DCF 框架的交叉验证</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>结论</th>
+<th>买点</th>
+<th>与现价关系</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DCF 三情景（价值框架）</td>
+<td>中性 $41.21（bear $21.67 / bull $55.96）</td>
+<td><strong>$28.85</strong>（30% 缓冲）</td>
+<td>现价高 2.1% → <code>close</code></td>
+</tr>
+<tr>
+<td>林奇 PEG（20% 增速，调整后 EPS）</td>
+<td>公允 $25.89</td>
+<td><strong>≤$26</strong>（PEG 1.0）</td>
+<td>现价高 13.8%</td>
+</tr>
+<tr>
+<td>林奇 PEG（20% 增速，2027E EPS）</td>
+<td>公允 $28.60</td>
+<td><strong>≤$28.60</strong></td>
+<td>现价高 3.0%</td>
+</tr>
+<tr>
+<td>林奇 PEG（26% 增速，报表 EPS）</td>
+<td>公允 $29.34</td>
+<td>≤$29.34</td>
+<td>现价 ≈ 公允</td>
+</tr>
+<tr>
+<td>林奇“好球区”（PEG 0.8）</td>
+<td>$18–23（报表 $18、调整后 $21、2027E $23）</td>
+<td><strong>≤$23</strong></td>
+<td>现价高 28%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>两套框架在 $26–29 收敛</strong>，这不是巧合：DCF 的 30% 缓冲与 PEG 1.0 都在要求“用保守增速付钱”。<strong>林奇比 DCF 更严格一点</strong>：他认为 20% 增速是更现实的中枢，因此买点落在 $26，而不是 $28.85。</p>
+<p><strong>结论（林奇口径）</strong>：</p>
+<ul>
+<li>现价 $29.46：<strong>“公允偏贵”，不买</strong>；</li>
+<li>≤$28.85：DCF 政策买点，可建 1/3（已进入“接近”区间）；</li>
+<li>≤$26：林奇 PEG 1.0 买点，加 1/3；</li>
+<li>≤$23：林奇 PEG 0.8“好球区”，加满。</li>
+</ul>
+<hr />
+<h2 id="9">9. 风险与反方观点（林奇式）</h2>
+<ol>
+<li><strong>“增长股陷阱”</strong>：林奇说，“增长股最大的风险不是估值高，而是增长停了。”ONON 的 cc 增速已从 +26.4% 降到 +17.8%，如果 2027 年掉到 10% 以下，26x 的 P/E 会迅速压缩到 15x，对应股价 $17–20。</li>
+<li><strong>“热门股折价”</strong>：机构持股高、媒体关注高，任何季度不及预期都会被放大。林奇宁可买“没人关注的 20% 成长股”，也不买“所有人都在看的 30% 成长股”。</li>
+<li><strong>汇率与关税</strong>：CHF 升值让报表增速比 cc 低 6.7pp；美国关税退款是一次性（Q3 贡献 570bp 毛利率）。这两项都是 PEG 分子分母的噪音。</li>
+<li><strong>双层股权</strong>：创始人 56.1% 投票权、13.8% 经济权，小股东无法制约资本配置；$1B 回购的执行价格需要盯。</li>
+<li><strong>数据限制</strong>：ONON 不披露同店销售与门店坪效，零售股最关键的两个指标缺失；这是林奇框架下的“信息折扣”，应压低买入价。</li>
+</ol>
+<p><strong>Pre-mortem</strong>：2029 年回看，如果 ONON 从 $29 跌到 $18，最可能的路径是：2027 年 cc 增速掉到 12%、美洲批发负增长、GPM 因关税跌到 63%、2029 目标下修到 CHF 4.5B、P/E 压缩到 15x。<strong>我们当时把“管理层 2029 目标”当成了基准，而不是打折后的假设。</strong></p>
+<hr />
+<h2 id="10-5">10. 跟踪清单（林奇式，每季度 5 个数字）</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>林奇阈值</th>
+<th>当前</th>
+<th>频率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>收入增速（cc）</td>
+<td>≥15% 为故事成立；&lt;12% 为警报</td>
+<td>+21.8%</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>DTC 占比与增速</td>
+<td>占比 ≥40%、增速 ≥20%</td>
+<td>42.2% / +22.7%</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>毛利率（剔除关税退款）</td>
+<td>≥65% 为稳健；&lt;63% 为压力</td>
+<td>~65.7%（9M）</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>存货 / 收入</td>
+<td>≤16% 为健康</td>
+<td>14.8%</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>SBC / 收入</td>
+<td>≤2% 为可接受</td>
+<td>1.9%</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>回购执行价</td>
+<td>低于内在价值才加分</td>
+<td>尚无执行</td>
+<td>季度/事件</td>
+</tr>
+<tr>
+<td>PEG</td>
+<td>≤1 才买</td>
+<td>0.9–1.3</td>
+<td>价格触发</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="11">11. 决策记录</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>日期</th>
+<th>价格</th>
+<th style="text-align: right;">结论</th>
+<th>仓位</th>
+<th>置信度</th>
+<th>变更理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-13</td>
+<td>$29.46</td>
+<td style="text-align: right;">观察池；林奇框架给出“公允偏贵”，不建仓</td>
+<td>0%</td>
+<td>中</td>
+<td>首次以林奇视角复核；PEG 1.0–1.3，买点 $26–29，与 DCF $28.85 收敛</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>执行纪律（若建仓）</strong>：</p>
+<ul>
+<li>≤$28.85（DCF 政策买点 + 林奇 PEG≈1.0@2027E）：建 1/3；</li>
+<li>≤$26（林奇 PEG 1.0 @20% 增速、调整后 EPS）：加 1/3；</li>
+<li>≤$23（林奇 PEG 0.8“好球区”）：加满；</li>
+<li>出现“收入 cc 增速 &lt;12%、DTC 增速 &lt;15%、GPM（剔除退款）&lt;63%”任一：暂停加仓并复核故事。</li>
+</ul>
+<blockquote>
+<p>本报告是研究结论，不构成投资建议。林奇框架与 DCF 框架结论一致：<strong>好公司，价格还没到“好球区”。</strong></p>
+</blockquote>
+<hr />
+<h2 id="12">12. 资料来源</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>资料</th>
+<th>来源</th>
+<th>日期</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FY2025 20-F（五年摘要、门店、股权、调整后指标）</td>
+<td>SEC CIK 0001858985，<code>onholdingag-20251231.htm</code></td>
+<td>2026-03-03</td>
+</tr>
+<tr>
+<td>FY2024 20-F（门店 49 家、批发 10,500 门）</td>
+<td>SEC，<code>onholdingag-20241231.htm</code></td>
+<td>2025-03-04</td>
+</tr>
+<tr>
+<td>2026 Q1/Q2/Q3 6-K</td>
+<td>SEC，Exhibit 99.1/99.3</td>
+<td>2026-05-12 / 08-11 / 11-10</td>
+</tr>
+<tr>
+<td>2026 Investor Day（2029 目标、$1B 回购）</td>
+<td>SEC 6-K Exhibit 99.1</td>
+<td>2026-09-22</td>
+</tr>
+<tr>
+<td>价格 / 52 周区间 / 汇率</td>
+<td>Yahoo Finance chart API（CHF/USD 1.1594）</td>
+<td>2026-12-11</td>
+</tr>
+<tr>
+<td>财务表</td>
+<td><a href="data/financials.csv">financials.csv</a></td>
+<td>2026-09-30</td>
+</tr>
+<tr>
+<td>林奇底稿</td>
+<td><a href="data/lynch.json">lynch.json</a></td>
+<td>2026-12-13</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="_1">版本历史</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>版本</th>
+<th>日期</th>
+<th>作者</th>
+<th>变更</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1.0</td>
+<td>2026-12-13</td>
+<td>lead</td>
+<td>首次以 Peter Lynch 框架复核 ONON：fast grower，PEG 0.9–1.3，买点 $26–29</td>
+</tr>
+</tbody>
+</table></div>
+  </main>
+  <footer class="report-footer">
+    <p>本报告由 Markdown 源文件自动渲染生成，源文件：<code>research/ONON/2026-12-13-研究报告-林奇视角.md</code>。</p>
+    <p>数据与估值有明确截止日；报告不构成投资建议。生成时间：2026-12-13 12:18。</p>
+  </footer>
+</div>
+</body>
+</html>

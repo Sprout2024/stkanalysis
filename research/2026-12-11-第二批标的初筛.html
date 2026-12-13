@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="Investment Memo report renderer">
+<title>第二批标的初筛：NFLX / TEM / PDD / ZTS · Investment Memo</title>
+<style>
+:root {
+  --ink: #1b2430;
+  --muted: #5d6b7a;
+  --line: #d9e1ea;
+  --soft: #f4f7fa;
+  --paper: #ffffff;
+  --accent: #164b78;
+  --accent-soft: #e8f0f7;
+  --warning: #8a5a00;
+  --warning-bg: #fff6df;
+  --danger: #9b2c2c;
+  --danger-bg: #fdecec;
+  --success: #1f6b45;
+  --success-bg: #e8f5ee;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: #edf1f5;
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.page {
+  width: min(1080px, calc(100% - 32px));
+  margin: 24px auto;
+  padding: 44px 56px 36px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 18px 50px rgba(25, 45, 70, 0.08);
+}
+
+.report-header {
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: 22px;
+  margin-bottom: 26px;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+h1 {
+  font-size: clamp(26px, 4vw, 38px);
+  line-height: 1.25;
+  margin: 0 0 14px;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 24px;
+  line-height: 1.35;
+  margin: 42px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  color: var(--accent);
+}
+
+h3 {
+  font-size: 19px;
+  line-height: 1.4;
+  margin: 28px 0 10px;
+}
+
+h4 {
+  font-size: 16px;
+  margin: 22px 0 8px;
+}
+
+p { margin: 10px 0; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.6;
+  background: var(--warning-bg);
+  color: var(--warning);
+  border: 1px solid #f0d99a;
+}
+.badge.approved { background: var(--success-bg); color: var(--success); border-color: #b7dfc7; }
+.badge.rejected { background: var(--danger-bg); color: var(--danger); border-color: #efc0c0; }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+button, .button {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+button:hover, .button:hover { background: #0f3b60; text-decoration: none; }
+.button.secondary {
+  background: #fff;
+  color: var(--accent);
+}
+.button.secondary:hover { background: var(--accent-soft); }
+
+.toc {
+  margin: 26px 0 34px;
+  padding: 18px 20px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.toc-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+.toc ul { margin: 0; padding-left: 18px; }
+.toc > ul { columns: 2; column-gap: 34px; }
+.toc li { margin: 2px 0; font-size: 14px; break-inside: avoid; }
+.toc ul ul { margin-top: 2px; }
+.toc a { color: var(--muted); }
+.toc a:hover { color: var(--accent); }
+
+main > p:first-of-type { font-size: 17px; }
+
+blockquote {
+  margin: 18px 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+  color: #2a4055;
+}
+blockquote p { margin: 4px 0; }
+
+ul, ol { padding-left: 26px; }
+li { margin: 4px 0; }
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 16px 0 22px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  display: table;
+}
+th, td {
+  border: 1px solid var(--line);
+  padding: 9px 11px;
+  vertical-align: top;
+}
+th {
+  background: var(--soft);
+  color: #294056;
+  font-weight: 700;
+  text-align: left;
+}
+tr:nth-child(even) td { background: #fbfcfd; }
+td[style*="text-align: right"], th[style*="text-align: right"] { text-align: right; }
+td[style*="text-align: center"], th[style*="text-align: center"] { text-align: center; }
+
+code {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.9em;
+  background: #f1f4f8;
+  border: 1px solid #e3e9f0;
+  border-radius: 5px;
+  padding: 1px 5px;
+}
+
+pre {
+  background: #0f1b28;
+  color: #e6edf5;
+  padding: 16px 18px;
+  border-radius: 10px;
+  overflow-x: auto;
+  line-height: 1.55;
+}
+pre code { background: none; border: 0; color: inherit; padding: 0; }
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 34px 0;
+}
+
+.check {
+  display: inline-block;
+  width: 1.35em;
+  color: var(--muted);
+  font-weight: 700;
+}
+.check-on { color: var(--success); }
+
+.report-footer {
+  margin-top: 44px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.report-footer p { margin: 4px 0; }
+
+.index-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin: 22px 0 30px;
+}
+.report-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px;
+  background: #fff;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+.report-card:hover {
+  box-shadow: 0 8px 24px rgba(25, 45, 70, 0.10);
+  transform: translateY(-1px);
+}
+.report-card .kind { color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; }
+.report-card h3 { margin: 6px 0 8px; font-size: 18px; }
+.report-card p { color: var(--muted); font-size: 13px; margin: 4px 0; }
+.report-card a { font-weight: 600; }
+
+.timeline-note {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: -8px;
+}
+
+@media (max-width: 760px) {
+  .page { margin: 0; width: 100%; border-radius: 0; padding: 28px 20px; }
+  .toc > ul { columns: 1; }
+  h2 { margin-top: 34px; }
+  table { font-size: 12.5px; }
+  th, td { padding: 7px 8px; }
+}
+
+@media print {
+  body { background: #fff; }
+  .page { box-shadow: none; border: 0; margin: 0; width: 100%; padding: 0; }
+  .no-print { display: none !important; }
+  h2, h3 { break-after: avoid; }
+  table, pre, blockquote { break-inside: avoid; }
+  a { color: inherit; text-decoration: underline; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="report-header">
+    <div class="eyebrow">Investment Memo · 研究报告</div>
+    <h1>第二批标的初筛：NFLX / TEM / PDD / ZTS</h1>
+    <div class="meta">
+      <span class="badge draft">待复核</span>
+      <span class="chip">报告日期 2026-12-11</span>
+    </div>
+    <div class="actions no-print">
+      <button type="button" onclick="window.print()">打印 / 保存 PDF</button>
+      <a class="button secondary" href="../reports/index.html">报告索引</a>
+    </div>
+  </header>
+  <nav class="toc no-print"><div class="toc-title">目录</div><div class="toc">
+<ul>
+<li><a href="#0">0. 结论</a></li>
+<li><a href="#1">1. 数据快照</a></li>
+<li><a href="#2">2. 逐只初筛</a></li>
+<li><a href="#3">3. 排序与下一步</a></li>
+<li><a href="#4">4. 数据口径与限制</a></li>
+<li><a href="#5">5. 数据来源</a></li>
+<li><a href="#6">6. 版本历史</a></li>
+</ul>
+</div>
+</nav>
+  <main>
+<blockquote>
+<p>数据截止：NFLX/TEM/ZTS 为 2026-09-30，PDD 为 2026-09-30（结合 FY2025 20-F 与 2026Q3 6-K）｜价格日期：2026-12-10 ｜ 报告日期：2026-12-11 ｜ 状态：待复核</p>
+<p><strong>本报告是初筛，不是深度研究，也不代替评分卡与 DCF。</strong> 目的：判断哪只值得进入下一轮深度研究，以及各自最需要验证的问题。</p>
+</blockquote>
+<hr />
+<h2 id="0">0. 结论</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>优先级</th>
+<th>标的</th>
+<th>初筛结论</th>
+<th>下一步</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>ZTS（Zoetis）</strong></td>
+<td>通过：宽护城河、33% 经营利润率、6.7% FCF 收益率、P/E 13.3x；股价较 52 周高点 -38%</td>
+<td>优先深度研究：专利悬崖、竞争、动物保健周期</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>NFLX（Netflix）</strong></td>
+<td>通过：31% 经营利润率、4.6% FCF 收益率、P/E 16.7x、净负债/EBIT 0.28x；股价较 52 周高点 -45%</td>
+<td>优先深度研究：engagement、广告层、内容成本</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>PDD（拼多多）</strong></td>
+<td>有条件通过：P/E 约 9.5x、EV/EBIT 6.6x、净现金 $25B；但 VIE/ADS 治理与 Temu 监管是硬折扣</td>
+<td>深度研究前先做治理与监管压力测试</td>
+</tr>
+<tr>
+<td>—</td>
+<td><strong>TEM（Tempus AI）</strong></td>
+<td>初筛不通过：经营亏损、FCF 为负、EV/Sales 6.3x，不符合巴菲特模型的财务与估值门槛</td>
+<td>留观察池做行业跟踪，不进入本轮深度研究</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>一句话</strong>：这一批里 ZTS 和 NFLX 最像“好公司 + 合理价格”；PDD 是“便宜但有治理折价”；TEM 是“高增长但尚未证明能赚钱”。</p>
+<hr />
+<h2 id="1">1. 数据快照</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align: right;">NFLX</th>
+<th style="text-align: right;">TEM</th>
+<th style="text-align: right;">PDD</th>
+<th style="text-align: right;">ZTS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>现价（2026-12-10）</td>
+<td style="text-align: right;">$59.99</td>
+<td style="text-align: right;">$54.55</td>
+<td style="text-align: right;">$87.46</td>
+<td style="text-align: right;">$81.82</td>
+</tr>
+<tr>
+<td>市值</td>
+<td style="text-align: right;">$246.3B</td>
+<td style="text-align: right;">$9.9B</td>
+<td style="text-align: right;">$124.5B*</td>
+<td style="text-align: right;">$33.3B</td>
+</tr>
+<tr>
+<td>企业价值（EV）</td>
+<td style="text-align: right;">$250.8B</td>
+<td style="text-align: right;">$9.5B</td>
+<td style="text-align: right;">$99.5B*</td>
+<td style="text-align: right;">$40.9B</td>
+</tr>
+<tr>
+<td>TTM 收入</td>
+<td style="text-align: right;">$49.7B</td>
+<td style="text-align: right;">$1.5B</td>
+<td style="text-align: right;">$64.6B*</td>
+<td style="text-align: right;">$9.5B</td>
+</tr>
+<tr>
+<td>收入增速（YTD）</td>
+<td style="text-align: right;">+13.7%</td>
+<td style="text-align: right;">+26.3%</td>
+<td style="text-align: right;">+6.2%*</td>
+<td style="text-align: right;">+0.4%</td>
+</tr>
+<tr>
+<td>经营利润率</td>
+<td style="text-align: right;">31.3%</td>
+<td style="text-align: right;">-18.5%</td>
+<td style="text-align: right;">23.3%*</td>
+<td style="text-align: right;">33.5%</td>
+</tr>
+<tr>
+<td>净利率</td>
+<td style="text-align: right;">29.7%</td>
+<td style="text-align: right;">-12.5%</td>
+<td style="text-align: right;">20.4%*</td>
+<td style="text-align: right;">26.4%</td>
+</tr>
+<tr>
+<td>TTM 自由现金流</td>
+<td style="text-align: right;">$11.4B</td>
+<td style="text-align: right;">-$0.14B</td>
+<td style="text-align: right;">N/A**</td>
+<td style="text-align: right;">$2.24B</td>
+</tr>
+<tr>
+<td>净现金 /（净负债）</td>
+<td style="text-align: right;">$(4.4B)</td>
+<td style="text-align: right;">$0.4B</td>
+<td style="text-align: right;">$25.0B</td>
+<td style="text-align: right;">$(7.5B)</td>
+</tr>
+<tr>
+<td>EV/EBIT</td>
+<td style="text-align: right;">16.1x</td>
+<td style="text-align: right;">N/A（亏损）</td>
+<td style="text-align: right;">6.6x*</td>
+<td style="text-align: right;">12.9x</td>
+</tr>
+<tr>
+<td>P/E</td>
+<td style="text-align: right;">16.7x</td>
+<td style="text-align: right;">N/A（亏损）</td>
+<td style="text-align: right;">9.5x*</td>
+<td style="text-align: right;">13.3x</td>
+</tr>
+<tr>
+<td>FCF 收益率</td>
+<td style="text-align: right;">4.6%</td>
+<td style="text-align: right;">-1.4%</td>
+<td style="text-align: right;">N/A**</td>
+<td style="text-align: right;">6.7%</td>
+</tr>
+<tr>
+<td>距 52 周高点</td>
+<td style="text-align: right;">-44.9%</td>
+<td style="text-align: right;">-38.8%</td>
+<td style="text-align: right;">-30.2%</td>
+<td style="text-align: right;">-38.2%</td>
+</tr>
+<tr>
+<td>距 52 周低点</td>
+<td style="text-align: right;">+6.1%</td>
+<td style="text-align: right;">+33.8%</td>
+<td style="text-align: right;">+21.6%</td>
+<td style="text-align: right;">+19.0%</td>
+</tr>
+<tr>
+<td>初步 ROIC***</td>
+<td style="text-align: right;">36.5%</td>
+<td style="text-align: right;">负</td>
+<td style="text-align: right;">34.8%</td>
+<td style="text-align: right;">23.2%</td>
+</tr>
+</tbody>
+</table></div>
+<p>* PDD 以 FY2025 + 2026Q3 6-K 推算 TTM；市值按 5.693B 普通股 / 4 普通股每 ADS 计算（20-F 口径），ADS 等价股本约 1.423B。
+** PDD 的 20-F 未披露可比的资本开支现金流科目，FCF 暂不可得；其经营现金流 FY2025 为 $15.3B。
+*** 初步 ROIC = TTM 经营利润 × (1−税率) /（权益 + 债务 + 融资租赁 − 现金及证券 − 非经营性资产）；税率按 20%–21% 估算，仅作横向参考。</p>
+<hr />
+<h2 id="2">2. 逐只初筛</h2>
+<h3 id="21-ztszoetis">2.1 ZTS（Zoetis）——优先深度研究</h3>
+<p><strong>生意</strong>：全球动物保健龙头，面向宠物（companion animals）与 livestock 提供疫苗、驱虫药、抗感染药、诊断与药品饲料添加剂；收入来自兽医渠道、经销商与直接销售。</p>
+<p><strong>护城河</strong>：
+- 监管审批与产品注册构成准入壁垒（动物药同样需要长期临床试验与批准）；
+- 兽医关系与销售网络、品牌信任（处方型产品）；
+- 研发与规模优势，产品组合覆盖多个物种与地区；
+- 宠物医疗支出长期增长、粘性较高。</p>
+<p><strong>硬性过滤</strong>：F1/F2/F6 通过；F3 未见重大诚信问题；F4 不依赖股权融资；F5 需核对并购与商誉、无形资产摊销。整体通过，但需在深度研究中核对。</p>
+<p><strong>财务</strong>：TTM 收入 $9.5B（YTD 基本持平），经营利润率 33.5%，FCF $2.24B（FCF 利润率 23.5%）；净负债 $7.5B，净负债/EBIT 约 2.4x，可控但不算低；ROIC 约 23%。增长偏慢（YTD +0.4%），需要判断是周期还是竞争。</p>
+<p><strong>估值</strong>：P/E 13.3x、EV/EBIT 12.9x、FCF 收益率 6.7%；股价较 52 周高点 -38%。对一家 33% 经营利润率、宽护城河的动物保健公司，这是明显压缩后的估值。</p>
+<p><strong>主要风险</strong>：核心产品专利到期/仿制药竞争；宠物医疗需求正常化；FX 与关税；并购整合与商誉； livestock 周期。</p>
+<p><strong>结论</strong>：初筛通过，<strong>第一优先</strong>。下一步：完成三情景 DCF（重点验证专利悬崖节奏与终端增速）、评分卡与管理层资本配置。</p>
+<hr />
+<h3 id="22-nflxnetflix">2.2 NFLX（Netflix）——优先深度研究</h3>
+<p><strong>生意</strong>：全球流媒体订阅（含广告层），收入来自会员费与广告；内容成本是最大成本项，规模效应体现在全球内容摊销与推荐系统。</p>
+<p><strong>护城河</strong>：
+- 全球订阅规模与内容摊销能力；
+- 品牌与推荐数据，提升内容命中率；
+- 广告层与打击密码共享带来增量收入；
+- 但内容具有“命中率”属性，竞争者可复制单部爆款，护城河不如搜索/云那样结构性。</p>
+<p><strong>硬性过滤</strong>：F1/F2 通过；F3 未见重大诚信问题；F4 不依赖股权融资（FCF 为正、债务可控）；F5 内容资产会计需核对；F6 公开信息充分。整体通过。</p>
+<p><strong>财务</strong>：TTM 收入 $49.7B（YTD +13.7%），经营利润率 31.3%，FCF $11.4B（FCF 利润率 22.9%）；净负债 $4.4B，净负债/EBIT 0.28x；ROIC 约 36.5%。这是典型的“轻资本、强现金流”模型。</p>
+<p><strong>估值</strong>：P/E 16.7x、EV/EBIT 16.1x、FCF 收益率 4.6%；股价较 52 周高点 -45%，接近 52 周低点（+6.1%）。市场明显在担心增长/engagement，而不是当期盈利能力。</p>
+<p><strong>主要风险</strong>：用户 engagement 与增长放缓；广告层变现不及预期；内容成本重新加速；竞争（Disney+、YouTube、TikTok）；提价导致流失；汇率。</p>
+<p><strong>结论</strong>：初筛通过，<strong>第二优先</strong>。下一步：深度研究 engagement/广告层与内容成本，做三情景 DCF；重点验证“增长放缓是否已被价格充分反映”。</p>
+<hr />
+<h3 id="23-pdd-pdd-holdings">2.3 PDD（拼多多 / PDD Holdings）——有条件通过，先做治理压力测试</h3>
+<p><strong>生意</strong>：Pinduoduo（中国）与 Temu（全球）两个电商平台；收入来自在线营销服务（广告）与交易服务（佣金）。FY2025 收入 $61.8B，经营利润 $13.3B（21.6%），净利润 $14.0B；2026Q3 收入人民币 1,083 亿元、同比基本持平，经营利润人民币 312 亿元，仍处“战略投入期”。</p>
+<p><strong>护城河</strong>：
+- 低价心智 + 社交拼团 + 农产品供应链；
+- 双边网络效应与商户规模；
+- Temu 的全球扩张与物流合作网络；
+- 但竞争激烈（阿里、京东、字节），Temu 面临关税/监管/合规风险。</p>
+<p><strong>硬性过滤</strong>：
+- F1/F2：生意可理解，但 Temu 的跨境监管与 VIE 结构增加预测难度；
+- F3：未发现重大造假，但 VIE/ADS 意味着股东权利有限，需作为治理折价；
+- F4：不依赖股权融资，净现金 $25B；
+- F5：20-F 年度审计，季度仅 6-K，信息频率低于 10-Q；
+- F6：公开信息基本充分，但季度明细少于美股本土公司。</p>
+<p><strong>财务</strong>：TTM（按 FY2025 + 2026Q3 推算）收入约 $64.6B，经营利润约 $15.0B（23.3%），净利润约 $13.2B；净现金 $25.0B（约占市值 20%）；ROIC 约 35%。2026Q3 收入同比持平、交易服务收入 -12%，说明增长明显放缓，但利润率仍高。</p>
+<p><strong>估值</strong>：P/E 约 9.5x、EV/EBIT 6.6x；扣除净现金后，市场对经营业务的定价约 $99.5B。非常便宜，但便宜有原因：VIE/ADS、治理、Temu 监管、竞争与增长失速。</p>
+<p><strong>主要风险</strong>：VIE 结构与 ADS 权利；Temu 关税/合规/数据监管；中国电商竞争与补贴；增长失速；管理层与关联交易；ADR 退市/审计风险。</p>
+<p><strong>结论</strong>：<strong>有条件通过</strong>。在进入深度研究前，先回答三个问题：① VIE 结构下股东实际能获得多少现金流；② Temu 的监管/关税情景；③ 收入持平是周期还是份额流失。若三者可接受，PDD 的估值安全边际很大。</p>
+<hr />
+<h3 id="24-temtempus-ai">2.4 TEM（Tempus AI）——初筛不通过，留观察</h3>
+<p><strong>生意</strong>：精准医疗数据与诊断公司，通过基因测序、诊断测试、数据授权与药企合作变现；收入增长快，但仍亏损。</p>
+<p><strong>护城河</strong>：数据规模与医院/药企集成可能形成壁垒，但诊断业务竞争激烈、报销与监管不确定，AI 优势尚未转化为可持续利润；并购贡献需要拆解有机增长。</p>
+<p><strong>硬性过滤</strong>：F1/F2 勉强通过（技术变化快、10 年可预测性低）；F3 未见重大诚信问题；F4 值得警惕——FCF 为负、现金 $0.59B、SBC 占收入约 13%，可能需要持续融资；F5 并购与商誉需核对；F6 公开信息足够（10-Q）。</p>
+<p><strong>财务</strong>：TTM 收入 $1.5B（YTD +26.3%），经营利润率 -18.5%，FCF -$0.14B；净现金 $0.41B；ROIC 为负。增长快，但尚未证明能盈利。</p>
+<p><strong>估值</strong>：EV/Sales 6.3x；无 P/E、无 FCF 收益率。对一家仍亏损、FCF 为负的公司，这个估值要求很高的未来增长与利润率兑现。</p>
+<p><strong>结论</strong>：<strong>初筛不通过</strong>。不是“坏公司”，而是不符合本模型“财务质量 + 安全边际”的门槛。<strong>留观察池做行业跟踪</strong>，不进入本轮深度研究；若未来连续盈利、FCF 转正，再重新评估。</p>
+<hr />
+<h2 id="3">3. 排序与下一步</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>顺序</th>
+<th>标的</th>
+<th>为什么</th>
+<th>下一步动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>ZTS</td>
+<td>宽护城河 + 高利润率 + 压缩后的估值</td>
+<td>填 <code>configs/ZTS.json</code>，做三情景 DCF；核对专利悬崖</td>
+</tr>
+<tr>
+<td>2</td>
+<td>NFLX</td>
+<td>强 FCF + 合理估值 + 增长担忧</td>
+<td>填 <code>configs/NFLX.json</code>，做三情景 DCF；验证 engagement/广告</td>
+</tr>
+<tr>
+<td>3</td>
+<td>PDD</td>
+<td>极低估值 + 净现金，但治理/监管折价</td>
+<td>先做 VIE/ADS、Temu 监管压力测试，再决定是否 DCF</td>
+</tr>
+<tr>
+<td>—</td>
+<td>TEM</td>
+<td>高增长但亏损、FCF 为负、估值高</td>
+<td>仅跟踪，不进入深度研究</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>说明：本报告不给出评分卡分数。按 <a href="../docs/model.md">投资模型细则</a>，评分必须在完成硬性过滤、护城河证据、5–10 年财务与估值后才能给出；当前四只的 <code>configs/{ticker}.json</code> 仍是占位值，不能伪装成已完成估值。</p>
+</blockquote>
+<hr />
+<h2 id="4">4. 数据口径与限制</h2>
+<ul>
+<li><strong>价格</strong>：Yahoo Finance chart API，2026-12-10 收盘；NFLX 价格已按拆股调整。</li>
+<li><strong>NFLX/TEM/ZTS</strong>：SEC 10-Q 2026Q3 + XBRL company facts；TTM = FY2025 + 9M2026 − 9M2025。</li>
+<li><strong>PDD</strong>：20-F（FY2025）+ 2026Q3 6-K；TTM 由 FY2025 + 9M2026 − 9M2025 推算，人民币按 6.7045 折算；ADS 按 4 普通股/ADS。</li>
+<li><strong>PDD FCF</strong>：XBRL 数据中未找到 FY2025 的可比“资本开支”科目，暂以 N/A 表示；经营现金流 FY2025 为 $15.3B，不能直接当 FCF。</li>
+<li><strong>TEM</strong>：亏损，EV/EBIT 与 P/E 不适用；用 EV/Sales 与 FCF 收益率观察。</li>
+<li><strong>ROIC</strong>：初步估算，税率按 20%–21%；ZTS 经营利润由“净利润 − 非经营收益 + 所得税”派生（公司未直接披露 OperatingIncomeLoss 标签）。</li>
+<li>估值结论需在完成 DCF 后才能形成；本报告不构成投资建议。</li>
+</ul>
+<hr />
+<h2 id="5">5. 数据来源</h2>
+<ul>
+<li>SEC XBRL company facts：NFLX / TEM / PDD / ZTS（<code>data/raw/{ticker}-companyfacts.json</code>）</li>
+<li>NFLX / TEM / ZTS 2026Q3 10-Q；PDD 2025 20-F 与 2026Q3 6-K（SEC EDGAR）</li>
+<li>财务表：<code>research/{ticker}/data/financials.csv</code></li>
+<li>价格：Yahoo Finance chart API</li>
+</ul>
+<h2 id="6">6. 版本历史</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>版本</th>
+<th>日期</th>
+<th>作者</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1.0</td>
+<td>2026-12-11</td>
+<td>lead</td>
+<td>第二批标的初筛</td>
+</tr>
+</tbody>
+</table></div>
+  </main>
+  <footer class="report-footer">
+    <p>本报告由 Markdown 源文件自动渲染生成，源文件：<code>research/2026-12-11-第二批标的初筛.md</code>。</p>
+    <p>数据与估值有明确截止日；报告不构成投资建议。生成时间：2026-12-13 12:18。</p>
+  </footer>
+</div>
+</body>
+</html>

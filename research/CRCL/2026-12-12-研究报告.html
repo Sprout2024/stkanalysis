@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="Investment Memo report renderer">
+<title>Circle Internet Group（CRCL）研究报告：用 ARK 稳定币框架 · Investment Memo</title>
+<style>
+:root {
+  --ink: #1b2430;
+  --muted: #5d6b7a;
+  --line: #d9e1ea;
+  --soft: #f4f7fa;
+  --paper: #ffffff;
+  --accent: #164b78;
+  --accent-soft: #e8f0f7;
+  --warning: #8a5a00;
+  --warning-bg: #fff6df;
+  --danger: #9b2c2c;
+  --danger-bg: #fdecec;
+  --success: #1f6b45;
+  --success-bg: #e8f5ee;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: #edf1f5;
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.page {
+  width: min(1080px, calc(100% - 32px));
+  margin: 24px auto;
+  padding: 44px 56px 36px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 18px 50px rgba(25, 45, 70, 0.08);
+}
+
+.report-header {
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: 22px;
+  margin-bottom: 26px;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+h1 {
+  font-size: clamp(26px, 4vw, 38px);
+  line-height: 1.25;
+  margin: 0 0 14px;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 24px;
+  line-height: 1.35;
+  margin: 42px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  color: var(--accent);
+}
+
+h3 {
+  font-size: 19px;
+  line-height: 1.4;
+  margin: 28px 0 10px;
+}
+
+h4 {
+  font-size: 16px;
+  margin: 22px 0 8px;
+}
+
+p { margin: 10px 0; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.6;
+  background: var(--warning-bg);
+  color: var(--warning);
+  border: 1px solid #f0d99a;
+}
+.badge.approved { background: var(--success-bg); color: var(--success); border-color: #b7dfc7; }
+.badge.rejected { background: var(--danger-bg); color: var(--danger); border-color: #efc0c0; }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+button, .button {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+button:hover, .button:hover { background: #0f3b60; text-decoration: none; }
+.button.secondary {
+  background: #fff;
+  color: var(--accent);
+}
+.button.secondary:hover { background: var(--accent-soft); }
+
+.toc {
+  margin: 26px 0 34px;
+  padding: 18px 20px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.toc-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+.toc ul { margin: 0; padding-left: 18px; }
+.toc > ul { columns: 2; column-gap: 34px; }
+.toc li { margin: 2px 0; font-size: 14px; break-inside: avoid; }
+.toc ul ul { margin-top: 2px; }
+.toc a { color: var(--muted); }
+.toc a:hover { color: var(--accent); }
+
+main > p:first-of-type { font-size: 17px; }
+
+blockquote {
+  margin: 18px 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+  color: #2a4055;
+}
+blockquote p { margin: 4px 0; }
+
+ul, ol { padding-left: 26px; }
+li { margin: 4px 0; }
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 16px 0 22px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  display: table;
+}
+th, td {
+  border: 1px solid var(--line);
+  padding: 9px 11px;
+  vertical-align: top;
+}
+th {
+  background: var(--soft);
+  color: #294056;
+  font-weight: 700;
+  text-align: left;
+}
+tr:nth-child(even) td { background: #fbfcfd; }
+td[style*="text-align: right"], th[style*="text-align: right"] { text-align: right; }
+td[style*="text-align: center"], th[style*="text-align: center"] { text-align: center; }
+
+code {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.9em;
+  background: #f1f4f8;
+  border: 1px solid #e3e9f0;
+  border-radius: 5px;
+  padding: 1px 5px;
+}
+
+pre {
+  background: #0f1b28;
+  color: #e6edf5;
+  padding: 16px 18px;
+  border-radius: 10px;
+  overflow-x: auto;
+  line-height: 1.55;
+}
+pre code { background: none; border: 0; color: inherit; padding: 0; }
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 34px 0;
+}
+
+.check {
+  display: inline-block;
+  width: 1.35em;
+  color: var(--muted);
+  font-weight: 700;
+}
+.check-on { color: var(--success); }
+
+.report-footer {
+  margin-top: 44px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.report-footer p { margin: 4px 0; }
+
+.index-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin: 22px 0 30px;
+}
+.report-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px;
+  background: #fff;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+.report-card:hover {
+  box-shadow: 0 8px 24px rgba(25, 45, 70, 0.10);
+  transform: translateY(-1px);
+}
+.report-card .kind { color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; }
+.report-card h3 { margin: 6px 0 8px; font-size: 18px; }
+.report-card p { color: var(--muted); font-size: 13px; margin: 4px 0; }
+.report-card a { font-weight: 600; }
+
+.timeline-note {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: -8px;
+}
+
+@media (max-width: 760px) {
+  .page { margin: 0; width: 100%; border-radius: 0; padding: 28px 20px; }
+  .toc > ul { columns: 1; }
+  h2 { margin-top: 34px; }
+  table { font-size: 12.5px; }
+  th, td { padding: 7px 8px; }
+}
+
+@media print {
+  body { background: #fff; }
+  .page { box-shadow: none; border: 0; margin: 0; width: 100%; padding: 0; }
+  .no-print { display: none !important; }
+  h2, h3 { break-after: avoid; }
+  table, pre, blockquote { break-inside: avoid; }
+  a { color: inherit; text-decoration: underline; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="report-header">
+    <div class="eyebrow">Investment Memo · 研究报告</div>
+    <h1>Circle Internet Group（CRCL）研究报告：用 ARK 稳定币框架</h1>
+    <div class="meta">
+      <span class="badge draft">待复核</span>
+      <span class="chip">代码 CRCL</span><span class="chip">报告日期 2026-12-12</span>
+    </div>
+    <div class="actions no-print">
+      <button type="button" onclick="window.print()">打印 / 保存 PDF</button>
+      <a class="button secondary" href="../../reports/index.html">报告索引</a>
+    </div>
+  </header>
+  <nav class="toc no-print"><div class="toc-title">目录</div><div class="toc">
+<ul>
+<li><a href="#1">1. 结论与关键数字</a></li>
+<li><a href="#2-usdc">2. 生意：USDC 是现金牛，平台是期权</a></li>
+<li><a href="#3-ark">3. ARK 框架：稳定币是“可编程货币”的平台</a></li>
+<li><a href="#4">4. 财务与经营：盈利，但盈利质量在下降</a></li>
+<li><a href="#5-02-usdc">5. 市场在定价什么：0%–2% 的 USDC 增长</a></li>
+<li><a href="#6-ark">6. ARK 式五年估值</a></li>
+<li><a href="#7">7. 风险与反方观点</a></li>
+<li><a href="#8">8. 创新框架评分（非价值评分，不可与价值分直接比较）</a></li>
+<li><a href="#9">9. 跟踪清单与仓位建议</a></li>
+<li><a href="#10">10. 数据来源与说明</a></li>
+<li><a href="#11">11. 版本历史</a></li>
+</ul>
+</div>
+</nav>
+  <main>
+<blockquote>
+<p>数据截止：2026-09-30 ｜ 价格日期：2026-12-11 收盘 ｜ 报告日期：2026-12-12 ｜ 研究员：lead ｜ 状态：待复核</p>
+<p><strong>框架声明</strong>：本文不使用巴菲特价值评分卡作为决策主框架。Circle 已经是盈利公司，但它的价值主要由“USDC 供给 × 储备收益率 × take rate”驱动，属于典型的平台型金融基础设施；用 ARK Invest（Cathie Wood）的创新框架更合适：TAM、S 曲线、网络效应、Wright's Law、五年概率加权。</p>
+</blockquote>
+<p><strong>一句话结论</strong>：Circle 是受监管的 USDC 发行商，2026Q3 表面收入 +17%，但<strong>剔除 ARC 代币一次性收入后为 -7.7%</strong>；USDC 供给 73.9B（同比仅 +0.2%）、市场份额 27%（同比 -2pp）、储备收益率 3.5%（同比 -70bp）。市场已经把“停滞”定价进股价——现价 $44.08 较 52 周高点 $140 下跌 <strong>68.5%</strong>，当前 EV $8.59B 只隐含未来五年 <strong>0%–2%</strong> 的 USDC 增长。按 ARK 式五年概率加权，价值 <strong>$98.7</strong>（bear $20.9 / base $80.8 / bull $224.3），5 年 IRR 约 <strong>17.5%</strong>。<strong>结论：观察池；ARK 框架下可建 1%–2% 探索性仓位，不是核心持仓。</strong></p>
+<hr />
+<h2 id="1">1. 结论与关键数字</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th style="text-align: right;">数值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>当前价格</td>
+<td style="text-align: right;">$44.08</td>
+</tr>
+<tr>
+<td>52 周高 / 低</td>
+<td style="text-align: right;">$140.00 / $43.11（-68.5% / +2.2%）</td>
+</tr>
+<tr>
+<td>市值（基本股本）</td>
+<td style="text-align: right;">$11.31B</td>
+</tr>
+<tr>
+<td>企业价值（扣净现金）</td>
+<td style="text-align: right;">$8.59B</td>
+</tr>
+<tr>
+<td>TTM 收入 / 收入减分销成本</td>
+<td style="text-align: right;">$3.031B / $1.340B</td>
+</tr>
+<tr>
+<td>TTM 经营利润 / 净利润</td>
+<td style="text-align: right;">$342.9M / $462.9M</td>
+</tr>
+<tr>
+<td>TTM 调整后 EBITDA</td>
+<td style="text-align: right;">$779M</td>
+</tr>
+<tr>
+<td>2026Q3 收入</td>
+<td style="text-align: right;">$864.9M（+16.9%）</td>
+</tr>
+<tr>
+<td>2026Q3 收入（剔除 ARC）</td>
+<td style="text-align: right;">$683.1M（<strong>-7.7%</strong>）</td>
+</tr>
+<tr>
+<td>2026Q3 经营利润 / 净利润</td>
+<td style="text-align: right;">$208.3M / $226.0M</td>
+</tr>
+<tr>
+<td>USDC 流通量（期末）</td>
+<td style="text-align: right;">$73.88B（同比 +0.2%）</td>
+</tr>
+<tr>
+<td>USDC 市场份额</td>
+<td style="text-align: right;">27%（2025Q3：29%）</td>
+</tr>
+<tr>
+<td>储备收益率</td>
+<td style="text-align: right;">3.5%（2025Q3：4.2%）</td>
+</tr>
+<tr>
+<td>现金 / 债务 / 净现金</td>
+<td style="text-align: right;">$2.716B / $0 / <strong>$2.716B</strong></td>
+</tr>
+<tr>
+<td>P/E（TTM，报表）/ 剔除 ARC 年化 P/E</td>
+<td style="text-align: right;">24.4x / 约 62–77x</td>
+</tr>
+<tr>
+<td>EV/EBITDA（TTM，报表）/ 剔除 ARC</td>
+<td style="text-align: right;">11.0x / 约 14.4x</td>
+</tr>
+<tr>
+<td>ARK 概率加权价值</td>
+<td style="text-align: right;"><strong>$98.73</strong>（bear $20.94 / base $80.82 / bull $224.30）</td>
+</tr>
+<tr>
+<td>5 年隐含 IRR</td>
+<td style="text-align: right;">约 17.5%</td>
+</tr>
+<tr>
+<td>安全边际（对 base）</td>
+<td style="text-align: right;">45.5%</td>
+</tr>
+<tr>
+<td>要求缓冲 / 买入价</td>
+<td style="text-align: right;">40% / <strong>$48.49</strong></td>
+</tr>
+<tr>
+<td>创新框架评分（非价值评分）</td>
+<td style="text-align: right;"><strong>76/100</strong></td>
+</tr>
+<tr>
+<td>股票池 / 价格状态</td>
+<td style="text-align: right;">观察池 / <code>buy</code>（小仓位）</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="2-usdc">2. 生意：USDC 是现金牛，平台是期权</h2>
+<h3 id="21">2.1 收入结构</h3>
+<p>Circle 的收入分两层：</p>
+<ol>
+<li><strong>储备收入（Reserve income）</strong>：USDC/EURC 背后储备（现金、短债、Circle Reserve Fund）产生的利息。Q3 2026 为 $657.6M，占总收入 76%；2026 年 9M 占 87.5%；2025 年占 96.0%。</li>
+<li><strong>其他收入（Subscription/Transaction/Other）</strong>：Circle Mint、CCTP、CPN、USYC、Arc、xReserve 等产品。Q3 2026 为 $207.3M，占总收入 24%；其中 <strong>ARC 代币预售确认收入 $181.8M</strong>，剔除后其他收入只有 $25.5M。</li>
+</ol>
+<p>一句话：<strong>Circle 当前赚的是“USDC 储备的利息差”，未来想赚的是“稳定币支付/结算/代币化资产的平台费”。</strong></p>
+<h3 id="22-usdc">2.2 单位经济：USDC × 收益率 × 留存率</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>驱动</th>
+<th style="text-align: right;">2025</th>
+<th style="text-align: right;">2026Q3</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>USDC 期末流通量</td>
+<td style="text-align: right;">$75.3B</td>
+<td style="text-align: right;">$73.9B</td>
+<td>同比 +0.2%，基本停滞</td>
+</tr>
+<tr>
+<td>USDC 平均流通量</td>
+<td style="text-align: right;">$64.9B</td>
+<td style="text-align: right;">$73.3B</td>
+<td>Q3 同比 +8.0%；9M 同比 +22.8%</td>
+</tr>
+<tr>
+<td>储备收益率</td>
+<td style="text-align: right;">4.1%</td>
+<td style="text-align: right;">3.5%</td>
+<td>美联储降息，-70bp</td>
+</tr>
+<tr>
+<td>储备收入</td>
+<td style="text-align: right;">$2,636.8M</td>
+<td style="text-align: right;">$657.6M</td>
+<td>Q3 同比 -7.5%</td>
+</tr>
+<tr>
+<td>分销成本</td>
+<td style="text-align: right;">$1,661.5M</td>
+<td style="text-align: right;">$409.2M</td>
+<td>Q3 占储备收入 62.2%</td>
+</tr>
+<tr>
+<td>收入减分销成本</td>
+<td style="text-align: right;">$1,083M</td>
+<td style="text-align: right;">$453.3M</td>
+<td>Q3 留存率 52.4%（含 ARC）</td>
+</tr>
+<tr>
+<td>净 take rate（净收入/平均 USDC）</td>
+<td style="text-align: right;">1.67%</td>
+<td style="text-align: right;">约 1.57%</td>
+<td>2025：1,083/64.9B；TTM 剔除 ARC 约 1.57%；Q3 年化剔除 ARC 约 1.48%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>关键点</strong>：Circle 不是“收 3.5% 利息”的公司，而是“收 3.5% 利息、再把约 62% 分给 Coinbase、Binance 等分销商、自己留约 38%”的公司。净 take rate 只有 <strong>1.5%–1.7%</strong>。这决定了：</p>
+<ul>
+<li>利率每降 100bp，按 $74B USDC 计算，储备收入少约 $740M，净收入少约 $280M（按 38% 留存）；</li>
+<li>这相当于 2026E 净收入（约 $1.2B）的 23%，对 EBITDA 的冲击更大；</li>
+<li>所以 <strong>Circle 的盈利对利率高度敏感</strong>，不是纯“稳定币成长股”。</li>
+</ul>
+<h3 id="23-q3-17">2.3 为什么 Q3 的 +17% 是“表象”</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th style="text-align: right;">2026Q3</th>
+<th style="text-align: right;">2025Q3</th>
+<th style="text-align: right;">同比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>总收入</td>
+<td style="text-align: right;">$864.9M</td>
+<td style="text-align: right;">$739.8M</td>
+<td style="text-align: right;">+16.9%</td>
+</tr>
+<tr>
+<td>储备收入</td>
+<td style="text-align: right;">$657.6M</td>
+<td style="text-align: right;">$711.2M</td>
+<td style="text-align: right;"><strong>-7.5%</strong></td>
+</tr>
+<tr>
+<td>其他收入</td>
+<td style="text-align: right;">$207.3M</td>
+<td style="text-align: right;">$28.5M</td>
+<td style="text-align: right;">+627%</td>
+</tr>
+<tr>
+<td>其中 ARC 代币预售</td>
+<td style="text-align: right;">$181.8M</td>
+<td style="text-align: right;">$0</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>其他收入（剔除 ARC）</td>
+<td style="text-align: right;">$25.5M</td>
+<td style="text-align: right;">$28.5M</td>
+<td style="text-align: right;"><strong>-10.7%</strong></td>
+</tr>
+<tr>
+<td>总收入（剔除 ARC）</td>
+<td style="text-align: right;">$683.1M</td>
+<td style="text-align: right;">$739.8M</td>
+<td style="text-align: right;"><strong>-7.7%</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>ARC 代币预售：2026 年 5–6 月向机构出售 807.5M 枚 ARC，价格 $0.30/枚，总毛收入 $242.2M；Q3 确认 $181.8M 收入，剩余计入递延收入。<strong>这是一次性、非经常性的 token 销售</strong>，不应作为可持续收入外推。剔除后，Q3 收入同比 -7.7%，与“USDC 停滞 + 降息”一致。</p>
+<h3 id="24">2.4 产品矩阵：从“发行商”到“平台”</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>产品</th>
+<th>作用</th>
+<th>变现方式</th>
+<th>阶段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>USDC / EURC</strong></td>
+<td>受监管的美元/欧元稳定币</td>
+<td>储备利息（扣除分销）</td>
+<td>成熟、现金牛</td>
+</tr>
+<tr>
+<td><strong>Circle Mint</strong></td>
+<td>机构铸造/赎回/托管</td>
+<td>订阅/交易费</td>
+<td>成熟</td>
+</tr>
+<tr>
+<td><strong>CCTP / Gateway</strong></td>
+<td>跨链 USDC 转移/统一余额</td>
+<td>快速转账费</td>
+<td>增长</td>
+</tr>
+<tr>
+<td><strong>CPN</strong></td>
+<td>银行/PSP 跨境支付网络（2025-05 上线）</td>
+<td>网络/订阅费</td>
+<td>早期</td>
+</tr>
+<tr>
+<td><strong>StableFX</strong></td>
+<td>机构稳定币外汇引擎（Arc 上）</td>
+<td>交易费</td>
+<td>Beta</td>
+</tr>
+<tr>
+<td><strong>USYC</strong></td>
+<td>代币化货币市场基金，作为抵押品</td>
+<td>管理/订阅费</td>
+<td>早期</td>
+</tr>
+<tr>
+<td><strong>Arc + ARC</strong></td>
+<td>企业级 L1，ARC 为协调资产</td>
+<td>网络费/质押/治理</td>
+<td>2026 上线</td>
+</tr>
+<tr>
+<td><strong>Agent Stack</strong></td>
+<td>AI Agent 钱包、纳米支付、Agent 市场</td>
+<td>开发者/交易费</td>
+<td>早期</td>
+</tr>
+</tbody>
+</table></div>
+<p>这些产品是 ARK 框架的“期权”：如果稳定币成为 AI Agent 的默认支付轨道、跨境支付和 tokenized collateral 的基础设施，Circle 的收入会从“利息差”转向“平台费”。但 2026 年它们对收入的贡献仍很小（剔除 ARC 后其他收入 $25.5M/季）。</p>
+<hr />
+<h2 id="3-ark">3. ARK 框架：稳定币是“可编程货币”的平台</h2>
+<h3 id="31-ark">3.1 为什么用 ARK 框架</h3>
+<p>Cathie Wood / ARK Invest 的框架可以压缩为：</p>
+<ol>
+<li><strong>创新平台是收敛的</strong>：AI、机器人、储能、DNA 测序、区块链在收敛；稳定币是区块链平台的“支付层”。</li>
+<li><strong>成本按 Wright's Law 下降</strong>：区块链结算成本接近零，稳定币转账成本远低于传统跨境支付。</li>
+<li><strong>采用是 S 曲线</strong>：USDC 目前 7.35M 个“有意义钱包”、27% 市场份额，机构采用仍在早期。</li>
+<li><strong>TAM 是全球支付/结算/抵押品市场</strong>，不是“加密圈内部”。</li>
+<li><strong>用五年、概率加权</strong>：不预测单点，给 bull/base/bear，接受高波动。</li>
+</ol>
+<p>Circle 正好是“稳定币 + 合规 + 分发 + 平台产品”的组合：它不是单纯的 crypto 资产，而是受监管的美元结算网络。</p>
+<h3 id="32-tam-274b">3.2 TAM：从 $274B 到万亿美元</h3>
+<ul>
+<li>2026Q3 USDC 流通量 $73.9B，市场份额 27% → 隐含美元稳定币市场约 <strong>$274B</strong>（按 Circle 披露的口径推导）。</li>
+<li>ARK 类框架通常假设稳定币市场到 2030 年达到 <strong>$1–2 万亿美元</strong>；即使保守取 $1 万亿，USDC 占 15% 也有 <strong>$150B</strong>，正好是本模型 base case 的 2031 年 USDC 供给。</li>
+<li>如果 USDC 维持 25%–30% 份额，2031 年供给可到 <strong>$250–300B</strong>，对应 bull case。</li>
+<li>TAM 的关键不是“加密货币交易”，而是：跨境 B2B 支付、汇款、 payroll、资本市场结算、tokenized MMF 抵押、AI Agent 支付。</li>
+</ul>
+<h3 id="33">3.3 网络效应与护城河</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>支持证据</th>
+<th>反证</th>
+<th>判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>网络效应</td>
+<td>USDC 原生支持 30 条链、185 国银行集成、7.35M 有意义钱包、日均交易量 &gt;$10B</td>
+<td>稳定币是同质化资产，切换成本低；Tether 更大</td>
+<td>中强</td>
+</tr>
+<tr>
+<td>监管/信任</td>
+<td>GENIUS Act 框架、OCC 国民信托银行有条件批准、MiCA EMI、NYDFS、新加坡 MPI</td>
+<td>合规成本高；GENIUS 可能吸引银行入场</td>
+<td>强</td>
+</tr>
+<tr>
+<td>分销网络</td>
+<td>Coinbase、Binance 等；USDC on platform $13.9B（18.1% 加权）</td>
+<td>分销商合计拿走约 62% 储备收入，其中 Coinbase 约 50%；集中度高</td>
+<td>中强</td>
+</tr>
+<tr>
+<td>品牌/透明度</td>
+<td>每日储备披露、Big Four 月度鉴证、BlackRock/BNY 托管</td>
+<td>2023 年 SVB 事件曾导致 USDC 脱锚</td>
+<td>中强</td>
+</tr>
+<tr>
+<td>平台产品</td>
+<td>Arc、CPN、StableFX、USYC、Agent Stack</td>
+<td>仍处早期，收入贡献小</td>
+<td>待验证</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>护城河判断</strong>：Circle 的护城河是“合规牌照 + 分发 + 信任 + 网络规模”的组合，不是不可复制的技术。稳定币本身是商品，但“受监管的美元稳定币 + 全球银行集成 + 机构分销”有真实的进入壁垒。护城河评分（创新框架）<strong>14/20</strong>。</p>
+<h3 id="34">3.4 竞争</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>竞争对手</th>
+<th>优势</th>
+<th>威胁</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tether（USDT）</strong></td>
+<td>最大稳定币、离岸、成本低、流动性深</td>
+<td>高（价格/份额）</td>
+</tr>
+<tr>
+<td>银行/ tokenized deposits</td>
+<td>客户基础、资产负债表、监管信任</td>
+<td>高（GENIUS 后新进入者）</td>
+</tr>
+<tr>
+<td>PayPal（PYUSD）</td>
+<td>商户网络、品牌</td>
+<td>中</td>
+</tr>
+<tr>
+<td>其他稳定币（FDUSD、USD1 等）</td>
+<td>交易所激励、低费用</td>
+<td>中高</td>
+</tr>
+<tr>
+<td>区块链原生稳定币</td>
+<td>协议级集成、收益共享</td>
+<td>中</td>
+</tr>
+</tbody>
+</table></div>
+<p>Circle 的差异化是“合规优先 + 机构级透明度 + 多链互操作”；代价是成本结构更重、分销成本更高。</p>
+<hr />
+<h2 id="4">4. 财务与经营：盈利，但盈利质量在下降</h2>
+<h3 id="41-ttmm">4.1 年度与 TTM（$M）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align: right;">2024</th>
+<th style="text-align: right;">2025</th>
+<th style="text-align: right;">TTM 2026Q3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>收入</td>
+<td style="text-align: right;">1,676.3</td>
+<td style="text-align: right;">2,746.6</td>
+<td style="text-align: right;">3,030.6</td>
+</tr>
+<tr>
+<td>收入增速</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">+63.9%</td>
+<td style="text-align: right;">+14.3%*</td>
+</tr>
+<tr>
+<td>储备收入</td>
+<td style="text-align: right;">1,661.1</td>
+<td style="text-align: right;">2,636.8</td>
+<td style="text-align: right;">2,711.3</td>
+</tr>
+<tr>
+<td>其他收入</td>
+<td style="text-align: right;">15.2</td>
+<td style="text-align: right;">109.8</td>
+<td style="text-align: right;">319.3</td>
+</tr>
+<tr>
+<td>分销/交易成本</td>
+<td style="text-align: right;">1,017.4</td>
+<td style="text-align: right;">1,663.7</td>
+<td style="text-align: right;">1,690.2</td>
+</tr>
+<tr>
+<td>收入减分销成本</td>
+<td style="text-align: right;">658.9</td>
+<td style="text-align: right;">1,083.0</td>
+<td style="text-align: right;">1,340.3</td>
+</tr>
+<tr>
+<td>经营利润</td>
+<td style="text-align: right;">167.2</td>
+<td style="text-align: right;">-96.4</td>
+<td style="text-align: right;">342.9</td>
+</tr>
+<tr>
+<td>净利润</td>
+<td style="text-align: right;">157.0</td>
+<td style="text-align: right;">-69.5</td>
+<td style="text-align: right;">462.9</td>
+</tr>
+<tr>
+<td>经营现金流</td>
+<td style="text-align: right;">344.6</td>
+<td style="text-align: right;">542.1</td>
+<td style="text-align: right;">772.0</td>
+</tr>
+<tr>
+<td>资本开支</td>
+<td style="text-align: right;">57.2</td>
+<td style="text-align: right;">68.6</td>
+<td style="text-align: right;">104.5</td>
+</tr>
+<tr>
+<td>自由现金流</td>
+<td style="text-align: right;">287.4</td>
+<td style="text-align: right;">473.5</td>
+<td style="text-align: right;">667.5</td>
+</tr>
+<tr>
+<td>SBC</td>
+<td style="text-align: right;">50.1</td>
+<td style="text-align: right;">566.2</td>
+<td style="text-align: right;">207.9</td>
+</tr>
+</tbody>
+</table></div>
+<p>* TTM 行用 2026 年 9M 同比；FY2025 净利润受 $424M IPO 相关 SBC 拖累；TTM 净利润含 Q3 ARC 收入与低税率。</p>
+<h3 id="42-2026q3-9m">4.2 2026Q3 与 9M</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th style="text-align: right;">2026Q3</th>
+<th style="text-align: right;">2025Q3</th>
+<th style="text-align: right;">2026 9M</th>
+<th style="text-align: right;">2025 9M</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>收入</td>
+<td style="text-align: right;">864.9</td>
+<td style="text-align: right;">739.8</td>
+<td style="text-align: right;">2,260.3</td>
+<td style="text-align: right;">1,976.4</td>
+</tr>
+<tr>
+<td>储备收入</td>
+<td style="text-align: right;">657.6</td>
+<td style="text-align: right;">711.2</td>
+<td style="text-align: right;">1,977.9</td>
+<td style="text-align: right;">1,903.4</td>
+</tr>
+<tr>
+<td>其他收入</td>
+<td style="text-align: right;">207.3</td>
+<td style="text-align: right;">28.5</td>
+<td style="text-align: right;">282.5</td>
+<td style="text-align: right;">73.0</td>
+</tr>
+<tr>
+<td>分销/交易成本</td>
+<td style="text-align: right;">409.2</td>
+<td style="text-align: right;">447.2</td>
+<td style="text-align: right;">1,225.0</td>
+<td style="text-align: right;">1,201.0</td>
+</tr>
+<tr>
+<td>收入减分销成本</td>
+<td style="text-align: right;">453.3</td>
+<td style="text-align: right;">292.1</td>
+<td style="text-align: right;">1,029.5</td>
+<td style="text-align: right;">774.2</td>
+</tr>
+<tr>
+<td>经营利润</td>
+<td style="text-align: right;">208.3</td>
+<td style="text-align: right;">81.0</td>
+<td style="text-align: right;">287.7</td>
+<td style="text-align: right;">-151.6</td>
+</tr>
+<tr>
+<td>净利润</td>
+<td style="text-align: right;">226.0</td>
+<td style="text-align: right;">214.4</td>
+<td style="text-align: right;">329.5</td>
+<td style="text-align: right;">-202.9</td>
+</tr>
+<tr>
+<td>调整后 EBITDA</td>
+<td style="text-align: right;">317.0</td>
+<td style="text-align: right;">166.0</td>
+<td style="text-align: right;">612.0</td>
+<td style="text-align: right;">415.0</td>
+</tr>
+<tr>
+<td>经营现金流</td>
+<td style="text-align: right;">229.9</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">523.0</td>
+<td style="text-align: right;">293.0</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Q3 经营利润率 24.1%，净利率 26.1%；但税率只有 1.0%（$2.2M），主要因为 NOL/SBC 抵扣；正常化 20% 税率后净利约 $183M。</li>
+<li>9M 净利润 $329.5M 含 ARC $181.8M 与低税率；正常化后约 $270M。</li>
+<li>Q3 调整后 EBITDA $317M，占净收入 69.9%（317/453.3）；9M $612M，占净收入 59.5%；FY2025 $582M，占 53.7%。平台经营杠杆在改善，但部分来自 ARC 与分销成本下降。</li>
+</ul>
+<h3 id="43">4.3 现金与资产负债表</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th style="text-align: right;">2026-09-30</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>现金及现金等价物</td>
+<td style="text-align: right;">$1.700B</td>
+</tr>
+<tr>
+<td>为自有稳定币持有的现金</td>
+<td style="text-align: right;">$1.016B</td>
+</tr>
+<tr>
+<td><strong>可动用企业现金</strong></td>
+<td style="text-align: right;"><strong>$2.716B</strong></td>
+</tr>
+<tr>
+<td>有息债务</td>
+<td style="text-align: right;">$0</td>
+</tr>
+<tr>
+<td>股东权益</td>
+<td style="text-align: right;">$3.864B</td>
+</tr>
+<tr>
+<td>商誉 + 无形资产</td>
+<td style="text-align: right;">$0.712B</td>
+</tr>
+<tr>
+<td>归稳定币持有人的存款</td>
+<td style="text-align: right;">$73.451B（对应 $73.575B 储备资产）</td>
+</tr>
+</tbody>
+</table></div>
+<p>Circle 的资产负债表是“稳定币储备 + 企业现金”两层：储备资产与存款负债基本一对一，企业现金 $2.716B 是真正的流动性。零债务、$2.7B 现金，短期没有融资压力。</p>
+<h3 id="44">4.4 盈利质量</h3>
+<ul>
+<li><strong>收入质量下降</strong>：Q3 增长完全来自 ARC 一次性收入；储备收入 -7.5%，剔除 ARC 的总收入 -7.7%。</li>
+<li><strong>利率敏感</strong>：储备收益率 3.5%，仍高于 2021–2022 年，但降息周期会持续压缩。</li>
+<li><strong>分销成本刚性</strong>：分销商合计拿走约 62% 的储备收入（其中 Coinbase 约 50%），Circle 的“留存率”约 38%，短期难大幅改善。</li>
+<li><strong>SBC 仍高</strong>：TTM $207.9M（占收入 6.9%、占净收入 15.5%）；9M $148.5M。相对 IPO 年已大幅下降，但仍是稀释来源。</li>
+<li><strong>FCF 强劲但含营运资本</strong>：TTM FCF $667.5M，FCF 收益率 5.9%；但储备收入/分成的时点会影响季度 FCF。</li>
+</ul>
+<hr />
+<h2 id="5-02-usdc">5. 市场在定价什么：0%–2% 的 USDC 增长</h2>
+<h3 id="51">5.1 反向推导</h3>
+<p>当前 EV $8.59B。假设 2031 年退出 EV/EBITDA 为 10–15x、净 take rate 1.6%、EBITDA margin 55%：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: right;">退出 EV/EBITDA</th>
+<th style="text-align: right;">需要的 2031 EBITDA</th>
+<th style="text-align: right;">需要的 2031 净收入</th>
+<th style="text-align: right;">需要的 2031 USDC</th>
+<th style="text-align: right;">2026–2031 USDC CAGR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">15x</td>
+<td style="text-align: right;">$573M</td>
+<td style="text-align: right;">$1.041B</td>
+<td style="text-align: right;">$65.1B</td>
+<td style="text-align: right;"><strong>-2.5%</strong></td>
+</tr>
+<tr>
+<td style="text-align: right;">12x</td>
+<td style="text-align: right;">$716M</td>
+<td style="text-align: right;">$1.302B</td>
+<td style="text-align: right;">$81.4B</td>
+<td style="text-align: right;"><strong>+1.9%</strong></td>
+</tr>
+<tr>
+<td style="text-align: right;">10x</td>
+<td style="text-align: right;">$859M</td>
+<td style="text-align: right;">$1.562B</td>
+<td style="text-align: right;">$97.6B</td>
+<td style="text-align: right;"><strong>+5.7%</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>也就是说，<strong>当前价格只要求 USDC 未来五年增长 0%–2%</strong>（在 10–15x 退出倍数下）。而 2026Q3 USDC 同比 +0.2%、9M 平均 +22.8%（低基数），市场显然在定价“停滞/份额流失”，而不是“稳定币 TAM 扩张”。</p>
+<h3 id="52">5.2 为什么市场怀疑</h3>
+<ol>
+<li><strong>USDC 供给停滞</strong>：2025 年末 $75.3B → 2026Q3 $73.9B，份额 28% → 27%；</li>
+<li><strong>降息</strong>：储备收益率 4.2% → 3.5%，直接压缩收入；</li>
+<li><strong>Tether/银行竞争</strong>：GENIUS Act 后，银行可能发行 tokenized deposits；</li>
+<li><strong>收入质量</strong>：ARC token 销售、关联方 IDG 认购、Tazapay 股票收购，增加治理/稀释疑虑；</li>
+<li><strong>估值起点太高</strong>：IPO 后股价 $140，EV/Sales 曾远高于现在；当前是估值正常化，不是“错杀”。</li>
+</ol>
+<hr />
+<h2 id="6-ark">6. ARK 式五年估值</h2>
+<h3 id="61">6.1 假设</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>参数</th>
+<th style="text-align: right;">悲观</th>
+<th style="text-align: right;">中性</th>
+<th style="text-align: right;">乐观</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026 USDC 基数</td>
+<td style="text-align: right;">$74.0B</td>
+<td style="text-align: right;">$74.0B</td>
+<td style="text-align: right;">$74.0B</td>
+</tr>
+<tr>
+<td>2026–2031 USDC CAGR</td>
+<td style="text-align: right;">0%</td>
+<td style="text-align: right;">15%</td>
+<td style="text-align: right;">30%</td>
+</tr>
+<tr>
+<td>2031 USDC</td>
+<td style="text-align: right;">$74.0B</td>
+<td style="text-align: right;">$148.8B</td>
+<td style="text-align: right;">$274.8B</td>
+</tr>
+<tr>
+<td>净 take rate</td>
+<td style="text-align: right;">1.3%</td>
+<td style="text-align: right;">1.6%</td>
+<td style="text-align: right;">1.8%</td>
+</tr>
+<tr>
+<td>2031 净收入</td>
+<td style="text-align: right;">$0.96B</td>
+<td style="text-align: right;">$2.38B</td>
+<td style="text-align: right;">$4.95B</td>
+</tr>
+<tr>
+<td>EBITDA margin</td>
+<td style="text-align: right;">40%</td>
+<td style="text-align: right;">55%</td>
+<td style="text-align: right;">60%</td>
+</tr>
+<tr>
+<td>2031 EBITDA</td>
+<td style="text-align: right;">$0.38B</td>
+<td style="text-align: right;">$1.31B</td>
+<td style="text-align: right;">$2.97B</td>
+</tr>
+<tr>
+<td>退出 EV/EBITDA</td>
+<td style="text-align: right;">8x</td>
+<td style="text-align: right;">15x</td>
+<td style="text-align: right;">20x</td>
+</tr>
+<tr>
+<td>净现金</td>
+<td style="text-align: right;">$2.716B</td>
+<td style="text-align: right;">$2.716B</td>
+<td style="text-align: right;">$2.716B</td>
+</tr>
+<tr>
+<td>稀释后股本</td>
+<td style="text-align: right;">276.7M</td>
+<td style="text-align: right;">276.7M</td>
+<td style="text-align: right;">276.7M</td>
+</tr>
+<tr>
+<td><strong>每股价值</strong></td>
+<td style="text-align: right;"><strong>$20.94</strong></td>
+<td style="text-align: right;"><strong>$80.82</strong></td>
+<td style="text-align: right;"><strong>$224.30</strong></td>
+</tr>
+<tr>
+<td>概率</td>
+<td style="text-align: right;">30%</td>
+<td style="text-align: right;">45%</td>
+<td style="text-align: right;">25%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>概率加权价值</strong> = 0.30×20.94 + 0.45×80.82 + 0.25×224.30 = <strong>$98.73</strong>。
+相对 $44.08，5 年 IRR ≈ <strong>17.5%</strong>；安全边际 45.5%（对 base）。</p>
+<h3 id="62-usdc-cagr-evebitda">6.2 敏感性：USDC CAGR × 退出 EV/EBITDA（每股价值，美元）</h3>
+<p>固定 base take rate 1.6%、EBITDA margin 55%：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: right;">USDC CAGR \ 退出倍数</th>
+<th style="text-align: right;">8x</th>
+<th style="text-align: right;">10x</th>
+<th style="text-align: right;">12x</th>
+<th style="text-align: right;">15x</th>
+<th style="text-align: right;">18x</th>
+<th style="text-align: right;">20x</th>
+<th style="text-align: right;">25x</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0%</td>
+<td style="text-align: right;">28.64</td>
+<td style="text-align: right;">33.35</td>
+<td style="text-align: right;">38.06</td>
+<td style="text-align: right;">45.12</td>
+<td style="text-align: right;">52.18</td>
+<td style="text-align: right;">56.89</td>
+<td style="text-align: right;">68.65</td>
+</tr>
+<tr>
+<td style="text-align: right;">5%</td>
+<td style="text-align: right;">33.85</td>
+<td style="text-align: right;">39.85</td>
+<td style="text-align: right;">45.86</td>
+<td style="text-align: right;">54.87</td>
+<td style="text-align: right;">63.88</td>
+<td style="text-align: right;">69.89</td>
+<td style="text-align: right;">84.91</td>
+</tr>
+<tr>
+<td style="text-align: right;">10%</td>
+<td style="text-align: right;">40.14</td>
+<td style="text-align: right;">47.72</td>
+<td style="text-align: right;">55.30</td>
+<td style="text-align: right;">66.67</td>
+<td style="text-align: right;">78.04</td>
+<td style="text-align: right;">85.62</td>
+<td style="text-align: right;">104.57</td>
+</tr>
+<tr>
+<td style="text-align: right;">15%</td>
+<td style="text-align: right;">47.69</td>
+<td style="text-align: right;">57.15</td>
+<td style="text-align: right;">66.62</td>
+<td style="text-align: right;"><strong>80.82</strong></td>
+<td style="text-align: right;">95.02</td>
+<td style="text-align: right;">104.49</td>
+<td style="text-align: right;">128.16</td>
+</tr>
+<tr>
+<td style="text-align: right;">20%</td>
+<td style="text-align: right;">56.67</td>
+<td style="text-align: right;">68.38</td>
+<td style="text-align: right;">80.09</td>
+<td style="text-align: right;">97.66</td>
+<td style="text-align: right;">115.23</td>
+<td style="text-align: right;">126.94</td>
+<td style="text-align: right;">156.22</td>
+</tr>
+<tr>
+<td style="text-align: right;">25%</td>
+<td style="text-align: right;">67.27</td>
+<td style="text-align: right;">81.64</td>
+<td style="text-align: right;">96.00</td>
+<td style="text-align: right;">117.55</td>
+<td style="text-align: right;">139.10</td>
+<td style="text-align: right;">153.46</td>
+<td style="text-align: right;">189.37</td>
+</tr>
+<tr>
+<td style="text-align: right;">30%</td>
+<td style="text-align: right;">79.72</td>
+<td style="text-align: right;">97.20</td>
+<td style="text-align: right;">114.68</td>
+<td style="text-align: right;">140.89</td>
+<td style="text-align: right;">167.10</td>
+<td style="text-align: right;">184.58</td>
+<td style="text-align: right;">228.27</td>
+</tr>
+<tr>
+<td style="text-align: right;">35%</td>
+<td style="text-align: right;">94.24</td>
+<td style="text-align: right;">115.35</td>
+<td style="text-align: right;">136.45</td>
+<td style="text-align: right;">168.11</td>
+<td style="text-align: right;">199.77</td>
+<td style="text-align: right;">220.88</td>
+<td style="text-align: right;">273.64</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>现价 $44.08 大致对应“USDC 0%–5% 增长 + 10–15x 退出”；</li>
+<li>只要 USDC 恢复 10%–15% 增长且退出 12–15x，价值 $67–81；</li>
+<li>若增长 30%、退出 20x，价值 $184。Bull case 需要 TAM 扩张 + 份额稳定。</li>
+</ul>
+<h3 id="63-dcf">6.3 与 DCF/价值模型的交叉</h3>
+<p>Circle 是盈利公司，理论上可以做 DCF；但它的收入由“USDC × 利率 × 分成”驱动，且 2026 年处于降息/供给停滞的转折点，DCF 的终值假设会主导结果。本文不把 DCF 作为主框架，理由：</p>
+<ol>
+<li>储备收益率不是公司能控制的，长期利率假设会决定 70% 以上的价值；</li>
+<li>分销成本（Coinbase 合同）是合约变量，不是稳定利润率；</li>
+<li>ARC/平台产品的期权价值无法在传统 DCF 中体现。</li>
+</ol>
+<p>因此，<strong>ARK 式五年退出倍数 + 反向推导</strong> 更合适；DCF 只在报告内做敏感性思路，不作为决策依据。</p>
+<hr />
+<h2 id="7">7. 风险与反方观点</h2>
+<h3 id="71">7.1 主要风险</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>风险</th>
+<th>概率</th>
+<th>影响</th>
+<th>监测指标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>美联储降息，储备收益率下降</td>
+<td>高</td>
+<td>高</td>
+<td>储备收益率、SOFR、Fed 路径</td>
+</tr>
+<tr>
+<td>USDC 供给停滞/份额流失</td>
+<td>中高</td>
+<td>高</td>
+<td>USDC 流通量、市场份额、minted/redeemed</td>
+</tr>
+<tr>
+<td>Tether/银行稳定币竞争</td>
+<td>中高</td>
+<td>高</td>
+<td>USDC 份额、Tether 份额、银行稳定币</td>
+</tr>
+<tr>
+<td>Coinbase 分成合同恶化</td>
+<td>中</td>
+<td>高</td>
+<td>分销成本/储备收入、Coinbase 谈判</td>
+</tr>
+<tr>
+<td>ARC token/关联方/会计质量</td>
+<td>中</td>
+<td>中高</td>
+<td>ARC 收入、递延收入、IDG 交易</td>
+</tr>
+<tr>
+<td>GENIUS/MiCA 监管收紧</td>
+<td>中</td>
+<td>中高</td>
+<td>储备资产规则、OCC 信托批准</td>
+</tr>
+<tr>
+<td>加密市场寒冬/赎回挤兑</td>
+<td>低到中</td>
+<td>高</td>
+<td>USDC 脱锚、赎回量、储备流动性</td>
+</tr>
+<tr>
+<td>Tazapay 收购/稀释</td>
+<td>中</td>
+<td>中</td>
+<td>交割、股票支付、股本</td>
+</tr>
+<tr>
+<td>估值倍数压缩</td>
+<td>中高</td>
+<td>高</td>
+<td>EV/EBITDA、利率、风险偏好</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="72-pre-mortem">7.2 Pre-mortem：三年后这笔投资失败，最可能的原因</h3>
+<ol>
+<li><strong>Fed 把利率降到 2% 以下</strong>，USDC 仍停滞在 $70–80B，净收入下降 30%–40%，EBITDA 减半，股价回到 $20；</li>
+<li><strong>Tether 和银行 tokenized deposits 夺走份额</strong>，USDC 份额从 27% 降到 20% 以下；</li>
+<li><strong>Coinbase 重新谈判</strong>，Circle 的净留存从 38% 降到 30%，take rate 跌到 1.2%；</li>
+<li><strong>ARC/token/关联交易被监管或审计质疑</strong>，市场给“非经常性收入”更高折价；</li>
+<li><strong>加密寒冬 + USDC 赎回挤兑</strong>，储备流动性/信任受损，平台增长中断。</li>
+</ol>
+<h3 id="73">7.3 我可能错在哪里</h3>
+<ul>
+<li>把 Q3 的 ARC 收入当成一次性，实际公司会持续通过 token 销售/生态激励变现；</li>
+<li>低估 USDC 的网络效应，稳定币赢家通吃，Circle 份额会回升；</li>
+<li>高估降息对 take rate 的冲击，分销成本会随收入下降而下降；</li>
+<li>低估 Arc/CPN/Agent 支付的期权价值；</li>
+<li>用 15x 退出倍数过于保守，ARK 式平台可以给 20x+；</li>
+<li>低估监管护城河：GENIUS 会淘汰不合规竞争者，Circle 受益。</li>
+</ul>
+<hr />
+<h2 id="8">8. 创新框架评分（非价值评分，不可与价值分直接比较）</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th style="text-align: right;">得分</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TAM / 需求空间</td>
+<td style="text-align: right;">18/20</td>
+<td>稳定币支付/结算/抵押品 TAM 大，USDC 份额 27%</td>
+</tr>
+<tr>
+<td>平台/护城河</td>
+<td style="text-align: right;">14/20</td>
+<td>合规、分发、网络强；但稳定币同质化、Tether 更大</td>
+</tr>
+<tr>
+<td>单位经济/经营杠杆</td>
+<td style="text-align: right;">15/20</td>
+<td>净 take 1.5%–1.7%，EBITDA margin 55%+；利率敏感</td>
+</tr>
+<tr>
+<td>管理层/执行</td>
+<td style="text-align: right;">14/20</td>
+<td>创始人 Allaire、产品矩阵强；双股权/关联交易/复杂性</td>
+</tr>
+<tr>
+<td>估值/风险回报</td>
+<td style="text-align: right;">15/20</td>
+<td>概率加权 IRR 17.5%，bear -52%、base +83%；风险回报约 1.6:1</td>
+</tr>
+<tr>
+<td><strong>合计</strong></td>
+<td style="text-align: right;"><strong>76/100</strong></td>
+<td>观察偏积极，1%–2% 探索仓</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>这个分数只用于创新公司内部排序；按巴菲特价值模型，Circle 的“利率驱动 + 监管/竞争”不适合作为核心复利股。</p>
+</blockquote>
+<hr />
+<h2 id="9">9. 跟踪清单与仓位建议</h2>
+<h3 id="91">9.1 跟踪指标</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align: right;">当前值</th>
+<th style="text-align: right;">警戒线</th>
+<th>频率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>USDC 流通量</td>
+<td style="text-align: right;">$73.9B</td>
+<td style="text-align: right;">连续两季同比 &lt; 0%</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>USDC 市场份额</td>
+<td style="text-align: right;">27%</td>
+<td style="text-align: right;">&lt; 22%</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>储备收益率</td>
+<td style="text-align: right;">3.5%</td>
+<td style="text-align: right;">&lt; 2.5%</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>净 take rate</td>
+<td style="text-align: right;">约 1.57%（TTM，剔除 ARC）</td>
+<td style="text-align: right;">&lt; 1.3%</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>分销成本/储备收入</td>
+<td style="text-align: right;">62%</td>
+<td style="text-align: right;">&gt; 68%</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>收入（剔除 ARC）</td>
+<td style="text-align: right;">Q3 -7.7%</td>
+<td style="text-align: right;">连续两季 &lt; -10%</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>调整后 EBITDA</td>
+<td style="text-align: right;">$317M（Q3）</td>
+<td style="text-align: right;">&lt; $200M</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>现金</td>
+<td style="text-align: right;">$2.716B</td>
+<td style="text-align: right;">&lt; $1.5B</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>稀释后股本</td>
+<td style="text-align: right;">276.7M</td>
+<td style="text-align: right;">&gt; 300M</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>EV/EBITDA</td>
+<td style="text-align: right;">11x（TTM）</td>
+<td style="text-align: right;">&gt; 20x 或 &lt; 6x</td>
+<td>每周</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="92">9.2 仓位建议（研究记录，不构成投资建议）</h3>
+<ul>
+<li><strong>性质</strong>：期权型仓位，不是核心复利仓；目标 1%–2%，上限 3%。</li>
+<li><strong>建仓</strong>：现价 $44.08（低于 ARK base $80.82，且低于 40% 缓冲买入价 $48.49）可建首笔 1%；若 Q4 2026 确认 USDC 恢复增长/储备收入企稳，加至 2%；若跌破 $30（接近 bear $20.9 上沿），重新评估而非无脑加仓。</li>
+<li><strong>不加仓</strong>：USDC 连续两季同比下降、份额 &lt;22%、净 take &lt;1.3%、收入（剔除 ARC）连续两季 &lt; -10%、Coinbase 分成恶化。</li>
+<li><strong>减仓/退出</strong>：USDC 份额 &lt;20% 且无恢复迹象、监管禁止储备利息/限制 USDC、加密系统性危机、股价 ≥$150–200（接近 bull 区间）。</li>
+<li><strong>不适合</strong>：不能承受 -50% 回撤、要求当期现金流、用价值模型要求安全边际的投资者。</li>
+</ul>
+<h3 id="93">9.3 复核日历</h3>
+<ul>
+<li>2027-02-15：2026Q4/FY2026 财报（USDC 供给、储备收益率、ARC 递延收入、2027 指引）；</li>
+<li>2027-05-15：2027Q1；</li>
+<li>2027-08-15：2027Q2；</li>
+<li>事件驱动：Fed 利率决议、GENIUS 实施细则、OCC 信托批准、Tazapay 交割、Coinbase 合同续约。</li>
+</ul>
+<hr />
+<h2 id="10">10. 数据来源与说明</h2>
+<ul>
+<li>SEC EDGAR，Circle Internet Group, Inc.（CIK 0001876042）：<a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001876042&amp;type=10-Q&amp;dateb=&amp;owner=include&amp;count=40" target="_blank" rel="noopener noreferrer">https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001876042&amp;type=10-Q&amp;dateb=&amp;owner=include&amp;count=40</a></li>
+<li>2025 年 10-K：<code>data/raw/CRCL-2025-10K.txt</code>；2026Q3 10-Q：<code>data/raw/CRCL-2026Q3-10Q.txt</code></li>
+<li>价格：Yahoo Finance chart API（CRCL，2026-12-11 收盘）</li>
+<li>财务表：<code>research/CRCL/data/financials.csv</code>；估值：<code>research/CRCL/data/valuation.json</code>；模型：<code>scripts/run_crcl_valuation.py</code></li>
+</ul>
+<p><strong>口径说明</strong>：</p>
+<ul>
+<li>2026Q3 “剔除 ARC”收入 = 总收入 $864.888M − ARC 预售确认收入 $181.8M = $683.1M；2025Q3 为 $739.8M。</li>
+<li>USDC 市场份额按公司披露的“美元法币支持稳定币（流通量 &gt;$100M）”口径；市场总规模 $274B 为 73.9B/27% 推导，不是公司披露值。</li>
+<li>净 take rate =（收入 − 分销/交易成本）/ 平均 USDC；2025 为 1.67%，TTM 剔除 ARC 约 1.57%，2026Q3 年化剔除 ARC 约 1.48%。</li>
+<li>P/E 的两种口径：报表 TTM 净利含 ARC 一次性收入与异常低税率（Q3 有效税率 1.0%），故 24.4x 低估了真实估值；剔除 ARC 后按 Q3 年化，净利约 $147M–$184M（视是否按 21% 税率），对应 P/E 约 62–77x。TTM EBITDA $779M 含 ARC $181.8M，剔除后约 $597M，对应 EV/EBITDA 约 14.4x。</li>
+<li>ARK 五年模型是本文自建，不是 ARK 官方目标价；所有 CAGR、take rate、margin、倍数、概率均为显式假设。</li>
+<li>当前价格 $44.08 为 2026-12-11 收盘；报告日期 2026-12-12。</li>
+</ul>
+<h2 id="11">11. 版本历史</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>版本</th>
+<th>日期</th>
+<th>作者</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1.0</td>
+<td>2026-12-12</td>
+<td>lead</td>
+<td>初稿：基于 FY2025 10-K、2026Q3 10-Q、2026-12-11 收盘价；ARK 稳定币框架复现</td>
+</tr>
+</tbody>
+</table></div>
+  </main>
+  <footer class="report-footer">
+    <p>本报告由 Markdown 源文件自动渲染生成，源文件：<code>research/CRCL/2026-12-12-研究报告.md</code>。</p>
+    <p>数据与估值有明确截止日；报告不构成投资建议。生成时间：2026-12-13 12:18。</p>
+  </footer>
+</div>
+</body>
+</html>

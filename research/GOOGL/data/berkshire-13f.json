@@ -1,0 +1,94 @@
+{
+  "filings": {
+    "2025Q3": {
+      "quarter": "2025Q3",
+      "period": "2025-09-30",
+      "class_a_shares": 17846142,
+      "class_c_shares": 0,
+      "total_shares": 17846142,
+      "value_usd": 4338397121.0,
+      "implied_price": 243.10000004482762,
+      "portfolio_total_usd": 267334501955.0,
+      "pct_portfolio": 0.01622834721771257,
+      "source": "https://www.sec.gov/Archives/edgar/data/1067983/000119312525282901/46994.xml",
+      "qoq_share_change": null
+    },
+    "2025Q4": {
+      "quarter": "2025Q4",
+      "period": "2025-12-31",
+      "class_a_shares": 17846142,
+      "class_c_shares": 0,
+      "total_shares": 17846142,
+      "value_usd": 5585842446.0,
+      "implied_price": 313.0,
+      "portfolio_total_usd": 274160086701.0,
+      "pct_portfolio": 0.020374382402687012,
+      "source": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526054580/50240.xml",
+      "qoq_share_change": 0
+    },
+    "2026Q1": {
+      "quarter": "2026Q1",
+      "period": "2026-03-31",
+      "class_a_shares": 54249798,
+      "class_c_shares": 3585215,
+      "total_shares": 57835013,
+      "value_usd": 16628526688.0,
+      "implied_price": 287.5166067309434,
+      "portfolio_total_usd": 263095703570.0,
+      "pct_portfolio": 0.06320333803389444,
+      "source": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526226661/53405.xml",
+      "qoq_share_change": 39988871
+    },
+    "2026Q2": {
+      "quarter": "2026Q2",
+      "period": "2026-06-30",
+      "class_a_shares": 78791167,
+      "class_c_shares": 27188433,
+      "total_shares": 105979600,
+      "value_usd": 37764088383.0,
+      "implied_price": 356.3335621478096,
+      "portfolio_total_usd": 299253556246.0,
+      "pct_portfolio": 0.12619428439458946,
+      "source": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526352200/56757.xml",
+      "qoq_share_change": 48144587
+    },
+    "2026Q3": {
+      "quarter": "2026Q3",
+      "period": "2026-09-30",
+      "class_a_shares": 78791167,
+      "class_c_shares": 27188433,
+      "total_shares": 105979600,
+      "value_usd": 36374651401.0,
+      "implied_price": 343.223142953927,
+      "portfolio_total_usd": 304196581325.0,
+      "pct_portfolio": 0.11957613475654993,
+      "source": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/60471.xml",
+      "qoq_share_change": 0
+    }
+  },
+  "cost_scenarios": {
+    "low": {
+      "total_cost_usd": 32540783286.8,
+      "total_shares": 105979600,
+      "avg_cost": 307.0476137558549,
+      "current_value": 28824331608.000004,
+      "pnl_pct": -0.11420904180593461
+    },
+    "mid": {
+      "total_cost_usd": 33454808215.0,
+      "total_shares": 105979600,
+      "avg_cost": 315.672150253445,
+      "current_value": 28824331608.000004,
+      "pnl_pct": -0.1384098984290052
+    },
+    "high": {
+      "total_cost_usd": 34501016323.56,
+      "total_shares": 105979600,
+      "avg_cost": 325.5439379235249,
+      "current_value": 28824331608.000004,
+      "pnl_pct": -0.16453673892741272
+    }
+  },
+  "price": 271.98,
+  "as_of": "2026-12-10"
+}

@@ -1,0 +1,30 @@
+{
+  "ticker": "CRCL",
+  "company": "Circle Internet Group, Inc.",
+  "cik": "0001876042",
+  "as_of": "2026-09-30",
+  "source": "SEC 10-K FY2025 + 10-Q 2026Q3",
+  "ttm": {
+    "revenue": 3030568000,
+    "operating_income": 342882000,
+    "net_income": 462878000,
+    "cfo": 772044000,
+    "capex": 104500000,
+    "da": 116368000,
+    "sbc": 207900000,
+    "fcf": 667544000
+  },
+  "latest_balance": {
+    "equity": 3863888000,
+    "cash": 2716412000,
+    "securities": 0,
+    "debt": 0,
+    "finance_leases": 0,
+    "cash_and_securities": 2716412000,
+    "net_debt": -2716412000
+  },
+  "ytd_revenue_growth": 0.143,
+  "operating_margin": 0.113,
+  "fcf_margin": 0.22,
+  "note": "cash includes corporate cash + cash segregated for corporate-held stablecoins; excludes reserves for stablecoin holders."
+}

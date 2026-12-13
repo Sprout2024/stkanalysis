@@ -1,0 +1,31 @@
+{
+  "ticker": "NFLX",
+  "company": "Netflix, Inc.",
+  "cik": "0001065280",
+  "as_of": "2026-09-30",
+  "source": "SEC XBRL company facts (CIK 0001065280)",
+  "ttm": {
+    "revenue": 49734633000,
+    "operating_income": 15564870000,
+    "net_income": 14766653000,
+    "cfo": 12307938000,
+    "capex": 932875000,
+    "da": 392188000,
+    "sbc": 540064000,
+    "fcf": 11375063000
+  },
+  "latest_balance": {
+    "equity": 29286253000,
+    "cash": 8194275000,
+    "securities": 28678000,
+    "debt": 12657598000,
+    "finance_leases": 0.0,
+    "cash_and_securities": 8222953000,
+    "net_debt": 4434645000.0
+  },
+  "non_operating_assets": 0,
+  "ytd_revenue_growth": 0.13737653503650238,
+  "revenue_cagr_fy2016_fy2025": 0.19888011213088874,
+  "fcf_margin": 0.22871512895249474,
+  "operating_margin": 0.31295837650998654
+}

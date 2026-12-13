@@ -1,0 +1,32 @@
+{
+  "ticker": "DECK",
+  "company": "Deckers Outdoor Corporation",
+  "cik": "0000910521",
+  "as_of": "2026-09-30",
+  "currency": "USD",
+  "source": "SEC XBRL company facts (CIK 0000910521) + FY2027 Q2 8-K (2026-10-22)",
+  "ttm": {
+    "revenue": 5577018000.0,
+    "operating_income": 1315903000.0,
+    "net_income": 1059771000.0,
+    "cfo": 1128455000.0,
+    "capex": 75923000.0,
+    "da": 72573000.0,
+    "sbc": 46035000.0,
+    "fcf": 1052532000.0
+  },
+  "latest_balance": {
+    "equity": 2321500000.0,
+    "cash": 1209700000.0,
+    "securities": 0.0,
+    "debt": 0.0,
+    "finance_leases": 0.0,
+    "cash_and_securities": 1209700000.0,
+    "net_debt": -1209700000.0
+  },
+  "non_operating_assets": 0,
+  "ytd_revenue_growth": 0.04371836094345016,
+  "revenue_cagr_fy2017_fy2026": -0.11675761538328977,
+  "fcf_margin": 0.1887266636040981,
+  "operating_margin": 0.23595100464083135
+}

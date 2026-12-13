@@ -1,0 +1,32 @@
+{
+  "ticker": "PDD",
+  "company": "PDD Holdings Inc.",
+  "cik": "0001737806",
+  "as_of": "2026-09-30",
+  "source": "SEC XBRL company facts (CIK 0001737806)",
+  "ttm": {
+    "revenue": 64585000000,
+    "operating_income": 15040000000,
+    "net_income": 13161000000,
+    "cfo": 15638000000,
+    "capex": null,
+    "da": 86011000,
+    "sbc": 1134972000,
+    "fcf": null
+  },
+  "latest_balance": {
+    "equity": 70947000000,
+    "cash": 18721000000,
+    "securities": 49200000000,
+    "debt": 0.0,
+    "finance_leases": 0.0,
+    "cash_and_securities": 67921000000,
+    "net_debt": -67921000000.0
+  },
+  "non_operating_assets": 0,
+  "ytd_revenue_growth": 0.0618,
+  "revenue_cagr_fy2016_fy2025": null,
+  "fcf_margin": null,
+  "operating_margin": 0.2329,
+  "net_margin": 0.2038
+}

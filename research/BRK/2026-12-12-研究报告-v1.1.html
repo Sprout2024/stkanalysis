@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="Investment Memo report renderer">
+<title>Berkshire Hathaway（BRK.B）研究报告 v1.1 · Investment Memo</title>
+<style>
+:root {
+  --ink: #1b2430;
+  --muted: #5d6b7a;
+  --line: #d9e1ea;
+  --soft: #f4f7fa;
+  --paper: #ffffff;
+  --accent: #164b78;
+  --accent-soft: #e8f0f7;
+  --warning: #8a5a00;
+  --warning-bg: #fff6df;
+  --danger: #9b2c2c;
+  --danger-bg: #fdecec;
+  --success: #1f6b45;
+  --success-bg: #e8f5ee;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: #edf1f5;
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.page {
+  width: min(1080px, calc(100% - 32px));
+  margin: 24px auto;
+  padding: 44px 56px 36px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 18px 50px rgba(25, 45, 70, 0.08);
+}
+
+.report-header {
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: 22px;
+  margin-bottom: 26px;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+h1 {
+  font-size: clamp(26px, 4vw, 38px);
+  line-height: 1.25;
+  margin: 0 0 14px;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 24px;
+  line-height: 1.35;
+  margin: 42px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  color: var(--accent);
+}
+
+h3 {
+  font-size: 19px;
+  line-height: 1.4;
+  margin: 28px 0 10px;
+}
+
+h4 {
+  font-size: 16px;
+  margin: 22px 0 8px;
+}
+
+p { margin: 10px 0; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.6;
+  background: var(--warning-bg);
+  color: var(--warning);
+  border: 1px solid #f0d99a;
+}
+.badge.approved { background: var(--success-bg); color: var(--success); border-color: #b7dfc7; }
+.badge.rejected { background: var(--danger-bg); color: var(--danger); border-color: #efc0c0; }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+button, .button {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+button:hover, .button:hover { background: #0f3b60; text-decoration: none; }
+.button.secondary {
+  background: #fff;
+  color: var(--accent);
+}
+.button.secondary:hover { background: var(--accent-soft); }
+
+.toc {
+  margin: 26px 0 34px;
+  padding: 18px 20px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.toc-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+.toc ul { margin: 0; padding-left: 18px; }
+.toc > ul { columns: 2; column-gap: 34px; }
+.toc li { margin: 2px 0; font-size: 14px; break-inside: avoid; }
+.toc ul ul { margin-top: 2px; }
+.toc a { color: var(--muted); }
+.toc a:hover { color: var(--accent); }
+
+main > p:first-of-type { font-size: 17px; }
+
+blockquote {
+  margin: 18px 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+  color: #2a4055;
+}
+blockquote p { margin: 4px 0; }
+
+ul, ol { padding-left: 26px; }
+li { margin: 4px 0; }
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 16px 0 22px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  display: table;
+}
+th, td {
+  border: 1px solid var(--line);
+  padding: 9px 11px;
+  vertical-align: top;
+}
+th {
+  background: var(--soft);
+  color: #294056;
+  font-weight: 700;
+  text-align: left;
+}
+tr:nth-child(even) td { background: #fbfcfd; }
+td[style*="text-align: right"], th[style*="text-align: right"] { text-align: right; }
+td[style*="text-align: center"], th[style*="text-align: center"] { text-align: center; }
+
+code {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.9em;
+  background: #f1f4f8;
+  border: 1px solid #e3e9f0;
+  border-radius: 5px;
+  padding: 1px 5px;
+}
+
+pre {
+  background: #0f1b28;
+  color: #e6edf5;
+  padding: 16px 18px;
+  border-radius: 10px;
+  overflow-x: auto;
+  line-height: 1.55;
+}
+pre code { background: none; border: 0; color: inherit; padding: 0; }
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 34px 0;
+}
+
+.check {
+  display: inline-block;
+  width: 1.35em;
+  color: var(--muted);
+  font-weight: 700;
+}
+.check-on { color: var(--success); }
+
+.report-footer {
+  margin-top: 44px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.report-footer p { margin: 4px 0; }
+
+.index-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin: 22px 0 30px;
+}
+.report-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px;
+  background: #fff;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+.report-card:hover {
+  box-shadow: 0 8px 24px rgba(25, 45, 70, 0.10);
+  transform: translateY(-1px);
+}
+.report-card .kind { color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; }
+.report-card h3 { margin: 6px 0 8px; font-size: 18px; }
+.report-card p { color: var(--muted); font-size: 13px; margin: 4px 0; }
+.report-card a { font-weight: 600; }
+
+.timeline-note {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: -8px;
+}
+
+@media (max-width: 760px) {
+  .page { margin: 0; width: 100%; border-radius: 0; padding: 28px 20px; }
+  .toc > ul { columns: 1; }
+  h2 { margin-top: 34px; }
+  table { font-size: 12.5px; }
+  th, td { padding: 7px 8px; }
+}
+
+@media print {
+  body { background: #fff; }
+  .page { box-shadow: none; border: 0; margin: 0; width: 100%; padding: 0; }
+  .no-print { display: none !important; }
+  h2, h3 { break-after: avoid; }
+  table, pre, blockquote { break-inside: avoid; }
+  a { color: inherit; text-decoration: underline; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="report-header">
+    <div class="eyebrow">Investment Memo · 研究报告</div>
+    <h1>Berkshire Hathaway（BRK.B）研究报告 v1.1</h1>
+    <div class="meta">
+      <span class="badge draft">待复核</span>
+      <span class="chip">代码 BRK</span><span class="chip">报告日期 2026-12-12</span>
+    </div>
+    <div class="actions no-print">
+      <button type="button" onclick="window.print()">打印 / 保存 PDF</button>
+      <a class="button secondary" href="../../reports/index.html">报告索引</a>
+    </div>
+  </header>
+  <nav class="toc no-print"><div class="toc-title">目录</div><div class="toc">
+<ul>
+<li><a href="#1">1. 结论与关键数字</a></li>
+<li><a href="#2">2. 生意：五块拼图</a></li>
+<li><a href="#3">3. 护城河</a></li>
+<li><a href="#4">4. 财务分析</a></li>
+<li><a href="#5">5. 管理层与资本配置</a></li>
+<li><a href="#6">6. 估值</a></li>
+<li><a href="#7">7. 风险与反方观点</a></li>
+<li><a href="#8">8. 评分卡</a></li>
+<li><a href="#9">9. 跟踪清单</a></li>
+<li><a href="#10">10. 数据来源与说明</a></li>
+<li><a href="#11">11. 版本历史</a></li>
+</ul>
+</div>
+</nav>
+  <main>
+<blockquote>
+<p>数据截止：2026-09-30 ｜ 价格日期：2026-12-11 收盘 ｜ 报告日期：2026-12-12 ｜ 研究员：lead ｜ 状态：待复核</p>
+<p><strong>v1.1 变更</strong>：按 <a href="../../docs/valuation.md">估值规范</a> §7.5 为 SOTP 补做隐含回报校验，并把买入触发从“单一 $425”改为“$500 / $477.5 / $450 / $425”分层；同时给出 <code>very_high</code>（10% 缓冲）对照。v1.0 保留为历史版本。</p>
+</blockquote>
+<p><strong>一句话结论</strong>：Berkshire 仍是全球最好的资本配置机器之一：$178.5B 的负成本浮存金、$352.3B 的现金与短债、$335.5B 的权益组合、BNSF/BHE/制造零售的多元现金流。但当前 <strong>$560.72/股、市值 $1.191T、P/B 1.56x</strong>，已高于 SOTP 中性价值 <strong>$500.05/股</strong> 约 <strong>12.1%</strong>，隐含 10 年回报 <strong>6.8%</strong>，低于 8.5% hurdle。<strong>结论：观察池，优质但不便宜；不追现价，改为分层买入（$500 起步 1/3、$477.5 核心、$450 加仓、$425 满仓）——单等 $425 属于“十年一遇”的危机价，不应作为唯一触发。</strong></p>
+<hr />
+<h2 id="1">1. 结论与关键数字</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th style="text-align: right;">数值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>当前价格（BRK.B）</td>
+<td style="text-align: right;">$560.72</td>
+</tr>
+<tr>
+<td>52 周高 / 低</td>
+<td style="text-align: right;">$596.92 / $464.01（-6.1% / +20.8%）</td>
+</tr>
+<tr>
+<td>市值</td>
+<td style="text-align: right;">$1.191T</td>
+</tr>
+<tr>
+<td>股东权益 / 每股账面价值（B）</td>
+<td style="text-align: right;">$763.6B / $359.44</td>
+</tr>
+<tr>
+<td>P/B</td>
+<td style="text-align: right;"><strong>1.56x</strong></td>
+</tr>
+<tr>
+<td>现金 + 短债（净）</td>
+<td style="text-align: right;">$352.3B</td>
+</tr>
+<tr>
+<td>权益证券 / 固定收益 / 权益法投资</td>
+<td style="text-align: right;">$335.5B / $17.1B / $20.7B</td>
+</tr>
+<tr>
+<td>浮存金</td>
+<td style="text-align: right;">$178.5B（成本为负）</td>
+</tr>
+<tr>
+<td>有息债务</td>
+<td style="text-align: right;">$130.8B</td>
+</tr>
+<tr>
+<td>2026 年 9M 净利润</td>
+<td style="text-align: right;">$57.9B</td>
+</tr>
+<tr>
+<td>FY2025 运营利润 / 净利润</td>
+<td style="text-align: right;">$44.5B / $67.0B</td>
+</tr>
+<tr>
+<td>2026 年 9M 运营业务税前利润</td>
+<td style="text-align: right;">$40.4B</td>
+</tr>
+<tr>
+<td>2026 年 9M 回购</td>
+<td style="text-align: right;">$14.4B</td>
+</tr>
+<tr>
+<td>SOTP 中性价值</td>
+<td style="text-align: right;"><strong>$500.05</strong></td>
+</tr>
+<tr>
+<td>SOTP 区间</td>
+<td style="text-align: right;">$447.04 – $553.07</td>
+</tr>
+<tr>
+<td>安全边际</td>
+<td style="text-align: right;"><strong>-12.1%</strong></td>
+</tr>
+<tr>
+<td>要求缓冲 / 买入价</td>
+<td style="text-align: right;">15% / <strong>$425.05</strong></td>
+</tr>
+<tr>
+<td>可选档 very_high（10%）买入价</td>
+<td style="text-align: right;">$450.05</td>
+</tr>
+<tr>
+<td>回报校验买入价（IRR = 8.5%）</td>
+<td style="text-align: right;"><strong>$477.48</strong></td>
+</tr>
+<tr>
+<td>现价隐含 10 年 IRR</td>
+<td style="text-align: right;"><strong>6.8%</strong>（内在价值按 8% 复利）</td>
+</tr>
+<tr>
+<td>综合评分</td>
+<td style="text-align: right;"><strong>78/100</strong></td>
+</tr>
+<tr>
+<td>股票池 / 价格状态</td>
+<td style="text-align: right;">观察池 / <code>wait</code></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>这不是“公司变差”，而是“好公司 + 不便宜的价格”。Berkshire 的质地仍然顶级，但 1.56x P/B 已经把“质量溢价”计入，安全边际不足。</p>
+</blockquote>
+<hr />
+<h2 id="2">2. 生意：五块拼图</h2>
+<h3 id="21">2.1 保险：浮存金是核心</h3>
+<p>Berkshire 的保险业务包括 GEICO、BH Primary、BHRG（再保险）。保险先收保费、后赔款，形成 <strong>float（浮存金）</strong>：这笔钱不属于 Berkshire，但可以投资。</p>
+<ul>
+<li>2026Q3 浮存金 <strong>$178.5B</strong>，较 2025 年末 +$2.1B；</li>
+<li>2025 年保险承保利润（税后）$7.258B；2026 年 9M $4.800B（同比 -15.7%）；</li>
+<li>2026 年 9M 保险投资收入（税后）$8.472B（同比 -10.3%），受利率下降影响；</li>
+<li>公司连续多年实现“负成本浮存金”——承保本身有利润，浮存金等于“别人付钱让你用的资金”。</li>
+</ul>
+<p><strong>这是 Berkshire 最深的护城河</strong>：不是“保险业务增长快”，而是“以负成本获得长期资金，再用它买好资产”。</p>
+<h3 id="22-bnsf">2.2 BNSF：铁路网络</h3>
+<p>BNSF 拥有美国约 32,500 英里铁路网络，承运消费品、农产品、工业品、煤炭等。2026 年 9M：</p>
+<ul>
+<li>铁路收入同比 +11.5%，运量 +4.2%，每车收入 +7.1%；</li>
+<li>税前利润同比 +15.5%，税后利润同比 +13.0%；</li>
+<li>燃料成本上升，但效率/定价抵消。</li>
+</ul>
+<p>铁路是“高进入壁垒 + 长周期资产”的生意：新铁路几乎不可能复制，BNSF 与 UP 形成双寡头。但增长慢、资本开支大、受监管与煤炭长期衰退影响。</p>
+<h3 id="23-bhe">2.3 BHE：公用事业与能源</h3>
+<p>BHE 拥有美国公用事业、天然气管线、可再生能源资产。2026 年 9M：</p>
+<ul>
+<li>税后利润同比 +10.0%；</li>
+<li>美国公用事业与天然气管线贡献增长；</li>
+<li>资本开支大、监管回报率决定盈利，属“债券型”资产。</li>
+</ul>
+<p>BHE 的价值在于“受监管的稳定现金流 + 可再生能源转型”，但 wildfire 诉讼（PacifiCorp）是尾部风险。</p>
+<h3 id="24">2.4 制造、服务与零售</h3>
+<p>包括工业产品、建筑、汽车、零售、McLane 分销、Pilot 旅行中心、Clayton Homes、TMHC 等。2026 年 9M：</p>
+<ul>
+<li>制造业务税前利润 $11.0B（+15.6%）；</li>
+<li>服务与零售税前利润 $3.49B（+15.3%）；</li>
+<li>McLane 税前 $452M（-14.7%）；Pilot 税前 $423M（2025 年同期 $270M）。</li>
+</ul>
+<p>这块业务分散、品牌多、周期性强，但整体 ROIC 不错，且提供“非保险”现金流。</p>
+<h3 id="25">2.5 权益组合</h3>
+<p>2026Q3 权益证券 <strong>$335.5B</strong>，集中在少数大市值公司；另有权益法投资 $20.65B（如 Kraft Heinz、Occidental 等）。</p>
+<p>权益组合是 Berkshire 的“第二层浮存金”：保险浮存金买股票，股票的留存收益再复利。但组合集中度高，市场回撤会直接影响账面价值和净值。</p>
+<hr />
+<h2 id="3">3. 护城河</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>支持证据</th>
+<th>反证</th>
+<th>判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>负成本浮存金</td>
+<td>$178.5B 浮存金、承保利润为正</td>
+<td>巨灾/准备金不足可能让成本转正</td>
+<td>极强</td>
+</tr>
+<tr>
+<td>资本强度/AAA 级</td>
+<td>$352.3B 现金+短债、$763.6B 权益、低杠杆</td>
+<td>现金拖累回报；规模太大</td>
+<td>极强</td>
+</tr>
+<tr>
+<td>品牌/信任</td>
+<td>保险品牌、Berkshire 名字本身带来交易流</td>
+<td>品牌不能代替承保纪律</td>
+<td>强</td>
+</tr>
+<tr>
+<td>受监管网络</td>
+<td>BNSF 双寡头、BHE 公用事业</td>
+<td>监管回报/资本开支/诉讼</td>
+<td>强</td>
+</tr>
+<tr>
+<td>分散化运营</td>
+<td>数十家子公司、去中心化管理</td>
+<td>总部无法微观管理；周期叠加</td>
+<td>中强</td>
+</tr>
+<tr>
+<td>投资能力</td>
+<td>长期复利记录、权益组合</td>
+<td>规模限制；接班后能力待验证</td>
+<td>强（但正在交接）</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>护城河判断</strong>：Berkshire 的护城河不是单一产品，而是“负成本资金 + 资本强度 + 品牌/交易流 + 分散化资产”的组合。它极难被复制，但<strong>规模本身是增长的敌人</strong>：$1.2T 市值意味着再投资机会的边际收益下降。护城河评分 <strong>24/25</strong>。</p>
+<hr />
+<h2 id="4">4. 财务分析</h2>
+<h3 id="41-b">4.1 盈利结构（$B，税后）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th style="text-align: right;">2023</th>
+<th style="text-align: right;">2024</th>
+<th style="text-align: right;">2025</th>
+<th style="text-align: right;">2026 9M</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>保险承保</td>
+<td style="text-align: right;">5.43</td>
+<td style="text-align: right;">9.02</td>
+<td style="text-align: right;">7.26</td>
+<td style="text-align: right;">4.80</td>
+</tr>
+<tr>
+<td>保险投资收入</td>
+<td style="text-align: right;">9.57</td>
+<td style="text-align: right;">13.67</td>
+<td style="text-align: right;">12.51</td>
+<td style="text-align: right;">8.47</td>
+</tr>
+<tr>
+<td>BNSF</td>
+<td style="text-align: right;">5.09</td>
+<td style="text-align: right;">5.03</td>
+<td style="text-align: right;">5.48</td>
+<td style="text-align: right;">n.a.（+13%）</td>
+</tr>
+<tr>
+<td>BHE</td>
+<td style="text-align: right;">2.33</td>
+<td style="text-align: right;">3.73</td>
+<td style="text-align: right;">3.98</td>
+<td style="text-align: right;">n.a.（+10%）</td>
+</tr>
+<tr>
+<td>制造/服务/零售</td>
+<td style="text-align: right;">13.36</td>
+<td style="text-align: right;">13.07</td>
+<td style="text-align: right;">13.65</td>
+<td style="text-align: right;">n.a.（+14%）</td>
+</tr>
+<tr>
+<td>其他</td>
+<td style="text-align: right;">1.58</td>
+<td style="text-align: right;">2.91</td>
+<td style="text-align: right;">1.61</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td><strong>运营利润（合计）</strong></td>
+<td style="text-align: right;"><strong>37.35</strong></td>
+<td style="text-align: right;"><strong>47.44</strong></td>
+<td style="text-align: right;"><strong>44.49</strong></td>
+<td style="text-align: right;"><strong>约 31.9（税前 40.4 × 79%）</strong></td>
+</tr>
+<tr>
+<td>投资损益</td>
+<td style="text-align: right;">58.87</td>
+<td style="text-align: right;">41.56</td>
+<td style="text-align: right;">30.74</td>
+<td style="text-align: right;">26.42（税前）</td>
+</tr>
+<tr>
+<td>Kraft Heinz/Occidental 减值</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">-8.26</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td><strong>净利润</strong></td>
+<td style="text-align: right;"><strong>96.22</strong></td>
+<td style="text-align: right;"><strong>89.00</strong></td>
+<td style="text-align: right;"><strong>66.97</strong></td>
+<td style="text-align: right;"><strong>57.89</strong></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>注：2026 年 9M 的 BNSF/BHE/制造零售仅披露同比增速，未在 10-Q 中给出税后绝对额；表中以“n.a.（同比）”表示。投资损益 $26.42B 为税前值，与其余税后项目不可直接相加。
+- 2025 年运营利润 $44.49B，较 2024 年 $47.44B 下降，主要因为保险承保/投资收入回落；
+- 2026 年 9M 运营业务税前 $40.41B，按 21% 税率估算税后约 $31.9B；年化约 $42.6B；
+- 净利润受投资损益影响大：2025 年投资增益 $30.74B，2023 年 $58.87B；<strong>不能把净利润当作稳定盈利</strong>。</p>
+</blockquote>
+<h3 id="42-b">4.2 资产负债表（$B）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th style="text-align: right;">2026-09-30</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>总资产</td>
+<td style="text-align: right;">1,303.9</td>
+</tr>
+<tr>
+<td>总负债</td>
+<td style="text-align: right;">540.3</td>
+</tr>
+<tr>
+<td>股东权益</td>
+<td style="text-align: right;"><strong>763.6</strong></td>
+</tr>
+<tr>
+<td>现金 + 短债（净）</td>
+<td style="text-align: right;">352.3</td>
+</tr>
+<tr>
+<td>权益证券</td>
+<td style="text-align: right;">335.5</td>
+</tr>
+<tr>
+<td>固定收益证券</td>
+<td style="text-align: right;">17.1</td>
+</tr>
+<tr>
+<td>权益法投资</td>
+<td style="text-align: right;">20.7</td>
+</tr>
+<tr>
+<td>浮存金</td>
+<td style="text-align: right;">178.5</td>
+</tr>
+<tr>
+<td>有息债务</td>
+<td style="text-align: right;">130.8</td>
+</tr>
+<tr>
+<td>递延所得税</td>
+<td style="text-align: right;">92.3</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>P/B 1.56x；每股账面价值（B）$359.44；</li>
+<li>现金+短债 $352.3B，占总资产 27%；权益组合 $335.5B，占 26%；</li>
+<li>债务 $130.8B，其中保险/其他 $45.8B、BNSF $23.5B、BHE $61.5B；</li>
+<li>2026 年 9M 回购 $14.4B，显示管理层认为价格低于保守内在价值；但回购也消耗了现金。</li>
+</ul>
+<h3 id="43">4.3 现金与资本配置</h3>
+<ul>
+<li>2026 年 1 月收购 OxyChem，约 $9.4B；</li>
+<li>2026 年 7 月收购 TMHC，约 $6.8B；</li>
+<li>2026 年 9M 回购 $14.4B；</li>
+<li>不分红（自 1967 年起），留存全部利润再投资；</li>
+<li>现金+短债 $352.3B，仍远高于 $30B 的最低流动性要求。</li>
+</ul>
+<p><strong>判断</strong>：Berkshire 的资本配置仍然理性——回购、并购、留存现金三条腿。但 $352B 现金的收益率低，是拖累 ROE 的结构性因素；市场给 Berkshire 的估值，某种程度上是在为“随时可以出手的期权”付费。</p>
+<h3 id="44-roe-roic">4.4 ROE / ROIC</h3>
+<ul>
+<li>账面 ROE（净利润/权益）：2025 年 66.97/717.4 = 9.3%；2026 年 9M 年化 77.1/763.6 = 10.1%；</li>
+<li>运营 ROE（运营利润/权益）：44.49/717.4 = 6.2%；2026E 42.6/763.6 = 5.6%；</li>
+<li>权益组合的留存收益不在运营利润里，但会推高账面价值；因此“运营 ROE”低估了经济复利。</li>
+<li>用 P/B-ROE 框架：1.56x P/B 对应市场预期 ROE 约 11%–12%；如果运营 ROE 只有 5.6%–6.2%，需要投资组合/并购贡献剩余部分。</li>
+</ul>
+<hr />
+<h2 id="5">5. 管理层与资本配置</h2>
+<ul>
+<li><strong>接班</strong>：Greg Abel 于 2026 年 1 月接任 CEO，Buffett 继续担任董事长；Ajit Jain 负责保险。接班安排已落地，但 Buffett 的“关键人”影响仍在。</li>
+<li><strong>资本配置记录</strong>：长期复利、回购纪律、并购（OxyChem、TMHC）、不分红；Abel 的第一年表现需要观察。</li>
+<li><strong>诚信/披露</strong>：Berkshire 披露充分（10-Q/10-K、季度运营利润），但保险准备金/巨灾假设天然不透明；投资组合的集中度较高。</li>
+<li><strong>激励</strong>：Buffett 薪酬极低、持股巨大；Abel/管理层薪酬相对合理；无重大关联交易问题。</li>
+<li><strong>主要担忧</strong>：① 后 Buffett 时代的资本配置；② $352B 现金的拖累；③ 保险巨灾/准备金；④ 规模导致增长放缓。</li>
+<li><strong>评分</strong>：<strong>13/15</strong>。扣分项是接班后的不确定性 + 现金拖累。</li>
+</ul>
+<hr />
+<h2 id="6">6. 估值</h2>
+<h3 id="61-dcf">6.1 为什么不用单一 DCF</h3>
+<p>Berkshire 的价值不是一条现金流：</p>
+<ol>
+<li><strong>投资组合</strong>按市值计价，已经是“现值”；</li>
+<li><strong>浮存金</strong>是负债，但成本为负，应该作为“资金优势”单独估值；</li>
+<li><strong>运营业务</strong>（BNSF/BHE/制造零售）资本密集度、周期、监管都不同；</li>
+<li>单一 DCF 会把“投资组合市值”和“运营利润”重复计算，也会把浮存金错当成普通负债。</li>
+</ol>
+<p>因此本文用 <strong>SOTP（分部加总）</strong> 为主，P/B-ROE 与 owner earnings 作交叉验证。</p>
+<h3 id="62-sotp">6.2 SOTP 假设</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>部分</th>
+<th>假设</th>
+<th style="text-align: right;">价值（$B）</th>
+<th style="text-align: right;">占市值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>净投资组合</td>
+<td>保险投资 $585.1B + 企业及其他现金 $116.7B + 权益法 $20.65B + 其他 $2.31B − 浮存金 $178.5B − 非运营债务 $45.8B − 权益递延税 $35B</td>
+<td style="text-align: right;"><strong>465.5</strong></td>
+<td style="text-align: right;">39.1%</td>
+</tr>
+<tr>
+<td>非保险运营业务</td>
+<td>正常化税后利润 $27.5B × 14x</td>
+<td style="text-align: right;"><strong>385.0</strong></td>
+<td style="text-align: right;">32.3%</td>
+</tr>
+<tr>
+<td>保险承保</td>
+<td>正常化税后利润 $6.5B × 12x</td>
+<td style="text-align: right;"><strong>78.0</strong></td>
+<td style="text-align: right;">6.5%</td>
+</tr>
+<tr>
+<td>负成本浮存金</td>
+<td>$178.5B × 0.75x</td>
+<td style="text-align: right;"><strong>133.9</strong></td>
+<td style="text-align: right;">11.2%</td>
+</tr>
+<tr>
+<td><strong>合计</strong></td>
+<td></td>
+<td style="text-align: right;"><strong>1,062.4</strong></td>
+<td style="text-align: right;"><strong>89.2%</strong></td>
+</tr>
+<tr>
+<td><strong>每股（B）</strong></td>
+<td>2.1245B B 等价股</td>
+<td style="text-align: right;"><strong>$500.05</strong></td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>当前市值 $1,191.3B，比 SOTP 中性值 $1,062.4B 高 <strong>12.1%</strong>；</li>
+<li>当前价格 $560.72，比中性值 $500.05 高 12.1%；</li>
+<li>SOTP 区间：低 $447.04（12x/10x/0.5x），高 $553.07（16x/14x/1.0x）；现价 $560.72 高于区间上沿约 1.4%。</li>
+</ul>
+<blockquote>
+<p>关键假设：权益递延税 $35B 是估算（按权益组合未实现收益的 21%），公司总递延税 $92.3B 还包含运营资产；浮存金按 0.75x 估值，反映“负成本但非永久”的特性。这些假设都可被证伪。</p>
+</blockquote>
+<h3 id="63-pb-roe">6.3 P/B-ROE 交叉验证</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align: right;">当前</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P/B</td>
+<td style="text-align: right;">1.56x</td>
+</tr>
+<tr>
+<td>账面价值/股（B）</td>
+<td style="text-align: right;">$359.44</td>
+</tr>
+<tr>
+<td>FY2025 运营 ROE</td>
+<td style="text-align: right;">6.2%</td>
+</tr>
+<tr>
+<td>FY2025 净利 ROE</td>
+<td style="text-align: right;">9.3%</td>
+</tr>
+<tr>
+<td>2026E 运营 ROE</td>
+<td style="text-align: right;">约 5.6%</td>
+</tr>
+<tr>
+<td>市场隐含 ROE（P/B 1.56、r 8.5%、g 3%）</td>
+<td style="text-align: right;">约 11.6%</td>
+</tr>
+</tbody>
+</table></div>
+<p>市场给 1.56x P/B，隐含长期 ROE 约 11%–12%；这需要权益组合的留存收益 + 并购 + 回购持续贡献。若运营 ROE 只有 5.6%，则估值依赖“投资组合复利”与“浮存金优势”，安全边际不足。</p>
+<h3 id="64-owner-earnings">6.4 Owner earnings 交叉验证</h3>
+<ul>
+<li>FY2025 运营利润 $44.5B；扣除 BNSF/BHE 维持性资本开支（估算 $6–9B）后，owner earnings 约 <strong>$36–39B</strong>；</li>
+<li>以 $1.191T 市值计，owner earnings 收益率 <strong>3.0%–3.3%</strong>；加 5% 增长，预期长期回报约 <strong>8%–8.3%</strong>，等于/低于 8.5% hurdle；</li>
+<li>若用净利润 $77.1B（含投资损益），P/E 15.5x、收益率 6.5%；但投资损益不可持续，不能作为安全边际的依据。</li>
+</ul>
+<h3 id="65">6.5 安全边际应该多大？——缓冲与回报校验的取舍</h3>
+<p><strong>问题</strong>：BRK.B 是 AAA 级的复利机器，要求它从 $560.72 跌到 $425.05（-24.2%）才买，是否过度？</p>
+<p><strong>结论</strong>：方向上说对了——对 BRK 用 15% 缓冲偏严，因为 15% 缓冲隐含要求约 9.8% 回报，而 hurdle 只有 8.5%。但“放宽缓冲”不等于“现在可以买”：把缓冲降到 10% 只能把买入价从 $425 移到 $450；若单看 §7.5 回报校验，$477.5 就能达到 8.5% hurdle。现价 $560.72 的隐含回报只有 6.8%，无论用哪一档缓冲都不够——问题在价格，不在缓冲。</p>
+<p><strong>三层逻辑</strong>：</p>
+<ol>
+<li><strong>缓冲的作用是吸收估值误差，不是制造收益</strong>（<a href="../../docs/valuation.md">估值规范</a> §7.1）。BRK 的估值误差来自两处：保险准备金/巨灾（可能让浮存金成本转正）、以及 14x / 0.75x 这类倍数假设。两者都不小，所以主口径仍取 <code>high</code>（3/4，15%）；若按质量门槛（护城河 24、财务 24 均达标）主张 <code>very_high</code>（4/4），缓冲 10%，买入价 $450.05。两档相差 $25，不是结论的分水岭。</li>
+<li><strong>15% 缓冲隐含要求约 9.8% 回报</strong>（下表），而 hurdle 只有 8.5%。这意味着 15% 缓冲不是纯粹的“误差保护”，而是变相把 hurdle 抬高了约 1.3pp——对 BRK 这种低误差、低杠杆、$352B 现金托底的公司，确实过度。</li>
+<li><strong>回报校验才是主约束</strong>：若内在价值按 8% 复利（近十年账面价值/内在价值增速大致在此区间），则：</li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: right;">价格（B）</th>
+<th style="text-align: right;">相对中性值</th>
+<th style="text-align: right;">隐含 10 年 IRR</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">$560.72（现价）</td>
+<td style="text-align: right;">+12.1%</td>
+<td style="text-align: right;"><strong>6.8%</strong></td>
+<td>不买：低于 hurdle</td>
+</tr>
+<tr>
+<td style="text-align: right;">$525.00</td>
+<td style="text-align: right;">+5.0%</td>
+<td style="text-align: right;">7.5%</td>
+<td>观察</td>
+</tr>
+<tr>
+<td style="text-align: right;">$500.05（中性值）</td>
+<td style="text-align: right;">0%</td>
+<td style="text-align: right;">8.0%</td>
+<td>首笔 1/3（政策例外：hurdle −0.5pp，需记录理由）</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>$477.48</strong></td>
+<td style="text-align: right;"><strong>-4.5%</strong></td>
+<td style="text-align: right;"><strong>8.5%</strong></td>
+<td><strong>核心买入（回报校验）</strong></td>
+</tr>
+<tr>
+<td style="text-align: right;">$450.05（10% 缓冲）</td>
+<td style="text-align: right;">-10.0%</td>
+<td style="text-align: right;">9.1%</td>
+<td>加仓</td>
+</tr>
+<tr>
+<td style="text-align: right;">$425.05（15% 缓冲）</td>
+<td style="text-align: right;">-15.0%</td>
+<td style="text-align: right;">9.8%</td>
+<td>满仓</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>“$425 等得到吗？”——历史给的答案</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>区间</th>
+<th style="text-align: right;">回撤</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2017–2026（月频）最大回撤</td>
+<td style="text-align: right;"><strong>-24.3%</strong></td>
+<td>2022-03 → 2022-09（$352.91 → $267.02）</td>
+</tr>
+<tr>
+<td>2020 年 1–3 月</td>
+<td style="text-align: right;">-18.5%（月频）</td>
+<td>日频更深，COVID 冲击</td>
+</tr>
+<tr>
+<td>2025 年</td>
+<td style="text-align: right;">-18.4%</td>
+<td>$574.12 → $468.67</td>
+</tr>
+<tr>
+<td>52 周低点</td>
+<td style="text-align: right;">-17.3%</td>
+<td>$464.01</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>从现价跌到 $477.48 只需 <strong>-14.8%</strong>，与 2025 年的 -18.4%、2020 年的 -18.5% 同量级，属“正常调整”可达；</li>
+<li>跌到 $425.05 需要 <strong>-24.2%</strong>，与过去十年最大回撤（-24.3%）几乎一致——也就是说，这是“十年一遇”的危机价，不是常规等待目标；</li>
+<li>所以您的直觉成立：<strong>把 $425 当作唯一触发，大概率会长期空仓。</strong></li>
+</ul>
+<p><strong>这不是修改政策，而是两条可选的正当路径</strong>：</p>
+<ul>
+<li><strong>路径 A（严格执行现行政策）</strong>：买入价必须同时满足「≤ 中性×(1−缓冲)」与「IRR ≥ hurdle」，取更严的一个。BRK 的两个价格是 $425.05（15% 缓冲）与 $477.48（IRR 8.5%），缓冲更严 → 政策内买入价仍是 <strong>$425.05</strong>。代价是大概率长期空仓；如果你认为 BRK 是组合里最好的想法，这就是纪律的价格。</li>
+<li><strong>路径 B（把可预测性上调到 4/4）</strong>：质量门槛（护城河 24、财务 24）已满足 <code>very_high</code>，缓冲 10% → 政策内买入价变成 <strong>$450.05</strong>。需要补的证据是“保险承保周期与巨灾不构成 10 年预测误差”——这一步是<strong>档位变更</strong>，按项目规则必须在变更记录写明理由，并由复核人批准。</li>
+<li><strong>路径 C（记录例外，分层建仓）</strong>：不改变政策，按 §7.6 永久资本条款与 GOOGL v1.2 的“1/3 例外”先例，在 $500 / $477.5 / $450 / $425 分四档建仓。例外必须写明：为什么这家公司值得在 hurdle −0.5pp 时先买 1/3（低杠杆、$352B 现金托底、永久资本）。</li>
+</ul>
+<p><strong>建议：先走 B + C</strong>——用 B 把政策内买入价降到 $450.05（有质量门槛支撑），用 C 解决“$450 也可能等很久”的问题，但例外仓位上限 1/3，且只在 $500 以下启动。下面是例外方案（需复核人批准）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>批次</th>
+<th style="text-align: right;">触发价</th>
+<th style="text-align: right;">对应 IRR</th>
+<th style="text-align: right;">仓位</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第 1 笔</td>
+<td style="text-align: right;">≤ $500（中性值）</td>
+<td style="text-align: right;">8.0%</td>
+<td style="text-align: right;">1/3</td>
+<td>政策例外，需在决策记录写明理由</td>
+</tr>
+<tr>
+<td>第 2 笔</td>
+<td style="text-align: right;">≤ $477.5</td>
+<td style="text-align: right;">8.5%</td>
+<td style="text-align: right;">1/3</td>
+<td>回报校验：IRR = hurdle</td>
+</tr>
+<tr>
+<td>第 3 笔</td>
+<td style="text-align: right;">≤ $450</td>
+<td style="text-align: right;">9.1%</td>
+<td style="text-align: right;">1/3</td>
+<td>10% 缓冲（路径 B 的政策内价）</td>
+</tr>
+<tr>
+<td>加满</td>
+<td style="text-align: right;">≤ $425</td>
+<td style="text-align: right;">9.8%</td>
+<td style="text-align: right;">剩余</td>
+<td>15% 缓冲；若出现危机，先做 §7.6 的 -50% 心理测试</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>仍然不追现价的理由</strong>：现价 6.8% 的隐含回报低于 8.5% hurdle。这不是“缓冲太严”的问题，而是“价格太贵”的问题——把缓冲从 15% 降到 10% 也解决不了它。</p>
+<p><strong>对增速假设的敏感</strong>：若内在价值增速是 9% 而不是 8%，hurdle 入场价升到 $523.58（现价仍高 7%）；若是 7.5%，入场价降到 $455.83（低于 10% 缓冲价）。增速假设是这张表里最敏感的变量，底稿见 <code>valuation.json</code> 的 <code>implied_return.growth_sensitivity</code>。</p>
+<p><strong>估值结论（v1.1）</strong>：SOTP 中性 $500.05，现价 $560.72（+12.1%）；隐含 10 年 IRR 6.8% &lt; 8.5%。按缓冲口径买入价 $425.05（15%）或 $450.05（10%），按回报口径 $477.48。<strong>现价不买；分层入场 $500 / $477.5 / $450 / $425。状态 <code>wait</code>。</strong></p>
+<hr />
+<h2 id="7">7. 风险与反方观点</h2>
+<h3 id="71">7.1 主要风险</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>风险</th>
+<th>概率</th>
+<th>影响</th>
+<th>监测指标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>接班/关键人（Buffett）</td>
+<td>中</td>
+<td>中高</td>
+<td>Abel 资本配置、管理层变动</td>
+</tr>
+<tr>
+<td>保险巨灾/准备金不足</td>
+<td>中</td>
+<td>高</td>
+<td>巨灾损失、赔付率、准备金发展</td>
+</tr>
+<tr>
+<td>PacifiCorp 野火诉讼</td>
+<td>中</td>
+<td>中高</td>
+<td>诉讼进展、和解/判决</td>
+</tr>
+<tr>
+<td>权益组合集中/回撤</td>
+<td>中高</td>
+<td>高</td>
+<td>权益证券市值、前五大持仓</td>
+</tr>
+<tr>
+<td>利率上行/估值压缩</td>
+<td>中</td>
+<td>中高</td>
+<td>10Y 利率、P/B</td>
+</tr>
+<tr>
+<td>BNSF/BHE 监管与资本开支</td>
+<td>中</td>
+<td>中</td>
+<td>监管回报、capex、运量</td>
+</tr>
+<tr>
+<td>规模/现金拖累</td>
+<td>高</td>
+<td>中</td>
+<td>现金占比、ROE、并购</td>
+</tr>
+<tr>
+<td>并购价格/整合</td>
+<td>中</td>
+<td>中</td>
+<td>OxyChem/TMHC 回报、商誉</td>
+</tr>
+<tr>
+<td>投资损益波动</td>
+<td>高</td>
+<td>中</td>
+<td>季度净利润波动</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="72-pre-mortem">7.2 Pre-mortem：三年后这笔投资失败，最可能的原因</h3>
+<ol>
+<li><strong>保险承保周期反转 + 巨灾</strong>：浮存金成本转正，运营利润从 $44B 跌到 $30B；</li>
+<li><strong>权益组合回撤 25%–30%</strong>：账面价值下降，P/B 被动上升，股价双杀；</li>
+<li><strong>Abel 做了一笔高价大并购</strong>：资本配置被证明不如 Buffett，市场给折价；</li>
+<li><strong>BNSF/BHE 监管/诉讼</strong>：野火赔偿、公用事业回报率下降，现金流低于预期；</li>
+<li><strong>利率上行</strong>：P/B 从 1.56x 压缩到 1.3x，即使账面价值增长，股价也可能不涨。</li>
+</ol>
+<h3 id="73">7.3 我可能错在哪里</h3>
+<ul>
+<li>SOTP 对运营业务给 14x 过于保守：Berkshire 的优质子公司可能值 16–18x；</li>
+<li>浮存金按 0.75x 估值偏低：负成本浮存金可能值 1.0x 甚至更高；</li>
+<li>管理层回购 $14.4B 是强信号：他们认为价格低于内在价值，我的 $500 可能低估；</li>
+<li>权益组合的留存收益没有充分体现在运营利润里；</li>
+<li>Berkshire 的“质量溢价”可以长期维持 1.6x P/B，等待更低价格可能踏空；</li>
+<li>现金 $352B 的“期权价值”在危机时可能被严重低估。</li>
+</ul>
+<hr />
+<h2 id="8">8. 评分卡</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th style="text-align: right;">得分</th>
+<th>关键依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>能力圈</td>
+<td style="text-align: right;">9/10</td>
+<td>保险/铁路/公用事业/零售可理解；保险准备金与投资组合复杂</td>
+</tr>
+<tr>
+<td>护城河</td>
+<td style="text-align: right;">24/25</td>
+<td>负成本浮存金、资本强度、品牌、受监管网络、分散化</td>
+</tr>
+<tr>
+<td>管理层</td>
+<td style="text-align: right;">13/15</td>
+<td>长期资本配置记录、回购/并购纪律；接班与现金拖累</td>
+</tr>
+<tr>
+<td>财务质量</td>
+<td style="text-align: right;">24/25</td>
+<td>$763.6B 权益、$352.3B 现金、$44.5B 运营利润、低杠杆</td>
+</tr>
+<tr>
+<td>估值</td>
+<td style="text-align: right;">8/25</td>
+<td>安全边际 -12.1%（0/15）、可信度 5/5、预期回报 3/5</td>
+</tr>
+<tr>
+<td><strong>合计</strong></td>
+<td style="text-align: right;"><strong>78/100</strong></td>
+<td>观察池，等待价格</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>财务质量子项</strong>：盈利能力 8/8、现金质量 7/7、资产负债 5/5、增长质量 4/5，合计 24/25。规模/增长是唯一扣分项。</p>
+<p><strong>估值子项</strong>：安全边际 0/15（现价高于中性值）、估值可信度 5/5、预期回报 3/5，合计 8/25。</p>
+<blockquote>
+<p>78 分不是“公司不好”，而是“价格不够好”。按项目规则，深度评分 ≥80 才进研究池；Berkshire 因估值拖累停在 78，留在观察池。</p>
+</blockquote>
+<hr />
+<h2 id="9">9. 跟踪清单</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align: right;">当前值</th>
+<th style="text-align: right;">警戒线</th>
+<th>频率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>运营利润（年化）</td>
+<td style="text-align: right;">约 $42.6B</td>
+<td style="text-align: right;">&lt; $35B</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>保险承保利润</td>
+<td style="text-align: right;">9M $4.8B</td>
+<td style="text-align: right;">连续两季为负</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>浮存金成本</td>
+<td style="text-align: right;">负</td>
+<td style="text-align: right;">转正</td>
+<td>年度</td>
+</tr>
+<tr>
+<td>浮存金规模</td>
+<td style="text-align: right;">$178.5B</td>
+<td style="text-align: right;">大幅下降</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>BNSF 税前利润</td>
+<td style="text-align: right;">+15.5%（9M）</td>
+<td style="text-align: right;">连续两季负增长</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>BHE 税后利润</td>
+<td style="text-align: right;">+10.0%（9M）</td>
+<td style="text-align: right;">连续两季负增长</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>权益组合</td>
+<td style="text-align: right;">$335.5B</td>
+<td style="text-align: right;">回撤 &gt;20%</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>现金+短债</td>
+<td style="text-align: right;">$352.3B</td>
+<td style="text-align: right;">&lt; $200B</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>回购</td>
+<td style="text-align: right;">9M $14.4B</td>
+<td style="text-align: right;">价格 &gt;1.6x P/B 仍加速</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>P/B</td>
+<td style="text-align: right;">1.56x</td>
+<td style="text-align: right;">&gt;1.7x 或 &lt;1.3x</td>
+<td>每周</td>
+</tr>
+<tr>
+<td>有息债务</td>
+<td style="text-align: right;">$130.8B</td>
+<td style="text-align: right;">&gt;$160B</td>
+<td>季度</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>复核日历</strong>：2027-02-28（FY2026 10-K）；2027-05-10（2027Q1）；2027-08-10（2027Q2）。</p>
+<p><strong>买入触发</strong>（分层，见 §6.5）：</p>
+<ul>
+<li>价格 ≤ <strong>$500.05</strong>（中性值，IRR 8.0%）：首笔 1/3，政策例外（hurdle −0.5pp），记录理由；</li>
+<li>价格 ≤ <strong>$477.48</strong>（IRR = hurdle 8.5%）：第二笔 1/3，回报校验通过；</li>
+<li>价格 ≤ <strong>$450.05</strong>（10% 缓冲）：第三笔 1/3；</li>
+<li>价格 ≤ <strong>$425.05</strong>（15% 缓冲）：加满（危机价，不作为唯一等待目标）；</li>
+<li>或出现“Abel 证明资本配置能力”的结构性利好，上调运营业务倍数/浮存金价值。</li>
+</ul>
+<p><strong>卖出/放弃触发</strong>：</p>
+<ul>
+<li>运营利润连续两年 &lt; $35B；</li>
+<li>浮存金成本转正且持续；</li>
+<li>大型并购明显毁损价值；</li>
+<li>P/B &gt; 1.8x 且无基本面支撑；</li>
+<li>保险/铁路/公用事业出现重大监管或诉讼冲击。</li>
+</ul>
+<hr />
+<h2 id="10">10. 数据来源与说明</h2>
+<ul>
+<li>SEC EDGAR，Berkshire Hathaway Inc.（CIK 0001067983）：<a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001067983&amp;type=10-Q&amp;dateb=&amp;owner=include&amp;count=40" target="_blank" rel="noopener noreferrer">https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001067983&amp;type=10-Q&amp;dateb=&amp;owner=include&amp;count=40</a></li>
+<li>2025 年 10-K：<code>data/raw/BRK-2025-10K.txt</code>；2026Q3 10-Q：<code>data/raw/BRK-2026Q3-10Q.txt</code></li>
+<li>价格：Yahoo Finance chart API（BRK-B，2026-12-11 收盘）</li>
+<li>财务摘要：<code>research/BRK/data/summary.json</code>；估值：<code>research/BRK/data/valuation.json</code>；模型：<code>scripts/run_brk_sotp.py</code>、<code>configs/BRK.json</code></li>
+</ul>
+<p><strong>口径说明</strong>：</p>
+<ul>
+<li>BRK.B 价格按 1/1500 的 Class A 经济权益；B 等价比股数 = Class B 股数 + 1,500 × Class A 股数 = <strong>2,124,519,594</strong>。</li>
+<li>股东权益 = 总资产 $1,303.907B − 总负债 $540.279B = <strong>$763.628B</strong>。</li>
+<li>现金+短债 $352.3B 为 10-Q MD&amp;A 的“net of payables for purchases”口径。</li>
+<li>SOTP 中净投资组合扣除浮存金 $178.5B、非运营债务 $45.8B、权益递延税 $35B；权益递延税是估算，不是公司披露的单一科目。</li>
+<li>非保险运营业务正常化税后利润 $27.5B、保险承保 $6.5B 为估算；实际季度波动较大。</li>
+<li>企业及其他现金 $116.7B = 合并现金+短债（净）$352.3B − 保险业务 $230.9B − 铁路/公用事业 $4.7B，为推导值。</li>
+<li>浮存金按 0.75x 估值是主观假设；若按 1.0x，SOTP 约 $521/B。</li>
+<li>隐含 10 年 IRR =（中性价值 × (1+8%)^10 / 价格）^(1/10) − 1；这是“价值按 8% 复利、不假设倍数扩张”的保守口径，不是 DCF。入场价 = 中性价值 × ((1+8%)/(1+目标 IRR))^10。</li>
+<li>SOTP 不是 DCF；所有倍数、折价、正常化利润都可被证伪。完整底稿见 <code>valuation.json</code>（含 <code>implied_return</code> 阶梯与增速敏感性）。</li>
+</ul>
+<h2 id="11">11. 版本历史</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>版本</th>
+<th>日期</th>
+<th>作者</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1.1</td>
+<td>2026-12-12</td>
+<td>lead</td>
+<td>补做 §7.5 隐含回报校验（现价 IRR 6.8%）、给出 very_high（10%）对照、买入触发改为 $500 / $477.5 / $450 / $425 分层；不覆盖 v1.0</td>
+</tr>
+<tr>
+<td>v1.0</td>
+<td>2026-12-12</td>
+<td>lead</td>
+<td>初稿：基于 FY2025 10-K、2026Q3 10-Q、2026-12-11 收盘价；SOTP 复现</td>
+</tr>
+</tbody>
+</table></div>
+  </main>
+  <footer class="report-footer">
+    <p>本报告由 Markdown 源文件自动渲染生成，源文件：<code>research/BRK/2026-12-12-研究报告-v1.1.md</code>。</p>
+    <p>数据与估值有明确截止日；报告不构成投资建议。生成时间：2026-12-13 12:18。</p>
+  </footer>
+</div>
+</body>
+</html>

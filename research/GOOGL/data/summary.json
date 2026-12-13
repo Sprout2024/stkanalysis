@@ -1,0 +1,31 @@
+{
+  "ticker": "GOOGL",
+  "company": "Alphabet Inc.",
+  "cik": "0001652044",
+  "as_of": "2026-09-30",
+  "source": "SEC XBRL company facts (CIK 0001652044)",
+  "ttm": {
+    "revenue": 471098000000,
+    "operating_income": 156976000000,
+    "net_income": 235694000000,
+    "cfo": 179551000000,
+    "capex": 159804000000,
+    "da": 28540000000,
+    "sbc": 30409000000,
+    "fcf": 19747000000
+  },
+  "latest_balance": {
+    "equity": 677549000000,
+    "cash": 56334000000,
+    "securities": 208764000000,
+    "debt": 126118000000,
+    "finance_leases": 3705000000,
+    "cash_and_securities": 265098000000,
+    "net_debt": -135275000000
+  },
+  "non_operating_assets": 135230000000,
+  "ytd_revenue_growth": 0.23619497105606446,
+  "revenue_cagr_fy2016_fy2025": 0.1807964080950275,
+  "fcf_margin": 0.04191696844393311,
+  "operating_margin": 0.33321304696687315
+}

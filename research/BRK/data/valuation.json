@@ -1,0 +1,147 @@
+{
+  "ticker": "BRK",
+  "company": "Berkshire Hathaway Inc. (BRK.B)",
+  "as_of": "2026-12-10",
+  "price": 560.72,
+  "market_cap": 1191260626747.6802,
+  "b_equivalent_shares": 2124519594,
+  "book_value": 763628000000,
+  "price_to_book": 1.5600012398022076,
+  "model": "sotp",
+  "sotp": {
+    "insurance_investments": 585113000000,
+    "corporate_cash": 116700000000,
+    "equity_method_investments": 20650000000,
+    "other_investments": 2305000000,
+    "insurance_float": 178500000000,
+    "non_operating_debt": 45767000000,
+    "equity_deferred_tax": 35000000000,
+    "noninsurance_after_tax_earnings": 27500000000,
+    "noninsurance_multiple": 14.0,
+    "underwriting_after_tax_earnings": 6500000000,
+    "underwriting_multiple": 12.0,
+    "float_value_multiple": 0.75,
+    "corporate_cash_note": "\u5408\u5e76\u73b0\u91d1+\u77ed\u503a(\u51c0) $352.3B \u2212 \u4fdd\u9669\u4e1a\u52a1 $230.9B \u2212 \u94c1\u8def/\u516c\u7528\u4e8b\u4e1a $4.7B \u2248 \u4f01\u4e1a\u53ca\u5176\u4ed6 $116.7B",
+    "net_investments": 465501000000
+  },
+  "scenarios": {
+    "low": {
+      "net_investments": 465501000000,
+      "operating_value": 330000000000.0,
+      "underwriting_value": 65000000000.0,
+      "float_value": 89250000000.0,
+      "equity_value": 949751000000.0,
+      "per_share": 447.04271152982363,
+      "probability": null
+    },
+    "base": {
+      "net_investments": 465501000000,
+      "operating_value": 385000000000.0,
+      "underwriting_value": 78000000000.0,
+      "float_value": 133875000000.0,
+      "equity_value": 1062376000000.0,
+      "per_share": 500.05469613004664,
+      "probability": null
+    },
+    "high": {
+      "net_investments": 465501000000,
+      "operating_value": 440000000000.0,
+      "underwriting_value": 91000000000.0,
+      "float_value": 178500000000.0,
+      "equity_value": 1175001000000.0,
+      "per_share": 553.0666807302696,
+      "probability": null
+    }
+  },
+  "intrinsic_value": 535.0,
+  "base_margin_of_safety": -0.048074766355140186,
+  "intrinsic_anchors": {
+    "conservative": 500.05,
+    "central": 535.0,
+    "high": 570.0,
+    "sotp_base": 500.05469613004664
+  },
+  "implied_return": {
+    "intrinsic_growth": 0.09,
+    "hurdle": 0.085,
+    "years": 10,
+    "central_intrinsic": 535.0,
+    "low_anchor": 500.05,
+    "high_anchor": 570.0,
+    "irr_at_current_price": 0.0848939103271229,
+    "entry_price_at_hurdle": 560.171977567731,
+    "entry_price_at_hurdle_minus_50bp": 586.6528793296251,
+    "entry_price_at_very_high_buffer": 481.5,
+    "entry_price_at_required_buffer": 481.5,
+    "entry_price_at_15pct_central": 454.75,
+    "entry_price_at_10pct_conservative": 450.045,
+    "ladder": [
+      {
+        "price": 481.5,
+        "implied_irr": 0.1015
+      },
+      {
+        "price": 535.0,
+        "implied_irr": 0.09
+      },
+      {
+        "price": 560.17,
+        "implied_irr": 0.085
+      },
+      {
+        "price": 560.72,
+        "implied_irr": 0.0849
+      },
+      {
+        "price": 586.65,
+        "implied_irr": 0.08
+      }
+    ],
+    "growth_sensitivity": [
+      {
+        "intrinsic_growth": 0.08,
+        "entry_price_at_hurdle": 510.85065557199306
+      },
+      {
+        "intrinsic_growth": 0.09,
+        "entry_price_at_hurdle": 560.171977567731
+      },
+      {
+        "intrinsic_growth": 0.1,
+        "entry_price_at_hurdle": 613.7383363483185
+      }
+    ]
+  },
+  "policy": {
+    "predictability": "very_high",
+    "effective_tier": "very_high",
+    "error_buffer": 0.1,
+    "capital_profile": "permanent",
+    "capital_premium": 0.0,
+    "required_buffer": 0.1,
+    "quality_gate_applied": false,
+    "buy_price": 481.5,
+    "deep_value_price": 402.3384403768413,
+    "safety_score": 0,
+    "price_status": "wait",
+    "implied_irr_base": 0.0848939103271229,
+    "hurdle": 0.085
+  },
+  "sensitivity": {
+    "noninsurance_multiples": [
+      12.0,
+      14.0,
+      16.0
+    ],
+    "underwriting_multiples": [
+      10.0,
+      12.0,
+      14.0
+    ],
+    "float_value_multiples": [
+      0.5,
+      0.75,
+      1.0
+    ]
+  }
+}

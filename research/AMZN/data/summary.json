@@ -1,0 +1,31 @@
+{
+  "ticker": "AMZN",
+  "company": "Amazon.com, Inc.",
+  "cik": "0001018724",
+  "as_of": "2026-09-30",
+  "source": "SEC XBRL company facts (CIK 0001018724)",
+  "ttm": {
+    "revenue": 797455000000,
+    "operating_income": 104366000000,
+    "net_income": 134779000000,
+    "cfo": 168300000000,
+    "capex": 215192000000,
+    "da": 79353000000,
+    "sbc": 19873000000,
+    "fcf": -46892000000
+  },
+  "latest_balance": {
+    "equity": 613601000000,
+    "cash": 55783000000,
+    "securities": 58443000000,
+    "debt": 179952000000,
+    "finance_leases": 14495000000,
+    "cash_and_securities": 114226000000,
+    "net_debt": 80221000000
+  },
+  "non_operating_assets": 289900000000,
+  "ytd_revenue_growth": 0.1599303329639472,
+  "revenue_cagr_fy2016_fy2025": 0.20287230323601557,
+  "fcf_margin": -0.05880206406631095,
+  "operating_margin": 0.13087384241117053
+}

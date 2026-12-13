@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="Investment Memo report renderer">
+<title>Tempus AI（TEM）研究报告：用 ARK 创新框架，而不是巴菲特模型 · Investment Memo</title>
+<style>
+:root {
+  --ink: #1b2430;
+  --muted: #5d6b7a;
+  --line: #d9e1ea;
+  --soft: #f4f7fa;
+  --paper: #ffffff;
+  --accent: #164b78;
+  --accent-soft: #e8f0f7;
+  --warning: #8a5a00;
+  --warning-bg: #fff6df;
+  --danger: #9b2c2c;
+  --danger-bg: #fdecec;
+  --success: #1f6b45;
+  --success-bg: #e8f5ee;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: #edf1f5;
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.page {
+  width: min(1080px, calc(100% - 32px));
+  margin: 24px auto;
+  padding: 44px 56px 36px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 18px 50px rgba(25, 45, 70, 0.08);
+}
+
+.report-header {
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: 22px;
+  margin-bottom: 26px;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+h1 {
+  font-size: clamp(26px, 4vw, 38px);
+  line-height: 1.25;
+  margin: 0 0 14px;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 24px;
+  line-height: 1.35;
+  margin: 42px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  color: var(--accent);
+}
+
+h3 {
+  font-size: 19px;
+  line-height: 1.4;
+  margin: 28px 0 10px;
+}
+
+h4 {
+  font-size: 16px;
+  margin: 22px 0 8px;
+}
+
+p { margin: 10px 0; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.6;
+  background: var(--warning-bg);
+  color: var(--warning);
+  border: 1px solid #f0d99a;
+}
+.badge.approved { background: var(--success-bg); color: var(--success); border-color: #b7dfc7; }
+.badge.rejected { background: var(--danger-bg); color: var(--danger); border-color: #efc0c0; }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+button, .button {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+button:hover, .button:hover { background: #0f3b60; text-decoration: none; }
+.button.secondary {
+  background: #fff;
+  color: var(--accent);
+}
+.button.secondary:hover { background: var(--accent-soft); }
+
+.toc {
+  margin: 26px 0 34px;
+  padding: 18px 20px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.toc-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+.toc ul { margin: 0; padding-left: 18px; }
+.toc > ul { columns: 2; column-gap: 34px; }
+.toc li { margin: 2px 0; font-size: 14px; break-inside: avoid; }
+.toc ul ul { margin-top: 2px; }
+.toc a { color: var(--muted); }
+.toc a:hover { color: var(--accent); }
+
+main > p:first-of-type { font-size: 17px; }
+
+blockquote {
+  margin: 18px 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+  color: #2a4055;
+}
+blockquote p { margin: 4px 0; }
+
+ul, ol { padding-left: 26px; }
+li { margin: 4px 0; }
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 16px 0 22px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  display: table;
+}
+th, td {
+  border: 1px solid var(--line);
+  padding: 9px 11px;
+  vertical-align: top;
+}
+th {
+  background: var(--soft);
+  color: #294056;
+  font-weight: 700;
+  text-align: left;
+}
+tr:nth-child(even) td { background: #fbfcfd; }
+td[style*="text-align: right"], th[style*="text-align: right"] { text-align: right; }
+td[style*="text-align: center"], th[style*="text-align: center"] { text-align: center; }
+
+code {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.9em;
+  background: #f1f4f8;
+  border: 1px solid #e3e9f0;
+  border-radius: 5px;
+  padding: 1px 5px;
+}
+
+pre {
+  background: #0f1b28;
+  color: #e6edf5;
+  padding: 16px 18px;
+  border-radius: 10px;
+  overflow-x: auto;
+  line-height: 1.55;
+}
+pre code { background: none; border: 0; color: inherit; padding: 0; }
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 34px 0;
+}
+
+.check {
+  display: inline-block;
+  width: 1.35em;
+  color: var(--muted);
+  font-weight: 700;
+}
+.check-on { color: var(--success); }
+
+.report-footer {
+  margin-top: 44px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.report-footer p { margin: 4px 0; }
+
+.index-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin: 22px 0 30px;
+}
+.report-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px;
+  background: #fff;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+.report-card:hover {
+  box-shadow: 0 8px 24px rgba(25, 45, 70, 0.10);
+  transform: translateY(-1px);
+}
+.report-card .kind { color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; }
+.report-card h3 { margin: 6px 0 8px; font-size: 18px; }
+.report-card p { color: var(--muted); font-size: 13px; margin: 4px 0; }
+.report-card a { font-weight: 600; }
+
+.timeline-note {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: -8px;
+}
+
+@media (max-width: 760px) {
+  .page { margin: 0; width: 100%; border-radius: 0; padding: 28px 20px; }
+  .toc > ul { columns: 1; }
+  h2 { margin-top: 34px; }
+  table { font-size: 12.5px; }
+  th, td { padding: 7px 8px; }
+}
+
+@media print {
+  body { background: #fff; }
+  .page { box-shadow: none; border: 0; margin: 0; width: 100%; padding: 0; }
+  .no-print { display: none !important; }
+  h2, h3 { break-after: avoid; }
+  table, pre, blockquote { break-inside: avoid; }
+  a { color: inherit; text-decoration: underline; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="report-header">
+    <div class="eyebrow">Investment Memo · 研究报告</div>
+    <h1>Tempus AI（TEM）研究报告：用 ARK 创新框架，而不是巴菲特模型</h1>
+    <div class="meta">
+      <span class="badge draft">待复核</span>
+      <span class="chip">代码 TEM</span><span class="chip">报告日期 2026-12-11</span>
+    </div>
+    <div class="actions no-print">
+      <button type="button" onclick="window.print()">打印 / 保存 PDF</button>
+      <a class="button secondary" href="../../reports/index.html">报告索引</a>
+    </div>
+  </header>
+  <nav class="toc no-print"><div class="toc-title">目录</div><div class="toc">
+<ul>
+<li><a href="#1">1. 结论与关键数字</a></li>
+<li><a href="#2-ark">2. 为什么用 ARK 框架，而不是巴菲特模型</a></li>
+<li><a href="#3">3. 生意：诊断是入口，数据是资产</a></li>
+<li><a href="#4-2026q3">4. 经营拐点：2026Q3 是最重要的一页</a></li>
+<li><a href="#5-35">5. 市场在定价什么：3%–5% 的五年增长</a></li>
+<li><a href="#6-ark">6. ARK 式五年估值：概率加权与退出倍数</a></li>
+<li><a href="#7-dcf">7. 传统 DCF 交叉检查：价值框架说“贵了一点”</a></li>
+<li><a href="#8">8. 风险与反方观点</a></li>
+<li><a href="#9">9. 跟踪清单与仓位建议</a></li>
+<li><a href="#10-8586">10. 创新框架评分（非价值评分，不可与 85/86 分直接比较）</a></li>
+<li><a href="#11">11. 数据来源与说明</a></li>
+<li><a href="#12">12. 版本历史</a></li>
+</ul>
+</div>
+</nav>
+  <main>
+<blockquote>
+<p>数据截止：2026-09-30 ｜ 价格日期：2026-12-10 ｜ 报告日期：2026-12-11 ｜ 研究员：lead ｜ 状态：待复核</p>
+<p><strong>框架声明</strong>：本文不使用巴菲特价值投资评分卡与三情景 DCF 作为决策主框架。Tempus 仍亏损、FCF 为负，按 <a href="../../docs/model.md">投资模型细则</a> 会被硬性过滤/评分淘汰；但它在“AI + 基因组学 + 精准医疗”的收敛处，适合用 ARK Invest（Cathie Wood）的创新框架研究：TAM、S 曲线、Wright's Law、数据飞轮、经营杠杆与五年概率加权。</p>
+</blockquote>
+<p><strong>一句话结论</strong>：价值模型会说“太贵、还在亏钱”；ARK 框架看到的是<strong>经营拐点</strong>——2026Q3 收入 +23.1%、经营利润率从 -18.3% 收窄到 -13.8%、2026 年内经营现金流首次转正（+$9.2M）、FCF 接近盈亏平衡。当前 EV $9.48B 只隐含未来五年 <strong>3%–5%</strong> 的收入复合增速，而公司 2026 年仍在 +23% 增长。按 ARK 式五年退出倍数，概率加权价值 <strong>$113.5</strong>，5 年 IRR 约 <strong>15.8%</strong>；bear $41.8、base $109、bull $207.7。<strong>结论：不在价值池；ARK 框架下“观察偏积极”，可建 1%–2% 探索性小仓位，不是重仓复利股。</strong></p>
+<hr />
+<h2 id="1">1. 结论与关键数字</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th style="text-align: right;">数值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>当前价格</td>
+<td style="text-align: right;">$54.55</td>
+</tr>
+<tr>
+<td>市值 / 企业价值</td>
+<td style="text-align: right;">$9.89B / $9.48B</td>
+</tr>
+<tr>
+<td>TTM 收入</td>
+<td style="text-align: right;">$1.509B（同比 +36.6%）</td>
+</tr>
+<tr>
+<td>2026 年 9M 收入</td>
+<td style="text-align: right;">$1.142B（+27.2%）</td>
+</tr>
+<tr>
+<td>2026Q3 收入</td>
+<td style="text-align: right;">$411.5M（+23.1%）</td>
+</tr>
+<tr>
+<td>TTM 经营利润 / 利润率</td>
+<td style="text-align: right;">-$278.9M / -18.5%</td>
+</tr>
+<tr>
+<td>2026Q3 经营利润 / 利润率</td>
+<td style="text-align: right;">-$56.9M / <strong>-13.8%</strong></td>
+</tr>
+<tr>
+<td>TTM 净利润 / 净利率</td>
+<td style="text-align: right;">-$189.3M / -12.5%</td>
+</tr>
+<tr>
+<td>TTM FCF</td>
+<td style="text-align: right;">-$136.8M</td>
+</tr>
+<tr>
+<td>2026Q3 经营现金流</td>
+<td style="text-align: right;"><strong>+$9.2M</strong>（2025Q3：-$119.8M）</td>
+</tr>
+<tr>
+<td>2026Q3 FCF</td>
+<td style="text-align: right;">约 -$0.1M（接近盈亏平衡）</td>
+</tr>
+<tr>
+<td>现金 / 债务 / 净现金</td>
+<td style="text-align: right;">$590.5M / $176.0M / <strong>$414.5M</strong></td>
+</tr>
+<tr>
+<td>SBC（TTM）</td>
+<td style="text-align: right;">$200.2M（收入 13.3%）</td>
+</tr>
+<tr>
+<td>稀释后股本</td>
+<td style="text-align: right;">181.3M</td>
+</tr>
+<tr>
+<td>EV/Sales（TTM / 2026E）</td>
+<td style="text-align: right;">6.28x / 5.99x</td>
+</tr>
+<tr>
+<td>ARK 概率加权价值</td>
+<td style="text-align: right;"><strong>$113.5</strong>（bear $41.8 / base $109.0 / bull $207.7）</td>
+</tr>
+<tr>
+<td>5 年隐含 IRR</td>
+<td style="text-align: right;">约 15.8%</td>
+</tr>
+<tr>
+<td>传统 DCF 交叉检查</td>
+<td style="text-align: right;">$48.89（现价高 11.6%）</td>
+</tr>
+<tr>
+<td>创新框架评分（非价值评分）</td>
+<td style="text-align: right;">72/100</td>
+</tr>
+<tr>
+<td>股票池 / 建议</td>
+<td style="text-align: right;">观察池 / 1%–2% 探索性仓位</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>这不是“价值投资结论”。如果你要求正的 FCF、可预测的 10 年现金流和安全边际，Tempus 现在不该买；如果你愿意用期权思维承担 -30% 的波动，去换取 AI 诊断平台的非线性上行，它值得进入观察/小仓位。</p>
+</blockquote>
+<hr />
+<h2 id="2-ark">2. 为什么用 ARK 框架，而不是巴菲特模型</h2>
+<h3 id="21">2.1 价值模型会直接淘汰它</h3>
+<p>按项目规则：</p>
+<ul>
+<li>F4（是否依赖股权融资输血）：Tempus TTM FCF -$136.8M，现金 $590.5M，SBC 占收入 13.3%，历史上依赖股权/可转债融资——<strong>不通过</strong>；</li>
+<li>财务质量：经营亏损、ROIC 为负——<strong>不通过</strong>；</li>
+<li>估值：无 P/E、无 FCF 收益率，EV/Sales 6.3x——<strong>无法用安全边际定价</strong>；</li>
+<li>10 年可预测性：技术路线、报销政策、竞争格局变化快——<strong>低</strong>。</li>
+</ul>
+<p>所以它在 2026-12-11 的初筛中被判“不通过”，只留观察池。这个判断是对的：<strong>用价值模型强行给一家亏损的创新公司做 DCF，只会得到“精确的错误”。</strong></p>
+<h3 id="22-ark">2.2 ARK 框架看什么</h3>
+<p>Cathie Wood / ARK Invest 的方法论可以压缩成五句话：</p>
+<ol>
+<li><strong>创新是平台级的，不是线性的</strong>：AI、机器人、储能、DNA 测序、区块链五个平台在收敛；</li>
+<li><strong>成本按 Wright's Law 下降</strong>：学习曲线带来单位成本持续下降，需求随之指数化；</li>
+<li><strong>采用是 S 曲线</strong>：早期渗透率低，但一旦跨过临界点，增长会远快于线性外推；</li>
+<li><strong>用五年、概率加权的视角</strong>：不预测单点，给 bull/base/bear 概率，接受高波动；</li>
+<li><strong>平台型公司的价值来自“未来现金流的选择权”</strong>：当期亏损可能是投资，而不是失败。</li>
+</ol>
+<p>Tempus 正好在 <strong>AI × DNA 测序 × 精准医疗</strong> 的交叉点：它既不是纯 AI 软件，也不是传统诊断，而是“用诊断产生数据、用数据训练 AI、用 AI 反哺诊断与药企合作”的平台。</p>
+<h3 id="23-wood">2.3 关于“凯文 Wood”的说明</h3>
+<p>您在指令中提到“凯文 Wood 的分析观点”。公开资料中，与 Tempus 最相关、且以创新框架著称的 Wood 是 <strong>ARK Invest 创始人 Cathie Wood（凯西·伍德，中文常称“木头姐”）</strong>；“Kevin Wood”并不是 Tempus 的公开意见领袖。下文按 Cathie Wood/ARK 的框架展开；若您指的是另一位 Kevin Wood，请指正，我可以按他的框架重写。</p>
+<blockquote>
+<p>说明：当前环境无法实时抓取 ARK 的原文/持仓明细，以下是对 ARK 公开方法论的转述与复现，不是逐字引用，也不代表 ARK 当前的具体目标价。</p>
+</blockquote>
+<h3 id="24-ark">2.4 ARK 框架的局限（必须先说清）</h3>
+<ul>
+<li><strong>叙事偏差</strong>：创新故事容易让人忽略估值、稀释与执行风险；</li>
+<li><strong>没有安全边际</strong>：ARK 用“五年后的平台价值”倒推，若采用曲线慢于预期，回撤可以很大；</li>
+<li><strong>依赖融资</strong>：亏损公司对资本市场窗口敏感，股权融资会稀释每股价值；</li>
+<li><strong>退出倍数假设</strong>：5x EV/Sales 是“平台溢价”，不是价值投资者的合理倍数；必须做敏感性分析。</li>
+</ul>
+<p>因此，本文把 ARK 估值与价值 DCF <strong>并列</strong>，而不是用一个框架掩盖另一个框架的缺陷。</p>
+<hr />
+<h2 id="3">3. 生意：诊断是入口，数据是资产</h2>
+<h3 id="31">3.1 两条业务曲线</h3>
+<p>Tempus 的收入来自两条曲线（分部精确数字未在本地 XBRL 中披露，以下为业务结构判断；按 2025 年公开结构估算，诊断约三分之二、数据与服务约三分之一）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>业务</th>
+<th>做什么</th>
+<th>经济特征</th>
+<th>战略角色</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>诊断（Diagnostics）</strong></td>
+<td>肿瘤、遗传/生殖、神经精神、心血管等基因检测；2024 年并购 Ambry Genetics 扩大遗传检测规模</td>
+<td>单次检测收入、毛利率中等；规模效应与自动化改善毛利</td>
+<td>产生收入、产生数据、连接医生与患者</td>
+</tr>
+<tr>
+<td><strong>数据与服务（Data &amp; Services）</strong></td>
+<td>向药企授权去标识化临床/分子数据，提供临床试验匹配、真实世界证据、AI 产品（Tempus One/Next）</td>
+<td>高毛利、经常性、合同制；边际成本低</td>
+<td>把“数据资产”变现，提升整体利润率</td>
+</tr>
+</tbody>
+</table></div>
+<p>一句话：<strong>诊断是获客与数据入口，数据与服务是利润引擎；两者不是两条独立业务，而是一个飞轮。</strong></p>
+<h3 id="32">3.2 数据飞轮</h3>
+<pre><code>更多医生/患者使用检测
+        ↓
+更多多组学 + 临床 + 结局数据
+        ↓
+更好的 AI 模型/匹配算法
+        ↓
+更多药企合作、更高数据授权价格
+        ↓
+更多资金投入检测与产品
+        ↓
+（回到起点）
+</code></pre>
+<p>这个飞轮的关键不是“数据多”，而是：</p>
+<ol>
+<li><strong>数据是纵向的</strong>：同一患者的基因组、转录组、影像、用药、结局数据，比单次检测更有价值；</li>
+<li><strong>数据是临床工作流的一部分</strong>：医生在系统里下单/看报告，Tempus 获得数据的同时嵌入工作流；</li>
+<li><strong>药企愿意付费</strong>：临床试验匹配、真实世界证据、伴随诊断，都是药企的预算项；</li>
+<li><strong>规模效应</strong>：AI 模型、数据平台、合规体系的固定成本被更多收入摊薄。</li>
+</ol>
+<h3 id="33">3.3 护城河与反证</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>支持证据</th>
+<th>反证</th>
+<th>判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数据规模/网络效应</td>
+<td>多组学 + 临床数据积累，药企合作增加</td>
+<td>数据授权竞争激烈，IQVIA/Flatiron/Roche 也有数据</td>
+<td>中强，待验证</td>
+</tr>
+<tr>
+<td>转换成本/工作流</td>
+<td>医生习惯、EHR 集成、报告格式</td>
+<td>医生可换检测供应商，切换成本不高</td>
+<td>中</td>
+</tr>
+<tr>
+<td>无形资产/监管</td>
+<td>报销代码、CLIA/CAP 实验室、药企合作</td>
+<td>报销政策变化、竞争者可复制检测</td>
+<td>中</td>
+</tr>
+<tr>
+<td>成本优势</td>
+<td>测序成本下降、自动化、规模</td>
+<td>诊断价格压力、SBC 高</td>
+<td>中</td>
+</tr>
+<tr>
+<td>有效规模</td>
+<td>美国社区肿瘤覆盖、Ambry 遗传检测规模</td>
+<td>区域竞争者、医院自建实验室</td>
+<td>中</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>护城河判断</strong>：Tempus 的护城河是“数据 + 工作流 + 药企关系”的组合，不是单一专利或品牌。它已经跨过“有没有数据”的阶段，但还没有证明“数据能否持续变现为高毛利、可预测的收入”。护城河评分（创新框架）<strong>14/20</strong>。</p>
+<h3 id="34">3.4 竞争格局</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>竞争对手</th>
+<th>相对优势</th>
+<th>对 Tempus 的威胁</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Foundation Medicine（Roche）</td>
+<td>伴随诊断、药企关系、全球规模</td>
+<td>高</td>
+</tr>
+<tr>
+<td>Guardant Health</td>
+<td>液体活检、结直肠/肺癌筛查</td>
+<td>高</td>
+</tr>
+<tr>
+<td>Natera</td>
+<td>遗传/生殖、MRD</td>
+<td>中高</td>
+</tr>
+<tr>
+<td>Caris Life Sciences</td>
+<td>肿瘤分子图谱、数据</td>
+<td>中高</td>
+</tr>
+<tr>
+<td>Exact Sciences</td>
+<td>筛查、诊断规模</td>
+<td>中</td>
+</tr>
+<tr>
+<td>IQVIA / Flatiron</td>
+<td>真实世界数据、药企服务</td>
+<td>中高（数据侧）</td>
+</tr>
+<tr>
+<td>医院自建实验室</td>
+<td>成本、控制</td>
+<td>中</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tempus 的差异化是“多组学 + 临床数据 + AI 工作流”的宽度，而不是单一检测的最优。这个差异化能否转化为定价权，是未来 3–5 年的核心验证点。</p>
+<hr />
+<h2 id="4-2026q3">4. 经营拐点：2026Q3 是最重要的一页</h2>
+<h3 id="41-m">4.1 年度数据（$M）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align: right;">2022</th>
+<th style="text-align: right;">2023</th>
+<th style="text-align: right;">2024</th>
+<th style="text-align: right;">2025</th>
+<th style="text-align: right;">TTM 2026Q3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>收入</td>
+<td style="text-align: right;">320.7</td>
+<td style="text-align: right;">531.8</td>
+<td style="text-align: right;">693.4</td>
+<td style="text-align: right;">1,271.8</td>
+<td style="text-align: right;">1,509.4</td>
+</tr>
+<tr>
+<td>收入增速</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">+65.8%</td>
+<td style="text-align: right;">+30.4%</td>
+<td style="text-align: right;">+83.4%</td>
+<td style="text-align: right;">+36.6%</td>
+</tr>
+<tr>
+<td>经营利润</td>
+<td style="text-align: right;">-265.4</td>
+<td style="text-align: right;">-196.1</td>
+<td style="text-align: right;">-691.1</td>
+<td style="text-align: right;">-252.9</td>
+<td style="text-align: right;">-278.9</td>
+</tr>
+<tr>
+<td>经营利润率</td>
+<td style="text-align: right;">-82.8%</td>
+<td style="text-align: right;">-36.9%</td>
+<td style="text-align: right;">-99.7%</td>
+<td style="text-align: right;">-19.9%</td>
+<td style="text-align: right;">-18.5%</td>
+</tr>
+<tr>
+<td>净利润</td>
+<td style="text-align: right;">-289.8</td>
+<td style="text-align: right;">-214.1</td>
+<td style="text-align: right;">-705.8</td>
+<td style="text-align: right;">-245.0</td>
+<td style="text-align: right;">-189.3</td>
+</tr>
+<tr>
+<td>经营现金流</td>
+<td style="text-align: right;">-168.2</td>
+<td style="text-align: right;">-214.3</td>
+<td style="text-align: right;">-189.0</td>
+<td style="text-align: right;">-218.1</td>
+<td style="text-align: right;">-108.4</td>
+</tr>
+<tr>
+<td>资本开支</td>
+<td style="text-align: right;">18.4</td>
+<td style="text-align: right;">34.6</td>
+<td style="text-align: right;">22.1</td>
+<td style="text-align: right;">21.0</td>
+<td style="text-align: right;">28.4</td>
+</tr>
+<tr>
+<td>自由现金流</td>
+<td style="text-align: right;">-186.6</td>
+<td style="text-align: right;">-248.9</td>
+<td style="text-align: right;">-211.2</td>
+<td style="text-align: right;">-239.1</td>
+<td style="text-align: right;">-136.8</td>
+</tr>
+<tr>
+<td>SBC</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">534.1</td>
+<td style="text-align: right;">124.7</td>
+<td style="text-align: right;">200.2</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>2024 年的巨额亏损主要来自 IPO/并购相关的 SBC 与一次性费用（SBC $534M），不是正常经营亏损；</li>
+<li>2025 年收入 +83.4%，主要来自 Ambry Genetics 并表；2026 年增速回落到 +27%，是“并表 anniversary”后的有机增长；</li>
+<li>TTM 经营亏损 -$278.9M，但 2026 年 9M 已收窄到 -$217.5M；Q3 单季 -$56.9M，是 2026 年最好的一季。</li>
+</ul>
+<h3 id="42-m">4.2 季度数据（$M）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>季度</th>
+<th style="text-align: right;">收入</th>
+<th style="text-align: right;">同比</th>
+<th style="text-align: right;">经营利润</th>
+<th style="text-align: right;">经营利润率</th>
+<th style="text-align: right;">净利润</th>
+<th style="text-align: right;">经营现金流</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2025Q3</td>
+<td style="text-align: right;">334.2</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">-61.0</td>
+<td style="text-align: right;">-18.3%</td>
+<td style="text-align: right;">-80.0</td>
+<td style="text-align: right;">-119.8</td>
+</tr>
+<tr>
+<td>2026Q1</td>
+<td style="text-align: right;">348.1</td>
+<td style="text-align: right;">+36.1%</td>
+<td style="text-align: right;">-84.7</td>
+<td style="text-align: right;">-24.3%</td>
+<td style="text-align: right;">-125.9</td>
+<td style="text-align: right;">-73.3</td>
+</tr>
+<tr>
+<td>2026Q2</td>
+<td style="text-align: right;">382.5</td>
+<td style="text-align: right;">+21.6%</td>
+<td style="text-align: right;">-75.9</td>
+<td style="text-align: right;">-19.8%</td>
+<td style="text-align: right;">+5.6</td>
+<td style="text-align: right;">-7.5</td>
+</tr>
+<tr>
+<td>2026Q3</td>
+<td style="text-align: right;"><strong>411.5</strong></td>
+<td style="text-align: right;"><strong>+23.1%</strong></td>
+<td style="text-align: right;"><strong>-56.9</strong></td>
+<td style="text-align: right;"><strong>-13.8%</strong></td>
+<td style="text-align: right;">-14.9</td>
+<td style="text-align: right;"><strong>+9.2</strong></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>收入</strong>：Q1 +36.1% → Q2 +21.6% → Q3 +23.1%，增速在 20%–25% 区间稳定；并表 anniversary 后仍有 20%+ 有机增长。</li>
+<li><strong>经营利润率</strong>：Q1 -24.3% → Q2 -19.8% → Q3 -13.8%，连续三个季度收窄；Q3 经营亏损同比从 -$61.0M 降到 -$56.9M，而收入 +23.1%，经营杠杆开始显现。</li>
+<li><strong>净利润</strong>：Q3 -$14.9M，净利率 -3.6%；Q2 的 +$5.6M 与经营亏损方向不一致，可能含非经营/税务项目，不宜外推；Q3 更接近经营现实。</li>
+<li><strong>现金流</strong>：Q3 经营现金流 <strong>+$9.2M</strong>，2025Q3 为 -$119.8M，同比改善 <strong>$129M</strong>；Q3 capex $9.3M，FCF 约 <strong>-$0.1M</strong>，基本盈亏平衡。</li>
+<li><strong>9M</strong>：收入 $1.142B（+27.2%），经营亏损 -$217.5M（-19.0%），经营现金流 -$71.6M（2025 年 9M：-$181.3M），改善 $109.7M。</li>
+</ul>
+<h3 id="43">4.3 拐点的含义</h3>
+<p>这是本文最重要的判断：<strong>Tempus 可能正在从“烧钱增长”跨入“经营杠杆”阶段。</strong></p>
+<ul>
+<li>收入仍 20%+ 增长；</li>
+<li>经营亏损率从 -24% 收窄到 -14%；</li>
+<li>经营现金流首次转正；</li>
+<li>FCF 基本盈亏平衡；</li>
+<li>现金 $590.5M、净现金 $414.5M，短期没有融资压力。</li>
+</ul>
+<p>如果 Q4 和 2027 年延续这个趋势，市场对“永远亏损、永远融资”的定价就需要重估。反之，如果 Q4 因季节性/投入回升而重新转负，拐点就是假的。</p>
+<h3 id="44">4.4 现金与融资</h3>
+<ul>
+<li>现金 $590.5M，可转债/长期借款 $176.0M，<strong>净现金 $414.5M</strong>；</li>
+<li>TTM FCF -$136.8M，静态 runway 约 3 年；但 Q3 FCF 已接近 0，若维持，runway 不是问题；</li>
+<li>SBC $200.2M（13.3% 收入），Q3 $48.1M（11.7% 收入），仍是稀释来源；</li>
+<li>稀释后股本 181.3M；我们的五年模型假设 200M（约 10% 稀释），若融资更大，每股价值会被摊薄。</li>
+</ul>
+<hr />
+<h2 id="5-35">5. 市场在定价什么：3%–5% 的五年增长</h2>
+<h3 id="51">5.1 反向推导</h3>
+<p>当前 EV $9.48B，净现金 $0.41B，经营业务 EV 约 <strong>$9.06B</strong>。用五年后的退出倍数倒推：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: right;">2031 退出 EV/Sales</th>
+<th style="text-align: right;">需要的 2031 收入</th>
+<th style="text-align: right;">对应 2026–2031 收入 CAGR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">4.5x</td>
+<td style="text-align: right;">$2.01B</td>
+<td style="text-align: right;"><strong>4.9%</strong></td>
+</tr>
+<tr>
+<td style="text-align: right;">5.0x</td>
+<td style="text-align: right;">$1.81B</td>
+<td style="text-align: right;"><strong>2.7%</strong></td>
+</tr>
+<tr>
+<td style="text-align: right;">6.0x</td>
+<td style="text-align: right;">$1.51B</td>
+<td style="text-align: right;"><strong>-0.9%</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>也就是说，<strong>当前价格只要求 Tempus 未来五年收入复合增长 3%–5%</strong>（在 4.5x–5x 退出倍数下）。而公司 2026 年 9M 增长 +27.2%、Q3 +23.1%，2026E 收入 +24.5%。</p>
+<p>市场显然不相信这个增长能持续，或者不相信亏损能收敛。这个怀疑是合理的——但价格已经把“增长快速降到 3%–5%”计入。<strong>这就是 ARK 框架看到的不对称：你不需要相信 30% 增长，只需要相信 10%–15% 增长，就能获得不错回报。</strong></p>
+<h3 id="52">5.2 为什么市场怀疑</h3>
+<ol>
+<li><strong>报销与支付</strong>：基因检测的医保/商保覆盖不确定，CMS 政策变化会直接影响量价；</li>
+<li><strong>竞争</strong>：Foundation Medicine、Guardant、Natera、Caris 在各自细分强势；</li>
+<li><strong>并购整合</strong>：Ambry 并表带来增长，也带来整合、商誉与 SBC；</li>
+<li><strong>融资/稀释</strong>：亏损公司对资本市场窗口敏感；</li>
+<li><strong>AI 叙事疲劳</strong>：2024–2025 年 AI 医疗公司估值大幅波动，市场对“AI 诊断”讲故事的公司打折；</li>
+<li><strong>增长放缓</strong>：从 2025 年 +83% 到 2026 年 +23%，市场担心并表红利结束后的真实增速只有 10%–15%。</li>
+</ol>
+<hr />
+<h2 id="6-ark">6. ARK 式五年估值：概率加权与退出倍数</h2>
+<h3 id="61">6.1 假设</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>参数</th>
+<th style="text-align: right;">悲观</th>
+<th style="text-align: right;">中性</th>
+<th style="text-align: right;">乐观</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026E 收入（$B）</td>
+<td style="text-align: right;">1.583</td>
+<td style="text-align: right;">1.583</td>
+<td style="text-align: right;">1.583</td>
+</tr>
+<tr>
+<td>2026–2031 收入 CAGR</td>
+<td style="text-align: right;">15%</td>
+<td style="text-align: right;">22%</td>
+<td style="text-align: right;">30%</td>
+</tr>
+<tr>
+<td>2031 收入（$B）</td>
+<td style="text-align: right;">3.18</td>
+<td style="text-align: right;">4.28</td>
+<td style="text-align: right;">5.88</td>
+</tr>
+<tr>
+<td>2031 经营利润率</td>
+<td style="text-align: right;">5%</td>
+<td style="text-align: right;">14%</td>
+<td style="text-align: right;">20%</td>
+</tr>
+<tr>
+<td>2031 退出 EV/Sales</td>
+<td style="text-align: right;">2.5x</td>
+<td style="text-align: right;">5.0x</td>
+<td style="text-align: right;">7.0x</td>
+</tr>
+<tr>
+<td>2031 净现金（$B）</td>
+<td style="text-align: right;">0.4</td>
+<td style="text-align: right;">0.4</td>
+<td style="text-align: right;">0.4</td>
+</tr>
+<tr>
+<td>2031 稀释后股本（M）</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">200</td>
+</tr>
+<tr>
+<td><strong>每股价值</strong></td>
+<td style="text-align: right;"><strong>$41.8</strong></td>
+<td style="text-align: right;"><strong>$109.0</strong></td>
+<td style="text-align: right;"><strong>$207.7</strong></td>
+</tr>
+<tr>
+<td>概率</td>
+<td style="text-align: right;">30%</td>
+<td style="text-align: right;">45%</td>
+<td style="text-align: right;">25%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>概率加权价值</strong> = 0.30×41.8 + 0.45×109.0 + 0.25×207.7 = <strong>$113.5</strong>。
+相对现价 $54.55，5 年 IRR = (113.5/54.55)^(1/5) − 1 ≈ <strong>15.8%</strong>。
+风险回报：上行至 base +100%，下行至 bear -23%，约 <strong>4.3:1</strong>（以 base 上行/ bear 下行计；若用概率加权值则约 4.6:1）。</p>
+<h3 id="62-50x-evsales">6.2 为什么用 5.0x EV/Sales</h3>
+<ul>
+<li>2031 年若收入 $4.28B、经营利润率 14%，EBIT 约 $599M；5.0x EV/Sales ≈ 35.7x EV/EBIT。</li>
+<li>对一家 2031 年仍在 15%+ 增长、数据服务占比提升、经营杠杆释放的平台，35x EV/EBIT 是“平台溢价”，不是价值倍数。</li>
+<li>保守交叉检查用 <strong>4.5x EV/Sales</strong>：base $98.3，概率加权 $108.7，IRR 14.8%——略低于 15%，但仍接近。</li>
+<li>因此本文的结论对退出倍数敏感：<strong>5.0x 是 ARK 式中心，4.5x 是保守下限。</strong></li>
+</ul>
+<h3 id="63-cagr-evsales">6.3 敏感性：收入 CAGR × 退出 EV/Sales（每股价值，美元）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: right;">收入 CAGR \ 退出倍数</th>
+<th style="text-align: right;">2.5x</th>
+<th style="text-align: right;">3.5x</th>
+<th style="text-align: right;">4.5x</th>
+<th style="text-align: right;">5.5x</th>
+<th style="text-align: right;">6.5x</th>
+<th style="text-align: right;">7.5x</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">15%</td>
+<td style="text-align: right;">41.8</td>
+<td style="text-align: right;">57.7</td>
+<td style="text-align: right;">73.6</td>
+<td style="text-align: right;">89.6</td>
+<td style="text-align: right;">105.5</td>
+<td style="text-align: right;">121.4</td>
+</tr>
+<tr>
+<td style="text-align: right;">18%</td>
+<td style="text-align: right;">47.3</td>
+<td style="text-align: right;">65.4</td>
+<td style="text-align: right;">83.5</td>
+<td style="text-align: right;">101.6</td>
+<td style="text-align: right;">119.7</td>
+<td style="text-align: right;">137.8</td>
+</tr>
+<tr>
+<td style="text-align: right;">22%</td>
+<td style="text-align: right;">55.5</td>
+<td style="text-align: right;">76.9</td>
+<td style="text-align: right;">98.3</td>
+<td style="text-align: right;">119.7</td>
+<td style="text-align: right;">141.0</td>
+<td style="text-align: right;">162.4</td>
+</tr>
+<tr>
+<td style="text-align: right;">26%</td>
+<td style="text-align: right;">64.8</td>
+<td style="text-align: right;">90.0</td>
+<td style="text-align: right;">115.1</td>
+<td style="text-align: right;">140.3</td>
+<td style="text-align: right;">165.4</td>
+<td style="text-align: right;">190.5</td>
+</tr>
+<tr>
+<td style="text-align: right;">30%</td>
+<td style="text-align: right;">75.5</td>
+<td style="text-align: right;">104.9</td>
+<td style="text-align: right;">134.2</td>
+<td style="text-align: right;">163.6</td>
+<td style="text-align: right;">193.0</td>
+<td style="text-align: right;">222.4</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>现价 $54.55 大致对应“15% CAGR + 2.5x 退出”到“18% CAGR + 3.5x 退出”之间；</li>
+<li>只要增长不低于 18%、退出倍数不低于 4.5x，价值就在 $83.5 以上；</li>
+<li>若增长只有 15%、退出倍数 2.5x，价值 $41.8（-23%）。</li>
+</ul>
+<h3 id="64">6.4 与其他假设的交叉</h3>
+<ul>
+<li>若 2031 稀释后股本 250M（融资更多），base 价值从 $109 降到 $87；</li>
+<li>若 2031 净现金为 0（现金被用于并购），base 价值降到 $107；</li>
+<li>若 2031 经营利润率 20%（bull），即使退出 5.0x，价值也会显著高于 $109；</li>
+<li>若 2031 收入只有 $3.0B（CAGR 14%），5.0x 退出 → $77。</li>
+</ul>
+<hr />
+<h2 id="7-dcf">7. 传统 DCF 交叉检查：价值框架说“贵了一点”</h2>
+<h3 id="71-dcf">7.1 DCF 假设与结果</h3>
+<ul>
+<li>基数 2026E 收入 $1.583B；10 年预测；折现率 <strong>10%</strong>；永续增长 <strong>4%</strong>；税率 21%；D&amp;A 2%、capex 3%、营运资金 3%；</li>
+<li>经营利润率从 2027 年 2% 逐步升到 2032 年 18%，之后维持 18%；</li>
+<li>净现金 $414.5M 计入；稀释后股本 181.3M（DCF 未额外加稀释，偏乐观）。</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>情景</th>
+<th style="text-align: right;">每股价值</th>
+<th style="text-align: right;">相对现价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>悲观</td>
+<td style="text-align: right;">$11.18</td>
+<td style="text-align: right;">-79.5%</td>
+</tr>
+<tr>
+<td>中性</td>
+<td style="text-align: right;"><strong>$48.89</strong></td>
+<td style="text-align: right;"><strong>-10.4%</strong></td>
+</tr>
+<tr>
+<td>乐观</td>
+<td style="text-align: right;">$87.08</td>
+<td style="text-align: right;">+59.6%</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>DCF 中性价值 $48.89，低于现价 10.4%；状态 <code>wait</code>（按 40% 低可预测性缓冲，买入价 $29.33）。</li>
+<li>DCF 的悲观值 $11.18 说明：如果增长/利润率不及预期，价值框架下的下行很深；ARK 的 bear $41.8 已经比 DCF 悲观温和，因为 ARK 给了 2.5x 退出倍数。</li>
+</ul>
+<h3 id="72">7.2 为什么两个框架差异这么大</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>传统 DCF</th>
+<th>ARK 五年退出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>时间视角</td>
+<td>10 年 + 永续</td>
+<td>5 年退出</td>
+</tr>
+<tr>
+<td>终值方法</td>
+<td>永续增长 4%，16.7x FCF</td>
+<td>EV/Sales 5.0x（≈35x EBIT）</td>
+</tr>
+<tr>
+<td>利润率</td>
+<td>2032 年 18%，之后不变</td>
+<td>2031 年 14%，平台溢价</td>
+</tr>
+<tr>
+<td>增长</td>
+<td>10 年逐步降到 6%</td>
+<td>5 年 22% CAGR</td>
+</tr>
+<tr>
+<td>风险处理</td>
+<td>折现率 10%</td>
+<td>概率加权 + 高波动容忍</td>
+</tr>
+<tr>
+<td>结论</td>
+<td>现价略贵</td>
+<td>现价有吸引力</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>我们的处理</strong>：不把两者平均，也不假装其中一个是对的。DCF 定义“如果平台化失败， downside 在哪里”；ARK 模型定义“如果平台化成功， upside 有多大”。两者并列，才是对亏损创新公司更诚实的定价方式。</p>
+<hr />
+<h2 id="8">8. 风险与反方观点</h2>
+<h3 id="81">8.1 主要风险</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>风险</th>
+<th>概率</th>
+<th>影响</th>
+<th>监测指标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>报销/支付政策收紧</td>
+<td>中高</td>
+<td>高</td>
+<td>CMS/商保覆盖、检测量价</td>
+</tr>
+<tr>
+<td>竞争导致价格/份额压力</td>
+<td>中高</td>
+<td>高</td>
+<td>诊断收入增速、毛利率</td>
+</tr>
+<tr>
+<td>Ambry 整合/商誉</td>
+<td>中</td>
+<td>中高</td>
+<td>并购协同、商誉减值</td>
+</tr>
+<tr>
+<td>持续亏损/融资稀释</td>
+<td>中</td>
+<td>高</td>
+<td>FCF、现金、股本</td>
+</tr>
+<tr>
+<td>数据隐私/AI 监管</td>
+<td>中</td>
+<td>中高</td>
+<td>HIPAA/GDPR、数据授权政策</td>
+</tr>
+<tr>
+<td>药企数据合同续约/降价</td>
+<td>中</td>
+<td>高</td>
+<td>数据与服务增速、合同期限</td>
+</tr>
+<tr>
+<td>创始人控制/关联交易</td>
+<td>中</td>
+<td>中</td>
+<td>投票权、关联方交易</td>
+</tr>
+<tr>
+<td>估值倍数压缩</td>
+<td>中高</td>
+<td>高</td>
+<td>EV/Sales、利率、风险偏好</td>
+</tr>
+<tr>
+<td>ARK 叙事反转</td>
+<td>中</td>
+<td>中高</td>
+<td>持仓变化、市场情绪</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="82-pre-mortem">8.2 Pre-mortem：三年后这笔投资失败，最可能的原因</h3>
+<ol>
+<li><strong>报销收紧 + 竞争压价</strong>：检测量增长但单价下降，收入增速降到 10% 以下，经营利润率始终无法转正；</li>
+<li><strong>Ambry 整合失败</strong>：遗传检测增长不及预期，商誉减值，SBC 居高不下；</li>
+<li><strong>数据授权 commoditized</strong>：药企转向 IQVIA/Flatiron 或自建数据，Tempus 的数据溢价消失；</li>
+<li><strong>融资稀释</strong>：FCF 再次转负，公司在低位增发，每股价值被摊薄；</li>
+<li><strong>AI 监管/隐私事件</strong>：数据共享被限制，飞轮断链；</li>
+<li><strong>市场不再给平台溢价</strong>：即使增长 20%，EV/Sales 从 6x 压到 3x，股价腰斩。</li>
+</ol>
+<h3 id="83">8.3 我可能错在哪里</h3>
+<ul>
+<li>把 Q3 的经营现金流转正当成拐点，实际是营运资本的季节性/一次性因素；</li>
+<li>高估数据服务的定价权，药企数据预算并没有那么高；</li>
+<li>低估诊断业务的竞争与报销压力；</li>
+<li>用 5.0x 退出倍数过于乐观，成熟期医疗数据公司可能只有 2.5x–3.5x；</li>
+<li>低估股权稀释：200M 股本假设可能不够；</li>
+<li>把 ARK 的“创新溢价”当成永久存在，实际它会随利率/风险偏好剧烈波动。</li>
+</ul>
+<hr />
+<h2 id="9">9. 跟踪清单与仓位建议</h2>
+<h3 id="91">9.1 跟踪指标</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align: right;">当前值</th>
+<th style="text-align: right;">警戒线</th>
+<th>频率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>收入增速</td>
+<td style="text-align: right;">+23.1%（Q3）</td>
+<td style="text-align: right;">连续两季 &lt; 15%</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>经营利润率</td>
+<td style="text-align: right;">-13.8%（Q3）</td>
+<td style="text-align: right;">不再收窄/回到 -20%</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>经营现金流</td>
+<td style="text-align: right;">+$9.2M（Q3）</td>
+<td style="text-align: right;">连续两季为负</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>FCF</td>
+<td style="text-align: right;">约 -$0.1M（Q3）</td>
+<td style="text-align: right;">连续两季 &lt; -$30M</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>数据与服务增速</td>
+<td style="text-align: right;">未披露</td>
+<td style="text-align: right;">&lt; 15%</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>诊断增速</td>
+<td style="text-align: right;">未披露</td>
+<td style="text-align: right;">&lt; 15%</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>SBC/收入</td>
+<td style="text-align: right;">11.7%（Q3）</td>
+<td style="text-align: right;">&gt; 15%</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>稀释后股本</td>
+<td style="text-align: right;">181.3M</td>
+<td style="text-align: right;">&gt; 200M（无融资）</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>现金/净现金</td>
+<td style="text-align: right;">$590.5M / $414.5M</td>
+<td style="text-align: right;">净现金 &lt; $250M</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>EV/Sales</td>
+<td style="text-align: right;">6.28x（TTM）</td>
+<td style="text-align: right;">&gt; 8x 或 &lt; 3x</td>
+<td>每周</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="92">9.2 仓位建议（研究记录，不构成投资建议）</h3>
+<ul>
+<li><strong>性质</strong>：期权型仓位，不是复利型仓位；目标 1%–2%，上限 3%。</li>
+<li><strong>建仓</strong>：现价 $54.55 可建首笔 1%；若 Q4 2026 确认经营现金流/FCF 为正，加至 2%；若回调至 ≤$45（接近 bear 上沿/安全边际改善），再加 1%。</li>
+<li><strong>不加仓</strong>：收入增速 &lt; 15%、FCF 连续两季为负、SBC &gt; 15%、现金 &lt; $300M、数据合同出现大面积流失。</li>
+<li><strong>减仓/退出</strong>：股价 ≥ $120–140（接近 base/bull 区间上沿）、增长 &lt; 15%、报销/监管出现结构性逆转、并购/融资导致股本 &gt; 220M。</li>
+<li><strong>不适合</strong>：不能承受 -30% 回撤、需要当期现金流、或用价值模型要求安全边际的投资者。</li>
+</ul>
+<h3 id="93">9.3 复核日历</h3>
+<ul>
+<li>2027-02-15：2026Q4/FY2026 财报（关键：Q4 FCF 是否为正、2027 指引）；</li>
+<li>2027-05-15：2027Q1；</li>
+<li>2027-08-15：2027Q2；</li>
+<li>事件驱动：CMS 报销政策、药企数据合同、并购、融资、ARK 持仓变化。</li>
+</ul>
+<hr />
+<h2 id="10-8586">10. 创新框架评分（非价值评分，不可与 85/86 分直接比较）</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th style="text-align: right;">得分</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TAM / 需求空间</td>
+<td style="text-align: right;">17/20</td>
+<td>肿瘤精准诊断、遗传检测、药企数据、心血管/神经扩展</td>
+</tr>
+<tr>
+<td>数据/平台护城河</td>
+<td style="text-align: right;">14/20</td>
+<td>多组学数据 + 工作流 + 药企关系；但数据侧竞争强</td>
+</tr>
+<tr>
+<td>单位经济/经营杠杆</td>
+<td style="text-align: right;">13/20</td>
+<td>Q3 经营现金流拐点；但毛利率与 SBC 仍需验证</td>
+</tr>
+<tr>
+<td>管理层/执行</td>
+<td style="text-align: right;">14/20</td>
+<td>创始人主导、并购执行力强；治理/稀释/整合风险</td>
+</tr>
+<tr>
+<td>估值/风险回报</td>
+<td style="text-align: right;">14/20</td>
+<td>概率加权 IRR 15.8%，风险回报约 4.3:1（概率加权口径约 4.6:1）；退出倍数敏感</td>
+</tr>
+<tr>
+<td><strong>合计</strong></td>
+<td style="text-align: right;"><strong>72/100</strong></td>
+<td>观察偏积极，小仓位</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>这个分数只用于“创新公司内部的排序”，不代表它通过了巴菲特评分卡。按价值模型，它不进入评分（硬性过滤/财务门槛不通过）。</p>
+</blockquote>
+<hr />
+<h2 id="11">11. 数据来源与说明</h2>
+<ul>
+<li>SEC EDGAR，Tempus AI, Inc.（CIK 0001717115）：<a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001717115&amp;type=10-Q&amp;dateb=&amp;owner=include&amp;count=40" target="_blank" rel="noopener noreferrer">https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001717115&amp;type=10-Q&amp;dateb=&amp;owner=include&amp;count=40</a></li>
+<li>本地数据：<code>data/raw/TEM-companyfacts.json</code>、<code>data/raw/TEM-prices.json</code></li>
+<li>财务表：<code>research/TEM/data/financials.csv</code>；DCF：<code>research/TEM/data/valuation.json</code></li>
+<li>价格：Yahoo Finance chart API（TEM，2026-12-10 收盘）</li>
+</ul>
+<p><strong>口径说明</strong>：</p>
+<ul>
+<li>TTM = FY2025 + 2026 年 9M − 2025 年 9M；2026E = 2026 年 9M + Q4E（Q4E 收入 $440.8M，按 2025Q4 +20% 估算）。</li>
+<li>分部收入（诊断/数据与服务）未在本地 XBRL 中单独披露；文中“约三分之二/三分之一”为业务结构估算，精确数字以 10-Q 为准。</li>
+<li>SBC、经营现金流、资本开支来自 company facts 与 10-Q XBRL；Q3 经营现金流 = 9M 累计差。</li>
+<li>ARK 式五年估值是本文自建的框架复现，不是 ARK 官方目标价；所有倍数/概率均为显式假设。</li>
+<li>DCF 仅作交叉检查，不作为决策主框架；其 40% 缓冲/买入价 $29.33 是价值模型的机械输出，不代表本文建议。</li>
+</ul>
+<h2 id="12">12. 版本历史</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>版本</th>
+<th>日期</th>
+<th>作者</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1.0</td>
+<td>2026-12-11</td>
+<td>lead</td>
+<td>初稿：基于 FY2025 10-K、2026Q3 10-Q/company facts、2026-12-10 收盘价；ARK 框架复现</td>
+</tr>
+</tbody>
+</table></div>
+  </main>
+  <footer class="report-footer">
+    <p>本报告由 Markdown 源文件自动渲染生成，源文件：<code>research/TEM/2026-12-11-研究报告.md</code>。</p>
+    <p>数据与估值有明确截止日；报告不构成投资建议。生成时间：2026-12-13 12:18。</p>
+  </footer>
+</div>
+</body>
+</html>

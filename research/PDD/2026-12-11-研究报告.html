@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="Investment Memo report renderer">
+<title>PDD Holdings（PDD）研究报告 · Investment Memo</title>
+<style>
+:root {
+  --ink: #1b2430;
+  --muted: #5d6b7a;
+  --line: #d9e1ea;
+  --soft: #f4f7fa;
+  --paper: #ffffff;
+  --accent: #164b78;
+  --accent-soft: #e8f0f7;
+  --warning: #8a5a00;
+  --warning-bg: #fff6df;
+  --danger: #9b2c2c;
+  --danger-bg: #fdecec;
+  --success: #1f6b45;
+  --success-bg: #e8f5ee;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: #edf1f5;
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.page {
+  width: min(1080px, calc(100% - 32px));
+  margin: 24px auto;
+  padding: 44px 56px 36px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 18px 50px rgba(25, 45, 70, 0.08);
+}
+
+.report-header {
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: 22px;
+  margin-bottom: 26px;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+h1 {
+  font-size: clamp(26px, 4vw, 38px);
+  line-height: 1.25;
+  margin: 0 0 14px;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 24px;
+  line-height: 1.35;
+  margin: 42px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  color: var(--accent);
+}
+
+h3 {
+  font-size: 19px;
+  line-height: 1.4;
+  margin: 28px 0 10px;
+}
+
+h4 {
+  font-size: 16px;
+  margin: 22px 0 8px;
+}
+
+p { margin: 10px 0; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.6;
+  background: var(--warning-bg);
+  color: var(--warning);
+  border: 1px solid #f0d99a;
+}
+.badge.approved { background: var(--success-bg); color: var(--success); border-color: #b7dfc7; }
+.badge.rejected { background: var(--danger-bg); color: var(--danger); border-color: #efc0c0; }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+button, .button {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+button:hover, .button:hover { background: #0f3b60; text-decoration: none; }
+.button.secondary {
+  background: #fff;
+  color: var(--accent);
+}
+.button.secondary:hover { background: var(--accent-soft); }
+
+.toc {
+  margin: 26px 0 34px;
+  padding: 18px 20px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.toc-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+.toc ul { margin: 0; padding-left: 18px; }
+.toc > ul { columns: 2; column-gap: 34px; }
+.toc li { margin: 2px 0; font-size: 14px; break-inside: avoid; }
+.toc ul ul { margin-top: 2px; }
+.toc a { color: var(--muted); }
+.toc a:hover { color: var(--accent); }
+
+main > p:first-of-type { font-size: 17px; }
+
+blockquote {
+  margin: 18px 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+  color: #2a4055;
+}
+blockquote p { margin: 4px 0; }
+
+ul, ol { padding-left: 26px; }
+li { margin: 4px 0; }
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 16px 0 22px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  display: table;
+}
+th, td {
+  border: 1px solid var(--line);
+  padding: 9px 11px;
+  vertical-align: top;
+}
+th {
+  background: var(--soft);
+  color: #294056;
+  font-weight: 700;
+  text-align: left;
+}
+tr:nth-child(even) td { background: #fbfcfd; }
+td[style*="text-align: right"], th[style*="text-align: right"] { text-align: right; }
+td[style*="text-align: center"], th[style*="text-align: center"] { text-align: center; }
+
+code {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.9em;
+  background: #f1f4f8;
+  border: 1px solid #e3e9f0;
+  border-radius: 5px;
+  padding: 1px 5px;
+}
+
+pre {
+  background: #0f1b28;
+  color: #e6edf5;
+  padding: 16px 18px;
+  border-radius: 10px;
+  overflow-x: auto;
+  line-height: 1.55;
+}
+pre code { background: none; border: 0; color: inherit; padding: 0; }
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 34px 0;
+}
+
+.check {
+  display: inline-block;
+  width: 1.35em;
+  color: var(--muted);
+  font-weight: 700;
+}
+.check-on { color: var(--success); }
+
+.report-footer {
+  margin-top: 44px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.report-footer p { margin: 4px 0; }
+
+.index-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin: 22px 0 30px;
+}
+.report-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px;
+  background: #fff;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+.report-card:hover {
+  box-shadow: 0 8px 24px rgba(25, 45, 70, 0.10);
+  transform: translateY(-1px);
+}
+.report-card .kind { color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; }
+.report-card h3 { margin: 6px 0 8px; font-size: 18px; }
+.report-card p { color: var(--muted); font-size: 13px; margin: 4px 0; }
+.report-card a { font-weight: 600; }
+
+.timeline-note {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: -8px;
+}
+
+@media (max-width: 760px) {
+  .page { margin: 0; width: 100%; border-radius: 0; padding: 28px 20px; }
+  .toc > ul { columns: 1; }
+  h2 { margin-top: 34px; }
+  table { font-size: 12.5px; }
+  th, td { padding: 7px 8px; }
+}
+
+@media print {
+  body { background: #fff; }
+  .page { box-shadow: none; border: 0; margin: 0; width: 100%; padding: 0; }
+  .no-print { display: none !important; }
+  h2, h3 { break-after: avoid; }
+  table, pre, blockquote { break-inside: avoid; }
+  a { color: inherit; text-decoration: underline; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="report-header">
+    <div class="eyebrow">Investment Memo · 研究报告</div>
+    <h1>PDD Holdings（PDD）研究报告</h1>
+    <div class="meta">
+      <span class="badge draft">待复核</span>
+      <span class="chip">代码 PDD</span><span class="chip">报告日期 2026-12-11</span>
+    </div>
+    <div class="actions no-print">
+      <button type="button" onclick="window.print()">打印 / 保存 PDF</button>
+      <a class="button secondary" href="../../reports/index.html">报告索引</a>
+    </div>
+  </header>
+  <nav class="toc no-print"><div class="toc-title">目录</div><div class="toc">
+<ul>
+<li><a href="#1">1. 结论与关键数字</a></li>
+<li><a href="#2">2. 生意与行业</a></li>
+<li><a href="#3-2026q3">3. 2026Q3 深度解读</a></li>
+<li><a href="#4">4. 财务分析</a></li>
+<li><a href="#5">5. 治理与监管压力测试</a></li>
+<li><a href="#6">6. 估值</a></li>
+<li><a href="#7">7. 风险与反方观点</a></li>
+<li><a href="#8">8. 评分卡</a></li>
+<li><a href="#9">9. 跟踪清单与仓位建议</a></li>
+<li><a href="#10">10. 数据来源与说明</a></li>
+<li><a href="#11">11. 版本历史</a></li>
+</ul>
+</div>
+</nav>
+  <main>
+<blockquote>
+<p>数据截止：2026-09-30（FY2025 20-F + 2026Q3 6-K）｜ 价格日期：2026-12-10 ｜ 报告日期：2026-12-11 ｜ 研究员：lead ｜ 状态：待复核</p>
+<p><strong>更正（2026-12-12）</strong>：2026-12-09 6-K 的交接是财务副总裁（VP of Finance），不是 CFO；下文相关表述以“财务副总裁”为准。</p>
+</blockquote>
+<p><strong>一句话结论</strong>：市场把 PDD 的 VIE/ADS 与 Temu 监管风险当成“永久折价”，但 2025 年 VIE 收入占比已从 45.7% 降到 <strong>13.1%</strong>，现金及短期投资 <strong>$67.9B</strong> 约等于市值的 <strong>54.5%</strong>，扣除现金后的经营业务仅约 <strong>3.8x EV/EBIT</strong>。我们的中性 DCF 价值 <strong>$188.83</strong>，现价 $87.46 折价 <strong>53.7%</strong>，买入价 $141.62，状态 <code>buy</code>。<strong>研究池，买入候选；真正的风险不是 ADS 退市，而是 Temu 增长失速与资本配置。</strong></p>
+<hr />
+<h2 id="1">1. 结论与关键数字</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th style="text-align: right;">数值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>当前价格</td>
+<td style="text-align: right;">$87.46</td>
+</tr>
+<tr>
+<td>市值</td>
+<td style="text-align: right;">$124.5B</td>
+</tr>
+<tr>
+<td>现金及短期投资</td>
+<td style="text-align: right;"><strong>$67.9B</strong>（RMB 455.4B）</td>
+</tr>
+<tr>
+<td>净现金 / 市值</td>
+<td style="text-align: right;"><strong>54.5%</strong></td>
+</tr>
+<tr>
+<td>企业价值（扣全部现金）</td>
+<td style="text-align: right;">$56.6B</td>
+</tr>
+<tr>
+<td>企业价值（现金按 26% 折价，$50B）</td>
+<td style="text-align: right;">$74.5B</td>
+</tr>
+<tr>
+<td>TTM 收入 / 经营利润</td>
+<td style="text-align: right;">$64.59B / $15.04B（经营利润率 23.3%）</td>
+</tr>
+<tr>
+<td>TTM 净利润 / 经营现金流</td>
+<td style="text-align: right;">$13.16B / $15.64B</td>
+</tr>
+<tr>
+<td>2026 年前三季度收入</td>
+<td style="text-align: right;">$48.76B（+6.2%）</td>
+</tr>
+<tr>
+<td>2026Q3 收入 / 经营利润</td>
+<td style="text-align: right;">$16.16B（持平）/ $4.65B（+24.5%，利润率 28.8%）</td>
+</tr>
+<tr>
+<td>P/E / 核心 P/E</td>
+<td style="text-align: right;">9.46x / 10.5x</td>
+</tr>
+<tr>
+<td>EV/EBIT（扣现金）</td>
+<td style="text-align: right;">3.76x（现金折价后 4.95x）</td>
+</tr>
+<tr>
+<td>FCF 收益率（估算）</td>
+<td style="text-align: right;">约 12.3%</td>
+</tr>
+<tr>
+<td>中性内在价值</td>
+<td style="text-align: right;"><strong>$188.83</strong></td>
+</tr>
+<tr>
+<td>悲观 / 乐观价值</td>
+<td style="text-align: right;">$104.35 / $227.15</td>
+</tr>
+<tr>
+<td>安全边际</td>
+<td style="text-align: right;"><strong>53.7%</strong></td>
+</tr>
+<tr>
+<td>要求缓冲 / 买入价</td>
+<td style="text-align: right;">25% / <strong>$141.62</strong></td>
+</tr>
+<tr>
+<td>隐含 10 年 IRR</td>
+<td style="text-align: right;">22.2%（hurdle 9.5%）</td>
+</tr>
+<tr>
+<td>综合评分</td>
+<td style="text-align: right;"><strong>86/100</strong></td>
+</tr>
+<tr>
+<td>股票池 / 价格状态</td>
+<td style="text-align: right;">研究池 / <code>buy</code></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>关键修正：初筛表里的“净现金 $25B”来自 XBRL 标签，只捕捉了部分现金和证券；20-F/6-K 资产负债表显示现金及短期投资为 <strong>RMB 455.4B（$67.9B）</strong>。这不是小数差异，而是把 PDD 从“便宜但有折价”改写成“深度价值”的关键。</p>
+</blockquote>
+<hr />
+<h2 id="2">2. 生意与行业</h2>
+<h3 id="21">2.1 靠什么赚钱</h3>
+<p>PDD 有两个平台：</p>
+<ul>
+<li><strong>Pinduoduo（中国）</strong>：低价心智 + 社交拼团 + 农产品供应链，收入来自在线营销服务（广告）与交易服务（佣金）；</li>
+<li><strong>Temu（全球）</strong>：2022 年 9 月上线，从北美扩展到欧洲、亚太、拉美等市场；以中国商家跨境直邮/本地履约服务消费者，收入主要计入交易服务，广告/营销服务也在增加。</li>
+</ul>
+<p>一句话：<strong>用“低价 + 社交/推荐”聚集需求，再用广告与交易佣金把需求变现；Temu 把这套模型复制到全球。</strong></p>
+<h3 id="22">2.2 收入结构</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>收入项</th>
+<th style="text-align: right;">2026Q3（RMB B）</th>
+<th style="text-align: right;">同比</th>
+<th style="text-align: right;">占比</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>在线营销服务及其他</td>
+<td style="text-align: right;">59.8</td>
+<td style="text-align: right;">+12%</td>
+<td style="text-align: right;">55.2%</td>
+<td>Pinduoduo 广告为主，Temu 广告增量</td>
+</tr>
+<tr>
+<td>交易服务</td>
+<td style="text-align: right;">48.5</td>
+<td style="text-align: right;"><strong>-12%</strong></td>
+<td style="text-align: right;">44.8%</td>
+<td>Temu 佣金/履约相关，受关税与模式切换影响</td>
+</tr>
+<tr>
+<td><strong>合计</strong></td>
+<td style="text-align: right;"><strong>108.3</strong></td>
+<td style="text-align: right;"><strong>持平</strong></td>
+<td style="text-align: right;">100%</td>
+<td>收入停滞，但结构在变</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>2026 年 9M 收入 RMB 326.9B（$48.76B），同比 <strong>+6.2%</strong>；Q3 单季收入持平，增长明显失速。</li>
+<li>在线营销 +12%，说明 Pinduoduo 的广告变现仍有韧性；交易服务 -12%，是 Temu 关税/模式切换的映射（推断，公司不披露分平台收入）。</li>
+<li><strong>口径提示</strong>：PDD 不披露 Pinduoduo 与 Temu 的分平台收入；上表的平台映射是按业务模式推断，不是公司披露口径。</li>
+<li>收入结构的变化比“总收入持平”更重要：<strong>高毛利的广告在增长，交易服务在收缩</strong>，这解释了为什么 Q3 经营利润反而 +24.5%。</li>
+</ul>
+<h3 id="23">2.3 行业与竞争</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>市场</th>
+<th>主要玩家</th>
+<th>PDD 的相对优势</th>
+<th>主要压力</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>中国电商</td>
+<td>阿里、京东、字节（抖音电商）、拼多多</td>
+<td>低价心智、社交拼团、农产品供应链、极致成本</td>
+<td>补贴战、商家流失、消费分层</td>
+</tr>
+<tr>
+<td>全球电商</td>
+<td>Amazon、Shein、Temu、本地平台</td>
+<td>极致低价、跨境供应链、广告投放效率</td>
+<td>关税、清关、合规、本地履约</td>
+</tr>
+<tr>
+<td>社区团购/生鲜</td>
+<td>美团优选、多多买菜等</td>
+<td>农产品供应链、履约密度</td>
+<td>低毛利、监管、竞争</td>
+</tr>
+</tbody>
+</table></div>
+<p>Temu 的商业模式正在从“跨境小包直邮”向“本地履约/半托管”迁移。这个迁移会：</p>
+<ol>
+<li>降低对 de minimis/小包免税的依赖；</li>
+<li>提高客单价与交付体验；</li>
+<li>增加本地合规与仓储成本；</li>
+<li>拉低短期交易服务收入增速，但提高长期可持续性。</li>
+</ol>
+<h3 id="24">2.4 护城河</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>支持证据</th>
+<th>反证</th>
+<th>判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>网络效应</td>
+<td>买家/商家双边规模，推荐与拼团降低获客成本</td>
+<td>低切换成本，多平台比价，补贴可迁移</td>
+<td>中强</td>
+</tr>
+<tr>
+<td>成本优势</td>
+<td>极致低价、供应链直连、广告 ROI 导向</td>
+<td>阿里/京东/字节可复制补贴与物流</td>
+<td>中强</td>
+</tr>
+<tr>
+<td>无形资产/品牌</td>
+<td>“低价”心智、农产品心智</td>
+<td>品牌忠诚度低，价格战易被侵蚀</td>
+<td>中</td>
+</tr>
+<tr>
+<td>转换成本</td>
+<td>商家运营工具、广告投放数据</td>
+<td>商家多平台经营，迁移成本低</td>
+<td>弱到中</td>
+</tr>
+<tr>
+<td>有效规模</td>
+<td>中国下沉市场密度、Temu 全球覆盖</td>
+<td>全球市场碎片化，本地竞争者众多</td>
+<td>中</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>护城河判断</strong>：PDD 的护城河是“成本 + 规模 + 低价心智”，不是“高转换成本”。它在效率上很强，但竞争对手可以用补贴和物流追赶。Temu 的护城河尚未证明——它目前更多是“极致执行力 + 跨境供应链”，而不是结构性壁垒。护城河评分 <strong>19/25</strong>，趋势“稳定，局部承压”。</p>
+<hr />
+<h2 id="3-2026q3">3. 2026Q3 深度解读</h2>
+<h3 id="31">3.1 收入：总量停滞，结构分化</h3>
+<ul>
+<li>Q3 收入 <strong>RMB 108.3B（$16.16B）</strong>，同比持平；9M 收入 RMB 326.9B（$48.76B），+6.2%。</li>
+<li>在线营销服务 RMB 59.8B（$8.92B），+12%；</li>
+<li>交易服务 RMB 48.5B（$7.24B），<strong>-12%</strong>。</li>
+<li>交易服务的下滑，与 Temu 在美國 de minimis 取消、欧洲小包费、以及“全托管→半托管/本地履约”切换有关；这部分收入增速的丢失，是市场最担心的“Temu 增长见顶”信号。</li>
+</ul>
+<h3 id="32">3.2 利润：削减营销换来利润率</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th style="text-align: right;">2026Q3</th>
+<th style="text-align: right;">2025Q3</th>
+<th style="text-align: right;">同比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>收入（RMB B）</td>
+<td style="text-align: right;">108.3</td>
+<td style="text-align: right;">108.3</td>
+<td style="text-align: right;">0%</td>
+</tr>
+<tr>
+<td>经营利润（RMB B）</td>
+<td style="text-align: right;">31.2</td>
+<td style="text-align: right;">25.0</td>
+<td style="text-align: right;">+24.5%</td>
+</tr>
+<tr>
+<td>经营利润率</td>
+<td style="text-align: right;">28.8%</td>
+<td style="text-align: right;">23.1%</td>
+<td style="text-align: right;">+5.7pp</td>
+</tr>
+<tr>
+<td>净利润（RMB B）</td>
+<td style="text-align: right;">29.5</td>
+<td style="text-align: right;">29.3</td>
+<td style="text-align: right;">+0.7%</td>
+</tr>
+<tr>
+<td>销售与营销（RMB B）</td>
+<td style="text-align: right;">25.3</td>
+<td style="text-align: right;">30.3</td>
+<td style="text-align: right;">-16.6%</td>
+</tr>
+<tr>
+<td>研发（RMB B）</td>
+<td style="text-align: right;">5.1</td>
+<td style="text-align: right;">4.3</td>
+<td style="text-align: right;">+16.8%</td>
+</tr>
+<tr>
+<td>经营现金流（RMB B）</td>
+<td style="text-align: right;">43.0</td>
+<td style="text-align: right;">45.7</td>
+<td style="text-align: right;">-5.8%</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>利润率扩张主要来自销售与营销 -16.6%，不是毛利率的结构性提升；</li>
+<li>研发 +16.8%，说明公司没有“全面收缩”，而是在压缩获客、加码产品/技术；</li>
+<li>净利润只 +0.7%，因为利息/投资收入下降、其他损失增加、税率上升；经营利润 +24.5% 更能反映主业。</li>
+<li>2026 年 9M 净利润 -7.4%，主要是“其他净损失” RMB 9.5B（2025 年同期为收益 RMB 3.3B），属于非经营/波动项，不应线性外推。</li>
+</ul>
+<h3 id="33">3.3 这轮利润改善可持续吗？</h3>
+<p><strong>支持</strong>：</p>
+<ul>
+<li>营销削减是主动的战略选择，不是收入崩塌后的被动裁员；</li>
+<li>在线营销 +12%，说明核心广告变现没有坏；</li>
+<li>研发投入仍在增加，长期竞争力未被牺牲；</li>
+<li>现金储备巨大，可以承受 Temu 的投入期。</li>
+</ul>
+<p><strong>反对</strong>：</p>
+<ul>
+<li>交易服务 -12% 说明 Temu 的货币化在收缩；如果营销继续削减，GMV/用户增长可能进一步放缓；</li>
+<li>利润率扩张是一次性的“费用节流”，2027 年若恢复增长投入，利润率可能回落；</li>
+<li>中国电商竞争没有缓和，阿里/京东/字节的补贴随时可能反扑。</li>
+</ul>
+<p><strong>结论</strong>：Q3 的利润率是“主动节流 + Temu 模式切换”的结果，可持续性取决于 2027 年收入能否恢复增长。我们的 base case 假设 2027 年 +6%，margin 23%–24%；bear case 假设收入下滑、margin 回落至 15%。</p>
+<hr />
+<h2 id="4">4. 财务分析</h2>
+<h3 id="41-20182025-ttmb">4.1 2018–2025 与 TTM（$B）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align: right;">2018</th>
+<th style="text-align: right;">2019</th>
+<th style="text-align: right;">2020</th>
+<th style="text-align: right;">2021</th>
+<th style="text-align: right;">2022</th>
+<th style="text-align: right;">2023</th>
+<th style="text-align: right;">2024</th>
+<th style="text-align: right;">2025</th>
+<th style="text-align: right;">TTM 2026Q3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>收入</td>
+<td style="text-align: right;">1.91</td>
+<td style="text-align: right;">4.33</td>
+<td style="text-align: right;">9.12</td>
+<td style="text-align: right;">14.74</td>
+<td style="text-align: right;">18.93</td>
+<td style="text-align: right;">34.88</td>
+<td style="text-align: right;">53.96</td>
+<td style="text-align: right;">61.75</td>
+<td style="text-align: right;">64.59</td>
+</tr>
+<tr>
+<td>收入增速</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">126.9%</td>
+<td style="text-align: right;">110.6%</td>
+<td style="text-align: right;">61.7%</td>
+<td style="text-align: right;">28.4%</td>
+<td style="text-align: right;">84.3%</td>
+<td style="text-align: right;">54.7%</td>
+<td style="text-align: right;">14.5%</td>
+<td style="text-align: right;">+6.2%*</td>
+</tr>
+<tr>
+<td>经营利润</td>
+<td style="text-align: right;">-1.57</td>
+<td style="text-align: right;">-1.23</td>
+<td style="text-align: right;">-1.44</td>
+<td style="text-align: right;">1.08</td>
+<td style="text-align: right;">4.41</td>
+<td style="text-align: right;">8.27</td>
+<td style="text-align: right;">14.85</td>
+<td style="text-align: right;">13.31</td>
+<td style="text-align: right;">15.04</td>
+</tr>
+<tr>
+<td>经营利润率</td>
+<td style="text-align: right;">-82.3%</td>
+<td style="text-align: right;">-28.3%</td>
+<td style="text-align: right;">-15.8%</td>
+<td style="text-align: right;">7.3%</td>
+<td style="text-align: right;">23.3%</td>
+<td style="text-align: right;">23.7%</td>
+<td style="text-align: right;">27.5%</td>
+<td style="text-align: right;">21.6%</td>
+<td style="text-align: right;">23.3%</td>
+</tr>
+<tr>
+<td>净利润</td>
+<td style="text-align: right;">-1.49</td>
+<td style="text-align: right;">-1.00</td>
+<td style="text-align: right;">-1.10</td>
+<td style="text-align: right;">1.22</td>
+<td style="text-align: right;">4.57</td>
+<td style="text-align: right;">8.46</td>
+<td style="text-align: right;">15.40</td>
+<td style="text-align: right;">13.99</td>
+<td style="text-align: right;">13.16</td>
+</tr>
+<tr>
+<td>经营现金流</td>
+<td style="text-align: right;">1.13</td>
+<td style="text-align: right;">2.13</td>
+<td style="text-align: right;">4.32</td>
+<td style="text-align: right;">4.52</td>
+<td style="text-align: right;">7.03</td>
+<td style="text-align: right;">13.26</td>
+<td style="text-align: right;">16.70</td>
+<td style="text-align: right;">15.29</td>
+<td style="text-align: right;">15.64</td>
+</tr>
+<tr>
+<td>股东权益</td>
+<td style="text-align: right;">2.74</td>
+<td style="text-align: right;">3.54</td>
+<td style="text-align: right;">9.22</td>
+<td style="text-align: right;">11.79</td>
+<td style="text-align: right;">17.08</td>
+<td style="text-align: right;">26.37</td>
+<td style="text-align: right;">42.92</td>
+<td style="text-align: right;">59.11</td>
+<td style="text-align: right;">70.95</td>
+</tr>
+<tr>
+<td>净现金</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">60.4</td>
+<td style="text-align: right;"><strong>67.9</strong></td>
+</tr>
+<tr>
+<td>有息负债</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2.24</td>
+<td style="text-align: right;">0.83</td>
+<td style="text-align: right;">0.73</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>* 2026 年 9M 同比；Q3 单季收入持平。2025 年净现金按 20-F 的 RMB 422.3B（$60.4B）折算；2026Q3 按 6-K 的 RMB 455.4B（$67.9B）折算，汇率 6.7045。</p>
+<h3 id="42-25b-679b">4.2 现金口径修正：从 $25B 到 $67.9B</h3>
+<p>初筛使用的 XBRL <code>CashAndCashEquivalentsAtCarryingValue</code> + <code>MarketableSecuritiesCurrent</code> 只覆盖了部分科目：</p>
+<ul>
+<li>2025 年末：现金 $15.57B + 流动证券 $9.44B = <strong>$25.0B</strong>；</li>
+<li>但 20-F 资产负债表显示“现金及现金等价物 RMB 108.9B + 短期投资 RMB 313.4B = <strong>RMB 422.3B（$60.4B）</strong>”；</li>
+<li>2026Q3 6-K 进一步显示“现金、现金等价物及短期投资 <strong>RMB 455.4B（$67.9B）</strong>”，另有受限现金 RMB 82.2B（不计入）、其他非流动资产 RMB 115.7B（主要是定期存款、持有至到期/可供出售债券）。</li>
+</ul>
+<p>差异来自 XBRL 标签没有覆盖定期存款/部分短期投资。<strong>这是本次研究最重要的数据修正。</strong> 我们把 <code>research/PDD/data/summary.json</code> 更新为 6-K 口径；估值中对现金做 <strong>26% 折价（$50B）</strong>，以反映跨境 repatriation、税费与治理折价。</p>
+<h3 id="43">4.3 关键判断</h3>
+<ol>
+<li><strong>盈利能力</strong>：TTM 经营利润率 23.3%，Q3 28.8%；2024 年峰值 27.5%。正常化利润率可按 22%–24% 估算，Q3 的 28.8% 不宜线性外推。</li>
+<li><strong>现金质量</strong>：TTM CFO $15.64B，资本开支未单独披露；PP&amp;E 仅 $0.95B，capex 极小，估算 FCF 约 <strong>$15.2B</strong>，FCF 收益率约 <strong>12.2%</strong>。PDD 的“投资现金流”主要是个定期存款/证券配置，不是 capex，不能把投资现金流当资本开支。</li>
+<li><strong>资本回报</strong>：净现金接近权益，传统 ROIC 失真；以经营性资本（营运资本 + 固定资产）计，回报极高（&gt;100%），因为 PDD 是负营运资本、轻资产模型。</li>
+<li><strong>资产负债表</strong>：零有息负债，净现金 $67.9B；受限现金 RMB 82.2B 不计入净现金；股东权益 $70.9B。资产负债表极强。</li>
+<li><strong>股东回报</strong>：<strong>20-F 明确不派息，且未披露回购计划</strong>。$67.9B 现金主要赚利息，资本配置是最大的治理折价。这是管理层评分 11/15 的主要原因，也是“价值陷阱”风险的核心。</li>
+<li><strong>增长质量</strong>：2026 年收入增速从 14.5% 降到 6.2%，Q3 持平；增长质量明显下降。Temu 的投入期与关税冲击是外因，中国电商竞争是内因。</li>
+</ol>
+<h3 id="44">4.4 所有者收益</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th style="text-align: right;">金额（$B）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>核心 NOPAT（TTM 经营利润 × (1−21%)）</td>
+<td style="text-align: right;">11.88</td>
+</tr>
+<tr>
+<td>+ D&amp;A</td>
+<td style="text-align: right;">0.09</td>
+</tr>
+<tr>
+<td>− 维持性资本开支（估算）</td>
+<td style="text-align: right;">0.30</td>
+</tr>
+<tr>
+<td>− 营运资金增量（估算）</td>
+<td style="text-align: right;">0.40</td>
+</tr>
+<tr>
+<td>+ 税后利息/投资收益（估算）</td>
+<td style="text-align: right;">1.60</td>
+</tr>
+<tr>
+<td><strong>所有者收益</strong></td>
+<td style="text-align: right;"><strong>约 12.9</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>所有者收益约 $12.9B，与 TTM 净利润 $13.16B 接近；CFO $15.64B 更高，主要是营运资本（商家应付款/客户预付款）贡献。用 CFO 作为 FCF 代理是合理的，但要记住它包含营运资本的周期性波动。</p>
+<hr />
+<h2 id="5">5. 治理与监管压力测试</h2>
+<blockquote>
+<p>这一节回应两个问题：① ADS/VIE 风险是否应该给 50% 折价；② 欧洲监管是否会长期扼杀 Temu 的海外增长。我们的结论是：<strong>前者是折价项、不是否决项，且边际下降；后者是成本项、不是禁令，长期反而提高合规壁垒。</strong></p>
+</blockquote>
+<h3 id="51-vie-ads">5.1 VIE / ADS 结构</h3>
+<ul>
+<li>PDD Holdings Inc. 是开曼控股公司，ADS 代表 <strong>4 股 Class A 普通股</strong>；截至 2026-03-18，5,693,585,848 股 Class A、无 Class B 流通在外。</li>
+<li>中国境内的 Pinduoduo 业务通过 VIE（杭州爱米/上海寻梦）运营，PDD 通过一系列合约安排控制 VIE 并合并报表；ADS 持有人不直接拥有 VIE 股权。</li>
+<li><strong>VIE 收入占比</strong>：2023 年 <strong>45.7%</strong> → 2024 年 <strong>22.5%</strong> → 2025 年 <strong>13.1%</strong>。这是最有力的边际改善证据：Temu 等非 VIE 业务已成为收入主体，VIE 的相对重要性大幅下降。</li>
+<li>受限净资产：截至 2025 年末，中国境内子公司/VIE 的受限净资产合计 <strong>RMB 125.9B（$18.0B）</strong>，包括实缴资本、法定储备与 VIE 净资产；这部分不能自由汇出，是现金折价的现实依据。</li>
+<li>治理结构：PDD Partnership 有权提名执行董事与 CEO 候选人；即使没有 Class B 流通股，创始人/合伙人对董事会仍有超出经济股权的控制力。ADS 持有人的投票权有限。</li>
+<li>HFCA/退市：PCAOB 于 2022 年底恢复对中国内地/香港审计机构的检查，立即退市风险显著下降；但美国立法仍保留尾部风险。我们把 ADS 折价视为 <strong>10%–20%</strong> 的估值折价，而不是 50%。</li>
+</ul>
+<h3 id="52-vieads">5.2 VIE/ADS 压力测试</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>情景</th>
+<th>假设</th>
+<th>对价值的影响</th>
+<th>判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VIE 合约失效</td>
+<td>失去 13.1% 收入的 VIE 业务</td>
+<td>收入 -$8.1B、经营利润 -$1.5–2.0B；价值 -10%–15%</td>
+<td>不致命；Temu 与非 VIE 业务仍在</td>
+</tr>
+<tr>
+<td>ADS 被迫退市</td>
+<td>转 OTC/强制卖出</td>
+<td>估值折价 10%–20%，现金流不变</td>
+<td>可控；不是基本面毁灭</td>
+</tr>
+<tr>
+<td>中国收紧跨境资本</td>
+<td>现金汇出受限</td>
+<td>现金折价加深；分红/回购能力下降</td>
+<td>已计入 $50B 现金假设</td>
+</tr>
+<tr>
+<td>美国 PCAOB 再起冲突</td>
+<td>HFCA 触发</td>
+<td>尾部风险；估值折价扩大</td>
+<td>概率低，但不能归零</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结论</strong>：VIE/ADS 是真实风险，但 <strong>13.1% 的收入暴露 + 54.5% 的净现金/市值</strong> 意味着市场给的折价已经远超基本面暴露。我们同意“弱化 ADS 风险”的方向，但不认为可以归零；25% 的要求缓冲已经覆盖。</p>
+<h3 id="53">5.3 欧洲监管：成本，不是禁令</h3>
+<p>20-F 披露的欧洲监管事实：</p>
+<ul>
+<li>Temu 于 2024 年 5 月被欧盟委员会指定为 <strong>DSA 超大型在线平台（VLOP）</strong>；</li>
+<li>2024 年 10 月，欧盟委员会对 Temu 启动正式调查（非法产品、界面设计、推荐系统、研究者数据访问）；</li>
+<li>2025 年 7 月，欧盟委员会初步认定 Temu 违反 DSA 第 34 条（非法产品风险评估）；</li>
+<li>若最终确认，罚款最高可达相关实体全球年营业额的 <strong>6%</strong>，并可要求整改、进入强化监督期；</li>
+<li>2026 年 7 月起，欧盟对价值低于 €150 的小包征收约 <strong>€3/品类</strong> 的费用；2026 年 11 月起还有额外处理费；法国自 2026 年 3 月起征收约 <strong>€2/品类</strong> 的小包税；意大利自 2026 年 7 月起有处理费；</li>
+<li>越南（2024 年 12 月）、乌兹别克斯坦（2025 年 3 月）曾暂停 Temu 运营，说明新兴市场的执行风险真实存在。</li>
+</ul>
+<p><strong>我们的判断</strong>（与您的观点一致，但加上条件）：</p>
+<ol>
+<li><strong>一次性合规成本</strong>（DSA 调查、罚款、整改）是可量化、可吸收的。以 PDD 的 $67.9B 现金和 $15B 经营利润，即使罚款数亿美元到十亿美元级，也是一次性项目，不改变长期现金流。</li>
+<li><strong>持续性成本</strong>（小包费、VAT、产品安全、本地履约）会压低 Temu 的单位经济，但会把模式从“跨境直邮套利”推向“本地合规履约”。这会提高进入门槛，反而有利于有规模、有合规能力的头部平台。</li>
+<li><strong>结构性禁令</strong>（像越南/乌兹别克斯坦的暂停）在欧洲概率低。欧盟是规则市场，不是禁令市场；Temu 已被纳入 VLOP 监管框架，正在“边合规、边增长”。欧洲 27 个市场分散，单一监管行动的系统性影响小于美国。</li>
+<li><strong>真正的风险</strong>不是“欧洲监管”，而是 Temu 在合规成本上升后能否维持低价心智与订单增长。如果 €2–3/品类的费用导致订单量下降 &gt;20%，或者 DSA 罚款/整改导致欧洲业务停摆，我们的判断就错了。</li>
+</ol>
+<p><strong>可证伪条件</strong>：</p>
+<ul>
+<li>欧盟对 Temu 作出禁令/强制退出，而非罚款/整改；</li>
+<li>欧洲小包费导致 Temu 欧洲订单连续 4 个季度下降 &gt;15%；</li>
+<li>DSA 最终罚款 &gt;$5B，或要求剥离业务；</li>
+<li>Temu 欧洲收入占比连续两年下降，且本地履约无法恢复增长。</li>
+</ul>
+<h3 id="54">5.4 美国关税</h3>
+<ul>
+<li>美国 Section 321 de minimis 已于 2025-05-02 对中国/香港取消、2025-08-29 对所有国家取消；</li>
+<li>这直接冲击 Temu 的跨境小包模式，是 2026Q3 交易服务 -12% 的重要原因；</li>
+<li>Temu 的应对是本地履约/半托管/提高客单价；短期牺牲增长，长期降低政策风险；</li>
+<li>美国关税是“已发生”的风险，不是“潜在”风险；市场已经用它来解释增长失速。</li>
+</ul>
+<h3 id="55">5.5 中国竞争</h3>
+<ul>
+<li>阿里、京东、字节（抖音电商）在低价、补贴、物流上持续竞争；</li>
+<li>Pinduoduo 的广告收入 +12% 说明基本盘仍有韧性，但交易服务/佣金受 Temu 拖累；</li>
+<li>中国电商是存量竞争，PDD 的“低价心智”仍是资产，但不是不可攻破的壁垒。</li>
+</ul>
+<hr />
+<h2 id="6">6. 估值</h2>
+<h3 id="61">6.1 方法与假设</h3>
+<ul>
+<li>三情景 DCF，2026E 收入基数 <strong>$67.0B</strong>（2026 年 9M $48.76B + Q4E 约 $18.8B；较 TTM $64.59B 略高，反映 Q4 季节性）；</li>
+<li>10 年预测；折现率 <strong>9.5%</strong>（高于 8.5% 的 base hurdle，反映中国/VIE/监管风险）；永续增长 <strong>2.5%</strong>（电商成熟、通缩环境）；</li>
+<li>税率 21%；D&amp;A 0.2%、capex 0.5%；营运资金增量为收入增量的 2%；</li>
+<li>净现金按 <strong>$50B</strong> 计入（对 $67.9B 毛现金做 26% 折价）；股本 1.4234B ADS 等价；</li>
+<li>可预测性 <code>medium</code>（2/4），资金性质 <code>permanent</code>，护城河 19/25、财务质量 23/25，达到 medium 档门槛（18/20），要求缓冲 <strong>25%</strong>。</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>情景</th>
+<th style="text-align: right;">2027 增速</th>
+<th style="text-align: right;">2027 经营利润率</th>
+<th style="text-align: right;">2036 经营利润率</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>悲观</td>
+<td style="text-align: right;">-5%</td>
+<td style="text-align: right;">20%</td>
+<td style="text-align: right;">15%</td>
+<td>Temu 关税/监管成本持续、国内份额被挤压，收入连续两年下滑</td>
+</tr>
+<tr>
+<td>中性</td>
+<td style="text-align: right;">+6%</td>
+<td style="text-align: right;">23%</td>
+<td style="text-align: right;">24%</td>
+<td>2026 年持平后恢复中个位数增长，Temu 欧洲/新兴市场抵消美国压力</td>
+</tr>
+<tr>
+<td>乐观</td>
+<td style="text-align: right;">+10%</td>
+<td style="text-align: right;">25%</td>
+<td style="text-align: right;">26%</td>
+<td>Temu 本地化履约与欧洲扩张成功，国内低价心智稳固</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="62">6.2 三情景结果</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>情景</th>
+<th style="text-align: right;">每股价值</th>
+<th style="text-align: right;">相对现价</th>
+<th style="text-align: right;">企业价值</th>
+<th style="text-align: right;">终值占 EV</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>悲观</td>
+<td style="text-align: right;">$104.35</td>
+<td style="text-align: right;">+19.3%</td>
+<td style="text-align: right;">$0.10T</td>
+<td style="text-align: right;">48.5%</td>
+</tr>
+<tr>
+<td>中性</td>
+<td style="text-align: right;"><strong>$188.83</strong></td>
+<td style="text-align: right;"><strong>+115.9%</strong></td>
+<td style="text-align: right;">$0.22T</td>
+<td style="text-align: right;">53.5%</td>
+</tr>
+<tr>
+<td>乐观</td>
+<td style="text-align: right;">$227.15</td>
+<td style="text-align: right;">+159.7%</td>
+<td style="text-align: right;">$0.27T</td>
+<td style="text-align: right;">54.7%</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>当前价格 $87.46，中性价值 $188.83，<strong>安全边际 53.7%</strong>；</li>
+<li>要求缓冲 25%，买入价上限 <strong>$141.62</strong>；深度价值价（悲观 × 0.75）<strong>$78.26</strong>；</li>
+<li>当前价格低于买入价 38.2%，状态为 <strong><code>buy</code></strong>；</li>
+<li><strong>即使悲观情景 $104.35 也高于现价</strong>；现价较深度价值价 $78.26 高约 11.8%，说明市场定价已接近“悲观中的悲观”。</li>
+</ul>
+<h3 id="63">6.3 敏感性分析（每股价值，美元）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>折现率 \ 永续增长</th>
+<th style="text-align: right;">2.0%</th>
+<th style="text-align: right;">2.5%</th>
+<th style="text-align: right;">3.0%</th>
+<th style="text-align: right;">3.5%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7.5%</td>
+<td style="text-align: right;">239.03</td>
+<td style="text-align: right;">252.22</td>
+<td style="text-align: right;">268.35</td>
+<td style="text-align: right;">288.50</td>
+</tr>
+<tr>
+<td>8.0%</td>
+<td style="text-align: right;">221.49</td>
+<td style="text-align: right;">232.04</td>
+<td style="text-align: right;">244.69</td>
+<td style="text-align: right;">260.15</td>
+</tr>
+<tr>
+<td>8.5%</td>
+<td style="text-align: right;">206.67</td>
+<td style="text-align: right;">215.22</td>
+<td style="text-align: right;">225.34</td>
+<td style="text-align: right;">237.48</td>
+</tr>
+<tr>
+<td>9.0%</td>
+<td style="text-align: right;">193.97</td>
+<td style="text-align: right;">201.01</td>
+<td style="text-align: right;">209.22</td>
+<td style="text-align: right;">218.92</td>
+</tr>
+<tr>
+<td>9.5%</td>
+<td style="text-align: right;">182.97</td>
+<td style="text-align: right;">188.83</td>
+<td style="text-align: right;">195.58</td>
+<td style="text-align: right;">203.46</td>
+</tr>
+</tbody>
+</table></div>
+<p>当前价格大致对应“显著更低的增长/更高的折现率”——不是我们的中性假设。以 9.5% 折现率、2.5% 永续增长，价值 $188.83；即使把永续增长压到 2.0%（折现率维持 9.5%），仍为 $182.97。</p>
+<h3 id="64-dcf">6.4 反向 DCF 与交叉验证</h3>
+<ul>
+<li>以中性情景为基准，当前价格隐含的 10 年收入增速比中性假设 <strong>低约 15.5 个百分点</strong>，即市场在定价“长期负增长/持续萎缩”。</li>
+<li>P/E 9.46x、核心 P/E 10.5x、EV/EBIT 3.76x（扣全部现金）/4.95x（现金折价后）、EV/Sales 0.88x（扣全部现金）。</li>
+<li>扣除现金后的 P/E 仅 <strong>4.3x</strong>（按 $67.9B 毛现金）或 <strong>5.7x</strong>（按 $50B 折价现金）；FCF 收益率 12.3%，按 $50B 折价现金计算约 20%。</li>
+<li>对一家 23% 经营利润率、零负债、$67.9B 净现金的公司，这是极端的估值折价。</li>
+</ul>
+<h3 id="65">6.5 压力测试（非估值底稿）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>情景</th>
+<th>假设</th>
+<th style="text-align: right;">每股价值</th>
+<th style="text-align: right;">相对现价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>中性 DCF</td>
+<td>收入 +6%/年、margin 24%、现金 $50B</td>
+<td style="text-align: right;">$188.83</td>
+<td style="text-align: right;">+115.9%</td>
+</tr>
+<tr>
+<td>悲观 DCF</td>
+<td>收入 -5%/-2%/0、margin 15%、现金 $50B</td>
+<td style="text-align: right;">$104.35</td>
+<td style="text-align: right;">+19.3%</td>
+</tr>
+<tr>
+<td>严重压力</td>
+<td>收入 -10%/-5%/0、margin 10%–15%、现金 $34B（50% 折价）、10% 折现率</td>
+<td style="text-align: right;"><strong>$61.88</strong></td>
+<td style="text-align: right;"><strong>-29.2%</strong></td>
+</tr>
+<tr>
+<td>现金-only（毛）</td>
+<td>经营业务价值为 0，现金 $67.9B</td>
+<td style="text-align: right;">$47.72</td>
+<td style="text-align: right;">-45.4%</td>
+</tr>
+<tr>
+<td>现金-only（50% 折价）</td>
+<td>经营业务价值为 0，现金 $34B</td>
+<td style="text-align: right;">$23.89</td>
+<td style="text-align: right;">-72.7%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>解读</strong>：现价 $87.46 高于严重压力值 $61.88，但低于中性/悲观 DCF。也就是说，市场并没有定价“公司归零”，而是定价“增长长期停滞 + 现金折价”。如果我们相信 Temu 能恢复中个位数增长、现金至少值 $50B，当前价格有显著上行空间；如果 Temu 继续萎缩、现金被低效配置，严重压力值 $61.88 是现实的下行参考。</p>
+<h3 id="66">6.6 估值结论</h3>
+<p><strong>当前价格相对中性价值折价 53.7%，远高于 25% 要求缓冲；即使悲观情景也高于现价。结论：研究池，买入候选。</strong></p>
+<p>三个前提必须成立：</p>
+<ol>
+<li>Temu 的收入下滑是“模式切换 + 关税”的一次性冲击，2027 年恢复增长；</li>
+<li>经营利润率能维持在 20%–24%，不会因竞争/补贴回到 15% 以下；</li>
+<li>现金不会被大规模、低回报地烧掉（并购/补贴/关联交易）。</li>
+</ol>
+<hr />
+<h2 id="7">7. 风险与反方观点</h2>
+<h3 id="71">7.1 主要风险</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>风险</th>
+<th>概率</th>
+<th>影响</th>
+<th>监测指标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Temu 增长持续失速</td>
+<td>中高</td>
+<td>高</td>
+<td>交易服务收入、欧洲订单、Temu GMV</td>
+</tr>
+<tr>
+<td>中国电商竞争/补贴战</td>
+<td>中高</td>
+<td>中高</td>
+<td>在线营销增速、商家数、补贴力度</td>
+</tr>
+<tr>
+<td>欧洲 DSA/小包费成本超预期</td>
+<td>中</td>
+<td>中高</td>
+<td>DSA 进展、欧洲订单、履约成本</td>
+</tr>
+<tr>
+<td>美国关税/清关进一步收紧</td>
+<td>中</td>
+<td>中高</td>
+<td>美国订单、de minimis 政策</td>
+</tr>
+<tr>
+<td>VIE/ADS/退市</td>
+<td>低到中</td>
+<td>中</td>
+<td>VIE 收入占比、PCAOB/HFCA</td>
+</tr>
+<tr>
+<td>资本配置低效（并购/补贴）</td>
+<td>中</td>
+<td>高</td>
+<td>现金余额、并购公告、回购/分红</td>
+</tr>
+<tr>
+<td>披露不足/关联交易</td>
+<td>中</td>
+<td>中</td>
+<td>6-K 频率、关联方余额、审计意见</td>
+</tr>
+<tr>
+<td>财务副总裁/管理层变动</td>
+<td>低到中</td>
+<td>中</td>
+<td>2026-12-31 财务副总裁交接、管理层访谈</td>
+</tr>
+<tr>
+<td>汇率/人民币贬值</td>
+<td>中</td>
+<td>中</td>
+<td>USD/CNY、ADS 折算</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="72-pre-mortem">7.2 Pre-mortem：三年后这笔投资失败，最可能的原因</h3>
+<ol>
+<li><strong>Temu 的增长是结构性的结束，不是周期性放缓</strong>：欧洲/美国监管成本 + 本地竞争使 Temu 无法恢复增长，交易服务连续三年下滑；</li>
+<li><strong>中国电商份额被阿里/京东/字节夺回</strong>：Pinduoduo 的广告收入也转负，经营利润率跌回 15%；</li>
+<li><strong>$67.9B 现金被用于低回报的补贴/并购/关联交易</strong>，而不是回购/分红，现金折价从 26% 扩大到 50%；</li>
+<li><strong>欧洲监管从“罚款/整改”升级为“禁令/强制退出”</strong>，或 DSA 罚款/整改导致 Temu 欧洲业务停摆；</li>
+<li><strong>VIE/ADS 出现极端事件</strong>：合约失效、退市、资本管制，导致估值折价扩大到 50% 以上。</li>
+</ol>
+<h3 id="73">7.3 我可能错在哪里</h3>
+<ul>
+<li>把 Q3 的利润率改善当成可持续，实际是一次性的营销节流；</li>
+<li>低估 Temu 关税/监管的长期成本，base case 的收入恢复过于乐观；</li>
+<li>高估现金的可分配性：$67.9B 中很大一部分在境内/VIE，实际可用于回购/分红的比例低于账面；</li>
+<li>低估 PDD Partnership 治理结构对少数股东的影响；</li>
+<li>把“便宜”当成“安全边际”，忽略了价值陷阱的可能性。</li>
+</ul>
+<hr />
+<h2 id="8">8. 评分卡</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th style="text-align: right;">得分</th>
+<th>关键依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>能力圈</td>
+<td style="text-align: right;">8/10</td>
+<td>电商模型可理解；Temu 全球监管/VIE 结构增加预测难度</td>
+</tr>
+<tr>
+<td>护城河</td>
+<td style="text-align: right;">19/25</td>
+<td>网络效应、成本优势、低价心智；低切换成本、竞争激烈、Temu 护城河未证明</td>
+</tr>
+<tr>
+<td>管理层</td>
+<td style="text-align: right;">11/15</td>
+<td>执行力强、零负债；PDD Partnership 控制、不派息且未披露回购、财务副总裁交接、季度披露有限</td>
+</tr>
+<tr>
+<td>财务质量</td>
+<td style="text-align: right;">23/25</td>
+<td>23.3% 经营利润率、$15.6B CFO、$67.9B 净现金、零负债；增长失速、FCF/capex 未披露</td>
+</tr>
+<tr>
+<td>估值</td>
+<td style="text-align: right;">25/25</td>
+<td>安全边际 53.7%（15/15）、可信度 5/5、隐含 IRR 5/5</td>
+</tr>
+<tr>
+<td><strong>合计</strong></td>
+<td style="text-align: right;"><strong>86/100</strong></td>
+<td>研究池，买入候选</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>财务质量子项</strong>：盈利能力 8/8、现金质量 6/7（FCF/capex 未单独披露）、资产负债 5/5、增长质量 4/5，合计 23/25。</p>
+<p><strong>估值子项</strong>：安全边际 15/15（53.7% &gt;&gt; 25%）、估值可信度 5/5、隐含 IRR 5/5，合计 25/25。</p>
+<blockquote>
+<p>管理层 11/15 是最大的扣分项，也是“便宜但有折价”的真正原因。不是 ADS，而是资本配置与治理。</p>
+</blockquote>
+<hr />
+<h2 id="9">9. 跟踪清单与仓位建议</h2>
+<h3 id="91">9.1 跟踪指标</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align: right;">当前值</th>
+<th style="text-align: right;">警戒线</th>
+<th>频率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>总收入增速</td>
+<td style="text-align: right;">+6.2%（9M）</td>
+<td style="text-align: right;">连续两季 &lt; 0%</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>在线营销增速</td>
+<td style="text-align: right;">+12%（Q3）</td>
+<td style="text-align: right;">&lt; 5%</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>交易服务增速</td>
+<td style="text-align: right;">-12%（Q3）</td>
+<td style="text-align: right;">连续两季 &lt; -15%</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>经营利润率</td>
+<td style="text-align: right;">28.8%（Q3）</td>
+<td style="text-align: right;">&lt; 20%</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>现金及短期投资</td>
+<td style="text-align: right;">$67.9B</td>
+<td style="text-align: right;">&lt; $55B（无回报地消耗）</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>回购/分红</td>
+<td style="text-align: right;">20-F 未披露回购；不派息</td>
+<td style="text-align: right;">仍无且现金 &gt; $70B</td>
+<td>半年</td>
+</tr>
+<tr>
+<td>VIE 收入占比</td>
+<td style="text-align: right;">13.1%（2025）</td>
+<td style="text-align: right;">回升至 &gt; 25%</td>
+<td>年度</td>
+</tr>
+<tr>
+<td>DSA/欧洲</td>
+<td style="text-align: right;">调查中</td>
+<td style="text-align: right;">禁令/罚款 &gt; $5B</td>
+<td>事件</td>
+</tr>
+<tr>
+<td>财务副总裁</td>
+<td style="text-align: right;">2026-12-31 交接</td>
+<td style="text-align: right;">再次变动/审计问题</td>
+<td>事件</td>
+</tr>
+<tr>
+<td>价格</td>
+<td style="text-align: right;">$87.46</td>
+<td style="text-align: right;">&gt; $141.62 或 &lt; $78.26</td>
+<td>每周</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="92">9.2 仓位建议（研究记录，不构成投资建议）</h3>
+<ul>
+<li><strong>目标仓位</strong>：3%–5%（若组合可承受中国/VIE 风险）；上限 8%。</li>
+<li><strong>分批</strong>：
+  1. 首笔 1/3，现价 $85–90；
+  2. 第二笔 1/3，≤ $78（接近深度价值价/严重压力区间）；
+  3. 第三笔 1/3，2027Q1 收入恢复正增长或宣布回购/分红后。</li>
+<li><strong>不加仓的条件</strong>：交易服务连续两季 &lt; -15%、经营利润率 &lt; 18%、现金无回报地减少 &gt; $10B、DSA 升级为禁令。</li>
+<li><strong>卖出/放弃</strong>：收入连续两年负增长、margin &lt; 15%、资本配置出现重大毁损、VIE/ADS 极端事件。</li>
+</ul>
+<h3 id="93">9.3 复核日历</h3>
+<ul>
+<li>2027-03-31：FY2026 20-F（全年收入/利润/现金/VIE 占比）；</li>
+<li>2027-05-31：2027Q1 6-K；</li>
+<li>2027-08-31：2027Q2 6-K；</li>
+<li>事件驱动：DSA 决定、美国关税变化、回购/分红公告、财务副总裁交接。</li>
+</ul>
+<hr />
+<h2 id="10">10. 数据来源与说明</h2>
+<ul>
+<li>PDD Holdings Inc. 2025 年 20-F：<code>data/raw/PDD-2025-20F.txt</code>；SEC CIK 0001737806：<a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001737806&amp;type=20-F&amp;dateb=&amp;owner=include&amp;count=40" target="_blank" rel="noopener noreferrer">https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001737806&amp;type=20-F&amp;dateb=&amp;owner=include&amp;count=40</a></li>
+<li>2026Q3 6-K/财报新闻稿：<code>data/raw/PDD-2026Q3-earnings.txt</code>、<code>data/raw/PDD-2026-11-19-6K.txt</code></li>
+<li>财务副总裁交接 6-K（2026-12-09）：<code>data/raw/PDD-2026-12-09-6K.txt</code></li>
+<li>价格：Yahoo Finance chart API（PDD，2026-12-10 收盘）</li>
+<li>财务表：<code>research/PDD/data/financials.csv</code>；估值：<code>research/PDD/data/valuation.json</code></li>
+</ul>
+<p><strong>口径说明</strong>：</p>
+<ul>
+<li>TTM = FY2025 + 2026 年 9M − 2025 年 9M；人民币按 6.7045 折算美元；EPS/ADS 按 4 普通股 = 1 ADS。</li>
+<li>2025 年现金及短期投资按 20-F 的 RMB 422.3B（$60.4B）；2026Q3 按 6-K 的 RMB 455.4B（$67.9B）。</li>
+<li>估值中的净现金为 <strong>$50B</strong>（对毛现金 $67.9B 做 26% 折价），不是账面 $67.9B；这是保守假设，不是会计数字。</li>
+<li>PDD 不披露季度资本开支；FCF 以 CFO 减估算 capex（&lt;$0.5B）近似，属于估算。</li>
+<li>2026E 收入 $67.0B、经营利润率 24% 为估算，财报发布后必须重算。</li>
+<li>2026 年 9M 净利润受“其他净损失” RMB 9.5B 拖累，不能直接用净利润增速判断主业。</li>
+</ul>
+<h2 id="11">11. 版本历史</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>版本</th>
+<th>日期</th>
+<th>作者</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1.0</td>
+<td>2026-12-11</td>
+<td>lead</td>
+<td>初稿：基于 FY2025 20-F、2026Q3 6-K 与 2026-12-10 收盘价；修正 XBRL 现金口径</td>
+</tr>
+</tbody>
+</table></div>
+  </main>
+  <footer class="report-footer">
+    <p>本报告由 Markdown 源文件自动渲染生成，源文件：<code>research/PDD/2026-12-11-研究报告.md</code>。</p>
+    <p>数据与估值有明确截止日；报告不构成投资建议。生成时间：2026-12-13 12:18。</p>
+  </footer>
+</div>
+</body>
+</html>

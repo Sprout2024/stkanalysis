@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="Investment Memo report renderer">
+<title>SHEIN Global Holdings（0625.HK）研究报告 · Investment Memo</title>
+<style>
+:root {
+  --ink: #1b2430;
+  --muted: #5d6b7a;
+  --line: #d9e1ea;
+  --soft: #f4f7fa;
+  --paper: #ffffff;
+  --accent: #164b78;
+  --accent-soft: #e8f0f7;
+  --warning: #8a5a00;
+  --warning-bg: #fff6df;
+  --danger: #9b2c2c;
+  --danger-bg: #fdecec;
+  --success: #1f6b45;
+  --success-bg: #e8f5ee;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: #edf1f5;
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.page {
+  width: min(1080px, calc(100% - 32px));
+  margin: 24px auto;
+  padding: 44px 56px 36px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 18px 50px rgba(25, 45, 70, 0.08);
+}
+
+.report-header {
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: 22px;
+  margin-bottom: 26px;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+h1 {
+  font-size: clamp(26px, 4vw, 38px);
+  line-height: 1.25;
+  margin: 0 0 14px;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 24px;
+  line-height: 1.35;
+  margin: 42px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  color: var(--accent);
+}
+
+h3 {
+  font-size: 19px;
+  line-height: 1.4;
+  margin: 28px 0 10px;
+}
+
+h4 {
+  font-size: 16px;
+  margin: 22px 0 8px;
+}
+
+p { margin: 10px 0; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.6;
+  background: var(--warning-bg);
+  color: var(--warning);
+  border: 1px solid #f0d99a;
+}
+.badge.approved { background: var(--success-bg); color: var(--success); border-color: #b7dfc7; }
+.badge.rejected { background: var(--danger-bg); color: var(--danger); border-color: #efc0c0; }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+button, .button {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+button:hover, .button:hover { background: #0f3b60; text-decoration: none; }
+.button.secondary {
+  background: #fff;
+  color: var(--accent);
+}
+.button.secondary:hover { background: var(--accent-soft); }
+
+.toc {
+  margin: 26px 0 34px;
+  padding: 18px 20px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.toc-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+.toc ul { margin: 0; padding-left: 18px; }
+.toc > ul { columns: 2; column-gap: 34px; }
+.toc li { margin: 2px 0; font-size: 14px; break-inside: avoid; }
+.toc ul ul { margin-top: 2px; }
+.toc a { color: var(--muted); }
+.toc a:hover { color: var(--accent); }
+
+main > p:first-of-type { font-size: 17px; }
+
+blockquote {
+  margin: 18px 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+  color: #2a4055;
+}
+blockquote p { margin: 4px 0; }
+
+ul, ol { padding-left: 26px; }
+li { margin: 4px 0; }
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 16px 0 22px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  display: table;
+}
+th, td {
+  border: 1px solid var(--line);
+  padding: 9px 11px;
+  vertical-align: top;
+}
+th {
+  background: var(--soft);
+  color: #294056;
+  font-weight: 700;
+  text-align: left;
+}
+tr:nth-child(even) td { background: #fbfcfd; }
+td[style*="text-align: right"], th[style*="text-align: right"] { text-align: right; }
+td[style*="text-align: center"], th[style*="text-align: center"] { text-align: center; }
+
+code {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.9em;
+  background: #f1f4f8;
+  border: 1px solid #e3e9f0;
+  border-radius: 5px;
+  padding: 1px 5px;
+}
+
+pre {
+  background: #0f1b28;
+  color: #e6edf5;
+  padding: 16px 18px;
+  border-radius: 10px;
+  overflow-x: auto;
+  line-height: 1.55;
+}
+pre code { background: none; border: 0; color: inherit; padding: 0; }
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 34px 0;
+}
+
+.check {
+  display: inline-block;
+  width: 1.35em;
+  color: var(--muted);
+  font-weight: 700;
+}
+.check-on { color: var(--success); }
+
+.report-footer {
+  margin-top: 44px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.report-footer p { margin: 4px 0; }
+
+.index-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin: 22px 0 30px;
+}
+.report-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px;
+  background: #fff;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+.report-card:hover {
+  box-shadow: 0 8px 24px rgba(25, 45, 70, 0.10);
+  transform: translateY(-1px);
+}
+.report-card .kind { color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; }
+.report-card h3 { margin: 6px 0 8px; font-size: 18px; }
+.report-card p { color: var(--muted); font-size: 13px; margin: 4px 0; }
+.report-card a { font-weight: 600; }
+
+.timeline-note {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: -8px;
+}
+
+@media (max-width: 760px) {
+  .page { margin: 0; width: 100%; border-radius: 0; padding: 28px 20px; }
+  .toc > ul { columns: 1; }
+  h2 { margin-top: 34px; }
+  table { font-size: 12.5px; }
+  th, td { padding: 7px 8px; }
+}
+
+@media print {
+  body { background: #fff; }
+  .page { box-shadow: none; border: 0; margin: 0; width: 100%; padding: 0; }
+  .no-print { display: none !important; }
+  h2, h3 { break-after: avoid; }
+  table, pre, blockquote { break-inside: avoid; }
+  a { color: inherit; text-decoration: underline; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="report-header">
+    <div class="eyebrow">Investment Memo · 研究报告</div>
+    <h1>SHEIN Global Holdings（0625.HK）研究报告</h1>
+    <div class="meta">
+      <span class="badge draft">观察（不建仓）</span>
+      <span class="chip">代码 625</span><span class="chip">报告日期 2026-12-12</span>
+    </div>
+    <div class="actions no-print">
+      <button type="button" onclick="window.print()">打印 / 保存 PDF</button>
+      <a class="button secondary" href="../../reports/index.html">报告索引</a>
+    </div>
+  </header>
+  <nav class="toc no-print"><div class="toc-title">目录</div><div class="toc">
+<ul>
+<li><a href="#1">1. 结论与关键数字</a></li>
+<li><a href="#2">2. 生意：把“小单快反”做到全球规模</a></li>
+<li><a href="#3">3. 护城河：供应链是真能力，但不是“结构性壁垒”</a></li>
+<li><a href="#4-2026q3">4. 2026Q3 深度解读：收入下滑，利润靠“省”出来</a></li>
+<li><a href="#5">5. 财务分析：薄利、负营运资金、现金很多</a></li>
+<li><a href="#6">6. 管理层与治理：执行力强，但股东权利不对称</a></li>
+<li><a href="#7">7. 估值：便宜，但“便宜”不等于“有护城河”</a></li>
+<li><a href="#8-34">8. 风险与反方观点：为什么我们不在 34 港币买入</a></li>
+<li><a href="#9">9. 跟踪与退出</a></li>
+<li><a href="#10">10. 评分与决策记录</a></li>
+<li><a href="#11">11. 数据来源与口径</a></li>
+</ul>
+</div>
+</nav>
+  <main>
+<blockquote>
+<p>数据截止：2026-09-30（招股书 FY2023–FY2025 + 2026 中期报告 + 2026Q3）｜价格日期：2026-12-11 收盘｜报告日期：2026-12-12｜研究员：lead｜状态：观察（不建仓）</p>
+<p>汇率口径：财务报表为美元（USD）；股价为港币（HKD）。按 2026-12-11 的 <code>1 USD = 7.83 HKD</code> 折算。所有每股价值均为港币。</p>
+</blockquote>
+<p><strong>一句话结论</strong>：SHEIN 用 LATR（小批量测试 + 快速返单）把快时尚的库存周转压到 36 天，2025 年做到 <strong>US$41.8B 收入、2.73 亿活跃客户、US$2.06B 净利润</strong>，这是真实的供应链能力；但欧盟取消 €150 免税、美国取消 de minimis 之后，<strong>跨境小包的成本优势正在被监管打成成本劣势</strong>——2026Q3 收入 <strong>-5.9%</strong>、欧洲 <strong>-27.6%</strong>、经营利润率仅 7.2%。现价 HK$34.06 看似极便宜（扣现 EV/EBIT <strong>4.1x</strong>、调整后 P/E <strong>13.7x</strong>、净现金占市值 <strong>74%</strong>），但护城河只有 <strong>12/25</strong>、10 年可预测性 <strong>low</strong>，按 45% 要求缓冲的买入价仅 <strong>HK$31.16</strong>，现价高 9.3%，状态 <code>close</code>。<strong>观察池，不建仓；只有在 HK$31 以下、且欧洲收入企稳/FCF 连续两季转正时，才考虑 ≤1% 的探索仓。</strong></p>
+<hr />
+<h2 id="1">1. 结论与关键数字</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th style="text-align: right;">数值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>当前价格</td>
+<td style="text-align: right;"><strong>HK$34.06</strong></td>
+</tr>
+<tr>
+<td>市值</td>
+<td style="text-align: right;">HK$145.4B（US$18.57B）</td>
+</tr>
+<tr>
+<td>净现金</td>
+<td style="text-align: right;"><strong>HK$108.3B（US$13.83B）</strong>，无银行借款/债务证券</td>
+</tr>
+<tr>
+<td>企业价值（EV）</td>
+<td style="text-align: right;"><strong>HK$37.1B（US$4.74B）</strong></td>
+</tr>
+<tr>
+<td>TTM 收入</td>
+<td style="text-align: right;">HK$329.2B（US$42.04B，+1.0%）</td>
+</tr>
+<tr>
+<td>TTM 经营利润 / 利润率</td>
+<td style="text-align: right;">HK$9.04B（US$1.155B）/ <strong>2.75%</strong></td>
+</tr>
+<tr>
+<td>TTM 调整后净利润</td>
+<td style="text-align: right;">HK$10.64B（US$1.359B）/ 3.2%</td>
+</tr>
+<tr>
+<td>2026Q3 收入</td>
+<td style="text-align: right;"><strong>US$10.271B（-5.9%）</strong></td>
+</tr>
+<tr>
+<td>2026Q3 经营利润 / 利润率</td>
+<td style="text-align: right;">US$743M（+17.4%）/ <strong>7.2%</strong></td>
+</tr>
+<tr>
+<td>2026Q3 调整后净利润</td>
+<td style="text-align: right;"><strong>US$790M（+26.8%）</strong>，利润率 7.7%</td>
+</tr>
+<tr>
+<td>2026Q3 欧洲 / 美国 / 其他地区</td>
+<td style="text-align: right;"><strong>-27.6% / -9.4% / +17.7%</strong></td>
+</tr>
+<tr>
+<td>2026Q3 经营现金流</td>
+<td style="text-align: right;"><strong>-US$560M</strong>（Q3 季节性流出）</td>
+</tr>
+<tr>
+<td>2025 年活跃客户 / 订单</td>
+<td style="text-align: right;">273M / 1,078M；客单价约 US$38.8</td>
+</tr>
+<tr>
+<td>2026Q3 活跃客户 / 订单</td>
+<td style="text-align: right;">291M / 264M；客单价约 US$38.9</td>
+</tr>
+<tr>
+<td>调整后 P/E / 核心 P/E</td>
+<td style="text-align: right;"><strong>13.7x / 20.1x</strong></td>
+</tr>
+<tr>
+<td>扣现 EV/EBIT</td>
+<td style="text-align: right;"><strong>4.1x</strong></td>
+</tr>
+<tr>
+<td>TTM FCF 收益率</td>
+<td style="text-align: right;">4.3%</td>
+</tr>
+<tr>
+<td>中性内在价值</td>
+<td style="text-align: right;"><strong>HK$56.65</strong></td>
+</tr>
+<tr>
+<td>悲观 / 乐观价值</td>
+<td style="text-align: right;">HK$39.18 / HK$75.25</td>
+</tr>
+<tr>
+<td>安全边际（相对中性）</td>
+<td style="text-align: right;"><strong>39.9%</strong></td>
+</tr>
+<tr>
+<td>要求缓冲 / 买入价</td>
+<td style="text-align: right;"><strong>45%</strong>（low + long_term）/ <strong>HK$31.16</strong></td>
+</tr>
+<tr>
+<td>深度价值价（悲观 × 0.55）</td>
+<td style="text-align: right;">HK$21.55</td>
+</tr>
+<tr>
+<td>隐含 10 年 IRR（现价）</td>
+<td style="text-align: right;">35.5%（机械值，见 §8.3）</td>
+</tr>
+<tr>
+<td>综合评分</td>
+<td style="text-align: right;"><strong>68/100</strong></td>
+</tr>
+<tr>
+<td>股票池 / 价格状态</td>
+<td style="text-align: right;"><strong>观察池 / <code>close</code>（接近买入价，未到）</strong></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>最重要的口径修正</strong>：2025 年末“股东权益 -US$6.9B”不是资不抵债，而是 <strong>US$18.0B 可转换可赎回优先股被列为流动负债</strong>；IPO 时全部自动转股，2026-09-30 权益已转为 <strong>+US$10.7B</strong>，总负债降至 US$9.0B。把“负权益”当成破产信号，会完全误读这家公司。</p>
+</blockquote>
+<hr />
+<h2 id="2">2. 生意：把“小单快反”做到全球规模</h2>
+<h3 id="21">2.1 靠什么赚钱</h3>
+<p>SHEIN 是一个 <strong>D2C +  marketplace</strong> 的全球快时尚平台：</p>
+<ul>
+<li><strong>自营（Product revenues）</strong>：设计、采购、生产、销售自有品牌（SHEIN、MOTF、ROMWE、KIZN、AiiRZ 等），2025 年占收入 <strong>88.7%</strong>；</li>
+<li><strong>平台（Service revenues）</strong>：第三方卖家在 SHEIN 站点销售，SHEIN 收佣金/服务费，2025 年占 <strong>11.3%</strong>；2026Q3 降到 8.8%（欧洲 marketplace 占比下降）；</li>
+<li><strong>品牌孵化（Xcelerator）</strong>：为外部品牌提供供应链与销售基础设施，利润率约为集团经营利润率的两倍。</li>
+</ul>
+<p>一句话：<strong>用“100–200 件小批量测试 + 5 天返单”把供给端变成可按需调节的网络，再用极低价格和每天 4,700 个新款把需求端聚合起来。</strong></p>
+<h3 id="22">2.2 关键运营指标</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align: right;">2023</th>
+<th style="text-align: right;">2024</th>
+<th style="text-align: right;">2025</th>
+<th style="text-align: right;">TTM 2026-03</th>
+<th style="text-align: right;">2026Q3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>活跃客户（百万）</td>
+<td style="text-align: right;">186</td>
+<td style="text-align: right;">230</td>
+<td style="text-align: right;"><strong>273</strong></td>
+<td style="text-align: right;">281</td>
+<td style="text-align: right;"><strong>291</strong></td>
+</tr>
+<tr>
+<td>年订单频率</td>
+<td style="text-align: right;">3.8</td>
+<td style="text-align: right;">4.0</td>
+<td style="text-align: right;">4.0</td>
+<td style="text-align: right;">3.9</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>总订单（百万）</td>
+<td style="text-align: right;">715</td>
+<td style="text-align: right;">919</td>
+<td style="text-align: right;"><strong>1,078</strong></td>
+<td style="text-align: right;">1,090</td>
+<td style="text-align: right;">264（单季）</td>
+</tr>
+<tr>
+<td>履约成本/订单（US$）</td>
+<td style="text-align: right;">18.9</td>
+<td style="text-align: right;">18.3</td>
+<td style="text-align: right;"><strong>17.7</strong></td>
+<td style="text-align: right;">17.9</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>库存周转天数</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><strong>36</strong></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>服装款式数</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><strong>200 万+</strong></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>合同制造商</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><strong>7,500+</strong></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>2025 年收入 <strong>US$41.847B</strong>（+8.0%）；2023–2025 年 CAGR <strong>14.2%</strong>。</li>
+<li>2025 年净利润 <strong>US$2.064B</strong>（净利率 4.9%），但其中包含优先股公允价值变动；<strong>调整后净利润 US$1.816B</strong>（4.3%）。</li>
+<li>2026Q3 活跃客户 291M，环比持平；订单 264M（同比 -3%），客单价 US$38.9；<strong>用户规模仍在，但单客购买频次下降</strong>。</li>
+</ul>
+<h3 id="23">2.3 收入结构：欧洲是利润池，也是监管震中</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>地区</th>
+<th style="text-align: right;">FY2025（US$B）</th>
+<th style="text-align: right;">占比</th>
+<th style="text-align: right;">2026Q3（US$B）</th>
+<th style="text-align: right;">占比</th>
+<th style="text-align: right;">同比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>美国</td>
+<td style="text-align: right;">10.101</td>
+<td style="text-align: right;">24.1%</td>
+<td style="text-align: right;">2.369</td>
+<td style="text-align: right;">23.0%</td>
+<td style="text-align: right;"><strong>-9.4%</strong></td>
+</tr>
+<tr>
+<td>欧洲</td>
+<td style="text-align: right;">14.802</td>
+<td style="text-align: right;"><strong>35.4%</strong></td>
+<td style="text-align: right;">2.977</td>
+<td style="text-align: right;">29.0%</td>
+<td style="text-align: right;"><strong>-27.6%</strong></td>
+</tr>
+<tr>
+<td>其他地区</td>
+<td style="text-align: right;">16.944</td>
+<td style="text-align: right;">40.5%</td>
+<td style="text-align: right;">4.925</td>
+<td style="text-align: right;"><strong>48.0%</strong></td>
+<td style="text-align: right;"><strong>+17.7%</strong></td>
+</tr>
+<tr>
+<td><strong>合计</strong></td>
+<td style="text-align: right;"><strong>41.847</strong></td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;"><strong>10.271</strong></td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;"><strong>-5.9%</strong></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>欧洲 2025 年贡献 35.4% 收入，是最大单一区域；2026Q3 降至 29.0%，是收入下滑的全部原因。</li>
+<li>美国 2025 年 24.1%；2026Q3 -9.4%，但<strong>履约订单量同比中个位数增长</strong>——收入下降主要因为 marketplace 占比上升（只确认服务费，不确认商品全额）。</li>
+<li>其他地区（拉美、中东、东南亚等）+17.7%，占比升至 48.0%，是唯一的增长引擎；但拉美/中东的客单价与履约成本结构不如欧洲。</li>
+</ul>
+<h3 id="24">2.4 行业与竞争</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>玩家</th>
+<th>模式</th>
+<th>相对 SHEIN 的优势</th>
+<th>SHEIN 的相对优势</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Zara / H&amp;M</td>
+<td>自有品牌、线下为主</td>
+<td>品牌力、门店体验、合规体系</td>
+<td>价格、款式速度、线上规模</td>
+</tr>
+<tr>
+<td>Temu（PDD）</td>
+<td>全品类低价、平台化</td>
+<td>更激进的补贴、品类宽度</td>
+<td>服装供应链深度、库存效率</td>
+</tr>
+<tr>
+<td>Amazon</td>
+<td>全品类、履约网络</td>
+<td>流量、物流、信任</td>
+<td>快时尚上新速度、低价</td>
+</tr>
+<tr>
+<td>本地快时尚</td>
+<td>区域品牌/电商</td>
+<td>本地合规、交付速度</td>
+<td>全球供应链、规模</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>行业判断</strong>：快时尚本身是成熟行业，但 <strong>SHEIN 的超额收益来自“跨境小包免税 + 中国低成本供应链”</strong>。这两条在 2025–2026 年被同时收紧：美国 2025 年 5 月取消 US$800 de minimis；欧盟 2026 年 7 月取消 €150 免税并加 €3/件类别关税，11 月再加 €2 处理费。<strong>监管不是在“增加一点成本”，而是在拆除 SHEIN 的商业模式基础。</strong></p>
+<hr />
+<h2 id="3">3. 护城河：供应链是真能力，但不是“结构性壁垒”</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>支持证据</th>
+<th>反证</th>
+<th>判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>成本优势</strong></td>
+<td>LATR 小单快反、36 天库存、履约成本/订单从 18.9 降到 17.7</td>
+<td>关税/合规成本上升；Temu 同样用中国供应链；本地履约（FFDI）推高固定成本</td>
+<td><strong>中，正在被削弱</strong></td>
+</tr>
+<tr>
+<td><strong>规模效应</strong></td>
+<td>7,500 家制造商、200 万款式、1,078M 订单；采购议价与产能优先级</td>
+<td>规模优势可被 Temu/Amazon 用补贴追赶；供应商多平台合作</td>
+<td><strong>中</strong></td>
+</tr>
+<tr>
+<td><strong>数据/算法</strong></td>
+<td>实时需求测试、自动补单、智能分单</td>
+<td>算法可复制；快时尚需求本身随机</td>
+<td><strong>中</strong></td>
+</tr>
+<tr>
+<td><strong>品牌/转换成本</strong></td>
+<td>291M 活跃客户、4.0 次/年购买频率</td>
+<td>价格驱动，品牌忠诚度低；用户多平台比价；删除 App 成本低</td>
+<td><strong>弱</strong></td>
+</tr>
+<tr>
+<td><strong>监管套利</strong></td>
+<td>过去依赖 de minimis/€150 免税</td>
+<td>美国、欧盟已先后关闭；这是“正在消失的护城河”</td>
+<td><strong>负</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>护城河评分：12/25，趋势“削弱”。</strong></p>
+<p>SHEIN 的 LATR 是<strong>真实的运营能力</strong>，不是叙事：36 天库存、5 天返单、每天 4,700 个新款，这些数字在服装行业里是顶尖的。但“运营效率”不等于“护城河”：Zara、Temu、Amazon 都可以在部分环节复制；而 SHEIN 过去最大的“壁垒”——跨境小包免税——正在被各国政府拆除。<strong>当监管把成本优势变成成本劣势时，护城河就从“成本领先”退化为“执行力”</strong>，而执行力是可以被追赶的。</p>
+<hr />
+<h2 id="4-2026q3">4. 2026Q3 深度解读：收入下滑，利润靠“省”出来</h2>
+<h3 id="41">4.1 利润表</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目（US$M）</th>
+<th style="text-align: right;">2026Q3</th>
+<th style="text-align: right;">2025Q3</th>
+<th style="text-align: right;">同比</th>
+<th style="text-align: right;">2026Q2</th>
+<th style="text-align: right;">环比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>净收入</td>
+<td style="text-align: right;">10,271</td>
+<td style="text-align: right;">10,913</td>
+<td style="text-align: right;"><strong>-5.9%</strong></td>
+<td style="text-align: right;">11,082</td>
+<td style="text-align: right;">-7.3%</td>
+</tr>
+<tr>
+<td>销售成本</td>
+<td style="text-align: right;">(3,151)</td>
+<td style="text-align: right;">(3,210)</td>
+<td style="text-align: right;">-1.8%</td>
+<td style="text-align: right;">(3,347)</td>
+<td style="text-align: right;">-5.9%</td>
+</tr>
+<tr>
+<td>履约费用</td>
+<td style="text-align: right;">(4,690)</td>
+<td style="text-align: right;">(4,927)</td>
+<td style="text-align: right;">-4.8%</td>
+<td style="text-align: right;">(5,587)</td>
+<td style="text-align: right;">-16.1%</td>
+</tr>
+<tr>
+<td>营销费用</td>
+<td style="text-align: right;">(1,054)</td>
+<td style="text-align: right;">(1,801)</td>
+<td style="text-align: right;"><strong>-41.5%</strong></td>
+<td style="text-align: right;">(1,511)</td>
+<td style="text-align: right;">-30.2%</td>
+</tr>
+<tr>
+<td>技术与内容</td>
+<td style="text-align: right;">(265)</td>
+<td style="text-align: right;">(216)</td>
+<td style="text-align: right;">+22.7%</td>
+<td style="text-align: right;">(258)</td>
+<td style="text-align: right;">+2.7%</td>
+</tr>
+<tr>
+<td>管理费用</td>
+<td style="text-align: right;">(390)</td>
+<td style="text-align: right;">(126)</td>
+<td style="text-align: right;"><strong>+209.5%</strong></td>
+<td style="text-align: right;">(144)</td>
+<td style="text-align: right;">+170.8%</td>
+</tr>
+<tr>
+<td>经营利润</td>
+<td style="text-align: right;"><strong>743</strong></td>
+<td style="text-align: right;">633</td>
+<td style="text-align: right;"><strong>+17.4%</strong></td>
+<td style="text-align: right;">235</td>
+<td style="text-align: right;">+216%</td>
+</tr>
+<tr>
+<td>经营利润率</td>
+<td style="text-align: right;"><strong>7.2%</strong></td>
+<td style="text-align: right;">5.8%</td>
+<td style="text-align: right;">+1.4pp</td>
+<td style="text-align: right;">2.1%</td>
+<td style="text-align: right;">+5.1pp</td>
+</tr>
+<tr>
+<td>净利润（IFRS）</td>
+<td style="text-align: right;">4,648</td>
+<td style="text-align: right;">616</td>
+<td style="text-align: right;">+654.5%</td>
+<td style="text-align: right;">2,398</td>
+<td style="text-align: right;">+94%</td>
+</tr>
+<tr>
+<td>调整后净利润</td>
+<td style="text-align: right;"><strong>790</strong></td>
+<td style="text-align: right;">623</td>
+<td style="text-align: right;"><strong>+26.8%</strong></td>
+<td style="text-align: right;">228</td>
+<td style="text-align: right;">+246%</td>
+</tr>
+<tr>
+<td>调整后净利率</td>
+<td style="text-align: right;"><strong>7.7%</strong></td>
+<td style="text-align: right;">5.7%</td>
+<td style="text-align: right;">+2.0pp</td>
+<td style="text-align: right;">2.1%</td>
+<td style="text-align: right;">+5.6pp</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>IFRS 净利润 4.648B 是“假象”</strong>：其中 <strong>4.075B</strong> 是优先股转股的公允价值收益（非现金、不可持续）；调整后净利润 790M 才是主业。</li>
+<li><strong>利润改善来自“省”</strong>：营销费用 -41.5%（欧洲广告投放大幅削减）、履约费用 -4.8%（关税退款 + 运费正常化 + 成本优化）、G&amp;A +209.5%（IPO 相关 SBC 与法律拨备，一次性）。</li>
+<li>公司自己披露：<strong>剔除一次性项目后，调整后净利率为 4.7%</strong>，而不是 7.7%。这更接近真实盈利能力。</li>
+<li><strong>经营利润率 7.2% 是“季度峰值”</strong>，主要靠关税退款（一次性）与营销收缩；2026H1 经营利润率只有 2.4%，Q2 只有 2.1%。</li>
+</ul>
+<h3 id="42">4.2 收入：欧洲断崖，美国结构切换，其余增长</h3>
+<ul>
+<li><strong>欧洲 -27.6%</strong>：欧盟 7 月 1 日取消 €150 免税、加 €3/件类别关税；SHEIN 提价以覆盖成本，需求立即走弱。Q3 是第一个完整受影响季度。</li>
+<li><strong>美国 -9.4%</strong>：收入下降不是需求消失——履约订单量同比中个位数增长；下降主要因为 <strong>marketplace 占比上升</strong>（SHEIN 只确认服务费，不确认商品全额）。这也是“收入质量”下降：同样 GMV，确认的收入更少。</li>
+<li><strong>其他地区 +17.7%</strong>：拉美是亮点，中东受地区局势压制；占比升至 48%，降低了对欧洲的依赖。</li>
+<li><strong>Q4 压力未消</strong>：欧盟 11 月 1 日再加 €2/件类别处理费；公司预计欧洲短期继续承压。</li>
+</ul>
+<h3 id="43-ffdi">4.3 本地履约（FFDI）：正确的应对，但需要时间</h3>
+<ul>
+<li>FFDI（Flash Forward-Deployed Inventory）已覆盖欧洲 <strong>&gt;40%</strong> 的配送（Q2 的两倍多），目标年底约 <strong>50%</strong>，2027 下半年“大多数”。</li>
+<li>FFDI 的转化率与单品利润优于跨境；但本地仓、库存前置、履约固定成本会先压低利润率，后改善体验与成本。</li>
+<li><strong>关键验证</strong>：FFDI 覆盖率、欧洲收入环比、履约费用/订单、Q4 是否再度负增长。</li>
+</ul>
+<h3 id="44-q3">4.4 现金流：Q3 经营现金流为负，但全年仍可能为正</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目（US$M）</th>
+<th style="text-align: right;">2026Q3</th>
+<th style="text-align: right;">2025Q3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>经营现金流</td>
+<td style="text-align: right;"><strong>(560)</strong></td>
+<td style="text-align: right;">(463)</td>
+</tr>
+<tr>
+<td>投资现金流</td>
+<td style="text-align: right;">+970</td>
+<td style="text-align: right;">(461)</td>
+</tr>
+<tr>
+<td>融资现金流</td>
+<td style="text-align: right;">(1,116)</td>
+<td style="text-align: right;">(71)</td>
+</tr>
+<tr>
+<td>现金净变动</td>
+<td style="text-align: right;">(675)</td>
+<td style="text-align: right;">(995)</td>
+</tr>
+<tr>
+<td>期末现金</td>
+<td style="text-align: right;">2,368</td>
+<td style="text-align: right;">3,134</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Q3 是快时尚的季节性备货/付款季度，经营现金流为负是常态（2025Q3 也是 -463M）。</li>
+<li>9M 2026 经营现金流 <strong>+645M</strong>（H1 +1,205M，Q3 -560M）；资本开支约 220M，<strong>9M FCF 约 +425M</strong>。</li>
+<li>2025 年经营现金流 2.838B、资本开支 223M、<strong>FCF 2.615B</strong>；2024 年 FCF 1.120B。<strong>FCF 波动极大，不能把 2025 年的 2.6B 当成常态。</strong></li>
+</ul>
+<hr />
+<h2 id="5">5. 财务分析：薄利、负营运资金、现金很多</h2>
+<h3 id="51-usb">5.1 年度与中期（US$B）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align: right;">2023</th>
+<th style="text-align: right;">2024</th>
+<th style="text-align: right;">2025</th>
+<th style="text-align: right;">2026H1</th>
+<th style="text-align: right;">2026Q3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>收入</td>
+<td style="text-align: right;">32.10</td>
+<td style="text-align: right;">38.75</td>
+<td style="text-align: right;">41.85</td>
+<td style="text-align: right;">20.13</td>
+<td style="text-align: right;">10.27</td>
+</tr>
+<tr>
+<td>收入增速</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">+20.7%</td>
+<td style="text-align: right;">+8.0%</td>
+<td style="text-align: right;">+1.0%</td>
+<td style="text-align: right;"><strong>-5.9%</strong></td>
+</tr>
+<tr>
+<td>毛利</td>
+<td style="text-align: right;">19.33</td>
+<td style="text-align: right;">23.50</td>
+<td style="text-align: right;">28.41</td>
+<td style="text-align: right;">14.11</td>
+<td style="text-align: right;">7.12</td>
+</tr>
+<tr>
+<td>毛利率</td>
+<td style="text-align: right;">60.2%</td>
+<td style="text-align: right;">60.7%</td>
+<td style="text-align: right;"><strong>67.9%</strong></td>
+<td style="text-align: right;">70.1%</td>
+<td style="text-align: right;">69.3%</td>
+</tr>
+<tr>
+<td>履约费用</td>
+<td style="text-align: right;">13.49</td>
+<td style="text-align: right;">16.83</td>
+<td style="text-align: right;">19.04</td>
+<td style="text-align: right;">9.91</td>
+<td style="text-align: right;">4.69</td>
+</tr>
+<tr>
+<td>履约/收入</td>
+<td style="text-align: right;">42.0%</td>
+<td style="text-align: right;">43.4%</td>
+<td style="text-align: right;"><strong>45.5%</strong></td>
+<td style="text-align: right;"><strong>49.2%</strong></td>
+<td style="text-align: right;">45.7%</td>
+</tr>
+<tr>
+<td>经营利润</td>
+<td style="text-align: right;">1.38</td>
+<td style="text-align: right;">0.97</td>
+<td style="text-align: right;">1.71</td>
+<td style="text-align: right;">0.49</td>
+<td style="text-align: right;">0.74</td>
+</tr>
+<tr>
+<td>经营利润率</td>
+<td style="text-align: right;">4.3%</td>
+<td style="text-align: right;">2.5%</td>
+<td style="text-align: right;"><strong>4.1%</strong></td>
+<td style="text-align: right;"><strong>2.4%</strong></td>
+<td style="text-align: right;">7.2%</td>
+</tr>
+<tr>
+<td>净利润（IFRS）</td>
+<td style="text-align: right;">2.79</td>
+<td style="text-align: right;">3.37</td>
+<td style="text-align: right;">2.06</td>
+<td style="text-align: right;">2.30*</td>
+<td style="text-align: right;">4.65*</td>
+</tr>
+<tr>
+<td>调整后净利润</td>
+<td style="text-align: right;">1.64</td>
+<td style="text-align: right;">1.12</td>
+<td style="text-align: right;"><strong>1.82</strong></td>
+<td style="text-align: right;"><strong>0.50</strong></td>
+<td style="text-align: right;"><strong>0.79</strong></td>
+</tr>
+<tr>
+<td>经营现金流</td>
+<td style="text-align: right;">1.76</td>
+<td style="text-align: right;">1.41</td>
+<td style="text-align: right;"><strong>2.84</strong></td>
+<td style="text-align: right;">1.21</td>
+<td style="text-align: right;">(0.56)</td>
+</tr>
+<tr>
+<td>资本开支</td>
+<td style="text-align: right;">0.35</td>
+<td style="text-align: right;">0.29</td>
+<td style="text-align: right;">0.22</td>
+<td style="text-align: right;">0.14</td>
+<td style="text-align: right;">0.08</td>
+</tr>
+<tr>
+<td>FCF</td>
+<td style="text-align: right;">1.41</td>
+<td style="text-align: right;">1.12</td>
+<td style="text-align: right;"><strong>2.62</strong></td>
+<td style="text-align: right;">1.07</td>
+<td style="text-align: right;">(0.64)</td>
+</tr>
+<tr>
+<td>期末现金资源</td>
+<td style="text-align: right;">9.76</td>
+<td style="text-align: right;">10.99</td>
+<td style="text-align: right;">14.20</td>
+<td style="text-align: right;">14.59</td>
+<td style="text-align: right;"><strong>13.83</strong></td>
+</tr>
+<tr>
+<td>股东权益</td>
+<td style="text-align: right;">-12.51</td>
+<td style="text-align: right;">-9.10</td>
+<td style="text-align: right;"><strong>-6.90</strong></td>
+<td style="text-align: right;">-4.51</td>
+<td style="text-align: right;"><strong>+10.70</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>* 2026H1/Q3 的 IFRS 净利润包含优先股公允价值收益 1.861B / 4.075B；调整后净利润剔除该收益与 SBC。2025 年末负权益来自 18.048B 优先股（IPO 时转股）。</p>
+<h3 id="52">5.2 盈利质量：毛利率高，但“最后一公里”吃掉利润</h3>
+<ul>
+<li><strong>毛利率 68%</strong> 看起来像奢侈品，但这是会计分类：SHEIN 把干线运输、清关、尾程配送、退货放在 <strong>履约费用</strong>（2025 年占收入 45.5%）。把履约算进去，“ landed margin”只有约 22%。</li>
+<li><strong>经营利润率 4.1%</strong>（2025），扣除利息收入前的真实主业很薄；2026H1 降到 2.4%。</li>
+<li><strong>FCF 质量</strong>：2025 年 FCF 2.615B &gt; 净利润 2.064B，主要因为应付账款/合同负债增加（负营运资金）。这是一种“供应商融资”，在收入增长时是现金来源，在收入下滑时会 reverse（2026Q3 经营现金流 -560M 就是证据）。</li>
+<li><strong>现金</strong>：13.834B，无有息负债；现金/市值 74%。但其中一部分是客户预付款与供应商账期形成的“运营浮存”，不是可分配的 excess cash。</li>
+<li><strong>ROE/ROIC</strong>：2025 年调整后净利润 1.816B / 平均权益（负值）→ 无意义；按“净现金 + 运营资本”计算，核心资本回报率很高，但这是 <strong>负营运资金杠杆</strong> 的结果，不是可持续的高 ROIC。</li>
+</ul>
+<h3 id="53">5.3 现金与负债：没有偿债风险，但有“治理折价”</h3>
+<ul>
+<li>2026-09-30：现金 2.368B + 短期投资 10.646B + 受限现金 0.820B = <strong>13.834B</strong>；无银行借款、无债务证券，gearing ratio = 0。</li>
+<li>总负债 9.048B，主要是应付账款 2.905B、应计费用 3.552B、合同负债 0.909B、应付税 0.762B；租赁负债 0.874B。</li>
+<li><strong>净现金 13.8B 是真实的</strong>，但市场给了它“治理/监管/流动性折价”：WVR 控制、锁定期、指数删除、潜在罚金。</li>
+</ul>
+<hr />
+<h2 id="6">6. 管理层与治理：执行力强，但股东权利不对称</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>事实</th>
+<th>评价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>创始人/CEO</td>
+<td>许仰天（Yangtian Xu），主席 + CEO 一人兼任；WVR 下控制 <strong>49.9%</strong> 投票权</td>
+<td>创始人主导，执行力强；但权力集中</td>
+</tr>
+<tr>
+<td>上市</td>
+<td>2026-09-01 港股 IPO，发行价 HK$48.56，募资 US$1.74B，估值约 US$26.5B</td>
+<td>估值较 2022 年峰值 ~US$100B 大幅缩水</td>
+</tr>
+<tr>
+<td>股价</td>
+<td>首日 -9%，9 月中 -25%，9 月 29 日中报后 -14%，现价较 IPO -29.9%</td>
+<td>市场不认可“成长股”定价</td>
+</tr>
+<tr>
+<td>监管</td>
+<td>2026-11 与美国 FTC 和解，支付 <strong>US$100M</strong>；欧盟关税/处理费；法国 BHV 合作终止</td>
+<td>合规成本上升，但罚款可控</td>
+</tr>
+<tr>
+<td>资本配置</td>
+<td>无债务、现金 13.8B；IPO 用途主要是扩张/技术/营运资金</td>
+<td>暂无大规模并购/回购记录</td>
+</tr>
+<tr>
+<td>股东权利</td>
+<td>Class A 10 票 / Class B 1 票；WVR 受益人 49.9%</td>
+<td><strong>治理折价合理</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>管理层评分：11/15。</strong> 许仰天的供应链执行力是 SHEIN 的核心资产；但 WVR 结构、创始人兼主席/CEO、上市后仅两个季度公开记录，都意味着“小股东能否分享价值”仍需验证。FTC 和解与欧盟合规事件说明：SHEIN 的“低成本”部分来自“低合规”，这个模式正在被强制升级。</p>
+<hr />
+<h2 id="7">7. 估值：便宜，但“便宜”不等于“有护城河”</h2>
+<h3 id="71">7.1 先看“光学估值”：扣现后极便宜</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align: right;">数值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>市值</td>
+<td style="text-align: right;">HK$145.4B</td>
+<td>34.06 × 4.27B 股</td>
+</tr>
+<tr>
+<td>净现金</td>
+<td style="text-align: right;">HK$108.3B</td>
+<td>US$13.83B</td>
+</tr>
+<tr>
+<td>EV</td>
+<td style="text-align: right;"><strong>HK$37.1B</strong></td>
+<td>市值 − 净现金</td>
+</tr>
+<tr>
+<td>EV/EBIT（TTM）</td>
+<td style="text-align: right;"><strong>4.1x</strong></td>
+<td>EBIT US$1.155B</td>
+</tr>
+<tr>
+<td>EV/调整后净利润</td>
+<td style="text-align: right;"><strong>3.5x</strong></td>
+<td>调整后 US$1.359B</td>
+</tr>
+<tr>
+<td>P/E（调整后）</td>
+<td style="text-align: right;"><strong>13.7x</strong></td>
+<td>含现金</td>
+</tr>
+<tr>
+<td>P/E（核心，税后 EBIT）</td>
+<td style="text-align: right;">20.1x</td>
+<td>不含利息收入</td>
+</tr>
+<tr>
+<td>EV/FCF（TTM）</td>
+<td style="text-align: right;">5.9x</td>
+<td>FCF US$0.799B（HK$6.26B）</td>
+</tr>
+<tr>
+<td>净现金/市值</td>
+<td style="text-align: right;"><strong>74%</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>光学上，这是“用 3.5 倍扣现净利润买一个全球快时尚平台”。</strong> 但 2026Q3 收入 -5.9%、欧洲 -27.6%、FCF 波动，说明这个“便宜”有原因。</p>
+<h3 id="72-dcf">7.2 三情景 DCF（主方法）</h3>
+<p><strong>共同假设</strong>：TTM 收入 US$42.04B（HK$329.2B）；税率 20%；折现率 <strong>12.5%</strong>（低质量、低可预测性，高于 8.5% hurdle）；永续增长 2.0%；营运资金增量/收入增量 <strong>-1%</strong>（负营运资金，保守取小幅释放）；净现金 HK$108.3B。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>假设</th>
+<th style="text-align: right;">悲观</th>
+<th style="text-align: right;">中性</th>
+<th style="text-align: right;">乐观</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第 1–5 年收入增速</td>
+<td style="text-align: right;">-6%→+2%</td>
+<td style="text-align: right;">0%→+3.5%</td>
+<td style="text-align: right;">+4%→+6%</td>
+</tr>
+<tr>
+<td>第 6–10 年收入增速</td>
+<td style="text-align: right;">2%</td>
+<td style="text-align: right;">3%→2%</td>
+<td style="text-align: right;">5%→3%</td>
+</tr>
+<tr>
+<td>经营利润率（第 1/第 10 年）</td>
+<td style="text-align: right;">2.0% / 3.0%</td>
+<td style="text-align: right;">3.0% / 5.0%</td>
+<td style="text-align: right;">4.0% / 6.5%</td>
+</tr>
+<tr>
+<td>资本开支/收入</td>
+<td style="text-align: right;">1.5%</td>
+<td style="text-align: right;">1.0%</td>
+<td style="text-align: right;">1.0%→0.8%</td>
+</tr>
+<tr>
+<td>折旧摊销/收入</td>
+<td style="text-align: right;">1.5%</td>
+<td style="text-align: right;">1.2%</td>
+<td style="text-align: right;">1.2%</td>
+</tr>
+<tr>
+<td><strong>每股价值（HKD）</strong></td>
+<td style="text-align: right;"><strong>39.18</strong></td>
+<td style="text-align: right;"><strong>56.65</strong></td>
+<td style="text-align: right;"><strong>75.25</strong></td>
+</tr>
+<tr>
+<td>终值占 EV</td>
+<td style="text-align: right;">40%</td>
+<td style="text-align: right;">41%</td>
+<td style="text-align: right;">43%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>中性情景的经营含义</strong>：</p>
+<ul>
+<li>2027 年收入持平（欧洲拖累、其他地区增长抵消），经营利润率 3%；2028–2030 年恢复 4% 增长、利润率 4.5%–5%；</li>
+<li>2030 年收入约 US$46B、EBIT 2.3B、FCF 约 1.8B；</li>
+<li>终值假设 2% 永续增长、capex 1% 收入——这是“成熟快时尚平台”的稳态，不是“高成长”。</li>
+</ul>
+<p><strong>敏感性（中性情景，每股 HKD）</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>折现率 \ 永续增长</th>
+<th style="text-align: right;">1.5%</th>
+<th style="text-align: right;">2.0%</th>
+<th style="text-align: right;">2.5%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>11.0%</td>
+<td style="text-align: right;">61.3</td>
+<td style="text-align: right;">62.2</td>
+<td style="text-align: right;">63.3</td>
+</tr>
+<tr>
+<td>12.0%</td>
+<td style="text-align: right;">57.6</td>
+<td style="text-align: right;">58.3</td>
+<td style="text-align: right;">59.1</td>
+</tr>
+<tr>
+<td><strong>12.5%</strong></td>
+<td style="text-align: right;"><strong>56.0</strong></td>
+<td style="text-align: right;"><strong>56.7</strong></td>
+<td style="text-align: right;"><strong>57.4</strong></td>
+</tr>
+<tr>
+<td>13.0%</td>
+<td style="text-align: right;">54.6</td>
+<td style="text-align: right;">55.1</td>
+<td style="text-align: right;">55.7</td>
+</tr>
+<tr>
+<td>13.5%</td>
+<td style="text-align: right;">53.2</td>
+<td style="text-align: right;">53.7</td>
+<td style="text-align: right;">54.3</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>即便把折现率提到 13.5%，价值仍有 HK$53，比现价高 56%。这说明 <strong>现价已经低于“低质量成熟平台”的合理价值</strong>；但低质量公司的折现率本身就应该更高，且 base 假设依赖欧洲企稳。</p>
+</blockquote>
+<h3 id="73-dcf">7.3 反向 DCF：现价在定价“永久下滑”</h3>
+<p>以现价 HK$34.06 反推，隐含的 10 年收入增长比中性情景低 <strong>18.8 个百分点</strong>（<code>reverse_growth_delta = -18.8%</code>），大致对应“未来 10 年收入每年 -5% 左右 + 利润率 2%”。换句话说，<strong>市场不是在定价“增长放缓”，而是在定价“SHEIN 的欧洲业务永久性萎缩、且全球增长无法抵消”。</strong></p>
+<p>这个定价可能过度悲观：2026Q3 其他地区 +17.7%、美国订单量正增长、FFDI 覆盖率提升。但也可能正确：欧盟 11 月再加 €2、美国监管、Temu 竞争，每一项都可能让“其他地区”复制欧洲的轨迹。</p>
+<h3 id="74">7.4 价格政策与买入价</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th style="text-align: right;">数值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>可预测性档位</td>
+<td style="text-align: right;"><strong>low（1/4）</strong></td>
+</tr>
+<tr>
+<td>误差缓冲</td>
+<td style="text-align: right;">40%</td>
+</tr>
+<tr>
+<td>资金性质</td>
+<td style="text-align: right;">long_term（+5%）</td>
+</tr>
+<tr>
+<td>要求缓冲</td>
+<td style="text-align: right;"><strong>45%</strong></td>
+</tr>
+<tr>
+<td>中性价值</td>
+<td style="text-align: right;">HK$56.65</td>
+</tr>
+<tr>
+<td><strong>买入价上限</strong></td>
+<td style="text-align: right;"><strong>HK$31.16</strong></td>
+</tr>
+<tr>
+<td>深度价值价（悲观 × 0.55）</td>
+<td style="text-align: right;">HK$21.55</td>
+</tr>
+<tr>
+<td>现价相对买入价</td>
+<td style="text-align: right;"><strong>+9.3%</strong></td>
+</tr>
+<tr>
+<td>价格状态</td>
+<td style="text-align: right;"><strong><code>close</code>（接近，未到）</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结论：便宜，但还没便宜到“为低质量付钱”的程度。</strong> 现价较中性价值折价 40%，已经满足“普通质量 25%–30% 缓冲”的要求；但 SHEIN 的可预测性是 low，政策要求 45% 缓冲。<strong>用 45% 缓冲衡量，现价还高 9.3%。</strong></p>
+<hr />
+<h2 id="8-34">8. 风险与反方观点：为什么我们不在 34 港币买入</h2>
+<h3 id="81">8.1 三条认真的反方观点</h3>
+<ol>
+<li>
+<p><strong>“便宜”是假象：扣现 EV/EBIT 4.1x 的分母是“峰值利润率”。</strong>
+   2026Q3 经营利润率 7.2% 靠关税退款与营销收缩；H1 只有 2.4%。如果 2027 年欧洲收入再降 15%、履约成本因本地仓上升，经营利润率可能回到 2% 以下，EV/EBIT 会变成 15x+。<strong>验证信号</strong>：Q4 欧洲收入环比再降、履约费用/订单上升、调整后净利率 &lt;3%。</p>
+</li>
+<li>
+<p><strong>护城河正在被监管拆除，而不是“暂时逆风”。</strong>
+   美国 2025 年 5 月取消 de minimis，欧盟 2026 年 7 月取消 €150 免税、11 月加 €2 处理费；法国已出现品牌/门店抵制。SHEIN 的“低价”部分来自“免关税 + 低合规”，这两项不可能回到 2024 年。<strong>验证信号</strong>：欧盟进一步加税/限额、美国对 marketplace 卖家加强监管、更多国家跟进。</p>
+</li>
+<li>
+<p><strong>治理与股东权利折价。</strong>
+   WVR 让许仰天以 49.9% 投票权控制公司；创始人兼主席/CEO；上市记录仅两个季度；FTC 和解 US$100M。对小股东而言，现金流可能被用于扩张/合规/和解，而不是回购/分红。<strong>验证信号</strong>：关联交易、异常资本开支、持续不回购。</p>
+</li>
+</ol>
+<h3 id="82">8.2 其他风险</h3>
+<ul>
+<li><strong>竞争</strong>：Temu 用更激进的补贴抢同一批价格敏感用户；Amazon 用物流/信任反击；Zara/H&amp;M 用品牌与门店体验守住中高端。</li>
+<li><strong>关税/合规</strong>：欧盟 €3 + €2、美国 de minimis、潜在碳关税/ESG 立法；每一项都是履约成本。</li>
+<li><strong>汇率</strong>：收入多币种、报表美元；美元走强会压低非美收入。</li>
+<li><strong>锁定期</strong>：IPO 6 个月锁定期约 2027 年 3 月到期，潜在供给。</li>
+<li><strong>指数</strong>：KWEB 纳入后又被删除（2026-12），被动资金流出。</li>
+<li><strong>会计</strong>：IFRS 净利润被优先股 FV 收益扭曲；调整后净利润剔除 SBC（Q3 205M），SBC 是真实成本。</li>
+</ul>
+<h3 id="83-355-irr">8.3 关于 35.5% 的隐含 IRR</h3>
+<p>模型在现价算出 35.5% 的 10 年 IRR，是因为：
+1. 中性价值 56.65 比现价高 66%；
+2. 折现率 12.5% 已经很高，现价仍低于 DCF 值。</p>
+<p><strong>但这个 IRR 不应该被当成“预期收益”</strong>：它依赖“欧洲企稳 + 利润率回到 5%”的 base 情景；如果 bear 情景成立（价值 39.18），现价的 IRR 只有约 3%–5%。<strong>对于 low 可预测性的公司，正确做法不是“因为 IRR 高就买”，而是“要求更大的缓冲，或等待基本面验证”。</strong></p>
+<hr />
+<h2 id="9">9. 跟踪与退出</h2>
+<h3 id="91">9.1 观察指标（不持仓，但持续跟踪）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align: right;">当前</th>
+<th style="text-align: right;">触发“重新研究”</th>
+<th style="text-align: right;">触发“放弃”</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>欧洲收入同比</td>
+<td style="text-align: right;">-27.6%</td>
+<td style="text-align: right;">连续两季环比改善、同比降幅收窄至 &lt;10%</td>
+<td style="text-align: right;">再降 20%+，或欧盟再加税</td>
+</tr>
+<tr>
+<td>集团收入同比</td>
+<td style="text-align: right;">-5.9%</td>
+<td style="text-align: right;">恢复正增长</td>
+<td style="text-align: right;">连续三季负增长</td>
+</tr>
+<tr>
+<td>调整后净利率</td>
+<td style="text-align: right;">7.7%（Q3）/2.5%（H1）</td>
+<td style="text-align: right;">连续两季 ≥5%（剔除一次性）</td>
+<td style="text-align: right;">&lt;2%</td>
+</tr>
+<tr>
+<td>经营现金流</td>
+<td style="text-align: right;">-560M（Q3）</td>
+<td style="text-align: right;">连续两季为正</td>
+<td style="text-align: right;">全年为负且现金 &lt;10B</td>
+</tr>
+<tr>
+<td>FFDI 覆盖率</td>
+<td style="text-align: right;">&gt;40%</td>
+<td style="text-align: right;">≥60%，履约成本/订单下降</td>
+<td style="text-align: right;">停滞在 40%–50%</td>
+</tr>
+<tr>
+<td>毛利率</td>
+<td style="text-align: right;">69%</td>
+<td style="text-align: right;">稳定 ≥65%</td>
+<td style="text-align: right;">&lt;60%</td>
+</tr>
+<tr>
+<td>净现金</td>
+<td style="text-align: right;">13.8B</td>
+<td style="text-align: right;">≥13B</td>
+<td style="text-align: right;">&lt;8B</td>
+</tr>
+<tr>
+<td>监管</td>
+<td style="text-align: right;">FTC 和解、EU 关税</td>
+<td style="text-align: right;">无新增重大处罚</td>
+<td style="text-align: right;">新增大额罚金/禁令</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="92">9.2 价格与仓位纪律</h3>
+<ul>
+<li><strong>当前不建仓</strong>。观察池，等待 <strong>HK$31.16 以下</strong>（45% 缓冲买入价）。</li>
+<li>若跌到 <strong>HK$26–31</strong>，且欧洲收入企稳/FCF 转正，可考虑 <strong>≤1% 探索仓</strong>；不加仓、不杠杆。</li>
+<li><strong>深度价值价 HK$21.55</strong>：只有出现“现金仍 &gt;12B、收入企稳、监管落地”的组合，才值得加到 2%。</li>
+<li><strong>不参与 IPO 锁定期前的博弈</strong>；2027 年 3 月锁定期到期后重新评估供需。</li>
+<li><strong>放弃条件</strong>：欧洲收入连续三季 -20%+、净现金 &lt;8B、或出现新的结构性监管禁令。</li>
+</ul>
+<h3 id="93">9.3 复核日期</h3>
+<ul>
+<li>下一次复核：<strong>2027-03-31</strong>（FY2026 年报 + Q4 趋势 + 锁定期到期）。</li>
+<li>事件驱动：欧盟 2027 年关税/处理费复查、美国大选后的贸易政策、Temu 竞争、FFDI 覆盖率。</li>
+</ul>
+<hr />
+<h2 id="10">10. 评分与决策记录</h2>
+<h3 id="101">10.1 评分卡</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th style="text-align: right;">权重</th>
+<th style="text-align: right;">得分</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>能力圈与可理解性</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;"><strong>7</strong></td>
+<td>快时尚 + 跨境 + 多国监管，复杂度高；LATR 可理解</td>
+</tr>
+<tr>
+<td>护城河</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;"><strong>12</strong></td>
+<td>供应链效率真实，但无品牌/转换成本，监管套利消失</td>
+</tr>
+<tr>
+<td>管理层与资本配置</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;"><strong>11</strong></td>
+<td>执行力强；WVR、创始人集权、上市记录短</td>
+</tr>
+<tr>
+<td>财务质量</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;"><strong>14</strong></td>
+<td>净现金、无债务；但薄利、负营运资金、FCF 波动</td>
+</tr>
+<tr>
+<td>估值与安全边际</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;"><strong>24</strong></td>
+<td>扣现 EV/EBIT 4.1x；但 low 可预测性要求 45% 缓冲</td>
+</tr>
+<tr>
+<td><strong>合计</strong></td>
+<td style="text-align: right;"><strong>100</strong></td>
+<td style="text-align: right;"><strong>68</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="102">10.2 决策记录</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>日期</th>
+<th style="text-align: right;">价格</th>
+<th>动作</th>
+<th style="text-align: right;">仓位</th>
+<th>置信度</th>
+<th>复核人</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-12</td>
+<td style="text-align: right;">HK$34.06</td>
+<td><strong>观察（不建仓）</strong></td>
+<td style="text-align: right;">0%</td>
+<td>中</td>
+<td>待复核</td>
+<td>首份深度研究；中性 HK$56.65，45% 缓冲买入价 HK$31.16；等价格或基本面验证</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结论：观察池 / <code>close</code>。</strong> SHEIN 不是“坏公司”——它有真实的供应链能力、291M 客户、13.8B 净现金；但它也不是“好生意”——护城河正在被监管削弱，利润率薄，10 年可预测性低。<strong>在 HK$34，市场已经给了 40% 的折价，但没给“低质量”足够的补偿。等 HK$31 以下，或等欧洲企稳的证据，再谈买入。</strong></p>
+<hr />
+<h2 id="11">11. 数据来源与口径</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>数据</th>
+<th>来源</th>
+<th>日期</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FY2023–FY2025 财务数据</td>
+<td>SHEIN 招股书（HKEX，2026-08-24）</td>
+<td>2026-12-12 读取</td>
+</tr>
+<tr>
+<td>2026H1 财务数据</td>
+<td>SHEIN 2026 中期报告（HKEX，2026-09-28）</td>
+<td>2026-12-12 读取</td>
+</tr>
+<tr>
+<td>2026Q3 财务数据</td>
+<td>SHEIN 2026Q3 业绩公告（HKEX，2026-11-25）</td>
+<td>2026-12-12 读取</td>
+</tr>
+<tr>
+<td>运营指标（客户/订单/款式/库存）</td>
+<td>招股书、中期报告、Q3 公告</td>
+<td>2026-12-12</td>
+</tr>
+<tr>
+<td>现金/负债/权益</td>
+<td>2026Q3 资产负债表</td>
+<td>2026-09-30</td>
+</tr>
+<tr>
+<td>股价 / 汇率</td>
+<td>Yahoo Finance（0625.HK、USDHKD=X）</td>
+<td>2026-12-11 收盘</td>
+</tr>
+<tr>
+<td>IPO/股价表现</td>
+<td>HKEX 配发结果公告、公开新闻</td>
+<td>2026-09</td>
+</tr>
+<tr>
+<td>监管/FTC/EU</td>
+<td>公司公告 + 公开新闻（Reuters、CNBC、BBC、SCMP）</td>
+<td>2026-11/12</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>口径说明</strong>：</p>
+<ol>
+<li>所有 DCF 输入折算为港币；报表原币为美元，折算率 1 USD = 7.83 HKD。</li>
+<li>调整后净利润 = IFRS 净利润 − SBC − 联营损益 − 长期投资公允价值变动 − 优先股公允价值变动 − 其他一次性项；与公司 non-IFRS 口径一致。</li>
+<li>2025 年末负权益来自可转换可赎回优先股（US$18.048B）被列为流动负债；IPO 时全部转股，2026-09-30 权益 +US$10.695B。</li>
+<li>净现金 = 现金及等价物 + 受限现金 + 短期投资 − 有息负债；2026-09-30 为 US$13.834B。</li>
+<li>TTM = FY2025 + 9M2026 − 9M2025；2025 年 9M 数据由 FY2025 与 2026 中期/Q3 的同期列推导。</li>
+<li>本报告不构成投资建议；所有情景假设均可被后续财报证伪。</li>
+</ol>
+  </main>
+  <footer class="report-footer">
+    <p>本报告由 Markdown 源文件自动渲染生成，源文件：<code>research/625/2026-12-12-研究报告.md</code>。</p>
+    <p>数据与估值有明确截止日；报告不构成投资建议。生成时间：2026-12-13 12:18。</p>
+  </footer>
+</div>
+</body>
+</html>

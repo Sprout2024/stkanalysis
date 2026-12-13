@@ -1,0 +1,31 @@
+{
+  "ticker": "TEM",
+  "company": "Tempus AI, Inc.",
+  "cik": "0001717115",
+  "as_of": "2026-09-30",
+  "source": "SEC XBRL company facts (CIK 0001717115)",
+  "ttm": {
+    "revenue": 1509350000,
+    "operating_income": -278901000,
+    "net_income": -189294000,
+    "cfo": -108374000,
+    "capex": 28420000,
+    "da": 29592000,
+    "sbc": 200240000,
+    "fcf": -136794000
+  },
+  "latest_balance": {
+    "equity": 500402000,
+    "cash": 590479000,
+    "securities": 0.0,
+    "debt": 175967000,
+    "finance_leases": 0.0,
+    "cash_and_securities": 590479000.0,
+    "net_debt": -414512000.0
+  },
+  "non_operating_assets": 0,
+  "ytd_revenue_growth": 0.26262080218621286,
+  "revenue_cagr_fy2016_fy2025": null,
+  "fcf_margin": -0.09063106635306589,
+  "operating_margin": -0.1847821910093749
+}

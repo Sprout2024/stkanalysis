@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="Investment Memo report renderer">
+<title>Deckers Outdoor Corporation（DECK）研究笔记 · Investment Memo</title>
+<style>
+:root {
+  --ink: #1b2430;
+  --muted: #5d6b7a;
+  --line: #d9e1ea;
+  --soft: #f4f7fa;
+  --paper: #ffffff;
+  --accent: #164b78;
+  --accent-soft: #e8f0f7;
+  --warning: #8a5a00;
+  --warning-bg: #fff6df;
+  --danger: #9b2c2c;
+  --danger-bg: #fdecec;
+  --success: #1f6b45;
+  --success-bg: #e8f5ee;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: #edf1f5;
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.page {
+  width: min(1080px, calc(100% - 32px));
+  margin: 24px auto;
+  padding: 44px 56px 36px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 18px 50px rgba(25, 45, 70, 0.08);
+}
+
+.report-header {
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: 22px;
+  margin-bottom: 26px;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+h1 {
+  font-size: clamp(26px, 4vw, 38px);
+  line-height: 1.25;
+  margin: 0 0 14px;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 24px;
+  line-height: 1.35;
+  margin: 42px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  color: var(--accent);
+}
+
+h3 {
+  font-size: 19px;
+  line-height: 1.4;
+  margin: 28px 0 10px;
+}
+
+h4 {
+  font-size: 16px;
+  margin: 22px 0 8px;
+}
+
+p { margin: 10px 0; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.6;
+  background: var(--warning-bg);
+  color: var(--warning);
+  border: 1px solid #f0d99a;
+}
+.badge.approved { background: var(--success-bg); color: var(--success); border-color: #b7dfc7; }
+.badge.rejected { background: var(--danger-bg); color: var(--danger); border-color: #efc0c0; }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+button, .button {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+button:hover, .button:hover { background: #0f3b60; text-decoration: none; }
+.button.secondary {
+  background: #fff;
+  color: var(--accent);
+}
+.button.secondary:hover { background: var(--accent-soft); }
+
+.toc {
+  margin: 26px 0 34px;
+  padding: 18px 20px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.toc-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+.toc ul { margin: 0; padding-left: 18px; }
+.toc > ul { columns: 2; column-gap: 34px; }
+.toc li { margin: 2px 0; font-size: 14px; break-inside: avoid; }
+.toc ul ul { margin-top: 2px; }
+.toc a { color: var(--muted); }
+.toc a:hover { color: var(--accent); }
+
+main > p:first-of-type { font-size: 17px; }
+
+blockquote {
+  margin: 18px 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+  color: #2a4055;
+}
+blockquote p { margin: 4px 0; }
+
+ul, ol { padding-left: 26px; }
+li { margin: 4px 0; }
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 16px 0 22px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  display: table;
+}
+th, td {
+  border: 1px solid var(--line);
+  padding: 9px 11px;
+  vertical-align: top;
+}
+th {
+  background: var(--soft);
+  color: #294056;
+  font-weight: 700;
+  text-align: left;
+}
+tr:nth-child(even) td { background: #fbfcfd; }
+td[style*="text-align: right"], th[style*="text-align: right"] { text-align: right; }
+td[style*="text-align: center"], th[style*="text-align: center"] { text-align: center; }
+
+code {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.9em;
+  background: #f1f4f8;
+  border: 1px solid #e3e9f0;
+  border-radius: 5px;
+  padding: 1px 5px;
+}
+
+pre {
+  background: #0f1b28;
+  color: #e6edf5;
+  padding: 16px 18px;
+  border-radius: 10px;
+  overflow-x: auto;
+  line-height: 1.55;
+}
+pre code { background: none; border: 0; color: inherit; padding: 0; }
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 34px 0;
+}
+
+.check {
+  display: inline-block;
+  width: 1.35em;
+  color: var(--muted);
+  font-weight: 700;
+}
+.check-on { color: var(--success); }
+
+.report-footer {
+  margin-top: 44px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.report-footer p { margin: 4px 0; }
+
+.index-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin: 22px 0 30px;
+}
+.report-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px;
+  background: #fff;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+.report-card:hover {
+  box-shadow: 0 8px 24px rgba(25, 45, 70, 0.10);
+  transform: translateY(-1px);
+}
+.report-card .kind { color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; }
+.report-card h3 { margin: 6px 0 8px; font-size: 18px; }
+.report-card p { color: var(--muted); font-size: 13px; margin: 4px 0; }
+.report-card a { font-weight: 600; }
+
+.timeline-note {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: -8px;
+}
+
+@media (max-width: 760px) {
+  .page { margin: 0; width: 100%; border-radius: 0; padding: 28px 20px; }
+  .toc > ul { columns: 1; }
+  h2 { margin-top: 34px; }
+  table { font-size: 12.5px; }
+  th, td { padding: 7px 8px; }
+}
+
+@media print {
+  body { background: #fff; }
+  .page { box-shadow: none; border: 0; margin: 0; width: 100%; padding: 0; }
+  .no-print { display: none !important; }
+  h2, h3 { break-after: avoid; }
+  table, pre, blockquote { break-inside: avoid; }
+  a { color: inherit; text-decoration: underline; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="report-header">
+    <div class="eyebrow">Investment Memo · 研究报告</div>
+    <h1>Deckers Outdoor Corporation（DECK）研究笔记</h1>
+    <div class="meta">
+      <span class="badge draft">待复核</span>
+      <span class="chip">代码 DECK</span><span class="chip">研究员 lead</span><span class="chip">市场 / 行业 美股 · 鞋类/户外服饰</span><span class="chip">生成 2026-12-13 12:18</span>
+    </div>
+    <div class="actions no-print">
+      <button type="button" onclick="window.print()">打印 / 保存 PDF</button>
+      <a class="button secondary" href="../../reports/index.html">报告索引</a>
+    </div>
+  </header>
+  <nav class="toc no-print"><div class="toc-title">目录</div><div class="toc">
+<ul>
+<li><a href="#1">1. 结论先行</a></li>
+<li><a href="#2">2. 硬性过滤</a></li>
+<li><a href="#3">3. 评分摘要</a></li>
+<li><a href="#4">4. 关键数据</a></li>
+<li><a href="#5">5. 未解决的问题</a></li>
+<li><a href="#6">6. 下一步</a></li>
+<li><a href="#7">7. 资料来源</a></li>
+<li><a href="#8">8. 版本历史</a></li>
+</ul>
+</div>
+</nav>
+  <main>
+<blockquote>
+<p>研究过程与证据快照；完整论证见 <a href="2026-12-13-研究报告.html">研究报告</a> 与 <a href="2026-12-13-研究报告-林奇视角.html">林奇视角报告</a>。建仓报告模板见 <a href="../../docs/templates/entry-report.md">entry-report.md</a>。</p>
+</blockquote>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>研究日期</td>
+<td>2026-12-13</td>
+</tr>
+<tr>
+<td>研究员</td>
+<td>lead</td>
+</tr>
+<tr>
+<td>市场 / 行业</td>
+<td>美股 · 鞋类/户外服饰</td>
+</tr>
+<tr>
+<td>当前价格 / 市值</td>
+<td>$75.66 / $10.11B</td>
+</tr>
+<tr>
+<td>股票池状态</td>
+<td>放弃池（2026-12-13 研究者决定不建仓，保留跟踪档案；此前为研究池 · 买入候选）</td>
+</tr>
+<tr>
+<td>一句话生意</td>
+<td>用 UGG 与 HOKA 两个品牌把外包制造的鞋卖出溢价，再通过批发铺量、DTC 提利润率</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="1">1. 结论先行</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>初步结论</td>
+<td>研究池 → 买入候选；建议 1/3 起步，分三档</td>
+</tr>
+<tr>
+<td>综合评分</td>
+<td><strong>88/100</strong></td>
+</tr>
+<tr>
+<td>主要理由</td>
+<td>FY26 收入 $5.47B、经营利润率 23.1%、ROIC 约 100%、净现金 $1.21B；现价仅 6.8x EV/EBIT、10.4% FCF 收益率；中性 DCF $149.93，MOS 49.5%，买入价 $104.95</td>
+</tr>
+<tr>
+<td>最大不确定性</td>
+<td>HOKA 增速从 +15.9% 降到 +6.8%，DTC 可比 -6.4%；若 HOKA 转负、UGG 时尚周期逆转，现价只是“合理”而非“便宜”</td>
+</tr>
+<tr>
+<td>下一步</td>
+<td>2027-02-15 FY2027 Q3 复核；验证 HOKA/UGG 增速与毛利率（剔除关税退款）后再加仓</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="2">2. 硬性过滤</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>检查项</th>
+<th>结论</th>
+<th>证据/理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1</td>
+<td>能否一句话说清生意</td>
+<td>通过</td>
+<td>品牌设计/营销 + 外包制造 + 批发/DTC</td>
+</tr>
+<tr>
+<td>F2</td>
+<td>是否在能力圈内、10 年可预测</td>
+<td>通过（存疑）</td>
+<td>鞋类可理解，但时尚/竞争使 10 年可预测性只有 medium</td>
+</tr>
+<tr>
+<td>F3</td>
+<td>管理层是否诚信</td>
+<td>通过</td>
+<td>指引调整直接；无重大失信记录</td>
+</tr>
+<tr>
+<td>F4</td>
+<td>是否依赖股权融资输血</td>
+<td>通过</td>
+<td>CFO 常年为正、净现金、无有息负债</td>
+</tr>
+<tr>
+<td>F5</td>
+<td>会计数据是否可信</td>
+<td>通过</td>
+<td>10-K/10-Q 可交叉验证；存货/退款披露清晰</td>
+</tr>
+<tr>
+<td>F6</td>
+<td>公开信息是否充分</td>
+<td>通过</td>
+<td>SEC 披露充分；proxy 未完全核验</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>能力圈声明</strong>：</p>
+<ul>
+<li>利润来源：品牌溢价 + 批发/DTC 分销，成本主要是外包制造成本与 SG&amp;A。</li>
+<li>我为什么能理解：鞋是日常消费品，收入可按品牌/渠道/区域拆解，现金流可验证。</li>
+<li>未来 10 年最可能改变这门生意的三件事：HOKA 份额见顶；UGG 时尚/天气周期；关税与产地重构。</li>
+<li>我明确不知道的：HOKA 的长期增速中枢、UGG 的天气敏感性、2026 proxy 的完整薪酬/持股细节。</li>
+</ul>
+<hr />
+<h2 id="3">3. 评分摘要</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th style="text-align: right;">得分</th>
+<th>关键证据</th>
+<th>扣分理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>能力圈</td>
+<td style="text-align: right;">8/10</td>
+<td>生意清晰、可拆解</td>
+<td>时尚/竞争，10 年可预测性 2/4</td>
+</tr>
+<tr>
+<td>护城河</td>
+<td style="text-align: right;">19/25</td>
+<td>UGG/HOKA 品牌、创新、批发+DTC、全价销售</td>
+<td>HOKA 减速、DTC 可比转负、竞争激烈</td>
+</tr>
+<tr>
+<td>管理层</td>
+<td style="text-align: right;">13/15</td>
+<td>Caroti 的 HOKA 背景、无负债、回购、无帝国式并购</td>
+<td>回购均价 $98.77 高于现价；proxy 未完全核验</td>
+</tr>
+<tr>
+<td>财务质量</td>
+<td style="text-align: right;">24/25</td>
+<td>ROIC 47%–100%、FCF $1.05B、净现金、现金转化 100%</td>
+<td>H1 FY27 CFO -$9.3M、存货 +77%（季节性）</td>
+</tr>
+<tr>
+<td>估值</td>
+<td style="text-align: right;">24/25</td>
+<td>安全边际 15/15、可信度 4/5、隐含 IRR 5/5</td>
+<td>终值占比 60%、情景区间宽</td>
+</tr>
+<tr>
+<td><strong>合计</strong></td>
+<td style="text-align: right;"><strong>88/100</strong></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>护城河类型：无形资产（品牌）+ 产品创新 + 成本优势（轻资产/外包）
+护城河趋势：稳定，局部减弱</p>
+<hr />
+<h2 id="4">4. 关键数据</h2>
+<ul>
+<li>FY2026（3 月止）：收入 $5,472.3M（+9.8%）、毛利率 57.7%、经营利润率 23.1%、净利润 $1,024.1M、CFO $1,182.0M、FCF $1,097M。</li>
+<li>FY2026 品牌：HOKA $2,587.3M（+15.9%）、UGG $2,738.8M（+8.2%）；批发 58.6% / DTC 41.4%；美国 58.3% / 国际 41.7%。</li>
+<li>FY2027 指引：收入 $5.700–5.725B、经营利润率约 23%、EPS $7.80–7.95（含 $0.52 关税退款）。</li>
+<li>FY2027 Q2：收入 $1,480.6M（+3.5%）、HOKA +6.8%、UGG +3.5%、DTC 可比 -6.4%、毛利率 60.5%（含 310bp 退款）。</li>
+<li>估值：bear $101.85 / base $149.93 / bull $178.42；买入价 $104.95；MOS 49.5%；IRR 14.5%。</li>
+</ul>
+<hr />
+<h2 id="5">5. 未解决的问题</h2>
+<ol>
+<li>HOKA 在美洲的增速能否在 2027 年回到高个位数？Q2 的 +6.8% 是否已见底？</li>
+<li>UGG 的 Q3 旺季（10–12 月）是否会被暖冬/促销拖累？</li>
+<li>关税退款后，FY2027 可比毛利率能否守住 57% 以上？</li>
+<li>管理层在 $95–100 的回购是否会在基本面恶化时继续？</li>
+</ol>
+<h2 id="6">6. 下一步</h2>
+<ul>
+<li><span class="check check-on">✓</span> 完成 SEC 10-K/10-Q 与 FY2027 Q1/Q2 数据</li>
+<li><span class="check check-on">✓</span> 完成三情景 DCF 与交叉验证</li>
+<li><span class="check check-on">✓</span> 林奇视角复核（2026-12-13）：stalwart，PEG 0.8–1.0，公允 $70–95，买点 ≤$62</li>
+<li><span class="check">☐</span> 2027-12-13 年度复检（放弃池，基本面实质变化时重新研究）</li>
+<li><span class="check">☐</span> 如决定建仓，撰写建仓评估报告并第二人复核</li>
+</ul>
+<h2 id="7">7. 资料来源</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>资料</th>
+<th>来源/链接</th>
+<th>日期</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FY2026 10-K</td>
+<td>SEC CIK 0000910521</td>
+<td>2026-05-22</td>
+</tr>
+<tr>
+<td>FY2027 Q2 10-Q</td>
+<td>SEC <code>deck-20260930.htm</code></td>
+<td>2026-10-29</td>
+</tr>
+<tr>
+<td>FY2027 Q1/Q2 新闻稿</td>
+<td>SEC 8-K Exhibit 99.1</td>
+<td>2026-07-23 / 2026-10-22</td>
+</tr>
+<tr>
+<td>财务表</td>
+<td><a href="data/financials.csv">financials.csv</a></td>
+<td>2026-09-30</td>
+</tr>
+<tr>
+<td>估值</td>
+<td><a href="data/valuation.json">valuation.json</a></td>
+<td>2026-12-13</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="8">8. 版本历史</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>版本</th>
+<th>日期</th>
+<th>作者</th>
+<th>变更</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1.0</td>
+<td>2026-12-13</td>
+<td>lead</td>
+<td>首次研究笔记；完整报告见 <a href="2026-12-13-研究报告.html">研究报告</a></td>
+</tr>
+<tr>
+<td>v1.1</td>
+<td>2026-12-13</td>
+<td>lead</td>
+<td>按研究者要求移出观察清单；结论与估值保留</td>
+</tr>
+<tr>
+<td>v1.2</td>
+<td>2026-12-13</td>
+<td>lead</td>
+<td>转为放弃池（保留跟踪档案）；增加 <a href="2026-12-13-研究报告-林奇视角.html">林奇视角报告</a>：stalwart，PEG 0.8–1.0，买点 ≤$62</td>
+</tr>
+</tbody>
+</table></div>
+  </main>
+  <footer class="report-footer">
+    <p>本报告由 Markdown 源文件自动渲染生成，源文件：<code>research/DECK/2026-12-13-研究笔记.md</code>。</p>
+    <p>数据与估值有明确截止日；报告不构成投资建议。生成时间：2026-12-13 12:18。</p>
+  </footer>
+</div>
+</body>
+</html>

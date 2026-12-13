@@ -1,0 +1,28 @@
+{
+  "ticker": "625",
+  "company": "SHEIN Global Holdings Limited",
+  "as_of": "2026-09-30",
+  "source": "HKEX prospectus (FY2023-FY2025), 2026 interim report, 2026 Q3 results; USD at USD/HKD 7.83",
+  "fx": {"USDHKD": 7.83},
+  "ttm": {
+    "revenue": 329180000000,
+    "operating_income": 9040000000,
+    "net_income": 10640000000,
+    "cfo": 8370000000,
+    "capex": 2110000000,
+    "da": 3950000000,
+    "sbc": 1600000000,
+    "fcf": 6260000000
+  },
+  "latest_balance": {
+    "equity": 83730000000,
+    "cash_and_securities": 108300000000,
+    "debt": 0,
+    "net_debt": -108300000000
+  },
+  "non_operating_assets": 0,
+  "ytd_revenue_growth": 0.01,
+  "operating_margin": 0.0275,
+  "net_margin": 0.0323,
+  "note": "TTM = FY2025 + 9M2026 - 9M2025. Adjusted net income used for net_income; net cash US$13.834B at 2026-09-30, no borrowings."
+}

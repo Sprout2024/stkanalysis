@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="Investment Memo report renderer">
+<title>Zoetis（ZTS）研究报告 · Investment Memo</title>
+<style>
+:root {
+  --ink: #1b2430;
+  --muted: #5d6b7a;
+  --line: #d9e1ea;
+  --soft: #f4f7fa;
+  --paper: #ffffff;
+  --accent: #164b78;
+  --accent-soft: #e8f0f7;
+  --warning: #8a5a00;
+  --warning-bg: #fff6df;
+  --danger: #9b2c2c;
+  --danger-bg: #fdecec;
+  --success: #1f6b45;
+  --success-bg: #e8f5ee;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: #edf1f5;
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.page {
+  width: min(1080px, calc(100% - 32px));
+  margin: 24px auto;
+  padding: 44px 56px 36px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 18px 50px rgba(25, 45, 70, 0.08);
+}
+
+.report-header {
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: 22px;
+  margin-bottom: 26px;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+h1 {
+  font-size: clamp(26px, 4vw, 38px);
+  line-height: 1.25;
+  margin: 0 0 14px;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 24px;
+  line-height: 1.35;
+  margin: 42px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  color: var(--accent);
+}
+
+h3 {
+  font-size: 19px;
+  line-height: 1.4;
+  margin: 28px 0 10px;
+}
+
+h4 {
+  font-size: 16px;
+  margin: 22px 0 8px;
+}
+
+p { margin: 10px 0; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.6;
+  background: var(--warning-bg);
+  color: var(--warning);
+  border: 1px solid #f0d99a;
+}
+.badge.approved { background: var(--success-bg); color: var(--success); border-color: #b7dfc7; }
+.badge.rejected { background: var(--danger-bg); color: var(--danger); border-color: #efc0c0; }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+button, .button {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+button:hover, .button:hover { background: #0f3b60; text-decoration: none; }
+.button.secondary {
+  background: #fff;
+  color: var(--accent);
+}
+.button.secondary:hover { background: var(--accent-soft); }
+
+.toc {
+  margin: 26px 0 34px;
+  padding: 18px 20px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.toc-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+.toc ul { margin: 0; padding-left: 18px; }
+.toc > ul { columns: 2; column-gap: 34px; }
+.toc li { margin: 2px 0; font-size: 14px; break-inside: avoid; }
+.toc ul ul { margin-top: 2px; }
+.toc a { color: var(--muted); }
+.toc a:hover { color: var(--accent); }
+
+main > p:first-of-type { font-size: 17px; }
+
+blockquote {
+  margin: 18px 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+  color: #2a4055;
+}
+blockquote p { margin: 4px 0; }
+
+ul, ol { padding-left: 26px; }
+li { margin: 4px 0; }
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 16px 0 22px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  display: table;
+}
+th, td {
+  border: 1px solid var(--line);
+  padding: 9px 11px;
+  vertical-align: top;
+}
+th {
+  background: var(--soft);
+  color: #294056;
+  font-weight: 700;
+  text-align: left;
+}
+tr:nth-child(even) td { background: #fbfcfd; }
+td[style*="text-align: right"], th[style*="text-align: right"] { text-align: right; }
+td[style*="text-align: center"], th[style*="text-align: center"] { text-align: center; }
+
+code {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.9em;
+  background: #f1f4f8;
+  border: 1px solid #e3e9f0;
+  border-radius: 5px;
+  padding: 1px 5px;
+}
+
+pre {
+  background: #0f1b28;
+  color: #e6edf5;
+  padding: 16px 18px;
+  border-radius: 10px;
+  overflow-x: auto;
+  line-height: 1.55;
+}
+pre code { background: none; border: 0; color: inherit; padding: 0; }
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 34px 0;
+}
+
+.check {
+  display: inline-block;
+  width: 1.35em;
+  color: var(--muted);
+  font-weight: 700;
+}
+.check-on { color: var(--success); }
+
+.report-footer {
+  margin-top: 44px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.report-footer p { margin: 4px 0; }
+
+.index-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin: 22px 0 30px;
+}
+.report-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px;
+  background: #fff;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+.report-card:hover {
+  box-shadow: 0 8px 24px rgba(25, 45, 70, 0.10);
+  transform: translateY(-1px);
+}
+.report-card .kind { color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; }
+.report-card h3 { margin: 6px 0 8px; font-size: 18px; }
+.report-card p { color: var(--muted); font-size: 13px; margin: 4px 0; }
+.report-card a { font-weight: 600; }
+
+.timeline-note {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: -8px;
+}
+
+@media (max-width: 760px) {
+  .page { margin: 0; width: 100%; border-radius: 0; padding: 28px 20px; }
+  .toc > ul { columns: 1; }
+  h2 { margin-top: 34px; }
+  table { font-size: 12.5px; }
+  th, td { padding: 7px 8px; }
+}
+
+@media print {
+  body { background: #fff; }
+  .page { box-shadow: none; border: 0; margin: 0; width: 100%; padding: 0; }
+  .no-print { display: none !important; }
+  h2, h3 { break-after: avoid; }
+  table, pre, blockquote { break-inside: avoid; }
+  a { color: inherit; text-decoration: underline; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="report-header">
+    <div class="eyebrow">Investment Memo · 研究报告</div>
+    <h1>Zoetis（ZTS）研究报告</h1>
+    <div class="meta">
+      <span class="badge draft">待复核</span>
+      <span class="chip">代码 ZTS</span><span class="chip">股票池 研究池（接近买入价，`close`）</span><span class="chip">报告日期 2026-12-11</span>
+    </div>
+    <div class="actions no-print">
+      <button type="button" onclick="window.print()">打印 / 保存 PDF</button>
+      <a class="button secondary" href="../../reports/index.html">报告索引</a>
+    </div>
+  </header>
+  <nav class="toc no-print"><div class="toc-title">目录</div><div class="toc">
+<ul>
+<li><a href="#1">1. 结论与关键数字</a></li>
+<li><a href="#2">2. 生意与行业</a></li>
+<li><a href="#3">3. 竞争格局与护城河</a></li>
+<li><a href="#4-2026q3">4. 2026Q3 深度解读</a></li>
+<li><a href="#5">5. 财务分析</a></li>
+<li><a href="#6">6. 管理层与资本配置</a></li>
+<li><a href="#7">7. 估值</a></li>
+<li><a href="#8">8. 风险与反方观点</a></li>
+<li><a href="#9">9. 评分卡</a></li>
+<li><a href="#10">10. 跟踪清单</a></li>
+<li><a href="#11">11. 数据来源与说明</a></li>
+<li><a href="#12">12. 版本历史</a></li>
+</ul>
+</div>
+</nav>
+  <main>
+<blockquote>
+<p>数据截止：2026-09-30 ｜ 价格日期：2026-12-10 ｜ 报告日期：2026-12-11 ｜ 研究员：lead ｜ 状态：待复核</p>
+</blockquote>
+<p><strong>一句话结论</strong>：Zoetis 仍是全球动物保健的宽护城河龙头，33%–36% 的经营利润率、23% 的 FCF 利润率、2.4x 净负债/EBIT；但 2026 年伴侣动物与皮肤科承压，收入指引转负。当前价格 $81.82 已接近要求买入价 $77.08，<strong>研究池，等待价格或财务质量改善，暂不建仓</strong>。</p>
+<hr />
+<h2 id="1">1. 结论与关键数字</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>数值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>当前价格</td>
+<td>$81.82</td>
+</tr>
+<tr>
+<td>市值 / 企业价值</td>
+<td>$33.34B / $40.86B</td>
+</tr>
+<tr>
+<td>TTM 收入 / 经营利润</td>
+<td>$9.49B / $3.18B（经营利润率 33.5%）</td>
+</tr>
+<tr>
+<td>2026 年前三季度收入 / 经营利润</td>
+<td>$7.12B / $2.59B（经营利润率 36.3%）</td>
+</tr>
+<tr>
+<td>TTM 自由现金流</td>
+<td>$2.24B（FCF 利润率 23.5%）</td>
+</tr>
+<tr>
+<td>净负债 / EBIT</td>
+<td>$7.52B / 2.37x</td>
+</tr>
+<tr>
+<td>ROIC</td>
+<td>23.2%</td>
+</tr>
+<tr>
+<td>股息率</td>
+<td>约 2.7%（2027 年季度股息 $0.55）</td>
+</tr>
+<tr>
+<td>中性内在价值</td>
+<td>$102.77</td>
+</tr>
+<tr>
+<td>安全边际</td>
+<td>20.4%</td>
+</tr>
+<tr>
+<td>要求缓冲 / 买入价</td>
+<td>25% / <strong>$77.08</strong></td>
+</tr>
+<tr>
+<td>隐含 10 年 IRR</td>
+<td>9.63%（hurdle 8.5%）</td>
+</tr>
+<tr>
+<td>综合评分</td>
+<td>81/100</td>
+</tr>
+<tr>
+<td>股票池</td>
+<td>研究池（接近买入价，<code>close</code>）</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="2">2. 生意与行业</h2>
+<h3 id="21-2026">2.1 业务结构（2026 年前三季度）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th style="text-align: right;">收入（$B）</th>
+<th style="text-align: right;">占比</th>
+<th style="text-align: right;">同比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>美国</td>
+<td style="text-align: right;">3.60</td>
+<td style="text-align: right;">50.6%</td>
+<td style="text-align: right;">-6.7%</td>
+</tr>
+<tr>
+<td>国际</td>
+<td style="text-align: right;">3.44</td>
+<td style="text-align: right;">48.3%</td>
+<td style="text-align: right;">+9.4%</td>
+</tr>
+<tr>
+<td>合同制造/人用健康</td>
+<td style="text-align: right;">0.08</td>
+<td style="text-align: right;">1.1%</td>
+<td style="text-align: right;">-9.0%</td>
+</tr>
+<tr>
+<td><strong>合计</strong></td>
+<td style="text-align: right;"><strong>7.12</strong></td>
+<td style="text-align: right;"><strong>100%</strong></td>
+<td style="text-align: right;"><strong>+0.4%</strong></td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>物种</th>
+<th style="text-align: right;">收入（$B）</th>
+<th style="text-align: right;">占比</th>
+<th style="text-align: right;">同比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>伴侣动物（犬猫、马）</td>
+<td style="text-align: right;">4.79</td>
+<td style="text-align: right;">68.1%</td>
+<td style="text-align: right;">-3.8%</td>
+</tr>
+<tr>
+<td>牲畜（牛、猪、禽、鱼、羊）</td>
+<td style="text-align: right;">2.25</td>
+<td style="text-align: right;">31.9%</td>
+<td style="text-align: right;">+11.1%</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="22-2026">2.2 产品结构（2026 年前三季度）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>品类</th>
+<th style="text-align: right;">收入（$M）</th>
+<th style="text-align: right;">同比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>驱虫药</td>
+<td style="text-align: right;">1,860</td>
+<td style="text-align: right;">+3.7%</td>
+</tr>
+<tr>
+<td>疫苗</td>
+<td style="text-align: right;">1,580</td>
+<td style="text-align: right;">+8.1%</td>
+</tr>
+<tr>
+<td>皮肤科</td>
+<td style="text-align: right;">1,145</td>
+<td style="text-align: right;"><strong>-13.5%</strong></td>
+</tr>
+<tr>
+<td>抗感染</td>
+<td style="text-align: right;">767</td>
+<td style="text-align: right;">+2.7%</td>
+</tr>
+<tr>
+<td>疼痛与镇静</td>
+<td style="text-align: right;">620</td>
+<td style="text-align: right;">-1.6%</td>
+</tr>
+<tr>
+<td>其他药品</td>
+<td style="text-align: right;">496</td>
+<td style="text-align: right;">-2.9%</td>
+</tr>
+<tr>
+<td>动物健康诊断</td>
+<td style="text-align: right;">368</td>
+<td style="text-align: right;">+12.9%</td>
+</tr>
+<tr>
+<td>其他非药品</td>
+<td style="text-align: right;">204</td>
+<td style="text-align: right;">-4.2%</td>
+</tr>
+</tbody>
+</table></div>
+<p>2025 年，伴侣动物约占收入 70%，牲畜约 29%；前五大产品/产品线（Simparica/Simparica Trio、Apoquel/Apoquel Chewable、Cytopoint、Librela、ceftiofur 系列）合计约占收入 <strong>42%</strong>，其中 Simparica 约 16%、Apoquel 约 12%。产品集中度是护城河的另一面：少数核心品牌决定大部分利润。</p>
+<h3 id="23">2.3 行业与需求</h3>
+<ul>
+<li>动物保健的长期驱动力：宠物医疗支出、宠物寿命延长、人宠关系深化、全球动物蛋白需求；</li>
+<li>短期压力：宠物主的价格敏感、兽医渠道去库存、皮肤科与驱虫药的竞争、部分产品专利到期后的仿制药；</li>
+<li>与 human health 相比，动物保健自费比例高、兽医处方与品牌粘性强，但单个产品市场较小，仿制药竞争更分散。</li>
+</ul>
+<hr />
+<h2 id="3">3. 竞争格局与护城河</h2>
+<h3 id="31">3.1 护城河来源</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>证据</th>
+<th>强度</th>
+<th>趋势</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>无形资产</td>
+<td>全球动物保健品牌、约 300 条产品线、5,500+ 授权专利、监管批准与数据独占</td>
+<td>强</td>
+<td>稳定</td>
+</tr>
+<tr>
+<td>转换成本</td>
+<td>兽医处方习惯、渠道关系、疫苗/诊断的临床工作流集成</td>
+<td>中强</td>
+<td>稳定</td>
+</tr>
+<tr>
+<td>成本优势</td>
+<td>全球制造与供应链、研发规模、诊断平台</td>
+<td>中强</td>
+<td>稳定</td>
+</tr>
+<tr>
+<td>有效规模</td>
+<td>单一产品市场较小，仿制药难以形成全球规模；兽医渠道需要直接教育</td>
+<td>中强</td>
+<td>稳定</td>
+</tr>
+<tr>
+<td>网络效应</td>
+<td>诊断平台与数据、兽医客户网络</td>
+<td>弱到中</td>
+<td>增强</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="32">3.2 护城河判断</h3>
+<ul>
+<li><strong>主要护城河</strong>：监管准入 + 兽医关系 + 品牌信任 + 产品组合宽度。动物药同样需要审批与临床数据，仿制药进入需要时间；兽医处方习惯使品牌在专利到期后仍有粘性。</li>
+<li><strong>最可能被攻破的方式</strong>：核心产品专利到期后的仿制药、皮肤科新竞争产品、伴侣动物需求长期走弱、渠道自有品牌。</li>
+<li><strong>反证</strong>：2026 年皮肤科收入 -13.5%，美国伴侣动物 -8%，Convenia/Cerenia 已受仿制药冲击；这不是“护城河消失”，但说明局部产品线的定价权在削弱。</li>
+<li><strong>趋势判断</strong>：整体“稳定”，局部“承压”。因此护城河评分 22/25，而不是满分。</li>
+</ul>
+<h3 id="33">3.3 竞争格局</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>竞争对手</th>
+<th>相对优势</th>
+<th>威胁</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Elanco、Boehringer、Merck Animal Health</td>
+<td>产品组合、疫苗与驱虫药</td>
+<td>高</td>
+</tr>
+<tr>
+<td>IDEXX</td>
+<td>诊断与兽医工作流</td>
+<td>中高</td>
+</tr>
+<tr>
+<td>仿制药厂商</td>
+<td>价格、专利到期产品</td>
+<td>中高（局部）</td>
+</tr>
+<tr>
+<td>渠道自有品牌/电商</td>
+<td>价格与便利</td>
+<td>中</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="4-2026q3">4. 2026Q3 深度解读</h2>
+<h3 id="41">4.1 收入：伴侣动物承压，牲畜与诊断对冲</h3>
+<ul>
+<li>2026Q3 收入 <strong>$2.391B</strong>，同比 -1%（报表与有机口径均 -1%）；净收入 $591M，同比 -18%；调整后净收入 $720M，同比 -5%；调整后 EPS $1.75，同比 +3%。</li>
+<li><strong>美国</strong>：Q3 收入 -6%，伴侣动物 -8%，原因是宏观驱动的价格敏感、皮肤科竞争与仿制药；牲畜 +5%，牛、猪、禽均有增长。</li>
+<li><strong>国际</strong>：Q3 收入 +4%，伴侣动物持平，牲畜 +8%；驱虫药与 OA 疼痛（Lenivia/Portela）增长，皮肤科下滑。</li>
+<li><strong>品类</strong>：Q3 驱虫药 +2.7%、疫苗 +5.5%、诊断 +14.3%、皮肤科 -15.7%、抗感染 -1.7%、疼痛持平。</li>
+</ul>
+<h3 id="42-2026-eps">4.2 指引：2026 年收入转负，但调整后 EPS 仍有支撑</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>2026 指引</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>收入</td>
+<td>$9.22–9.32B（有机 -2% 至 -1%）</td>
+</tr>
+<tr>
+<td>调整后净收入</td>
+<td>$2.60–2.64B（有机 -7% 至 -5%）</td>
+</tr>
+<tr>
+<td>调整后 EPS</td>
+<td>$6.25–6.35</td>
+</tr>
+</tbody>
+</table></div>
+<p>按当前价格 $81.82，2026E 调整后 P/E 约 <strong>12.9–13.1x</strong>。收入下滑主要来自伴侣动物/皮肤科，牲畜、疫苗、诊断仍在增长；公司仍在投入研发与产品上市，短期利润率承压但未失控。</p>
+<h3 id="43">4.3 为什么股价下跌</h3>
+<p>当前价格较 52 周高点 $132.49 下跌 38.2%，较 52 周低点 $68.77 高 19.0%。市场定价的是：</p>
+<ol>
+<li>伴侣动物需求与皮肤科竞争导致收入转负；</li>
+<li>Convenia、Cerenia 等产品已受仿制药冲击；</li>
+<li>Librela 等产品增长不及预期；</li>
+<li>2026 年 5 月起的证券集体诉讼，涉及对 Librela、Simparica Trio、Apoquel、Cytopoint 需求与竞争定位的陈述；</li>
+<li>动物保健板块整体估值压缩。</li>
+</ol>
+<p>这些是真实风险，不是单纯情绪；但当前 13x 调整后 P/E、6.7% FCF 收益率已经把不少坏消息计入价格。</p>
+<hr />
+<h2 id="5">5. 财务分析</h2>
+<h3 id="51-ttm-b">5.1 五年及 TTM 数据（$B）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align: right;">2021</th>
+<th style="text-align: right;">2022</th>
+<th style="text-align: right;">2023</th>
+<th style="text-align: right;">2024</th>
+<th style="text-align: right;">2025</th>
+<th style="text-align: right;">TTM 2026Q3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>收入</td>
+<td style="text-align: right;">7.78</td>
+<td style="text-align: right;">8.08</td>
+<td style="text-align: right;">8.54</td>
+<td style="text-align: right;">9.26</td>
+<td style="text-align: right;">9.47</td>
+<td style="text-align: right;">9.49</td>
+</tr>
+<tr>
+<td>收入增速</td>
+<td style="text-align: right;">16.5%</td>
+<td style="text-align: right;">3.9%</td>
+<td style="text-align: right;">5.7%</td>
+<td style="text-align: right;">8.3%</td>
+<td style="text-align: right;">2.3%</td>
+<td style="text-align: right;">+0.4%*</td>
+</tr>
+<tr>
+<td>经营利润</td>
+<td style="text-align: right;">2.54</td>
+<td style="text-align: right;">2.70</td>
+<td style="text-align: right;">2.78</td>
+<td style="text-align: right;">3.10</td>
+<td style="text-align: right;">3.32</td>
+<td style="text-align: right;">3.18</td>
+</tr>
+<tr>
+<td>经营利润率</td>
+<td style="text-align: right;">32.7%</td>
+<td style="text-align: right;">33.4%</td>
+<td style="text-align: right;">32.5%</td>
+<td style="text-align: right;">33.5%</td>
+<td style="text-align: right;">35.1%</td>
+<td style="text-align: right;">33.5%</td>
+</tr>
+<tr>
+<td>净利润</td>
+<td style="text-align: right;">2.04</td>
+<td style="text-align: right;">2.11</td>
+<td style="text-align: right;">2.34</td>
+<td style="text-align: right;">2.49</td>
+<td style="text-align: right;">2.67</td>
+<td style="text-align: right;">2.51</td>
+</tr>
+<tr>
+<td>经营现金流</td>
+<td style="text-align: right;">2.21</td>
+<td style="text-align: right;">1.91</td>
+<td style="text-align: right;">2.35</td>
+<td style="text-align: right;">2.95</td>
+<td style="text-align: right;">2.90</td>
+<td style="text-align: right;">2.73</td>
+</tr>
+<tr>
+<td>资本开支</td>
+<td style="text-align: right;">0.48</td>
+<td style="text-align: right;">0.59</td>
+<td style="text-align: right;">0.73</td>
+<td style="text-align: right;">0.66</td>
+<td style="text-align: right;">0.62</td>
+<td style="text-align: right;">0.49</td>
+</tr>
+<tr>
+<td>自由现金流</td>
+<td style="text-align: right;">1.74</td>
+<td style="text-align: right;">1.33</td>
+<td style="text-align: right;">1.62</td>
+<td style="text-align: right;">2.30</td>
+<td style="text-align: right;">2.28</td>
+<td style="text-align: right;">2.24</td>
+</tr>
+<tr>
+<td>D&amp;A</td>
+<td style="text-align: right;">0.45</td>
+<td style="text-align: right;">0.47</td>
+<td style="text-align: right;">0.49</td>
+<td style="text-align: right;">0.50</td>
+<td style="text-align: right;">0.49</td>
+<td style="text-align: right;">0.48</td>
+</tr>
+<tr>
+<td>股权激励</td>
+<td style="text-align: right;">0.06</td>
+<td style="text-align: right;">0.06</td>
+<td style="text-align: right;">0.06</td>
+<td style="text-align: right;">0.07</td>
+<td style="text-align: right;">0.08</td>
+<td style="text-align: right;">0.10</td>
+</tr>
+</tbody>
+</table></div>
+<p>* TTM 行使用 2026 年前三季度同比；2026Q3 单季 -1%。</p>
+<h3 id="52">5.2 关键判断</h3>
+<ol>
+<li><strong>盈利能力</strong>：TTM 经营利润率 33.5%，2025 年 35.1%，2026 年前三季度 36.3%；TTM 被 2025Q4 明显偏低的经营利润率（约 26%）压低；具体一次性项目需核对 10-K，正常化利润率约 35%–36%。</li>
+<li><strong>现金质量</strong>：TTM CFO $2.73B，capex $0.49B，FCF $2.24B；FCF/净利润约 89%，现金转化良好。</li>
+<li><strong>资本回报</strong>：期末投入资本约 $10.83B（权益 3.30 + 债务 9.05 + 租赁 0.01 − 现金及证券 1.53），核心 NOPAT 约 $2.51B，ROIC 约 23.2%。</li>
+<li><strong>资产负债表</strong>：净负债 $7.52B，净负债/EBIT 2.37x；9M 利息费用 $185M，EBIT/利息约 14x，覆盖良好；债务主要用于并购与回购，不是生存性问题。</li>
+<li><strong>股东回报</strong>：2027 年 Q1 股息 $0.55/季（+3.8%），年化 $2.20，股息率约 2.7%；2026Q3 加权平均基本股数 411.6M，低于 2025Q3 的 442.9M（-7.1%），2026 年前三季度平均从 445.2M 降至 417.1M，回购对每股价值有贡献。</li>
+<li><strong>增长质量</strong>：2026 年收入转负，增长质量得分低；但牲畜 +11%、疫苗 +8%、诊断 +13% 说明组合仍有增长引擎。</li>
+</ol>
+<h3 id="53">5.3 所有者收益</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th style="text-align: right;">金额（$B）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>核心净利润（TTM，经营利润 × (1−21%) + 净利息）</td>
+<td style="text-align: right;">约 2.51</td>
+</tr>
+<tr>
+<td>+ D&amp;A</td>
+<td style="text-align: right;">0.48</td>
+</tr>
+<tr>
+<td>− 维持性资本开支（以 D&amp;A 近似）</td>
+<td style="text-align: right;">0.48</td>
+</tr>
+<tr>
+<td>− 营运资金增量（估计）</td>
+<td style="text-align: right;">-0.03（收入下降释放现金）</td>
+</tr>
+<tr>
+<td><strong>所有者收益</strong></td>
+<td style="text-align: right;"><strong>约 2.54</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>资本开支与 D&amp;A 基本匹配，ZTS 不是重资产扩张型公司；所有者收益与 FCF $2.24B 接近，差额主要是营运资金与一次性费用。</p>
+<hr />
+<h2 id="6">6. 管理层与资本配置</h2>
+<ul>
+<li><strong>CEO</strong>：Kristin Peck；管理层在动物保健行业经验丰富，战略聚焦创新、诊断与高增长物种。</li>
+<li><strong>资本配置</strong>：持续分红（2027 年 +3.8%）、回购（2026 年前三季度股数下降约 6.8%）、并购（诊断、抗体平台）；债务用于回购/并购，杠杆可控。</li>
+<li><strong>诚信/披露</strong>：2026 年 5 月证券集体诉讼，2026 年 10 月修订，涉及 Librela、Simparica Trio、Apoquel、Cytopoint 的需求与竞争定位陈述；目前仅为诉讼阶段，无最终结论。它构成管理层可信度的折价，但不构成硬性否决。</li>
+<li><strong>评分</strong>：12/15。扣分项是诉讼与指引下调后的沟通可信度。</li>
+</ul>
+<hr />
+<h2 id="7">7. 估值</h2>
+<h3 id="71">7.1 方法与假设</h3>
+<ul>
+<li>三情景 DCF，2026 年基数收入 $9.27B（指引中值），10 年预测，8.5% 折现率，3.0% 永续增长；</li>
+<li>税率 21%；D&amp;A 与资本开支均按收入 5%；营运资金增量为收入增量的 5%；</li>
+<li>净负债 $7.52B 扣除；稀释后股本 410M；</li>
+<li>可预测性 <code>high</code>（3/4），资金性质 <code>permanent</code>；但财务质量 20/25 未达到 high 档的 22 分门槛，按政策自动放宽为 <code>medium</code>，要求缓冲 <strong>25%</strong>。</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>情景</th>
+<th style="text-align: right;">2027 增速</th>
+<th style="text-align: right;">2027 经营利润率</th>
+<th style="text-align: right;">2036 经营利润率</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>悲观</td>
+<td style="text-align: right;">-2%</td>
+<td style="text-align: right;">30%</td>
+<td style="text-align: right;">32%</td>
+<td>皮肤科/仿制药压力持续，伴侣动物不恢复</td>
+</tr>
+<tr>
+<td>中性</td>
+<td style="text-align: right;">+2%</td>
+<td style="text-align: right;">33%</td>
+<td style="text-align: right;">35%</td>
+<td>2027 恢复低增长，牲畜/疫苗/诊断对冲</td>
+</tr>
+<tr>
+<td>乐观</td>
+<td style="text-align: right;">+5%</td>
+<td style="text-align: right;">34%</td>
+<td style="text-align: right;">36%</td>
+<td>皮肤科趋稳、Librela 恢复、牲畜双位数增长</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="72">7.2 三情景结果</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>情景</th>
+<th style="text-align: right;">每股价值</th>
+<th style="text-align: right;">相对现价</th>
+<th style="text-align: right;">企业价值</th>
+<th style="text-align: right;">终值占 EV</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>悲观</td>
+<td style="text-align: right;">$78.18</td>
+<td style="text-align: right;">-4.4%</td>
+<td style="text-align: right;">$39.6B</td>
+<td style="text-align: right;">60%</td>
+</tr>
+<tr>
+<td>中性</td>
+<td style="text-align: right;">$102.77</td>
+<td style="text-align: right;">+25.6%</td>
+<td style="text-align: right;">$49.7B</td>
+<td style="text-align: right;">61%</td>
+</tr>
+<tr>
+<td>乐观</td>
+<td style="text-align: right;">$119.54</td>
+<td style="text-align: right;">+46.1%</td>
+<td style="text-align: right;">$56.5B</td>
+<td style="text-align: right;">61%</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>当前价格 $81.82，中性价值 $102.77，<strong>安全边际 20.4%</strong>；</li>
+<li>要求缓冲 25%，买入价上限 <strong>$77.08</strong>；深度价值价（悲观 × 0.75）$58.63；</li>
+<li>当前价格高于买入价 6.1%，状态为 <strong><code>close</code></strong>（接近，未触发）。</li>
+</ul>
+<h3 id="73">7.3 敏感性分析（每股价值，美元）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>折现率 \ 永续增长</th>
+<th style="text-align: right;">2.0%</th>
+<th style="text-align: right;">2.5%</th>
+<th style="text-align: right;">3.0%</th>
+<th style="text-align: right;">3.5%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7.5%</td>
+<td style="text-align: right;">111.48</td>
+<td style="text-align: right;">119.90</td>
+<td style="text-align: right;">130.20</td>
+<td style="text-align: right;">143.07</td>
+</tr>
+<tr>
+<td>8.0%</td>
+<td style="text-align: right;">100.30</td>
+<td style="text-align: right;">107.03</td>
+<td style="text-align: right;">115.11</td>
+<td style="text-align: right;">124.99</td>
+</tr>
+<tr>
+<td>8.5%</td>
+<td style="text-align: right;">90.85</td>
+<td style="text-align: right;">96.31</td>
+<td style="text-align: right;">102.77</td>
+<td style="text-align: right;">110.52</td>
+</tr>
+<tr>
+<td>9.0%</td>
+<td style="text-align: right;">82.76</td>
+<td style="text-align: right;">87.25</td>
+<td style="text-align: right;">92.49</td>
+<td style="text-align: right;">98.69</td>
+</tr>
+<tr>
+<td>9.5%</td>
+<td style="text-align: right;">75.75</td>
+<td style="text-align: right;">79.49</td>
+<td style="text-align: right;">83.80</td>
+<td style="text-align: right;">88.83</td>
+</tr>
+</tbody>
+</table></div>
+<p>当前价格大致对应“9.0% 折现率 + 2.0% 永续增长”（该组合价值 $82.76），即市场要求比 hurdle 更高的风险溢价，或假设更低的长期增长。</p>
+<h3 id="74-dcf">7.4 反向 DCF 与交叉验证</h3>
+<ul>
+<li>以中性情景为基准，当前价格隐含的 10 年收入增速比中性假设 <strong>低约 2.48 个百分点</strong>，即市场在定价“长期低增长/停滞”；</li>
+<li>EV/EBIT 12.9x、P/E 13.3x、FCF 收益率 6.7%；对 33%+ 经营利润率、23% ROIC 的宽护城河公司，这是压缩后的估值；</li>
+<li>2026E 调整后 EPS $6.25–6.35，对应 12.9–13.1x；股息率 2.7%。</li>
+</ul>
+<h3 id="75">7.5 估值结论</h3>
+<p><strong>当前价格相对中性价值折价 20.4%，要求缓冲 25%，未达到；但仅差 4.6 个百分点，属于“接近”。隐含 IRR 9.63%，高于 8.5% 的 hurdle。结论：观察等待，不建仓。</strong></p>
+<p>两个触发路径：</p>
+<ol>
+<li><strong>价格路径</strong>：股价跌至 <strong>≤ $77.08</strong>，且逻辑未破坏；</li>
+<li><strong>质量路径</strong>：财务质量评分从 20 提升到 22（收入恢复增长、现金流/杠杆改善），高可预测性档位重新成立，要求缓冲从 25% 降至 15%，买入价上限升至 <strong>$87.35</strong>，当前价格即进入买入区间。</li>
+</ol>
+<hr />
+<h2 id="8">8. 风险与反方观点</h2>
+<h3 id="81">8.1 主要风险</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>风险</th>
+<th>概率</th>
+<th>影响</th>
+<th>监测指标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>伴侣动物需求/皮肤科竞争持续</td>
+<td>中高</td>
+<td>高</td>
+<td>美国伴侣动物收入、皮肤科收入</td>
+</tr>
+<tr>
+<td>仿制药侵蚀 Convenia/Cerenia 等</td>
+<td>中高</td>
+<td>中</td>
+<td>抗感染收入、产品价格</td>
+</tr>
+<tr>
+<td>Librela 增长不及预期</td>
+<td>中</td>
+<td>中高</td>
+<td>疼痛与镇静收入、兽医反馈</td>
+</tr>
+<tr>
+<td>证券集体诉讼/管理层可信度</td>
+<td>中</td>
+<td>中</td>
+<td>诉讼进展、和解/判决</td>
+</tr>
+<tr>
+<td>并购整合与商誉减值</td>
+<td>中</td>
+<td>中</td>
+<td>商誉、无形资产摊销、ROIC</td>
+</tr>
+<tr>
+<td>牲畜周期/农产品价格</td>
+<td>中</td>
+<td>中</td>
+<td>牛/猪/禽价格、牲畜收入</td>
+</tr>
+<tr>
+<td>估值/利率上行</td>
+<td>中</td>
+<td>中</td>
+<td>折现率敏感性</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="82-pre-mortem">8.2 Pre-mortem：三年后这笔投资失败，最可能的原因</h3>
+<ol>
+<li>皮肤科与伴侣动物的竞争是结构性的，ZTS 失去定价权，收入连续三年负增长；</li>
+<li>Librela 等新产品的增长无法抵消老产品下滑，经营利润率跌回 30% 以下；</li>
+<li>管理层在需求/竞争定位上的沟通问题演变为更大的诉讼或信任危机，资本配置转向防御。</li>
+</ol>
+<h3 id="83">8.3 我可能错在哪里</h3>
+<ul>
+<li>把 2026 年的下滑当成周期性，实际是结构性份额流失；</li>
+<li>低估仿制药对 Convenia/Cerenia/皮肤科的长期侵蚀；</li>
+<li>高估牲畜与诊断的增长持续性；</li>
+<li>对管理层诉讼风险折价不足；</li>
+<li>用 8.5% 折现率对动物保健这种成熟行业偏低。</li>
+</ul>
+<hr />
+<h2 id="9">9. 评分卡</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th style="text-align: right;">得分</th>
+<th>关键依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>能力圈</td>
+<td style="text-align: right;">9/10</td>
+<td>动物保健可理解；产品/物种多，竞争与仿制药增加预测难度</td>
+</tr>
+<tr>
+<td>护城河</td>
+<td style="text-align: right;">22/25</td>
+<td>监管、兽医关系、品牌、规模；局部产品线承压</td>
+</tr>
+<tr>
+<td>管理层</td>
+<td style="text-align: right;">12/15</td>
+<td>分红/回购/并购记录良好；诉讼与指引下调带来折价</td>
+</tr>
+<tr>
+<td>财务质量</td>
+<td style="text-align: right;">20/25</td>
+<td>33%+ 经营利润率、23% ROIC、FCF 2.24B；收入转负、杠杆 2.4x</td>
+</tr>
+<tr>
+<td>估值</td>
+<td style="text-align: right;">18/25</td>
+<td>安全边际 20.4%（要求 25%，得 8 分）、可信度 5、隐含 IRR 5</td>
+</tr>
+<tr>
+<td><strong>合计</strong></td>
+<td style="text-align: right;"><strong>81/100</strong></td>
+<td>研究池，接近买入价</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>财务质量子项</strong>：盈利能力 7/8、现金质量 7/7、资产负债 4/5、增长质量 2/5，合计 20/25。收入转负与 2.4x 净负债/EBIT 是主要扣分项。</p>
+<blockquote>
+<p>财务质量 20/25 低于 high 档 22 分门槛，按 <a href="../../docs/valuation.md">估值规范</a> §7.2 自动放宽为 medium，要求缓冲 25%。这不是“看空”，而是“证据不足以支持更低的缓冲”。</p>
+</blockquote>
+<hr />
+<h2 id="10">10. 跟踪清单</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align: right;">当前值</th>
+<th style="text-align: right;">警戒线</th>
+<th>频率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>总收入增速</td>
+<td style="text-align: right;">+0.4%（9M）</td>
+<td style="text-align: right;">连续两季 &lt; -3%</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>美国伴侣动物收入</td>
+<td style="text-align: right;">-8%（Q3）</td>
+<td style="text-align: right;">连续两季 &lt; -10%</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>皮肤科收入</td>
+<td style="text-align: right;">-13.5%（9M）</td>
+<td style="text-align: right;">连续两季 &lt; -15%</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>牲畜收入</td>
+<td style="text-align: right;">+11.1%（9M）</td>
+<td style="text-align: right;">&lt; 0%</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>经营利润率</td>
+<td style="text-align: right;">36.3%（9M）</td>
+<td style="text-align: right;">&lt; 32%</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>FCF</td>
+<td style="text-align: right;">$2.24B（TTM）</td>
+<td style="text-align: right;">&lt; $1.8B</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>净负债/EBIT</td>
+<td style="text-align: right;">2.37x</td>
+<td style="text-align: right;">&gt; 3.0x</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>股息</td>
+<td style="text-align: right;">$0.55/季（2027）</td>
+<td style="text-align: right;">停止增长/削减</td>
+<td>年度</td>
+</tr>
+<tr>
+<td>诉讼</td>
+<td style="text-align: right;">进行中</td>
+<td style="text-align: right;">和解金额/判决不利</td>
+<td>事件</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>复核日历</strong>：2027-02-15（Q4/FY2026 财报）；2027-05-15（Q1）；2027-08-15（Q2）。</p>
+<hr />
+<h2 id="11">11. 数据来源与说明</h2>
+<ul>
+<li>SEC 10-K（FY2025）：https://www.sec.gov/Archives/edgar/data/1555280/000155528026000011/zts-20251231.htm</li>
+<li>SEC 10-Q（2026Q3）：https://www.sec.gov/Archives/edgar/data/1555280/000155528026000050/zts-20260930.htm</li>
+<li>2026Q3 财报新闻稿（8-K exhibit）：https://www.sec.gov/Archives/edgar/data/1555280/000155528026000048/exhibit99q32026.htm</li>
+<li>价格：Yahoo Finance chart API（ZTS，2026-12-10 收盘）</li>
+<li>财务表：<code>research/ZTS/data/financials.csv</code>；估值：<code>research/ZTS/data/valuation.json</code></li>
+</ul>
+<p><strong>口径说明</strong>：</p>
+<ul>
+<li>TTM = FY2025 + 2026 9M − 2025 9M；</li>
+<li>经营利润由“净利润 − 非经营收益 + 所得税”派生（ZTS 未直接披露 OperatingIncomeLoss 标签）；2026 前三季度经营利润 2.585B 为报表口径计算值；</li>
+<li>ROIC = 核心 NOPAT /（权益 + 债务 + 融资租赁 − 现金及证券 − 非经营性资产）；</li>
+<li>2026 指引来自公司 2026-11-05 新闻稿；2026Q4 尚未披露。</li>
+</ul>
+<h2 id="12">12. 版本历史</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>版本</th>
+<th>日期</th>
+<th>作者</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1.0</td>
+<td>2026-12-11</td>
+<td>lead</td>
+<td>初稿：基于 FY2025 10-K、2026Q3 10-Q 与 2026-12-10 收盘价</td>
+</tr>
+</tbody>
+</table></div>
+  </main>
+  <footer class="report-footer">
+    <p>本报告由 Markdown 源文件自动渲染生成，源文件：<code>research/ZTS/2026-12-11-研究报告.md</code>。</p>
+    <p>数据与估值有明确截止日；报告不构成投资建议。生成时间：2026-12-13 12:18。</p>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,183 @@
+{
+  "ticker": "CRCL",
+  "company": "Circle Internet Group, Inc.",
+  "as_of": "2026-12-10",
+  "price": 44.08,
+  "shares": 256553000,
+  "diluted_shares": 276700000,
+  "market_cap": 11308856240.0,
+  "net_cash": 2716412000,
+  "enterprise_value": 8592444240.0,
+  "model": "ark_stablecoin_driver",
+  "assumptions": {
+    "base_usdc": 74000000000,
+    "years": 5,
+    "tax_note": "2031 EBITDA is pre-tax; exit multiple applied to EBITDA, so tax is embedded in the multiple assumption."
+  },
+  "scenarios": {
+    "bear": {
+      "probability": 0.3,
+      "usdc_2031": 74000000000.0,
+      "net_revenue_2031": 962000000.0,
+      "ebitda_2031": 384800000.0,
+      "exit_enterprise_value": 3078400000.0,
+      "equity_value": 5794812000.0,
+      "per_share": 20.942580411998556
+    },
+    "base": {
+      "probability": 0.45,
+      "usdc_2031": 148840431874.99994,
+      "net_revenue_2031": 2381446909.999999,
+      "ebitda_2031": 1309795800.4999995,
+      "exit_enterprise_value": 19646937007.499992,
+      "equity_value": 22363349007.499992,
+      "per_share": 80.8216444073003
+    },
+    "bull": {
+      "probability": 0.25,
+      "usdc_2031": 274756820000.00003,
+      "net_revenue_2031": 4945622760.0,
+      "ebitda_2031": 2967373656.0,
+      "exit_enterprise_value": 59347473120.0,
+      "equity_value": 62063885120.0,
+      "per_share": 224.3002714853632
+    }
+  },
+  "weighted_value": 98.7275819782255,
+  "implied_irr_5y": 0.1750041024589064,
+  "base_margin_of_safety": 0.4546015448799947,
+  "policy": {
+    "predictability": "low",
+    "effective_tier": "low",
+    "error_buffer": 0.4,
+    "capital_profile": "permanent",
+    "capital_premium": 0.0,
+    "required_buffer": 0.4,
+    "quality_gate_applied": false,
+    "buy_price": 48.492986644380174,
+    "deep_value_price": 12.565548247199134,
+    "safety_score": 15,
+    "price_status": "buy",
+    "implied_irr_base": 0.1750041024589064,
+    "hurdle": null
+  },
+  "sensitivity": {
+    "usdc_cagrs": [
+      0.0,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35
+    ],
+    "exit_ev_ebitda": [
+      8.0,
+      10.0,
+      12.0,
+      15.0,
+      18.0,
+      20.0,
+      25.0
+    ],
+    "rows": [
+      {
+        "usdc_cagr": 0.0,
+        "values": [
+          28.64,
+          33.35,
+          38.06,
+          45.12,
+          52.18,
+          56.89,
+          68.65
+        ]
+      },
+      {
+        "usdc_cagr": 0.05,
+        "values": [
+          33.85,
+          39.85,
+          45.86,
+          54.87,
+          63.88,
+          69.89,
+          84.91
+        ]
+      },
+      {
+        "usdc_cagr": 0.1,
+        "values": [
+          40.14,
+          47.72,
+          55.3,
+          66.67,
+          78.04,
+          85.62,
+          104.57
+        ]
+      },
+      {
+        "usdc_cagr": 0.15,
+        "values": [
+          47.69,
+          57.15,
+          66.62,
+          80.82,
+          95.02,
+          104.49,
+          128.16
+        ]
+      },
+      {
+        "usdc_cagr": 0.2,
+        "values": [
+          56.67,
+          68.38,
+          80.09,
+          97.66,
+          115.23,
+          126.94,
+          156.22
+        ]
+      },
+      {
+        "usdc_cagr": 0.25,
+        "values": [
+          67.27,
+          81.64,
+          96.0,
+          117.55,
+          139.1,
+          153.46,
+          189.37
+        ]
+      },
+      {
+        "usdc_cagr": 0.3,
+        "values": [
+          79.72,
+          97.2,
+          114.68,
+          140.89,
+          167.1,
+          184.58,
+          228.27
+        ]
+      },
+      {
+        "usdc_cagr": 0.35,
+        "values": [
+          94.24,
+          115.35,
+          136.45,
+          168.11,
+          199.77,
+          220.88,
+          273.64
+        ]
+      }
+    ]
+  }
+}
