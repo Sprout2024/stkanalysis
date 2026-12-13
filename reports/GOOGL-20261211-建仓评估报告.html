@@ -1,0 +1,1744 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="Investment Memo report renderer">
+<title>Alphabet（GOOGL）建仓评估报告（暂不建仓） · Investment Memo</title>
+<style>
+:root {
+  --ink: #1b2430;
+  --muted: #5d6b7a;
+  --line: #d9e1ea;
+  --soft: #f4f7fa;
+  --paper: #ffffff;
+  --accent: #164b78;
+  --accent-soft: #e8f0f7;
+  --warning: #8a5a00;
+  --warning-bg: #fff6df;
+  --danger: #9b2c2c;
+  --danger-bg: #fdecec;
+  --success: #1f6b45;
+  --success-bg: #e8f5ee;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: #edf1f5;
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.page {
+  width: min(1080px, calc(100% - 32px));
+  margin: 24px auto;
+  padding: 44px 56px 36px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 18px 50px rgba(25, 45, 70, 0.08);
+}
+
+.report-header {
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: 22px;
+  margin-bottom: 26px;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+h1 {
+  font-size: clamp(26px, 4vw, 38px);
+  line-height: 1.25;
+  margin: 0 0 14px;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 24px;
+  line-height: 1.35;
+  margin: 42px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  color: var(--accent);
+}
+
+h3 {
+  font-size: 19px;
+  line-height: 1.4;
+  margin: 28px 0 10px;
+}
+
+h4 {
+  font-size: 16px;
+  margin: 22px 0 8px;
+}
+
+p { margin: 10px 0; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.6;
+  background: var(--warning-bg);
+  color: var(--warning);
+  border: 1px solid #f0d99a;
+}
+.badge.approved { background: var(--success-bg); color: var(--success); border-color: #b7dfc7; }
+.badge.rejected { background: var(--danger-bg); color: var(--danger); border-color: #efc0c0; }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+button, .button {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+button:hover, .button:hover { background: #0f3b60; text-decoration: none; }
+.button.secondary {
+  background: #fff;
+  color: var(--accent);
+}
+.button.secondary:hover { background: var(--accent-soft); }
+
+.toc {
+  margin: 26px 0 34px;
+  padding: 18px 20px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.toc-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+.toc ul { margin: 0; padding-left: 18px; }
+.toc > ul { columns: 2; column-gap: 34px; }
+.toc li { margin: 2px 0; font-size: 14px; break-inside: avoid; }
+.toc ul ul { margin-top: 2px; }
+.toc a { color: var(--muted); }
+.toc a:hover { color: var(--accent); }
+
+main > p:first-of-type { font-size: 17px; }
+
+blockquote {
+  margin: 18px 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+  color: #2a4055;
+}
+blockquote p { margin: 4px 0; }
+
+ul, ol { padding-left: 26px; }
+li { margin: 4px 0; }
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 16px 0 22px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  display: table;
+}
+th, td {
+  border: 1px solid var(--line);
+  padding: 9px 11px;
+  vertical-align: top;
+}
+th {
+  background: var(--soft);
+  color: #294056;
+  font-weight: 700;
+  text-align: left;
+}
+tr:nth-child(even) td { background: #fbfcfd; }
+td[style*="text-align: right"], th[style*="text-align: right"] { text-align: right; }
+td[style*="text-align: center"], th[style*="text-align: center"] { text-align: center; }
+
+code {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.9em;
+  background: #f1f4f8;
+  border: 1px solid #e3e9f0;
+  border-radius: 5px;
+  padding: 1px 5px;
+}
+
+pre {
+  background: #0f1b28;
+  color: #e6edf5;
+  padding: 16px 18px;
+  border-radius: 10px;
+  overflow-x: auto;
+  line-height: 1.55;
+}
+pre code { background: none; border: 0; color: inherit; padding: 0; }
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 34px 0;
+}
+
+.check {
+  display: inline-block;
+  width: 1.35em;
+  color: var(--muted);
+  font-weight: 700;
+}
+.check-on { color: var(--success); }
+
+.report-footer {
+  margin-top: 44px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.report-footer p { margin: 4px 0; }
+
+.index-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin: 22px 0 30px;
+}
+.report-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px;
+  background: #fff;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+.report-card:hover {
+  box-shadow: 0 8px 24px rgba(25, 45, 70, 0.10);
+  transform: translateY(-1px);
+}
+.report-card .kind { color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; }
+.report-card h3 { margin: 6px 0 8px; font-size: 18px; }
+.report-card p { color: var(--muted); font-size: 13px; margin: 4px 0; }
+.report-card a { font-weight: 600; }
+
+.timeline-note {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: -8px;
+}
+
+@media (max-width: 760px) {
+  .page { margin: 0; width: 100%; border-radius: 0; padding: 28px 20px; }
+  .toc > ul { columns: 1; }
+  h2 { margin-top: 34px; }
+  table { font-size: 12.5px; }
+  th, td { padding: 7px 8px; }
+}
+
+@media print {
+  body { background: #fff; }
+  .page { box-shadow: none; border: 0; margin: 0; width: 100%; padding: 0; }
+  .no-print { display: none !important; }
+  h2, h3 { break-after: avoid; }
+  table, pre, blockquote { break-inside: avoid; }
+  a { color: inherit; text-decoration: underline; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="report-header">
+    <div class="eyebrow">Investment Memo · 建仓评估报告</div>
+    <h1>Alphabet（GOOGL）建仓评估报告（暂不建仓）</h1>
+    <div class="meta">
+      <span class="badge draft">草案 / 待复核</span>
+      <span class="chip">代码 GOOGL</span><span class="chip">股票池 研究池</span><span class="chip">报告日期 2026-12-11</span><span class="chip">研究员 lead</span><span class="chip">市场 / 行业 美股 Nasdaq · 互联网广告 / 云计算</span>
+    </div>
+    <div class="actions no-print">
+      <button type="button" onclick="window.print()">打印 / 保存 PDF</button>
+      <a class="button secondary" href="index.html">报告索引</a>
+    </div>
+  </header>
+  <nav class="toc no-print"><div class="toc-title">目录</div><div class="toc">
+<ul>
+<li><a href="#1">1. 摘要与结论</a></li>
+<li><a href="#2">2. 基本信息</a></li>
+<li><a href="#3">3. 投资逻辑</a></li>
+<li><a href="#4">4. 商业模式</a></li>
+<li><a href="#5">5. 护城河</a></li>
+<li><a href="#6">6. 财务分析</a></li>
+<li><a href="#7">7. 管理层与资本配置</a></li>
+<li><a href="#8">8. 估值</a></li>
+<li><a href="#9">9. 风险与反方观点</a></li>
+<li><a href="#10">10. 跟踪与退出</a></li>
+<li><a href="#11_1">11. 决策记录</a></li>
+<li><a href="#a">附录 A：数据来源</a></li>
+<li><a href="#b">附录 B：假设日志</a></li>
+<li><a href="#c">附录 C：版本历史</a></li>
+<li><a href="#d">附录 D：提交前检查清单</a></li>
+</ul>
+</div>
+</nav>
+  <main>
+<blockquote>
+<p>本报告为内部研究记录，不构成投资建议。完整研究见 <a href="../research/GOOGL/2026-12-11-研究报告.html">GOOGL 研究报告</a>。</p>
+</blockquote>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>报告版本</td>
+<td>v1.0</td>
+</tr>
+<tr>
+<td>报告日期</td>
+<td>2026-12-11</td>
+</tr>
+<tr>
+<td>数据截止日</td>
+<td>2026-09-30</td>
+</tr>
+<tr>
+<td>价格日期</td>
+<td>2026-12-10</td>
+</tr>
+<tr>
+<td>研究员</td>
+<td>lead</td>
+</tr>
+<tr>
+<td>复核人</td>
+<td>待指定</td>
+</tr>
+<tr>
+<td>市场 / 行业</td>
+<td>美股 Nasdaq · 互联网广告 / 云计算</td>
+</tr>
+<tr>
+<td>当前价格</td>
+<td>$271.98</td>
+</tr>
+<tr>
+<td>总市值</td>
+<td>$3.344T</td>
+</tr>
+<tr>
+<td>报告状态</td>
+<td>草案 / 待复核</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="1">1. 摘要与结论</h2>
+<h3 id="11">1.1 决策摘要</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>建议动作</td>
+<td><strong>观察等待（研究池，不建仓）</strong></td>
+</tr>
+<tr>
+<td>建议买入区间</td>
+<td><strong>≤ $201.29</strong>（30% MOS 上限；深度价值价 $116.59 仅作压力测试）</td>
+</tr>
+<tr>
+<td>当前价格 / 安全边际</td>
+<td>$271.98 / <strong>5.4%</strong></td>
+</tr>
+<tr>
+<td>建议仓位</td>
+<td><strong>0%</strong>（未触发）</td>
+</tr>
+<tr>
+<td>持有期限</td>
+<td>N/A（未建仓）</td>
+</tr>
+<tr>
+<td>置信度</td>
+<td>中</td>
+</tr>
+<tr>
+<td>一句话逻辑</td>
+<td>搜索广告现金牛 + Cloud/AI 第二曲线，护城河极宽；但 2026 年 AI 资本开支使 FCF 接近零，当前价格仅略低于中性价值，安全边际不足</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="12">1.2 估值锚</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>情景</th>
+<th style="text-align: right;">每股内在价值</th>
+<th style="text-align: right;">相对当前价格</th>
+<th>关键假设</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>悲观</td>
+<td style="text-align: right;">$166.56</td>
+<td style="text-align: right;">-38.7%</td>
+<td>搜索被 AI 分流、Cloud 增速回落、capex 维持高位</td>
+</tr>
+<tr>
+<td>中性</td>
+<td style="text-align: right;">$287.56</td>
+<td style="text-align: right;">+5.7%</td>
+<td>收入增速 17%→4%，经营利润率 34%→35%，capex 强度 30%→15%</td>
+</tr>
+<tr>
+<td>乐观</td>
+<td style="text-align: right;">$369.28</td>
+<td style="text-align: right;">+35.8%</td>
+<td>Cloud/AI 双加速，经营利润率 35%→37%，capex 更快回落</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>买入价上限（中性 × (1 − 30%)）：<strong>$201.29</strong></li>
+<li>深度价值价（悲观 × (1 − 30%)）：$116.59</li>
+<li>结论：当前价格高于买入价上限 <strong>35.1%</strong>；即使把 MOS 放宽到 20%，上限 $230.05 仍低于现价。</li>
+</ul>
+<h3 id="13">1.3 三条买入理由（生意质量，而非当前价格）</h3>
+<ol>
+<li><strong>搜索广告仍是高利润现金牛</strong>：2026 年前三季度收入 $357.3B（+23.6%），经营利润 $121.0B（利润率 33.9%）；Search &amp; other 单季同比增加 $6.8B，尚未出现 AI 分流导致的份额流失。</li>
+<li><strong>Cloud/AI 已成为真实的第二曲线</strong>：Cloud 前三季度收入 $75.5B（+84.0%），经营利润率 35.1%；Cloud backlog $560.8B，其中 55% 预计 24 个月内确认，需求可见度高。</li>
+<li><strong>宽护城河 + 净现金 + 高 ROIC</strong>：TTM ROIC 约 30.9%，净现金 $135.3B，具备用自有资产负债表为 AI 资本开支融资的能力。</li>
+</ol>
+<h3 id="14">1.4 三个主要风险</h3>
+<ol>
+<li><strong>资本开支吞掉自由现金流</strong>：TTM FCF 仅 $19.7B，2026 年资本开支约 $183B，全年 FCF 接近零；若 AI 投资回报低于预期，估值将同时承受盈利与现金流下修。</li>
+<li><strong>AI 搜索替代与监管</strong>：AI 助手可能改变搜索入口；美国搜索反垄断最终判决已施加分发限制，广告技术案虽未结构性剥离，但上诉与欧盟罚款仍有不确定性。</li>
+<li><strong>当前估值并不便宜</strong>：核心 P/E 26.6x、EV/EBIT 19.8x、FCF 收益率 0.6%；5.4% 的安全边际远低于 30% 的政策要求。</li>
+</ol>
+<hr />
+<h2 id="2">2. 基本信息</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>股票代码</td>
+<td>GOOGL</td>
+</tr>
+<tr>
+<td>公司全称</td>
+<td>Alphabet Inc.</td>
+</tr>
+<tr>
+<td>上市地</td>
+<td>纳斯达克（NasdaqGS）</td>
+</tr>
+<tr>
+<td>所属行业</td>
+<td>互联网广告、云计算、AI 基础设施</td>
+</tr>
+<tr>
+<td>总股本 / 稀释后股本</td>
+<td>12.294B / 12.368B</td>
+</tr>
+<tr>
+<td>当前价格 / 52 周区间</td>
+<td>$271.98 / $262.73 – $408.61</td>
+</tr>
+<tr>
+<td>市值 / 企业价值</td>
+<td>$3.344T / $3.107T</td>
+</tr>
+<tr>
+<td>净现金</td>
+<td>$135.3B</td>
+</tr>
+<tr>
+<td>TTM 收入 / 经营利润</td>
+<td>$471.1B / $157.0B</td>
+</tr>
+<tr>
+<td>TTM FCF</td>
+<td>$19.7B</td>
+</tr>
+<tr>
+<td>核心 P/E / EV/EBIT</td>
+<td>26.6x / 19.8x</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>一句话生意描述</strong>：Alphabet 通过搜索与 YouTube 向广告主出售用户注意力，通过 Cloud 向企业出售算力、存储、数据和 AI 服务；搜索广告提供现金流，Cloud/AI 提供再投资机会。</p>
+<p><strong>52 周与价格表现</strong>：当前价格较 52 周高点 $408.61 下跌 33.4%，较 52 周低点 $262.73 高 3.5%；过去 5 年股价年化约 13.4%（含股息前价格）。</p>
+<hr />
+<h2 id="3">3. 投资逻辑</h2>
+<h3 id="31">3.1 核心逻辑表</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>投资逻辑</th>
+<th>支撑证据（来源/期间）</th>
+<th>验证指标</th>
+<th>失效信号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>搜索广告现金牛持续产生高利润现金流</td>
+<td>2026 9M 收入 $357.3B（+23.6%）；Search &amp; other Q3 同比 +$6.8B；经营利润率 33.9%</td>
+<td>Search &amp; other 增速、付费点击、TAC 率</td>
+<td>搜索广告连续两季负增长；份额明显流失</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Cloud/AI 是第二增长曲线，且已盈利</td>
+<td>Cloud 9M 收入 $75.5B（+84.0%），经营利润率 35.1%；backlog $560.8B</td>
+<td>Cloud 增速、backlog 转化、Cloud 利润率</td>
+<td>Cloud 增速连续两季 &lt;25%；利润率 &lt;20%</td>
+</tr>
+<tr>
+<td>3</td>
+<td>宽护城河 + 净现金支持长期再投资</td>
+<td>ROIC 30.9%；净现金 $135.3B；2026 年融资 $20.5B 股权 + $19.0B 优先股 + 债务</td>
+<td>ROIC、净现金、资本开支回报</td>
+<td>ROIC &lt;15%；净负债 &gt;$50B；FCF 连续两年为负</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="32">3.2 逻辑成立的前提</h3>
+<ul>
+<li>搜索广告不会因 AI 助手而出现结构性份额流失；</li>
+<li>Cloud backlog 能在 24–36 个月内转化为收入，且 Cloud 利润率维持 25% 以上；</li>
+<li>AI 资本开支在 2027–2029 年逐步正常化，而不是长期维持 35%+ 收入占比；</li>
+<li>反垄断救济不升级为结构性剥离（Chrome、Android、广告技术资产）。</li>
+</ul>
+<h3 id="33">3.3 与市场共识的差异</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>市场可能怎么看</th>
+<th>我们的不同判断</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI 资本开支是利润黑洞，FCF 将持续低迷</td>
+<td>资本开支是增长性投资，Cloud backlog 与 84% 增速支持回报；但 2026–2027 年 FCF 确实会很差</td>
+<td>Cloud backlog $560.8B；Cloud 经营利润率 35.1%</td>
+</tr>
+<tr>
+<td>搜索会被 AI 助手替代</td>
+<td>短期证据不支持“替代”，更像“入口融合”；但长期风险真实存在</td>
+<td>Search &amp; other Q3 同比 +$6.8B；AI Overviews 仍在 Google 体系内</td>
+</tr>
+<tr>
+<td>反垄断会导致拆分</td>
+<td>搜索案是行为性救济，广告技术案未要求结构性剥离；但上诉未决</td>
+<td>2025-12 最终判决；2026-09 救济决定</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>我们与市场没有巨大分歧；这也是当前价格接近中性价值的原因。真正的分歧在于 AI 资本开支的长期回报。</p>
+</blockquote>
+<hr />
+<h2 id="4">4. 商业模式</h2>
+<h3 id="41-2026">4.1 收入结构（2026 年前三季度）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>业务</th>
+<th style="text-align: right;">收入（$B）</th>
+<th style="text-align: right;">占比</th>
+<th style="text-align: right;">经营利润率</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Google Services</td>
+<td style="text-align: right;">280.5</td>
+<td style="text-align: right;">78.5%</td>
+<td style="text-align: right;">42.5%</td>
+<td>搜索、YouTube、订阅、设备；现金牛</td>
+</tr>
+<tr>
+<td>Google Cloud</td>
+<td style="text-align: right;">75.5</td>
+<td style="text-align: right;">21.1%</td>
+<td style="text-align: right;">35.1%</td>
+<td>GCP、Workspace、TPU；第二曲线</td>
+</tr>
+<tr>
+<td>Other Bets</td>
+<td style="text-align: right;">1.2</td>
+<td style="text-align: right;">0.3%</td>
+<td style="text-align: right;">亏损</td>
+<td>自动驾驶、光纤等</td>
+</tr>
+<tr>
+<td>Alphabet-level</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">-$18.8B</td>
+<td>集中式 AI 研发与基础设施成本</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="42">4.2 客户与价值主张</h3>
+<ul>
+<li><strong>广告主</strong>：购买高意图搜索流量与 YouTube 视频注意力；Google 提供定向、测量与规模化投放。</li>
+<li><strong>企业客户</strong>：购买 Cloud 算力、数据平台、Workspace 与 Gemini 模型；转换成本来自数据、集成与员工培训。</li>
+<li><strong>消费者</strong>：免费使用搜索、地图、Gmail、YouTube；以注意力与数据换取服务。</li>
+</ul>
+<h3 id="43">4.3 成本结构与资本密集度</h3>
+<ul>
+<li>2026 年 9M 资本开支 $132.0B，Q3 单季 $51.4B；2026 年全年预计约 $183B，约占收入 37%。</li>
+<li>D&amp;A TTM $28.5B，但资本开支远超 D&amp;A，意味着未来折旧仍将上升。</li>
+<li>Cloud 已实现 35% 经营利润率，说明规模效应正在兑现；但 AI 基础设施的折旧、能源与网络成本会压制未来利润率。</li>
+</ul>
+<h3 id="44">4.4 需求可见度</h3>
+<p>Cloud backlog $567.7B（其中 Cloud $560.8B），55% 预计 24 个月内确认；这为 2027–2028 年 Cloud 收入提供了较强的下限，但不等于利润保证。</p>
+<hr />
+<h2 id="5">5. 护城河</h2>
+<h3 id="51">5.1 护城河来源</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>是否存在</th>
+<th>证据</th>
+<th>强度</th>
+<th>趋势</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>无形资产</td>
+<td>是</td>
+<td>全球搜索品牌、默认分发、Gemini/TPU 技术品牌</td>
+<td>强</td>
+<td>稳定</td>
+</tr>
+<tr>
+<td>转换成本</td>
+<td>是</td>
+<td>Workspace、GCP 企业集成、广告投放系统</td>
+<td>中强</td>
+<td>稳定</td>
+</tr>
+<tr>
+<td>网络效应</td>
+<td>是</td>
+<td>Android/YouTube/Play/地图的双边网络</td>
+<td>强</td>
+<td>稳定</td>
+</tr>
+<tr>
+<td>成本优势</td>
+<td>是</td>
+<td>自研 TPU、全球数据中心规模</td>
+<td>强</td>
+<td>增强</td>
+</tr>
+<tr>
+<td>有效规模</td>
+<td>是</td>
+<td>搜索与云均需巨额基础设施</td>
+<td>强</td>
+<td>稳定</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="52">5.2 护城河判断</h3>
+<ul>
+<li><strong>主要护城河</strong>：搜索的分发+数据+规模三重优势；Cloud 的 TPU 成本优势与企业转换成本。</li>
+<li><strong>为什么能持续 10 年</strong>：搜索仍是最高意图的广告入口；Android/Chrome/YouTube 构成分发网络；Cloud backlog 锁定企业需求。</li>
+<li><strong>最可能被攻破的方式</strong>：AI 原生助手绕过搜索框；监管强制开放默认分发或数据；AI 算力商品化削弱 TPU 成本优势。</li>
+<li><strong>过去 5 年的反证</strong>：搜索收入仍在增长，Cloud 从亏损转为 35% 利润率；暂无结构性份额流失证据。</li>
+<li><strong>护城河评分</strong>：23/25。</li>
+</ul>
+<h3 id="53">5.3 竞争格局</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>竞争对手</th>
+<th>相对优势</th>
+<th>威胁程度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Microsoft（Bing/Copilot/Azure）</td>
+<td>企业分发、OpenAI 模型、Azure 云</td>
+<td>高</td>
+</tr>
+<tr>
+<td>Amazon（AWS）</td>
+<td>云规模、企业客户、AI 芯片</td>
+<td>高</td>
+</tr>
+<tr>
+<td>Meta/字节等</td>
+<td>社交与短视频广告预算</td>
+<td>中</td>
+</tr>
+<tr>
+<td>AI 原生搜索/助手</td>
+<td>交互方式创新</td>
+<td>中高</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="6">6. 财务分析</h2>
+<h3 id="61-5-b">6.1 近 5 年关键数据（$B）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align: right;">2021</th>
+<th style="text-align: right;">2022</th>
+<th style="text-align: right;">2023</th>
+<th style="text-align: right;">2024</th>
+<th style="text-align: right;">2025</th>
+<th style="text-align: right;">TTM 2026Q3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>营业收入</td>
+<td style="text-align: right;">257.6</td>
+<td style="text-align: right;">282.8</td>
+<td style="text-align: right;">307.4</td>
+<td style="text-align: right;">350.0</td>
+<td style="text-align: right;">402.8</td>
+<td style="text-align: right;">471.1</td>
+</tr>
+<tr>
+<td>收入增速</td>
+<td style="text-align: right;">41.2%</td>
+<td style="text-align: right;">9.8%</td>
+<td style="text-align: right;">8.7%</td>
+<td style="text-align: right;">13.9%</td>
+<td style="text-align: right;">15.1%</td>
+<td style="text-align: right;">23.6%*</td>
+</tr>
+<tr>
+<td>毛利率（未单列）</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>经营利润率</td>
+<td style="text-align: right;">30.6%</td>
+<td style="text-align: right;">26.5%</td>
+<td style="text-align: right;">27.4%</td>
+<td style="text-align: right;">32.1%</td>
+<td style="text-align: right;">32.0%</td>
+<td style="text-align: right;">33.3%</td>
+</tr>
+<tr>
+<td>归母净利润</td>
+<td style="text-align: right;">76.0</td>
+<td style="text-align: right;">60.0</td>
+<td style="text-align: right;">73.8</td>
+<td style="text-align: right;">100.1</td>
+<td style="text-align: right;">132.2</td>
+<td style="text-align: right;">235.7</td>
+</tr>
+<tr>
+<td>ROE（GAAP，期末）</td>
+<td style="text-align: right;">30.2%</td>
+<td style="text-align: right;">23.4%</td>
+<td style="text-align: right;">26.0%</td>
+<td style="text-align: right;">30.8%</td>
+<td style="text-align: right;">31.8%</td>
+<td style="text-align: right;">34.8%**</td>
+</tr>
+<tr>
+<td>ROIC（期末）</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">30.9%</td>
+</tr>
+<tr>
+<td>经营现金流</td>
+<td style="text-align: right;">91.7</td>
+<td style="text-align: right;">91.5</td>
+<td style="text-align: right;">101.7</td>
+<td style="text-align: right;">125.3</td>
+<td style="text-align: right;">164.7</td>
+<td style="text-align: right;">179.6</td>
+</tr>
+<tr>
+<td>资本开支</td>
+<td style="text-align: right;">24.6</td>
+<td style="text-align: right;">31.5</td>
+<td style="text-align: right;">32.3</td>
+<td style="text-align: right;">52.5</td>
+<td style="text-align: right;">91.4</td>
+<td style="text-align: right;">159.8</td>
+</tr>
+<tr>
+<td>自由现金流</td>
+<td style="text-align: right;">67.0</td>
+<td style="text-align: right;">60.0</td>
+<td style="text-align: right;">69.5</td>
+<td style="text-align: right;">72.8</td>
+<td style="text-align: right;">73.3</td>
+<td style="text-align: right;">19.7</td>
+</tr>
+<tr>
+<td>净现金 /（净负债）</td>
+<td style="text-align: right;">124.1</td>
+<td style="text-align: right;">98.2</td>
+<td style="text-align: right;">96.4</td>
+<td style="text-align: right;">82.1</td>
+<td style="text-align: right;">75.8</td>
+<td style="text-align: right;">135.3</td>
+</tr>
+</tbody>
+</table></div>
+<p>* TTM 行为 2026 年前三季度同比；单季 Q3 +24.6%。
+** ROE 使用 TTM 核心净利润/期末权益约为 18.8%；表中 34.8% 为 GAAP 净利润/期末权益，受投资重估影响，不宜直接使用。</p>
+<blockquote>
+<p>数据来源：SEC 10-Q 2026Q3、公司 10-K；完整表见 <code>research/GOOGL/data/financials.csv</code>。</p>
+</blockquote>
+<h3 id="62">6.2 关键发现</h3>
+<ol>
+<li><strong>盈利能力</strong>：TTM 经营利润率 33.3%，2021–2025 年持续提升；Cloud 扭亏并达到 35% 利润率是最大变化。</li>
+<li><strong>现金质量</strong>：TTM CFO $179.6B，但资本开支 $159.8B，FCF 仅 $19.7B；2026 年 FCF 预计接近零。现金并未消失，而是转成了 AI 基础设施资产。</li>
+<li><strong>资产负债</strong>：净现金 $135.3B；债务从 2025 年末 $48.5B 增至 2026Q3 $126.1B，仍处净现金状态；2026 年发行 $20.5B 股权与 $19.0B 优先股。</li>
+<li><strong>增长质量</strong>：增长来自搜索份额、Cloud AI 需求与 TPU 产品，而非大规模并购；但资本开支回报尚未经过完整周期验证。</li>
+<li><strong>股东回报</strong>：2026 年股本从 12.088B 增至 12.294B（+1.7%），主要来自股权融资；回购是否足以抵消稀释需在 Q4 核对。</li>
+</ol>
+<h3 id="63">6.3 异常项与红旗</h3>
+<ul>
+<li><span class="check check-on">✓</span> 经营现金流与净利润背离：2026 年前三季度权益证券收益 +$127.3B，TTM GAAP 净利润 $235.7B 受此影响，不能直接使用。</li>
+<li><span class="check check-on">✓</span> 资本开支增速远超收入：2026 年 capex/收入约 37%，需持续验证回报。</li>
+<li><span class="check check-on">✓</span> 债务快速上升：从 $48.5B 到 $126.1B，但仍有净现金。</li>
+<li><span class="check">☐</span> 应收账款/存货异常：未发现重大异常。</li>
+<li><span class="check">☐</span> 关联交易：Crux AI 交易 $16.8B backlog 属关联交易，已披露，需持续跟踪。</li>
+<li><span class="check">☐</span> 会计政策变更：未发现重大红旗。</li>
+</ul>
+<h3 id="64">6.4 会计调整</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>调整项</th>
+<th>处理方式</th>
+<th>影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>权益证券重估</td>
+<td>从核心利润中剔除</td>
+<td>2026 9M 非上市股权收益 +$116.3B</td>
+</tr>
+<tr>
+<td>净利息</td>
+<td>加回税后净利息</td>
+<td>TTM 约 +$2.2B</td>
+</tr>
+<tr>
+<td>股权激励</td>
+<td>视为真实成本，不从利润加回</td>
+<td>TTM SBC $30.4B</td>
+</tr>
+<tr>
+<td>维持性资本开支</td>
+<td>以 D&amp;A 近似，另在 DCF 中显式建模</td>
+<td>可能高估所有者收益</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="7">7. 管理层与资本配置</h2>
+<h3 id="71">7.1 诚信与承诺</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>观察</th>
+<th>评价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>披露质量</td>
+<td>10-Q 对 backlog、非上市投资、关联交易、监管诉讼披露充分</td>
+<td>高</td>
+</tr>
+<tr>
+<td>承诺兑现</td>
+<td>Cloud 利润率与 AI 产品落地基本符合此前指引</td>
+<td>中高</td>
+</tr>
+<tr>
+<td>资本配置</td>
+<td>2026 年大举投资 AI 基础设施，同时用股权/债务/优先股融资</td>
+<td>方向合理，纪律待验证</td>
+</tr>
+<tr>
+<td>股东利益</td>
+<td>仍有分红/回购，但 2026 年股权融资摊薄</td>
+<td>中</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="72">7.2 资本配置记录</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>金额/变化</th>
+<th>评价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI 资本开支</td>
+<td>2026 9M $132.0B；全年预计约 $183B</td>
+<td>进攻型投资，回报周期长</td>
+</tr>
+<tr>
+<td>股权融资</td>
+<td>2026 年 6 月发行 58M 股，净筹 $20.5B</td>
+<td>为资本开支融资，摊薄约 0.5%</td>
+</tr>
+<tr>
+<td>优先股</td>
+<td>2026 年 6 月发行 $19.0B 6.25% 强制可转换优先股</td>
+<td>降低即时普通股稀释，但增加优先股息</td>
+</tr>
+<tr>
+<td>债务</td>
+<td>长期债务从 $48.5B 增至 $126.1B</td>
+<td>利用低成本的资产负债表，杠杆仍可控</td>
+</tr>
+<tr>
+<td>回购/分红</td>
+<td>需在 Q4 10-K 核对全年规模</td>
+<td>2026 年净股东回报可能被融资摊薄</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="73">7.3 评价</h3>
+<ul>
+<li><strong>诚信</strong>：高；披露充分，未发现重大红旗。</li>
+<li><strong>资本配置</strong>：优秀的历史记录，但当前 AI 投资规模空前，回报尚未验证。</li>
+<li><strong>主要担忧</strong>：资本开支纪律、股权融资摊薄、监管 remedies 对分发经济的影响。</li>
+<li><strong>管理层评分</strong>：14/15。</li>
+</ul>
+<hr />
+<h2 id="8">8. 估值</h2>
+<h3 id="81">8.1 所有者收益</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th style="text-align: right;">金额（$B）</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>核心净利润</td>
+<td style="text-align: right;">127.8</td>
+<td>TTM 经营利润 × (1−20%) + 税后净利息</td>
+</tr>
+<tr>
+<td>+ D&amp;A</td>
+<td style="text-align: right;">28.5</td>
+<td>TTM</td>
+</tr>
+<tr>
+<td>− 维持性资本开支</td>
+<td style="text-align: right;">28.5</td>
+<td>以 D&amp;A 近似</td>
+</tr>
+<tr>
+<td>− 营运资金增量</td>
+<td style="text-align: right;">2.0</td>
+<td>估计</td>
+</tr>
+<tr>
+<td><strong>所有者收益</strong></td>
+<td style="text-align: right;"><strong>约 125.8</strong></td>
+<td>不含增长性资本开支</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="82">8.2 三情景假设</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>假设</th>
+<th style="text-align: right;">悲观</th>
+<th style="text-align: right;">中性</th>
+<th style="text-align: right;">乐观</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2027 收入增速</td>
+<td style="text-align: right;">10%</td>
+<td style="text-align: right;">17%</td>
+<td style="text-align: right;">20%</td>
+<td>搜索/Cloud 增速与 backlog</td>
+</tr>
+<tr>
+<td>2028 收入增速</td>
+<td style="text-align: right;">8%</td>
+<td style="text-align: right;">14%</td>
+<td style="text-align: right;">17%</td>
+<td>Cloud 收敛速度</td>
+</tr>
+<tr>
+<td>2029 收入增速</td>
+<td style="text-align: right;">7%</td>
+<td style="text-align: right;">12%</td>
+<td style="text-align: right;">15%</td>
+<td>广告与 AI 需求</td>
+</tr>
+<tr>
+<td>2036 收入增速</td>
+<td style="text-align: right;">2%</td>
+<td style="text-align: right;">4%</td>
+<td style="text-align: right;">5%</td>
+<td>成熟期</td>
+</tr>
+<tr>
+<td>2027 经营利润率</td>
+<td style="text-align: right;">32.0%</td>
+<td style="text-align: right;">34.0%</td>
+<td style="text-align: right;">35.0%</td>
+<td>历史区间与 Cloud  mix</td>
+</tr>
+<tr>
+<td>2036 经营利润率</td>
+<td style="text-align: right;">31.0%</td>
+<td style="text-align: right;">35.0%</td>
+<td style="text-align: right;">37.0%</td>
+<td>规模效应 vs 折旧</td>
+</tr>
+<tr>
+<td>2027 资本开支/收入</td>
+<td style="text-align: right;">34%</td>
+<td style="text-align: right;">30%</td>
+<td style="text-align: right;">29%</td>
+<td>2026 约 37% 后回落</td>
+</tr>
+<tr>
+<td>2036 资本开支/收入</td>
+<td style="text-align: right;">16%</td>
+<td style="text-align: right;">15%</td>
+<td style="text-align: right;">14%</td>
+<td>稳态</td>
+</tr>
+<tr>
+<td>D&amp;A/收入（2027→2036）</td>
+<td style="text-align: right;">9%→12%</td>
+<td style="text-align: right;">8.5%→10.5%</td>
+<td style="text-align: right;">8.5%→10.5%</td>
+<td>资本开支转折旧</td>
+</tr>
+<tr>
+<td>折现率</td>
+<td style="text-align: right;">8.5%</td>
+<td style="text-align: right;">8.5%</td>
+<td style="text-align: right;">8.5%</td>
+<td>无风险利率 + 风险溢价</td>
+</tr>
+<tr>
+<td>永续增长率</td>
+<td style="text-align: right;">3.0%</td>
+<td style="text-align: right;">3.0%</td>
+<td style="text-align: right;">3.0%</td>
+<td>≤ 长期名义 GDP</td>
+</tr>
+<tr>
+<td>税率</td>
+<td style="text-align: right;">20%</td>
+<td style="text-align: right;">20%</td>
+<td style="text-align: right;">20%</td>
+<td>2026 9M 有效税率约 19%</td>
+</tr>
+<tr>
+<td>营运资金/收入增量</td>
+<td style="text-align: right;">5%</td>
+<td style="text-align: right;">5%</td>
+<td style="text-align: right;">5%</td>
+<td>历史经验</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="83-dcf">8.3 DCF 结果</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>情景</th>
+<th style="text-align: right;">企业价值</th>
+<th style="text-align: right;">净现金</th>
+<th style="text-align: right;">非经营性资产</th>
+<th style="text-align: right;">股权价值</th>
+<th style="text-align: right;">每股价值</th>
+<th style="text-align: right;">终值占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>悲观</td>
+<td style="text-align: right;">$1.82T</td>
+<td style="text-align: right;">+$135.3B</td>
+<td style="text-align: right;">$101.4B</td>
+<td style="text-align: right;">$2.06T</td>
+<td style="text-align: right;">$166.56</td>
+<td style="text-align: right;">73%</td>
+</tr>
+<tr>
+<td>中性</td>
+<td style="text-align: right;">$3.32T</td>
+<td style="text-align: right;">+$135.3B</td>
+<td style="text-align: right;">$101.4B</td>
+<td style="text-align: right;">$3.56T</td>
+<td style="text-align: right;">$287.56</td>
+<td style="text-align: right;">69%</td>
+</tr>
+<tr>
+<td>乐观</td>
+<td style="text-align: right;">$4.33T</td>
+<td style="text-align: right;">+$135.3B</td>
+<td style="text-align: right;">$101.4B</td>
+<td style="text-align: right;">$4.57T</td>
+<td style="text-align: right;">$369.28</td>
+<td style="text-align: right;">69%</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>非经营性资产按账面 $135.2B 的 75% 计入（$101.4B），反映税费与流动性折价。股权价值 = EV + 净现金 + 非经营性资产。</p>
+</blockquote>
+<h3 id="84">8.4 交叉验证</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>结果</th>
+<th>与 DCF 的差异</th>
+<th>解释</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>反向 DCF（隐含增速）</td>
+<td>当前价隐含增速比中性低约 0.76pp</td>
+<td>略低</td>
+<td>市场定价略低于我们的中性假设</td>
+</tr>
+<tr>
+<td>EV/EBIT</td>
+<td>19.8x</td>
+<td>—</td>
+<td>对 20%+ 增长、30% ROIC 不算贵</td>
+</tr>
+<tr>
+<td>核心 P/E</td>
+<td>26.6x</td>
+<td>—</td>
+<td>2026E 核心 P/E 约 24.7x</td>
+</tr>
+<tr>
+<td>FCF 收益率</td>
+<td>0.6%</td>
+<td>—</td>
+<td>估值依赖盈利与增长，而非当前 FCF</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="85">8.5 敏感性分析（每股价值，美元）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>折现率 \ 永续增长</th>
+<th style="text-align: right;">2.0%</th>
+<th style="text-align: right;">2.5%</th>
+<th style="text-align: right;">3.0%</th>
+<th style="text-align: right;">3.5%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7.5%</td>
+<td style="text-align: right;">308.5</td>
+<td style="text-align: right;">329.7</td>
+<td style="text-align: right;">355.4</td>
+<td style="text-align: right;">387.7</td>
+</tr>
+<tr>
+<td>8.0%</td>
+<td style="text-align: right;">281.0</td>
+<td style="text-align: right;">297.8</td>
+<td style="text-align: right;">318.1</td>
+<td style="text-align: right;">342.8</td>
+</tr>
+<tr>
+<td>8.5%</td>
+<td style="text-align: right;">257.7</td>
+<td style="text-align: right;">271.4</td>
+<td style="text-align: right;">287.6</td>
+<td style="text-align: right;">307.0</td>
+</tr>
+<tr>
+<td>9.0%</td>
+<td style="text-align: right;">237.8</td>
+<td style="text-align: right;">249.1</td>
+<td style="text-align: right;">262.2</td>
+<td style="text-align: right;">277.7</td>
+</tr>
+<tr>
+<td>9.5%</td>
+<td style="text-align: right;">220.7</td>
+<td style="text-align: right;">230.0</td>
+<td style="text-align: right;">240.8</td>
+<td style="text-align: right;">253.4</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="86">8.6 安全边际与仓位</h3>
+<ul>
+<li>中性内在价值：$287.56</li>
+<li>当前价格：$271.98</li>
+<li>安全边际：<strong>5.4%</strong></li>
+<li>要求的安全边际：30%（默认政策）</li>
+<li>买入价上限：<strong>$201.29</strong></li>
+<li>建议仓位：<strong>0%</strong>（未触发）</li>
+<li>组合约束：若未来建仓，单票上限与行业集中度按组合政策执行；本报告不给出超过政策上限的仓位。</li>
+<li>下行情景：若跌至悲观价值 $166.56，较现价下跌 38.7%；若按 30% MOS 在 $201.29 买入，跌至悲观价值仍亏 17.3%。</li>
+</ul>
+<h3 id="87">8.7 估值结论</h3>
+<p><strong>当前价格相对中性价值仅折价 5.4%，未达到 30% 的安全边际要求。结论：观察等待，不建仓。</strong></p>
+<p>重新进入建仓候选的两个路径：</p>
+<ol>
+<li><strong>价格路径</strong>：股价跌至 <strong>≤ $201.29</strong>，且投资逻辑未被破坏；</li>
+<li><strong>价值路径</strong>：中性内在价值上修至 <strong>≥ $388.6</strong>（当前价对应 30% MOS），需要 Cloud/AI 增长显著超预期且资本开支回报得到验证。</li>
+</ol>
+<hr />
+<h2 id="9">9. 风险与反方观点</h2>
+<h3 id="91">9.1 主要风险</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>风险</th>
+<th>概率</th>
+<th>影响</th>
+<th>缓释因素</th>
+<th>监测指标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI 助手替代搜索入口</td>
+<td>中</td>
+<td>高</td>
+<td>Gemini/AI Overviews 仍在 Google 生态；搜索收入仍增长</td>
+<td>Search &amp; other 增速、付费点击</td>
+</tr>
+<tr>
+<td>反垄断升级为结构性救济</td>
+<td>中</td>
+<td>高</td>
+<td>目前为行为性救济；上诉中</td>
+<td>法院判决、上诉结果</td>
+</tr>
+<tr>
+<td>AI 资本开支回报低</td>
+<td>中</td>
+<td>高</td>
+<td>Cloud backlog $560.8B；Cloud 利润率 35%</td>
+<td>Cloud 增速/利润率、ROIC</td>
+</tr>
+<tr>
+<td>折旧与能源成本压缩利润率</td>
+<td>中高</td>
+<td>中</td>
+<td>规模效应与 TPU 成本优势</td>
+<td>D&amp;A/收入、经营利润率</td>
+</tr>
+<tr>
+<td>估值缺乏安全边际</td>
+<td>高</td>
+<td>中</td>
+<td>可通过等待价格或价值上修解决</td>
+<td>MOS、折现率敏感性</td>
+</tr>
+<tr>
+<td>股权融资摊薄</td>
+<td>中</td>
+<td>低中</td>
+<td>净现金充足；融资成本低</td>
+<td>股本变化、回购规模</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="92-pre-mortem">9.2 Pre-mortem：三年后这笔投资失败了，最可能的原因</h3>
+<ol>
+<li>AI 搜索替代在 2028 年加速，Google 搜索收入负增长，广告预算转向 AI 原生平台；</li>
+<li>反垄断救济从行为性升级为结构性，Chrome/广告技术被剥离，分发经济被破坏；</li>
+<li>AI 资本开支长期维持 30%+ 收入占比，折旧与能源成本吞掉利润率，FCF 多年无法恢复。</li>
+</ol>
+<h3 id="93">9.3 我可能错在哪里</h3>
+<ol>
+<li>低估 Gemini/Cloud 的长期增长，2027 年 17% 的增速可能过于保守；</li>
+<li>低估 AI 资本开支的持续时间，2027 年 30% 的 capex/收入假设可能仍偏低；</li>
+<li>用 8.5% 折现率对净现金、宽护城河公司过于苛刻；</li>
+<li>非经营性资产按 75% 计入，可能低估其价值。</li>
+</ol>
+<h3 id="94">9.4 空方观点</h3>
+<p>“Alphabet 正在变成一家资本密集型公用事业：搜索广告增长放缓，Cloud 需要持续巨额资本开支，AI 模型竞争使 TPU 优势商品化；2026 年 FCF 接近零，2027 年折旧上升，市场给的 26.6x 核心 P/E 并不便宜。监管还在削弱默认分发。当前价格只是‘合理’，不是‘便宜’。”</p>
+<h3 id="95">9.5 什么情况说明逻辑已破坏</h3>
+<ul>
+<li>搜索广告收入连续两个季度负增长，且公司无法用 AI 产品挽回；</li>
+<li>Cloud 增速连续两个季度 &lt;25%，或 Cloud 经营利润率 &lt;20%；</li>
+<li>反垄断出现结构性剥离判决；</li>
+<li>资本开支连续两年 &gt;35% 收入且 Cloud backlog 不增长；</li>
+<li>FCF 连续两年为负且净负债超过 $50B。</li>
+</ul>
+<hr />
+<h2 id="10">10. 跟踪与退出</h2>
+<h3 id="101">10.1 跟踪清单</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align: right;">当前值</th>
+<th style="text-align: right;">目标/警戒线</th>
+<th>频率</th>
+<th>数据来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>总收入增速</td>
+<td style="text-align: right;">+23.6%（9M）</td>
+<td style="text-align: right;">连续两季 &lt;10%</td>
+<td>季度</td>
+<td>10-Q</td>
+</tr>
+<tr>
+<td>Google Cloud 增速</td>
+<td style="text-align: right;">+84.0%（9M）</td>
+<td style="text-align: right;">连续两季 &lt;25%</td>
+<td>季度</td>
+<td>10-Q</td>
+</tr>
+<tr>
+<td>Cloud 经营利润率</td>
+<td style="text-align: right;">35.1%（9M）</td>
+<td style="text-align: right;">&lt;20%</td>
+<td>季度</td>
+<td>10-Q</td>
+</tr>
+<tr>
+<td>Search &amp; other 增速</td>
+<td style="text-align: right;">Q3 +$6.8B</td>
+<td style="text-align: right;">连续两季 &lt;5%</td>
+<td>季度</td>
+<td>10-Q</td>
+</tr>
+<tr>
+<td>经营利润率</td>
+<td style="text-align: right;">33.3%（TTM）</td>
+<td style="text-align: right;">&lt;28%</td>
+<td>季度</td>
+<td>10-Q</td>
+</tr>
+<tr>
+<td>资本开支/收入</td>
+<td style="text-align: right;">约 37%（2026E）</td>
+<td style="text-align: right;">连续两年 &gt;35% 且 backlog 不增</td>
+<td>季度</td>
+<td>10-Q</td>
+</tr>
+<tr>
+<td>FCF</td>
+<td style="text-align: right;">$19.7B（TTM）</td>
+<td style="text-align: right;">连续两年为负</td>
+<td>季度</td>
+<td>10-Q</td>
+</tr>
+<tr>
+<td>ROIC</td>
+<td style="text-align: right;">30.9%</td>
+<td style="text-align: right;">&lt;15%</td>
+<td>年度</td>
+<td>计算</td>
+</tr>
+<tr>
+<td>净现金</td>
+<td style="text-align: right;">$135.3B</td>
+<td style="text-align: right;">净负债 &gt;$50B</td>
+<td>季度</td>
+<td>10-Q</td>
+</tr>
+<tr>
+<td>反垄断</td>
+<td style="text-align: right;">上诉中</td>
+<td style="text-align: right;">结构性剥离</td>
+<td>事件</td>
+<td>公告/法院</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="102">10.2 复核日历</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>时间</th>
+<th>动作</th>
+<th>负责人</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2027-02-15</td>
+<td>Q4 财报：核对 2026 全年 capex、FCF、回购、Cloud 增速</td>
+<td>lead</td>
+</tr>
+<tr>
+<td>2027-05-15</td>
+<td>Q1 财报：Cloud backlog 转化、搜索增速</td>
+<td>lead</td>
+</tr>
+<tr>
+<td>2027-08-15</td>
+<td>Q2 财报：AI 资本开支回报、利润率</td>
+<td>lead</td>
+</tr>
+<tr>
+<td>事件驱动</td>
+<td>反垄断上诉、AI 产品发布、重大融资</td>
+<td>lead</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="103">10.3 卖出条件（若未来建仓）</h3>
+<ul>
+<li><span class="check">☐</span> 投资逻辑被证伪：搜索广告连续两季负增长且 AI 产品无法挽回；</li>
+<li><span class="check">☐</span> 护城河持续削弱：Cloud 增速 &lt;25% 且利润率 &lt;20%；</li>
+<li><span class="check">☐</span> 管理层资本配置出现重大问题：资本开支连续两年 &gt;35% 收入且 backlog 不增；</li>
+<li><span class="check">☐</span> 估值远超乐观情景（$369.28），且出现确定性更高的替代标的；</li>
+<li><span class="check">☐</span> 反垄断结构性剥离。</li>
+</ul>
+<h3 id="104">10.4 当前逻辑状态</h3>
+<p><strong>增强</strong>（Cloud/AI 经营层面），但<strong>估值不足</strong>。两者并不矛盾：生意在变好，价格却没有提供安全边际。</p>
+<hr />
+<h2 id="11_1">11. 决策记录</h2>
+<h3 id="111">11.1 本次决策</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>决策日期</td>
+<td>2026-12-11</td>
+</tr>
+<tr>
+<td>决策动作</td>
+<td><strong>观察等待，不建仓</strong></td>
+</tr>
+<tr>
+<td>成交价格</td>
+<td>N/A</td>
+</tr>
+<tr>
+<td>成交仓位</td>
+<td>0%</td>
+</tr>
+<tr>
+<td>决策人</td>
+<td>lead</td>
+</tr>
+<tr>
+<td>复核人</td>
+<td>待指定</td>
+</tr>
+<tr>
+<td>置信度</td>
+<td>中</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="112">11.2 决策理由</h3>
+<ol>
+<li>中性价值 $287.56，现价 $271.98，安全边际仅 5.4%，低于 30% 政策要求；</li>
+<li>2026 年 AI 资本开支约 $183B，FCF 接近零，回报尚未验证；</li>
+<li>搜索反垄断与 AI 入口风险仍在，虽然短期收入未受损；</li>
+<li>生意质量支持长期跟踪，但当前价格不提供足够补偿。</li>
+</ol>
+<h3 id="113">11.3 重新评估触发</h3>
+<ul>
+<li>价格 ≤ $201.29（30% MOS）；</li>
+<li>或中性价值上修至 ≥ $388.6（需 Cloud/AI 增长与资本开支回报验证）；</li>
+<li>Q4 财报显示 Cloud 增速 ≥40%、capex 指引不再上修、FCF 转正；</li>
+<li>反垄断上诉结果排除结构性剥离。</li>
+</ul>
+<h3 id="114">11.4 后续变更记录</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>日期</th>
+<th>版本</th>
+<th>变更内容</th>
+<th>变更理由</th>
+<th>变更人</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-11</td>
+<td>v1.0</td>
+<td>初稿</td>
+<td>基于 2026Q3 10-Q 与 2026-12-10 价格</td>
+<td>lead</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="a">附录 A：数据来源</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>数据</th>
+<th>来源</th>
+<th>链接/文件</th>
+<th>期间</th>
+<th>获取日期</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026Q3 10-Q</td>
+<td>SEC EDGAR</td>
+<td><a href="https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm" target="_blank" rel="noopener noreferrer">https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm</a></td>
+<td>2026-09-30</td>
+<td>2026-12-11</td>
+</tr>
+<tr>
+<td>XBRL 财务数据</td>
+<td>SEC company facts</td>
+<td><a href="https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json" target="_blank" rel="noopener noreferrer">https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json</a></td>
+<td>2016–2026</td>
+<td>2026-12-11</td>
+</tr>
+<tr>
+<td>价格与 52 周</td>
+<td>Yahoo Finance</td>
+<td>chart API, GOOGL</td>
+<td>2026-12-10</td>
+<td>2026-12-11</td>
+</tr>
+<tr>
+<td>财务表</td>
+<td>本地</td>
+<td><code>research/GOOGL/data/financials.csv</code></td>
+<td>2016–TTM</td>
+<td>2026-12-11</td>
+</tr>
+<tr>
+<td>估值结果</td>
+<td>本地</td>
+<td><code>research/GOOGL/data/valuation.json</code></td>
+<td>2026-12-11</td>
+<td>2026-12-11</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="b">附录 B：假设日志</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>假设</th>
+<th>取值</th>
+<th>依据</th>
+<th>不确定性</th>
+<th>若错误的影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026 收入</td>
+<td>$493B</td>
+<td>9M $357.3B + Q4 同比 +19% 估计</td>
+<td>中</td>
+<td>基数变化影响全部预测</td>
+</tr>
+<tr>
+<td>2026 资本开支</td>
+<td>约 $183B</td>
+<td>9M $132.0B + Q4 约 $51B</td>
+<td>中</td>
+<td>FCF 与折旧</td>
+</tr>
+<tr>
+<td>2027 收入增速</td>
+<td>17%</td>
+<td>Cloud backlog + 搜索趋势</td>
+<td>高</td>
+<td>中性价值约 ±$20/股</td>
+</tr>
+<tr>
+<td>终局经营利润率</td>
+<td>35%</td>
+<td>历史 + Cloud  mix</td>
+<td>中</td>
+<td>每 1pp 约 ±$8/股</td>
+</tr>
+<tr>
+<td>折现率</td>
+<td>8.5%</td>
+<td>无风险利率 + ERP</td>
+<td>中</td>
+<td>每 0.5pp 约 ±$15/股</td>
+</tr>
+<tr>
+<td>非经营性资产折价</td>
+<td>25%</td>
+<td>税费 + 流动性</td>
+<td>中</td>
+<td>每 10pp 约 ±$1/股</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="c">附录 C：版本历史</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>版本</th>
+<th>日期</th>
+<th>作者</th>
+<th>变更说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1.0</td>
+<td>2026-12-11</td>
+<td>lead</td>
+<td>初稿</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="d">附录 D：提交前检查清单</h2>
+<ul>
+<li><span class="check check-on">✓</span> 每个关键数字都有来源与期间</li>
+<li><span class="check check-on">✓</span> 至少 5 年财务数据</li>
+<li><span class="check check-on">✓</span> 护城河有证据、有反证、有趋势判断</li>
+<li><span class="check check-on">✓</span> 管理层承诺与资本配置记录具体</li>
+<li><span class="check check-on">✓</span> 估值假设完整，三情景与敏感性分析齐全</li>
+<li><span class="check check-on">✓</span> 做过反向 DCF 与倍数交叉验证</li>
+<li><span class="check check-on">✓</span> 反方观点至少三条</li>
+<li><span class="check check-on">✓</span> 写清楚“什么情况说明我错了”</li>
+<li><span class="check check-on">✓</span> 买入区间、仓位、卖出条件明确</li>
+<li><span class="check">☐</span> 报告已由第二人复核（待指定）</li>
+</ul>
+  </main>
+  <footer class="report-footer">
+    <p>本报告由 Markdown 源文件自动渲染生成，源文件：<code>reports/GOOGL-20261211-建仓评估报告.md</code>。</p>
+    <p>数据与估值有明确截止日；报告不构成投资建议。生成时间：2026-12-13 12:18。</p>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="Investment Memo report renderer">
+<title>Amazon.com（AMZN）建仓评估报告（暂不建仓） · Investment Memo</title>
+<style>
+:root {
+  --ink: #1b2430;
+  --muted: #5d6b7a;
+  --line: #d9e1ea;
+  --soft: #f4f7fa;
+  --paper: #ffffff;
+  --accent: #164b78;
+  --accent-soft: #e8f0f7;
+  --warning: #8a5a00;
+  --warning-bg: #fff6df;
+  --danger: #9b2c2c;
+  --danger-bg: #fdecec;
+  --success: #1f6b45;
+  --success-bg: #e8f5ee;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: #edf1f5;
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.page {
+  width: min(1080px, calc(100% - 32px));
+  margin: 24px auto;
+  padding: 44px 56px 36px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 18px 50px rgba(25, 45, 70, 0.08);
+}
+
+.report-header {
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: 22px;
+  margin-bottom: 26px;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+h1 {
+  font-size: clamp(26px, 4vw, 38px);
+  line-height: 1.25;
+  margin: 0 0 14px;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 24px;
+  line-height: 1.35;
+  margin: 42px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  color: var(--accent);
+}
+
+h3 {
+  font-size: 19px;
+  line-height: 1.4;
+  margin: 28px 0 10px;
+}
+
+h4 {
+  font-size: 16px;
+  margin: 22px 0 8px;
+}
+
+p { margin: 10px 0; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.6;
+  background: var(--warning-bg);
+  color: var(--warning);
+  border: 1px solid #f0d99a;
+}
+.badge.approved { background: var(--success-bg); color: var(--success); border-color: #b7dfc7; }
+.badge.rejected { background: var(--danger-bg); color: var(--danger); border-color: #efc0c0; }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+button, .button {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+button:hover, .button:hover { background: #0f3b60; text-decoration: none; }
+.button.secondary {
+  background: #fff;
+  color: var(--accent);
+}
+.button.secondary:hover { background: var(--accent-soft); }
+
+.toc {
+  margin: 26px 0 34px;
+  padding: 18px 20px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.toc-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+.toc ul { margin: 0; padding-left: 18px; }
+.toc > ul { columns: 2; column-gap: 34px; }
+.toc li { margin: 2px 0; font-size: 14px; break-inside: avoid; }
+.toc ul ul { margin-top: 2px; }
+.toc a { color: var(--muted); }
+.toc a:hover { color: var(--accent); }
+
+main > p:first-of-type { font-size: 17px; }
+
+blockquote {
+  margin: 18px 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+  color: #2a4055;
+}
+blockquote p { margin: 4px 0; }
+
+ul, ol { padding-left: 26px; }
+li { margin: 4px 0; }
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 16px 0 22px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  display: table;
+}
+th, td {
+  border: 1px solid var(--line);
+  padding: 9px 11px;
+  vertical-align: top;
+}
+th {
+  background: var(--soft);
+  color: #294056;
+  font-weight: 700;
+  text-align: left;
+}
+tr:nth-child(even) td { background: #fbfcfd; }
+td[style*="text-align: right"], th[style*="text-align: right"] { text-align: right; }
+td[style*="text-align: center"], th[style*="text-align: center"] { text-align: center; }
+
+code {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.9em;
+  background: #f1f4f8;
+  border: 1px solid #e3e9f0;
+  border-radius: 5px;
+  padding: 1px 5px;
+}
+
+pre {
+  background: #0f1b28;
+  color: #e6edf5;
+  padding: 16px 18px;
+  border-radius: 10px;
+  overflow-x: auto;
+  line-height: 1.55;
+}
+pre code { background: none; border: 0; color: inherit; padding: 0; }
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 34px 0;
+}
+
+.check {
+  display: inline-block;
+  width: 1.35em;
+  color: var(--muted);
+  font-weight: 700;
+}
+.check-on { color: var(--success); }
+
+.report-footer {
+  margin-top: 44px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.report-footer p { margin: 4px 0; }
+
+.index-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin: 22px 0 30px;
+}
+.report-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px;
+  background: #fff;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+.report-card:hover {
+  box-shadow: 0 8px 24px rgba(25, 45, 70, 0.10);
+  transform: translateY(-1px);
+}
+.report-card .kind { color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; }
+.report-card h3 { margin: 6px 0 8px; font-size: 18px; }
+.report-card p { color: var(--muted); font-size: 13px; margin: 4px 0; }
+.report-card a { font-weight: 600; }
+
+.timeline-note {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: -8px;
+}
+
+@media (max-width: 760px) {
+  .page { margin: 0; width: 100%; border-radius: 0; padding: 28px 20px; }
+  .toc > ul { columns: 1; }
+  h2 { margin-top: 34px; }
+  table { font-size: 12.5px; }
+  th, td { padding: 7px 8px; }
+}
+
+@media print {
+  body { background: #fff; }
+  .page { box-shadow: none; border: 0; margin: 0; width: 100%; padding: 0; }
+  .no-print { display: none !important; }
+  h2, h3 { break-after: avoid; }
+  table, pre, blockquote { break-inside: avoid; }
+  a { color: inherit; text-decoration: underline; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="report-header">
+    <div class="eyebrow">Investment Memo · 建仓评估报告</div>
+    <h1>Amazon.com（AMZN）建仓评估报告（暂不建仓）</h1>
+    <div class="meta">
+      <span class="badge draft">草案 / 待复核</span>
+      <span class="chip">代码 AMZN</span><span class="chip">股票池 观察池</span><span class="chip">报告日期 2026-12-11</span><span class="chip">研究员 lead</span><span class="chip">市场 / 行业 美股 Nasdaq · 电商 / 云计算 / 广告</span>
+    </div>
+    <div class="actions no-print">
+      <button type="button" onclick="window.print()">打印 / 保存 PDF</button>
+      <a class="button secondary" href="index.html">报告索引</a>
+    </div>
+  </header>
+  <nav class="toc no-print"><div class="toc-title">目录</div><div class="toc">
+<ul>
+<li><a href="#1">1. 摘要与结论</a></li>
+<li><a href="#2">2. 基本信息</a></li>
+<li><a href="#3">3. 投资逻辑</a></li>
+<li><a href="#4">4. 商业模式</a></li>
+<li><a href="#5">5. 护城河</a></li>
+<li><a href="#6">6. 财务分析</a></li>
+<li><a href="#7">7. 管理层与资本配置</a></li>
+<li><a href="#8">8. 估值</a></li>
+<li><a href="#9">9. 风险与反方观点</a></li>
+<li><a href="#10">10. 跟踪与退出</a></li>
+<li><a href="#11_1">11. 决策记录</a></li>
+<li><a href="#a">附录 A：数据来源</a></li>
+<li><a href="#b">附录 B：假设日志</a></li>
+<li><a href="#c">附录 C：版本历史</a></li>
+<li><a href="#d">附录 D：提交前检查清单</a></li>
+</ul>
+</div>
+</nav>
+  <main>
+<blockquote>
+<p>本报告为内部研究记录，不构成投资建议。完整研究见 <a href="../research/AMZN/2026-12-11-研究报告.html">AMZN 研究报告</a>。</p>
+</blockquote>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>报告版本</td>
+<td>v1.0</td>
+</tr>
+<tr>
+<td>报告日期</td>
+<td>2026-12-11</td>
+</tr>
+<tr>
+<td>数据截止日</td>
+<td>2026-09-30</td>
+</tr>
+<tr>
+<td>价格日期</td>
+<td>2026-12-10</td>
+</tr>
+<tr>
+<td>研究员</td>
+<td>lead</td>
+</tr>
+<tr>
+<td>复核人</td>
+<td>待指定</td>
+</tr>
+<tr>
+<td>市场 / 行业</td>
+<td>美股 Nasdaq · 电商 / 云计算 / 广告</td>
+</tr>
+<tr>
+<td>当前价格</td>
+<td>$249.89</td>
+</tr>
+<tr>
+<td>总市值</td>
+<td>$2.702T</td>
+</tr>
+<tr>
+<td>报告状态</td>
+<td>草案 / 待复核</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="1">1. 摘要与结论</h2>
+<h3 id="11">1.1 决策摘要</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>建议动作</td>
+<td><strong>观察等待（观察池，不建仓）</strong></td>
+</tr>
+<tr>
+<td>建议买入区间</td>
+<td><strong>≤ $150.72</strong>（30% MOS 上限；深度价值价 $86.05 仅作压力测试）</td>
+</tr>
+<tr>
+<td>当前价格 / 安全边际</td>
+<td>$249.89 / <strong>-16.1%</strong>（价格高于中性价值）</td>
+</tr>
+<tr>
+<td>建议仓位</td>
+<td><strong>0%</strong>（未触发）</td>
+</tr>
+<tr>
+<td>持有期限</td>
+<td>N/A（未建仓）</td>
+</tr>
+<tr>
+<td>置信度</td>
+<td>中</td>
+</tr>
+<tr>
+<td>一句话逻辑</td>
+<td>AWS 的 AI 需求与零售网络护城河仍强，但 2026 年约 220B 美元资本开支使 FCF 为负；当前价格已高于中性价值，安全边际为负</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="12">1.2 估值锚</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>情景</th>
+<th style="text-align: right;">每股内在价值</th>
+<th style="text-align: right;">相对当前价格</th>
+<th>关键假设</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>悲观</td>
+<td style="text-align: right;">$122.93</td>
+<td style="text-align: right;">-50.8%</td>
+<td>AWS 增速回落、零售利润率承压、capex 长期高位</td>
+</tr>
+<tr>
+<td>中性</td>
+<td style="text-align: right;">$215.32</td>
+<td style="text-align: right;">-16.1%</td>
+<td>收入增速 12%→4%，经营利润率 14.5%→18%，capex 强度 26%→14%</td>
+</tr>
+<tr>
+<td>乐观</td>
+<td style="text-align: right;">$333.95</td>
+<td style="text-align: right;">+33.6%</td>
+<td>AWS 维持 35%+ 增长，经营利润率 20%，capex 更快回落</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>买入价上限（中性 × (1 − 30%)）：<strong>$150.72</strong></li>
+<li>深度价值价（悲观 × (1 − 30%)）：$86.05</li>
+<li>结论：当前价格高于买入价上限 <strong>65.8%</strong>；即使把 MOS 放宽到 20%，上限 $172.26 仍低于现价。</li>
+</ul>
+<h3 id="13">1.3 三条买入理由（生意质量，而非当前价格）</h3>
+<ol>
+<li><strong>AWS 是 AI 算力的核心受益者</strong>：2026 年前三季度 AWS 收入 $125.8B（+35.1%），经营利润率 38.6%；未确认长期合同承诺约 $578B，加权平均期限 6.1 年。</li>
+<li><strong>零售+广告的网络效应仍在变现</strong>：北美 9M 收入 $333.2B、国际 $125.1B；广告 Q3 同比 +12%（剔除汇率），Q4 指引高 teens 增长；集团经营利润率从 2021 年 5.3% 提升至 TTM 13.1%。</li>
+<li><strong>再投资历史与资产价值</strong>：核心 ROIC 约 20.4%；Anthropic/OpenAI 等投资记录价值约 $298.8B，为估值提供了额外期权（但流动性差、税基低）。</li>
+</ol>
+<h3 id="14">1.4 三个主要风险</h3>
+<ol>
+<li><strong>资本开支与自由现金流</strong>：TTM 资本开支 $215.2B，FCF -$46.9B；2026 年指引约 $220B。若 AWS 需求或回报不及预期，盈利与估值会同时下修。</li>
+<li><strong>AWS 竞争与监管</strong>：Azure/Google Cloud 在 AI 时代追赶；FTC 与多州 2026 年 8 月对广告拍卖提起诉讼，零售垄断与卖家数据相关私人诉讼仍在推进。</li>
+<li><strong>估值偏贵</strong>：核心 P/E 32.8x、EV/EBIT 24.6x，当前价格比中性价值高 16.1%，安全边际为负。</li>
+</ol>
+<hr />
+<h2 id="2">2. 基本信息</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>股票代码</td>
+<td>AMZN</td>
+</tr>
+<tr>
+<td>公司全称</td>
+<td>Amazon.com, Inc.</td>
+</tr>
+<tr>
+<td>上市地</td>
+<td>纳斯达克（NasdaqGS）</td>
+</tr>
+<tr>
+<td>所属行业</td>
+<td>电商、云计算、广告、AI 基础设施</td>
+</tr>
+<tr>
+<td>总股本 / 稀释后股本</td>
+<td>10.813B / 10.900B</td>
+</tr>
+<tr>
+<td>当前价格 / 52 周区间</td>
+<td>$249.89 / $196.00 – $287.20</td>
+</tr>
+<tr>
+<td>市值 / 企业价值</td>
+<td>$2.702T / $2.565T</td>
+</tr>
+<tr>
+<td>净负债</td>
+<td>$80.2B</td>
+</tr>
+<tr>
+<td>TTM 收入 / 经营利润</td>
+<td>$797.5B / $104.4B</td>
+</tr>
+<tr>
+<td>TTM FCF</td>
+<td>-$46.9B</td>
+</tr>
+<tr>
+<td>核心 P/E / EV/EBIT</td>
+<td>32.8x / 24.6x</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>一句话生意描述</strong>：Amazon 通过北美与国际零售网络销售商品、通过 Prime 与广告变现用户，通过 AWS 向企业出售算力、存储、数据库与 AI 服务；AWS 贡献了集团大部分经营利润。</p>
+<p><strong>52 周与价格表现</strong>：当前价格较 52 周高点 $287.20 下跌 13.0%，较 52 周低点 $196.00 高 27.5%；过去 5 年股价年化约 8.4%（含股息前价格）。</p>
+<hr />
+<h2 id="3">3. 投资逻辑</h2>
+<h3 id="31">3.1 核心逻辑表</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>投资逻辑</th>
+<th>支撑证据（来源/期间）</th>
+<th>验证指标</th>
+<th>失效信号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>AWS 受 AI 推理需求驱动，保持 25%+ 增长</td>
+<td>AWS 9M 收入 $125.8B（+35.1%），经营利润率 38.6%；backlog $578B</td>
+<td>AWS 增速、backlog 转化、AWS 利润率</td>
+<td>AWS 连续两季 &lt;20%；利润率 &lt;30%</td>
+</tr>
+<tr>
+<td>2</td>
+<td>零售+广告网络效应持续变现</td>
+<td>北美 9M $333.2B（+11.3%）；国际 $125.1B（+12.5%）；广告 Q3 +12%</td>
+<td>北美/国际经营利润率、广告增速</td>
+<td>北美利润率 &lt;5%；广告增速 &lt;8%</td>
+</tr>
+<tr>
+<td>3</td>
+<td>资本开支正常化后，FCF 将转正</td>
+<td>2026 capex 约 $220B；2027 起假设强度下降；AWS 折旧与利润率改善</td>
+<td>capex/收入、FCF、ROIC</td>
+<td>2028 年 capex/收入仍 &gt;22%；FCF 仍为负</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="32">3.2 逻辑成立的前提</h3>
+<ul>
+<li>AWS 的 AI 算力需求不是一次性提前采购，而是持续的多年度用量；</li>
+<li>2026–2028 年资本开支形成的算力能以合理利用率变现，AWS 利润率维持 30% 以上；</li>
+<li>零售业务不被低价电商与监管显著侵蚀，北美经营利润率维持 6% 以上；</li>
+<li>Anthropic/OpenAI 投资不出现大幅回撤，且不触发大额税负或流动性折价。</li>
+</ul>
+<h3 id="33">3.3 与市场共识的差异</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>市场可能怎么看</th>
+<th>我们的不同判断</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AWS 是 AI 时代最大赢家，增长会长期维持 30%+</td>
+<td>方向正确，但 35% 增速难以线性外推；2027 年中性假设降至 25%–30%</td>
+<td>AWS 9M +35.1%；backlog 6.1 年平均期限</td>
+</tr>
+<tr>
+<td>资本开支是护城河，短期 FCF 不重要</td>
+<td>认同长期逻辑，但当前价格已把“资本开支成功”定价得较充分</td>
+<td>现价高于中性价值 16.1%</td>
+</tr>
+<tr>
+<td>零售利润率会持续提升</td>
+<td>零售利润率改善真实，但低价电商与监管会限制上行空间</td>
+<td>北美 9M 7.8%；国际 3.8%</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>我们的分歧不在“AWS 好不好”，而在“当前价格是否已经为 AWS 的成功支付了足够高的价格”。答案是：已经支付了不少。</p>
+</blockquote>
+<hr />
+<h2 id="4">4. 商业模式</h2>
+<h3 id="41-2026">4.1 收入结构（2026 年前三季度）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>业务</th>
+<th style="text-align: right;">收入（$B）</th>
+<th style="text-align: right;">占比</th>
+<th style="text-align: right;">经营利润率</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>North America</td>
+<td style="text-align: right;">333.2</td>
+<td style="text-align: right;">57.0%</td>
+<td style="text-align: right;">7.8%</td>
+<td>零售、广告、订阅；规模大、利润率中等</td>
+</tr>
+<tr>
+<td>International</td>
+<td style="text-align: right;">125.1</td>
+<td style="text-align: right;">21.4%</td>
+<td style="text-align: right;">3.8%</td>
+<td>国际零售；利润率较低</td>
+</tr>
+<tr>
+<td>AWS</td>
+<td style="text-align: right;">125.8</td>
+<td style="text-align: right;">21.5%</td>
+<td style="text-align: right;">38.6%</td>
+<td>云计算与 AI；利润核心</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="42">4.2 客户与价值主张</h3>
+<ul>
+<li><strong>消费者</strong>：以 Prime 会员获得快速配送、视频、音乐等权益；Amazon 以选择、价格、便利性形成复购。</li>
+<li><strong>第三方卖家</strong>：使用 Amazon 的流量、履约（FBA）与广告工具；网络效应强化商品丰富度。</li>
+<li><strong>企业客户</strong>：购买 AWS 算力、存储、数据库、AI 服务；转换成本来自数据、架构与运营集成。</li>
+<li><strong>广告主</strong>：购买 Amazon 站内高意图购物广告；广告与零售闭环提升转化率。</li>
+</ul>
+<h3 id="43">4.3 成本结构与资本密集度</h3>
+<ul>
+<li>2026 年 9M 资本开支 $175.7B，Q3 单季 $77.3B；2026 年全年指引约 $220B。</li>
+<li>TTM D&amp;A $79.4B，资本开支是 D&amp;A 的 2.7 倍；折旧将在未来数年持续上升。</li>
+<li>AWS 经营利润率 38.6%，但集团层面被零售低利润率与 AI 基础设施成本稀释至 13.1%。</li>
+</ul>
+<h3 id="44">4.4 需求可见度</h3>
+<p>AWS 未确认长期合同承诺约 $578B，加权平均 6.1 年；OpenAI 与 Anthropic 的多年承诺合计超过 $200B。这为 AWS 收入提供了较强下限，但也意味着 Amazon 需要持续投入算力以满足承诺。</p>
+<p>公司 Q4 2026 指引：收入 $240–247B，经营利润 $28.5–33.5B，全年现金资本开支约 $220B。</p>
+<hr />
+<h2 id="5">5. 护城河</h2>
+<h3 id="51">5.1 护城河来源</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>是否存在</th>
+<th>证据</th>
+<th>强度</th>
+<th>趋势</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>无形资产</td>
+<td>是</td>
+<td>Amazon/AWS 品牌、Prime 品牌、专利与物流体系</td>
+<td>中强</td>
+<td>稳定</td>
+</tr>
+<tr>
+<td>转换成本</td>
+<td>是</td>
+<td>AWS 企业集成、数据迁移、运营依赖；Prime 订阅</td>
+<td>强</td>
+<td>稳定</td>
+</tr>
+<tr>
+<td>网络效应</td>
+<td>是</td>
+<td>买家—卖家双边市场、AWS 开发者生态、广告闭环</td>
+<td>强</td>
+<td>稳定</td>
+</tr>
+<tr>
+<td>成本优势</td>
+<td>是</td>
+<td>全球履约网络、规模采购、自研芯片、数据中心规模</td>
+<td>强</td>
+<td>增强</td>
+</tr>
+<tr>
+<td>有效规模</td>
+<td>是</td>
+<td>零售履约与云基础设施均需巨额资本</td>
+<td>强</td>
+<td>稳定</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="52">5.2 护城河判断</h3>
+<ul>
+<li><strong>主要护城河</strong>：AWS 的转换成本+规模；零售的物流网络+Prime+第三方卖家生态；广告的购物意图闭环。</li>
+<li><strong>为什么能持续 10 年</strong>：企业云迁移仍在早期；Amazon 的物流与数据中心规模难以复制；Prime 会员提高复购。</li>
+<li><strong>最可能被攻破的方式</strong>：Azure/Google Cloud 以 AI 模型与价格抢占 AWS；低价电商侵蚀零售份额；监管强制改变广告/卖家规则。</li>
+<li><strong>过去 5 年的反证</strong>：AWS 增速在 2026 年重新加速至 35%+，经营利润率 38.6%；零售利润率改善，暂无结构性份额流失证据。</li>
+<li><strong>护城河评分</strong>：22/25。</li>
+</ul>
+<h3 id="53">5.3 竞争格局</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>竞争对手</th>
+<th>相对优势</th>
+<th>威胁程度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Microsoft Azure</td>
+<td>企业软件分发、OpenAI 模型、混合云</td>
+<td>高</td>
+</tr>
+<tr>
+<td>Google Cloud</td>
+<td>TPU/Gemini、数据与 AI 能力</td>
+<td>高</td>
+</tr>
+<tr>
+<td>低价电商（Temu/Shein 等）</td>
+<td>价格、跨境供应链</td>
+<td>中高</td>
+</tr>
+<tr>
+<td>传统零售商（Walmart 等）</td>
+<td>线下网络、食品杂货</td>
+<td>中</td>
+</tr>
+<tr>
+<td>区域云厂商</td>
+<td>本地合规、价格</td>
+<td>中</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="6">6. 财务分析</h2>
+<h3 id="61-5-b">6.1 近 5 年关键数据（$B）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align: right;">2021</th>
+<th style="text-align: right;">2022</th>
+<th style="text-align: right;">2023</th>
+<th style="text-align: right;">2024</th>
+<th style="text-align: right;">2025</th>
+<th style="text-align: right;">TTM 2026Q3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>营业收入</td>
+<td style="text-align: right;">469.8</td>
+<td style="text-align: right;">514.0</td>
+<td style="text-align: right;">574.8</td>
+<td style="text-align: right;">638.0</td>
+<td style="text-align: right;">716.9</td>
+<td style="text-align: right;">797.5</td>
+</tr>
+<tr>
+<td>收入增速</td>
+<td style="text-align: right;">21.7%</td>
+<td style="text-align: right;">9.4%</td>
+<td style="text-align: right;">11.8%</td>
+<td style="text-align: right;">11.0%</td>
+<td style="text-align: right;">12.4%</td>
+<td style="text-align: right;">16.0%*</td>
+</tr>
+<tr>
+<td>经营利润率</td>
+<td style="text-align: right;">5.3%</td>
+<td style="text-align: right;">2.4%</td>
+<td style="text-align: right;">6.4%</td>
+<td style="text-align: right;">10.8%</td>
+<td style="text-align: right;">11.2%</td>
+<td style="text-align: right;">13.1%</td>
+</tr>
+<tr>
+<td>归母净利润</td>
+<td style="text-align: right;">33.4</td>
+<td style="text-align: right;">-2.7</td>
+<td style="text-align: right;">30.4</td>
+<td style="text-align: right;">59.2</td>
+<td style="text-align: right;">77.7</td>
+<td style="text-align: right;">134.8</td>
+</tr>
+<tr>
+<td>ROE（GAAP，期末）</td>
+<td style="text-align: right;">24.2%</td>
+<td style="text-align: right;">-1.9%</td>
+<td style="text-align: right;">15.1%</td>
+<td style="text-align: right;">20.7%</td>
+<td style="text-align: right;">18.9%</td>
+<td style="text-align: right;">22.0%**</td>
+</tr>
+<tr>
+<td>ROIC（期末）</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20.4%</td>
+</tr>
+<tr>
+<td>经营现金流</td>
+<td style="text-align: right;">46.3</td>
+<td style="text-align: right;">46.8</td>
+<td style="text-align: right;">84.9</td>
+<td style="text-align: right;">115.9</td>
+<td style="text-align: right;">139.5</td>
+<td style="text-align: right;">168.3</td>
+</tr>
+<tr>
+<td>资本开支</td>
+<td style="text-align: right;">61.1</td>
+<td style="text-align: right;">63.6</td>
+<td style="text-align: right;">52.7</td>
+<td style="text-align: right;">83.0</td>
+<td style="text-align: right;">131.8</td>
+<td style="text-align: right;">215.2</td>
+</tr>
+<tr>
+<td>自由现金流</td>
+<td style="text-align: right;">-14.7</td>
+<td style="text-align: right;">-16.9</td>
+<td style="text-align: right;">32.2</td>
+<td style="text-align: right;">32.9</td>
+<td style="text-align: right;">7.7</td>
+<td style="text-align: right;">-46.9</td>
+</tr>
+<tr>
+<td>净现金 /（净负债）</td>
+<td style="text-align: right;">22.0</td>
+<td style="text-align: right;">(15.9)</td>
+<td style="text-align: right;">7.9</td>
+<td style="text-align: right;">33.0</td>
+<td style="text-align: right;">42.3</td>
+<td style="text-align: right;">(80.2)</td>
+</tr>
+</tbody>
+</table></div>
+<p>* TTM 行为 2026 年前三季度同比；单季 Q3 +12.1%。
+** ROE 使用 TTM 核心净利润/期末权益约为 13.5%；表中 22.0% 为 GAAP 净利润/期末权益，受 Anthropic 投资重估影响，不宜直接使用。</p>
+<blockquote>
+<p>括号表示净负债。数据来源：SEC 10-Q 2026Q3、公司 10-K；完整表见 <code>research/AMZN/data/financials.csv</code>。</p>
+</blockquote>
+<h3 id="62">6.2 关键发现</h3>
+<ol>
+<li><strong>盈利能力</strong>：TTM 经营利润率 13.1%，2021–2025 年从 5.3% 提升至 11.2%；AWS 利润率 38.6% 是核心。</li>
+<li><strong>现金质量</strong>：TTM CFO $168.3B，但资本开支 $215.2B，FCF -$46.9B；2026 年 capex 指引 $220B，FCF 仍将深度为负。</li>
+<li><strong>资产负债</strong>：净负债 $80.2B；长期债务从 2025 年末 $68.4B 增至 2026Q3 $180.0B，融资租赁 $14.5B；相对市值可控，但杠杆上升明显。</li>
+<li><strong>增长质量</strong>：AWS 增长来自 AI 算力与多年承诺；零售增长回归常态；广告是高利润增量。</li>
+<li><strong>股东回报</strong>：不分红，回购有限；回报依赖再投资与 AWS 利润增长。</li>
+</ol>
+<h3 id="63">6.3 异常项与红旗</h3>
+<ul>
+<li><span class="check check-on">✓</span> 经营现金流与净利润背离：2026 年前三季度 OI&amp;E +$68.2B（主要是 Anthropic 重估），TTM GAAP 净利润 $134.8B 不能直接使用。</li>
+<li><span class="check check-on">✓</span> 资本开支远超 D&amp;A：TTM capex $215.2B vs D&amp;A $79.4B，FCF 为负。</li>
+<li><span class="check check-on">✓</span> 杠杆快速上升：债务 $68.4B → $180.0B，净现金转为净负债。</li>
+<li><span class="check check-on">✓</span> 非经营性投资集中：Anthropic/OpenAI 记录价值 $298.8B，流动性差、估值依赖私募融资。</li>
+<li><span class="check">☐</span> 应收账款/存货异常：未发现重大异常。</li>
+<li><span class="check">☐</span> 会计政策变更：未发现重大红旗。</li>
+</ul>
+<h3 id="64">6.4 会计调整</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>调整项</th>
+<th>处理方式</th>
+<th>影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Anthropic/OpenAI 重估</td>
+<td>从核心利润中剔除</td>
+<td>2026 9M OI&amp;E +$68.2B，其中 Anthropic +$62.8B</td>
+</tr>
+<tr>
+<td>净利息</td>
+<td>加回税后净利息</td>
+<td>TTM 约 +$0.2B</td>
+</tr>
+<tr>
+<td>股权激励</td>
+<td>视为真实成本，不从利润加回</td>
+<td>TTM SBC $19.9B</td>
+</tr>
+<tr>
+<td>维持性资本开支</td>
+<td>以 D&amp;A 近似，另在 DCF 中显式建模</td>
+<td>可能高估所有者收益</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="7">7. 管理层与资本配置</h2>
+<h3 id="71">7.1 诚信与承诺</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>观察</th>
+<th>评价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>披露质量</td>
+<td>10-Q 对 AWS backlog、OpenAI/Anthropic 承诺、非上市投资估值披露充分</td>
+<td>高</td>
+</tr>
+<tr>
+<td>承诺兑现</td>
+<td>AWS 增速与利润率改善兑现了此前的 AI 投资叙事</td>
+<td>中高</td>
+</tr>
+<tr>
+<td>资本配置</td>
+<td>2026 年资本开支约 $220B，同时增加债务；历史上 AWS/广告回报优秀</td>
+<td>方向合理，规模风险高</td>
+</tr>
+<tr>
+<td>股东利益</td>
+<td>不分红，回购有限；管理层持股比例较低</td>
+<td>中</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="72">7.2 资本配置记录</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>金额/变化</th>
+<th>评价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI/物流资本开支</td>
+<td>2026 指引约 $220B；TTM $215.2B</td>
+<td>进攻型投资，回报周期长</td>
+</tr>
+<tr>
+<td>债务</td>
+<td>长期债务 $68.4B → $180.0B</td>
+<td>为资本开支融资，杠杆上升</td>
+</tr>
+<tr>
+<td>融资租赁</td>
+<td>$14.5B</td>
+<td>数据中心/设备租赁</td>
+</tr>
+<tr>
+<td>战略投资</td>
+<td>Anthropic $92.5B 优先股 + $146.2B 可转债；OpenAI $50B</td>
+<td>强化 AWS 算力承诺，但资产流动性差</td>
+</tr>
+<tr>
+<td>回购/分红</td>
+<td>不分红，回购规模有限</td>
+<td>回报依赖再投资</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="73">7.3 评价</h3>
+<ul>
+<li><strong>诚信</strong>：高；披露充分，未发现重大红旗。</li>
+<li><strong>资本配置</strong>：历史优秀，但当前资本开支规模与投资集中度带来新的风险。</li>
+<li><strong>主要担忧</strong>：AI 算力回报、债务上升、非经营性投资估值波动、反垄断。</li>
+<li><strong>管理层评分</strong>：13/15。</li>
+</ul>
+<hr />
+<h2 id="8">8. 估值</h2>
+<h3 id="81">8.1 所有者收益</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th style="text-align: right;">金额（$B）</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>核心净利润</td>
+<td style="text-align: right;">82.6</td>
+<td>TTM 经营利润 × (1−21%) + 税后净利息</td>
+</tr>
+<tr>
+<td>+ D&amp;A</td>
+<td style="text-align: right;">79.4</td>
+<td>TTM</td>
+</tr>
+<tr>
+<td>− 维持性资本开支</td>
+<td style="text-align: right;">79.4</td>
+<td>以 D&amp;A 近似</td>
+</tr>
+<tr>
+<td>− 营运资金增量</td>
+<td style="text-align: right;">2.0</td>
+<td>估计</td>
+</tr>
+<tr>
+<td><strong>所有者收益</strong></td>
+<td style="text-align: right;"><strong>约 80.6</strong></td>
+<td>不含增长性资本开支</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="82">8.2 三情景假设</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>假设</th>
+<th style="text-align: right;">悲观</th>
+<th style="text-align: right;">中性</th>
+<th style="text-align: right;">乐观</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2027 收入增速</td>
+<td style="text-align: right;">8%</td>
+<td style="text-align: right;">12%</td>
+<td style="text-align: right;">16%</td>
+<td>AWS/零售趋势</td>
+</tr>
+<tr>
+<td>2028 收入增速</td>
+<td style="text-align: right;">7%</td>
+<td style="text-align: right;">11%</td>
+<td style="text-align: right;">15%</td>
+<td>AWS 收敛速度</td>
+</tr>
+<tr>
+<td>2029 收入增速</td>
+<td style="text-align: right;">6%</td>
+<td style="text-align: right;">10%</td>
+<td style="text-align: right;">14%</td>
+<td>广告与云需求</td>
+</tr>
+<tr>
+<td>2036 收入增速</td>
+<td style="text-align: right;">2%</td>
+<td style="text-align: right;">4%</td>
+<td style="text-align: right;">5%</td>
+<td>成熟期</td>
+</tr>
+<tr>
+<td>2027 经营利润率</td>
+<td style="text-align: right;">14.0%</td>
+<td style="text-align: right;">14.5%</td>
+<td style="text-align: right;">15.0%</td>
+<td>AWS mix 与零售效率</td>
+</tr>
+<tr>
+<td>2036 经营利润率</td>
+<td style="text-align: right;">16.0%</td>
+<td style="text-align: right;">18.0%</td>
+<td style="text-align: right;">20.0%</td>
+<td>规模效应 vs 折旧</td>
+</tr>
+<tr>
+<td>2027 资本开支/收入</td>
+<td style="text-align: right;">29%</td>
+<td style="text-align: right;">26%</td>
+<td style="text-align: right;">25%</td>
+<td>2026 约 26.6% 后回落</td>
+</tr>
+<tr>
+<td>2036 资本开支/收入</td>
+<td style="text-align: right;">15%</td>
+<td style="text-align: right;">14%</td>
+<td style="text-align: right;">13%</td>
+<td>稳态</td>
+</tr>
+<tr>
+<td>D&amp;A/收入（2027→2036）</td>
+<td style="text-align: right;">10%→12%</td>
+<td style="text-align: right;">9.5%→11.5%</td>
+<td style="text-align: right;">9.5%→11.5%</td>
+<td>资本开支转折旧</td>
+</tr>
+<tr>
+<td>折现率</td>
+<td style="text-align: right;">8.5%</td>
+<td style="text-align: right;">8.5%</td>
+<td style="text-align: right;">8.5%</td>
+<td>无风险利率 + 风险溢价</td>
+</tr>
+<tr>
+<td>永续增长率</td>
+<td style="text-align: right;">3.0%</td>
+<td style="text-align: right;">3.0%</td>
+<td style="text-align: right;">3.0%</td>
+<td>≤ 长期名义 GDP</td>
+</tr>
+<tr>
+<td>税率</td>
+<td style="text-align: right;">21%</td>
+<td style="text-align: right;">21%</td>
+<td style="text-align: right;">21%</td>
+<td>核心税率假设</td>
+</tr>
+<tr>
+<td>营运资金/收入增量</td>
+<td style="text-align: right;">4%</td>
+<td style="text-align: right;">4%</td>
+<td style="text-align: right;">4%</td>
+<td>历史经验</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="83-dcf">8.3 DCF 结果</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>情景</th>
+<th style="text-align: right;">企业价值</th>
+<th style="text-align: right;">净负债</th>
+<th style="text-align: right;">非经营性资产</th>
+<th style="text-align: right;">股权价值</th>
+<th style="text-align: right;">每股价值</th>
+<th style="text-align: right;">终值占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>悲观</td>
+<td style="text-align: right;">$1.20T</td>
+<td style="text-align: right;">-$80.2B</td>
+<td style="text-align: right;">$217.4B</td>
+<td style="text-align: right;">$1.34T</td>
+<td style="text-align: right;">$122.93</td>
+<td style="text-align: right;">82%</td>
+</tr>
+<tr>
+<td>中性</td>
+<td style="text-align: right;">$2.21T</td>
+<td style="text-align: right;">-$80.2B</td>
+<td style="text-align: right;">$217.4B</td>
+<td style="text-align: right;">$2.35T</td>
+<td style="text-align: right;">$215.32</td>
+<td style="text-align: right;">74%</td>
+</tr>
+<tr>
+<td>乐观</td>
+<td style="text-align: right;">$3.50T</td>
+<td style="text-align: right;">-$80.2B</td>
+<td style="text-align: right;">$217.4B</td>
+<td style="text-align: right;">$3.64T</td>
+<td style="text-align: right;">$333.95</td>
+<td style="text-align: right;">73%</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>非经营性资产按核心股权/可转债 $289.9B 的 75% 计入（$217.4B），反映税费与流动性折价；10-Q 披露的含认股权证等总投资记录价值约 $298.8B。悲观情景终值占比 82%，超过 75% 阈值，说明悲观价值高度依赖永续假设，应视为压力测试而非精确值。</p>
+</blockquote>
+<h3 id="84">8.4 交叉验证</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>结果</th>
+<th>与 DCF 的差异</th>
+<th>解释</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>反向 DCF（隐含增速）</td>
+<td>当前价隐含增速比中性高约 1.90pp</td>
+<td>略高</td>
+<td>市场定价要求 AWS 增长更快或 capex 回落更早</td>
+</tr>
+<tr>
+<td>EV/EBIT</td>
+<td>24.6x</td>
+<td>—</td>
+<td>对 16% 增长、20% ROIC 偏贵</td>
+</tr>
+<tr>
+<td>核心 P/E</td>
+<td>32.8x</td>
+<td>—</td>
+<td>2026E 核心 P/E 约 31.2x</td>
+</tr>
+<tr>
+<td>FCF 收益率</td>
+<td>-1.7%</td>
+<td>—</td>
+<td>估值依赖未来盈利与 capex 正常化</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="85">8.5 敏感性分析（每股价值，美元）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>折现率 \ 永续增长</th>
+<th style="text-align: right;">2.0%</th>
+<th style="text-align: right;">2.5%</th>
+<th style="text-align: right;">3.0%</th>
+<th style="text-align: right;">3.5%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7.5%</td>
+<td style="text-align: right;">232.1</td>
+<td style="text-align: right;">249.4</td>
+<td style="text-align: right;">270.5</td>
+<td style="text-align: right;">296.9</td>
+</tr>
+<tr>
+<td>8.0%</td>
+<td style="text-align: right;">209.7</td>
+<td style="text-align: right;">223.5</td>
+<td style="text-align: right;">240.1</td>
+<td style="text-align: right;">260.3</td>
+</tr>
+<tr>
+<td>8.5%</td>
+<td style="text-align: right;">190.9</td>
+<td style="text-align: right;">202.1</td>
+<td style="text-align: right;">215.3</td>
+<td style="text-align: right;">231.2</td>
+</tr>
+<tr>
+<td>9.0%</td>
+<td style="text-align: right;">174.8</td>
+<td style="text-align: right;">184.0</td>
+<td style="text-align: right;">194.8</td>
+<td style="text-align: right;">207.5</td>
+</tr>
+<tr>
+<td>9.5%</td>
+<td style="text-align: right;">161.0</td>
+<td style="text-align: right;">168.6</td>
+<td style="text-align: right;">177.5</td>
+<td style="text-align: right;">187.8</td>
+</tr>
+</tbody>
+</table></div>
+<p>当前价格大致对应“7.5% 折现率 + 2.5% 永续增长”。市场对 Amazon 的风险溢价要求明显低于 Alphabet，或对其 AWS 增长/利润率给出了更高预期。</p>
+<h3 id="86">8.6 安全边际与仓位</h3>
+<ul>
+<li>中性内在价值：$215.32</li>
+<li>当前价格：$249.89</li>
+<li>安全边际：<strong>-16.1%</strong></li>
+<li>要求的安全边际：30%（默认政策）</li>
+<li>买入价上限：<strong>$150.72</strong></li>
+<li>建议仓位：<strong>0%</strong>（未触发）</li>
+<li>组合约束：若未来建仓，单票上限与行业集中度按组合政策执行。</li>
+<li>下行情景：若跌至悲观价值 $122.93，较现价下跌 50.8%；若按 30% MOS 在 $150.72 买入，跌至悲观价值仍亏 18.4%。</li>
+</ul>
+<h3 id="87">8.7 估值结论</h3>
+<p><strong>当前价格高于中性价值 16.1%，安全边际为负。结论：观察等待，不建仓。</strong></p>
+<p>重新进入建仓候选的两个路径：</p>
+<ol>
+<li><strong>价格路径</strong>：股价跌至 <strong>≤ $150.72</strong>，且投资逻辑未被破坏；</li>
+<li><strong>价值路径</strong>：中性内在价值上修至 <strong>≥ $357.0</strong>（当前价对应 30% MOS），需要 AWS 增速与利润率显著超预期、资本开支更快正常化。</li>
+</ol>
+<hr />
+<h2 id="9">9. 风险与反方观点</h2>
+<h3 id="91">9.1 主要风险</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>风险</th>
+<th>概率</th>
+<th>影响</th>
+<th>缓释因素</th>
+<th>监测指标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AWS 增速回落至 20% 以下</td>
+<td>中</td>
+<td>高</td>
+<td>backlog $578B；AI 需求强</td>
+<td>AWS 增速、backlog 转化</td>
+</tr>
+<tr>
+<td>AI 资本开支回报低</td>
+<td>中高</td>
+<td>高</td>
+<td>AWS 38.6% 利润率；多年承诺</td>
+<td>capex/收入、AWS 利润率、ROIC</td>
+</tr>
+<tr>
+<td>零售利润率被低价电商挤压</td>
+<td>中</td>
+<td>中</td>
+<td>物流规模、Prime、广告变现</td>
+<td>北美经营利润率</td>
+</tr>
+<tr>
+<td>FTC/州反垄断诉讼</td>
+<td>中</td>
+<td>中高</td>
+<td>目前为诉讼阶段，尚无结构性救济</td>
+<td>诉讼进展、政策</td>
+</tr>
+<tr>
+<td>Anthropic/OpenAI 估值回撤</td>
+<td>中</td>
+<td>中</td>
+<td>AWS 算力承诺强化合作</td>
+<td>融资估值、IPO 进展</td>
+</tr>
+<tr>
+<td>债务与利息上升</td>
+<td>中</td>
+<td>中</td>
+<td>现金流规模大；净负债/市值低</td>
+<td>净负债/EBIT、利息保障</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="92-pre-mortem">9.2 Pre-mortem：三年后这笔投资失败了，最可能的原因</h3>
+<ol>
+<li>AWS 的 AI 算力需求被 Azure/Google Cloud 分流，AWS 增速降至 15% 以下，而 2026–2028 年投入的巨额资本开支无法产生匹配回报；</li>
+<li>零售业务被低价电商与监管挤压，北美经营利润率回落至 5% 以下；</li>
+<li>Anthropic/OpenAI 估值大幅回撤，非经营性资产从 $300B 缩水，市场同时下调 AWS 估值。</li>
+</ol>
+<h3 id="93">9.3 我可能错在哪里</h3>
+<ol>
+<li>低估 AWS 的 AI 推理需求与 backlog 转化速度，2027 年 12% 的集团增速可能过于保守；</li>
+<li>低估经营利润率提升空间，18% 的终局利润率可能仍偏低；</li>
+<li>对资本开支回落过于乐观，2027 年 26% 的 capex/收入可能维持更久；</li>
+<li>用 8.5% 折现率对 Amazon 这种高不确定性公司可能偏低；</li>
+<li>非经营性资产按 75% 计入，可能高估或低估其真实价值。</li>
+</ol>
+<h3 id="94">9.4 空方观点</h3>
+<p>“Amazon 正在用股东的钱建造 AI 算力帝国：2026 年资本开支 $220B，FCF -$47B，债务从 $68B 升至 $180B。AWS 的 35% 增长和 $578B backlog 听起来很美，但这些承诺是否能在合理利用率下变现，尚未验证。零售利润率只有 7.8%，还要面对低价电商和 FTC。当前 32.8x 核心 P/E、24.6x EV/EBIT，已经把 AWS 的成功定价得相当充分。价格比我们的中性价值高 16%，没有安全边际。”</p>
+<h3 id="95">9.5 什么情况说明逻辑已破坏</h3>
+<ul>
+<li>AWS 收入连续两个季度 &lt;20%，或 AWS 经营利润率 &lt;30%；</li>
+<li>2028 年 capex/收入仍 &gt;22%，且 FCF 仍为负；</li>
+<li>北美经营利润率 &lt;5%，或广告增速连续两季 &lt;8%；</li>
+<li>FTC/州诉讼导致结构性救济或重大业务限制；</li>
+<li>Anthropic/OpenAI 投资出现 30%+ 减值，且 AWS 合作承诺同步收缩。</li>
+</ul>
+<hr />
+<h2 id="10">10. 跟踪与退出</h2>
+<h3 id="101">10.1 跟踪清单</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align: right;">当前值</th>
+<th style="text-align: right;">目标/警戒线</th>
+<th>频率</th>
+<th>数据来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>集团收入增速</td>
+<td style="text-align: right;">+16.0%（9M）</td>
+<td style="text-align: right;">连续两季 &lt;8%</td>
+<td>季度</td>
+<td>10-Q</td>
+</tr>
+<tr>
+<td>AWS 增速</td>
+<td style="text-align: right;">+35.1%（9M）</td>
+<td style="text-align: right;">连续两季 &lt;20%</td>
+<td>季度</td>
+<td>10-Q</td>
+</tr>
+<tr>
+<td>AWS 经营利润率</td>
+<td style="text-align: right;">38.6%（9M）</td>
+<td style="text-align: right;">&lt;30%</td>
+<td>季度</td>
+<td>10-Q</td>
+</tr>
+<tr>
+<td>北美经营利润率</td>
+<td style="text-align: right;">7.8%（9M）</td>
+<td style="text-align: right;">&lt;5%</td>
+<td>季度</td>
+<td>10-Q</td>
+</tr>
+<tr>
+<td>资本开支/收入</td>
+<td style="text-align: right;">约 26.6%（2026E）</td>
+<td style="text-align: right;">2028 年仍 &gt;22%</td>
+<td>季度</td>
+<td>10-Q/指引</td>
+</tr>
+<tr>
+<td>FCF</td>
+<td style="text-align: right;">-$46.9B（TTM）</td>
+<td style="text-align: right;">2028 年仍为负</td>
+<td>季度</td>
+<td>10-Q</td>
+</tr>
+<tr>
+<td>净负债</td>
+<td style="text-align: right;">$80.2B</td>
+<td style="text-align: right;">&gt;$150B</td>
+<td>季度</td>
+<td>10-Q</td>
+</tr>
+<tr>
+<td>ROIC</td>
+<td style="text-align: right;">20.4%</td>
+<td style="text-align: right;">&lt;12%</td>
+<td>年度</td>
+<td>计算</td>
+</tr>
+<tr>
+<td>广告增速</td>
+<td style="text-align: right;">+12%（Q3，剔除汇率）</td>
+<td style="text-align: right;">&lt;8%</td>
+<td>季度</td>
+<td>10-Q</td>
+</tr>
+<tr>
+<td>反垄断</td>
+<td style="text-align: right;">诉讼中</td>
+<td style="text-align: right;">结构性救济</td>
+<td>事件</td>
+<td>公告/法院</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="102">10.2 复核日历</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>时间</th>
+<th>动作</th>
+<th>负责人</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2027-02-15</td>
+<td>Q4 财报：核对 2026 capex $220B、FCF、AWS 增速</td>
+<td>lead</td>
+</tr>
+<tr>
+<td>2027-05-15</td>
+<td>Q1 财报：AWS backlog 转化、零售利润率</td>
+<td>lead</td>
+</tr>
+<tr>
+<td>2027-08-15</td>
+<td>Q2 财报：资本开支路径、投资估值</td>
+<td>lead</td>
+</tr>
+<tr>
+<td>事件驱动</td>
+<td>反垄断、Anthropic/OpenAI 融资或 IPO、重大债务融资</td>
+<td>lead</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="103">10.3 卖出条件（若未来建仓）</h3>
+<ul>
+<li><span class="check">☐</span> 投资逻辑被证伪：AWS 连续两季 &lt;20% 且利润率 &lt;30%；</li>
+<li><span class="check">☐</span> 护城河持续削弱：北美利润率 &lt;5%、广告增速 &lt;8%；</li>
+<li><span class="check">☐</span> 管理层资本配置出现重大问题：2028 年 capex/收入仍 &gt;22% 且 FCF 为负；</li>
+<li><span class="check">☐</span> 估值远超乐观情景（$333.95），且出现确定性更高的替代标的；</li>
+<li><span class="check">☐</span> 反垄断结构性救济或 Anthropic/OpenAI 重大减值。</li>
+</ul>
+<h3 id="104">10.4 当前逻辑状态</h3>
+<p><strong>稳定</strong>。AWS 与零售经营层面仍强，但估值与资本开支风险使风险收益不对称；不构成卖出（未持仓），也不构成买入。</p>
+<hr />
+<h2 id="11_1">11. 决策记录</h2>
+<h3 id="111">11.1 本次决策</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>决策日期</td>
+<td>2026-12-11</td>
+</tr>
+<tr>
+<td>决策动作</td>
+<td><strong>观察等待，不建仓</strong></td>
+</tr>
+<tr>
+<td>成交价格</td>
+<td>N/A</td>
+</tr>
+<tr>
+<td>成交仓位</td>
+<td>0%</td>
+</tr>
+<tr>
+<td>决策人</td>
+<td>lead</td>
+</tr>
+<tr>
+<td>复核人</td>
+<td>待指定</td>
+</tr>
+<tr>
+<td>置信度</td>
+<td>中</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="112">11.2 决策理由</h3>
+<ol>
+<li>中性价值 $215.32，现价 $249.89，安全边际 -16.1%，价格高于价值；</li>
+<li>2026 年资本开支约 $220B，TTM FCF -$46.9B，回报尚未验证；</li>
+<li>AWS 竞争、FTC 诉讼、非经营性投资估值波动构成多重不确定性；</li>
+<li>生意质量支持长期跟踪，但当前价格不提供安全边际。</li>
+</ol>
+<h3 id="113">11.3 重新评估触发</h3>
+<ul>
+<li>价格 ≤ $150.72（30% MOS）；</li>
+<li>或中性价值上修至 ≥ $357.0（需 AWS 增长/利润率显著超预期、capex 更快正常化）；</li>
+<li>Q4 财报显示 AWS ≥35%、capex 不再上修、FCF 转正路径清晰；</li>
+<li>反垄断诉讼排除结构性救济。</li>
+</ul>
+<h3 id="114">11.4 后续变更记录</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>日期</th>
+<th>版本</th>
+<th>变更内容</th>
+<th>变更理由</th>
+<th>变更人</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-11</td>
+<td>v1.0</td>
+<td>初稿</td>
+<td>基于 2026Q3 10-Q、Q4 指引与 2026-12-10 价格</td>
+<td>lead</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="a">附录 A：数据来源</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>数据</th>
+<th>来源</th>
+<th>链接/文件</th>
+<th>期间</th>
+<th>获取日期</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026Q3 10-Q</td>
+<td>SEC EDGAR</td>
+<td><a href="https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm" target="_blank" rel="noopener noreferrer">https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm</a></td>
+<td>2026-09-30</td>
+<td>2026-12-11</td>
+</tr>
+<tr>
+<td>XBRL 财务数据</td>
+<td>SEC company facts</td>
+<td><a href="https://data.sec.gov/api/xbrl/companyfacts/CIK0001018724.json" target="_blank" rel="noopener noreferrer">https://data.sec.gov/api/xbrl/companyfacts/CIK0001018724.json</a></td>
+<td>2016–2026</td>
+<td>2026-12-11</td>
+</tr>
+<tr>
+<td>价格与 52 周</td>
+<td>Yahoo Finance</td>
+<td>chart API, AMZN</td>
+<td>2026-12-10</td>
+<td>2026-12-11</td>
+</tr>
+<tr>
+<td>财务表</td>
+<td>本地</td>
+<td><code>research/AMZN/data/financials.csv</code></td>
+<td>2016–TTM</td>
+<td>2026-12-11</td>
+</tr>
+<tr>
+<td>估值结果</td>
+<td>本地</td>
+<td><code>research/AMZN/data/valuation.json</code></td>
+<td>2026-12-11</td>
+<td>2026-12-11</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="b">附录 B：假设日志</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>假设</th>
+<th>取值</th>
+<th>依据</th>
+<th>不确定性</th>
+<th>若错误的影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026 收入</td>
+<td>$827.6B</td>
+<td>9M $584.1B + Q4 指引中值 $243.5B</td>
+<td>低</td>
+<td>基数变化影响全部预测</td>
+</tr>
+<tr>
+<td>2026 资本开支</td>
+<td>约 $220B</td>
+<td>公司 Q4 指引</td>
+<td>低</td>
+<td>FCF 与折旧</td>
+</tr>
+<tr>
+<td>2027 收入增速</td>
+<td>12%</td>
+<td>AWS 25%–30% + 零售中个位数</td>
+<td>高</td>
+<td>中性价值约 ±$20/股</td>
+</tr>
+<tr>
+<td>终局经营利润率</td>
+<td>18%</td>
+<td>AWS mix + 零售效率</td>
+<td>高</td>
+<td>每 1pp 约 ±$12/股</td>
+</tr>
+<tr>
+<td>折现率</td>
+<td>8.5%</td>
+<td>无风险利率 + ERP</td>
+<td>中</td>
+<td>每 0.5pp 约 ±$18/股</td>
+</tr>
+<tr>
+<td>非经营性资产折价</td>
+<td>25%</td>
+<td>税费 + 流动性</td>
+<td>高</td>
+<td>每 10pp 约 ±$4/股</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="c">附录 C：版本历史</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>版本</th>
+<th>日期</th>
+<th>作者</th>
+<th>变更说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1.0</td>
+<td>2026-12-11</td>
+<td>lead</td>
+<td>初稿</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="d">附录 D：提交前检查清单</h2>
+<ul>
+<li><span class="check check-on">✓</span> 每个关键数字都有来源与期间</li>
+<li><span class="check check-on">✓</span> 至少 5 年财务数据</li>
+<li><span class="check check-on">✓</span> 护城河有证据、有反证、有趋势判断</li>
+<li><span class="check check-on">✓</span> 管理层承诺与资本配置记录具体</li>
+<li><span class="check check-on">✓</span> 估值假设完整，三情景与敏感性分析齐全</li>
+<li><span class="check check-on">✓</span> 做过反向 DCF 与倍数交叉验证</li>
+<li><span class="check check-on">✓</span> 反方观点至少三条</li>
+<li><span class="check check-on">✓</span> 写清楚“什么情况说明我错了”</li>
+<li><span class="check check-on">✓</span> 买入区间、仓位、卖出条件明确</li>
+<li><span class="check">☐</span> 报告已由第二人复核（待指定）</li>
+</ul>
+  </main>
+  <footer class="report-footer">
+    <p>本报告由 Markdown 源文件自动渲染生成，源文件：<code>reports/AMZN-20261211-建仓评估报告.md</code>。</p>
+    <p>数据与估值有明确截止日；报告不构成投资建议。生成时间：2026-12-13 12:18。</p>
+  </footer>
+</div>
+</body>
+</html>

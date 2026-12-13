@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="Investment Memo report renderer">
+<title>腾讯控股（0700.HK）建仓评估报告 · Investment Memo</title>
+<style>
+:root {
+  --ink: #1b2430;
+  --muted: #5d6b7a;
+  --line: #d9e1ea;
+  --soft: #f4f7fa;
+  --paper: #ffffff;
+  --accent: #164b78;
+  --accent-soft: #e8f0f7;
+  --warning: #8a5a00;
+  --warning-bg: #fff6df;
+  --danger: #9b2c2c;
+  --danger-bg: #fdecec;
+  --success: #1f6b45;
+  --success-bg: #e8f5ee;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: #edf1f5;
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.page {
+  width: min(1080px, calc(100% - 32px));
+  margin: 24px auto;
+  padding: 44px 56px 36px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 18px 50px rgba(25, 45, 70, 0.08);
+}
+
+.report-header {
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: 22px;
+  margin-bottom: 26px;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+h1 {
+  font-size: clamp(26px, 4vw, 38px);
+  line-height: 1.25;
+  margin: 0 0 14px;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 24px;
+  line-height: 1.35;
+  margin: 42px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  color: var(--accent);
+}
+
+h3 {
+  font-size: 19px;
+  line-height: 1.4;
+  margin: 28px 0 10px;
+}
+
+h4 {
+  font-size: 16px;
+  margin: 22px 0 8px;
+}
+
+p { margin: 10px 0; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.6;
+  background: var(--warning-bg);
+  color: var(--warning);
+  border: 1px solid #f0d99a;
+}
+.badge.approved { background: var(--success-bg); color: var(--success); border-color: #b7dfc7; }
+.badge.rejected { background: var(--danger-bg); color: var(--danger); border-color: #efc0c0; }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+button, .button {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+button:hover, .button:hover { background: #0f3b60; text-decoration: none; }
+.button.secondary {
+  background: #fff;
+  color: var(--accent);
+}
+.button.secondary:hover { background: var(--accent-soft); }
+
+.toc {
+  margin: 26px 0 34px;
+  padding: 18px 20px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.toc-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+.toc ul { margin: 0; padding-left: 18px; }
+.toc > ul { columns: 2; column-gap: 34px; }
+.toc li { margin: 2px 0; font-size: 14px; break-inside: avoid; }
+.toc ul ul { margin-top: 2px; }
+.toc a { color: var(--muted); }
+.toc a:hover { color: var(--accent); }
+
+main > p:first-of-type { font-size: 17px; }
+
+blockquote {
+  margin: 18px 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+  color: #2a4055;
+}
+blockquote p { margin: 4px 0; }
+
+ul, ol { padding-left: 26px; }
+li { margin: 4px 0; }
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 16px 0 22px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  display: table;
+}
+th, td {
+  border: 1px solid var(--line);
+  padding: 9px 11px;
+  vertical-align: top;
+}
+th {
+  background: var(--soft);
+  color: #294056;
+  font-weight: 700;
+  text-align: left;
+}
+tr:nth-child(even) td { background: #fbfcfd; }
+td[style*="text-align: right"], th[style*="text-align: right"] { text-align: right; }
+td[style*="text-align: center"], th[style*="text-align: center"] { text-align: center; }
+
+code {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.9em;
+  background: #f1f4f8;
+  border: 1px solid #e3e9f0;
+  border-radius: 5px;
+  padding: 1px 5px;
+}
+
+pre {
+  background: #0f1b28;
+  color: #e6edf5;
+  padding: 16px 18px;
+  border-radius: 10px;
+  overflow-x: auto;
+  line-height: 1.55;
+}
+pre code { background: none; border: 0; color: inherit; padding: 0; }
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 34px 0;
+}
+
+.check {
+  display: inline-block;
+  width: 1.35em;
+  color: var(--muted);
+  font-weight: 700;
+}
+.check-on { color: var(--success); }
+
+.report-footer {
+  margin-top: 44px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.report-footer p { margin: 4px 0; }
+
+.index-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin: 22px 0 30px;
+}
+.report-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px;
+  background: #fff;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+.report-card:hover {
+  box-shadow: 0 8px 24px rgba(25, 45, 70, 0.10);
+  transform: translateY(-1px);
+}
+.report-card .kind { color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; }
+.report-card h3 { margin: 6px 0 8px; font-size: 18px; }
+.report-card p { color: var(--muted); font-size: 13px; margin: 4px 0; }
+.report-card a { font-weight: 600; }
+
+.timeline-note {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: -8px;
+}
+
+@media (max-width: 760px) {
+  .page { margin: 0; width: 100%; border-radius: 0; padding: 28px 20px; }
+  .toc > ul { columns: 1; }
+  h2 { margin-top: 34px; }
+  table { font-size: 12.5px; }
+  th, td { padding: 7px 8px; }
+}
+
+@media print {
+  body { background: #fff; }
+  .page { box-shadow: none; border: 0; margin: 0; width: 100%; padding: 0; }
+  .no-print { display: none !important; }
+  h2, h3 { break-after: avoid; }
+  table, pre, blockquote { break-inside: avoid; }
+  a { color: inherit; text-decoration: underline; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="report-header">
+    <div class="eyebrow">Investment Memo · 建仓评估报告</div>
+    <h1>腾讯控股（0700.HK）建仓评估报告</h1>
+    <div class="meta">
+      <span class="badge draft">待复核（买入候选）</span>
+      <span class="chip">报告日期 2026-12-12</span><span class="chip">研究员 lead</span><span class="chip">市场 / 行业 港股 · 互联网/游戏/广告/金融科技/云</span>
+    </div>
+    <div class="actions no-print">
+      <button type="button" onclick="window.print()">打印 / 保存 PDF</button>
+      <a class="button secondary" href="index.html">报告索引</a>
+    </div>
+  </header>
+  <nav class="toc no-print"><div class="toc-title">目录</div><div class="toc">
+<ul>
+<li><a href="#1">1. 摘要与结论</a></li>
+<li><a href="#2">2. 基本信息</a></li>
+<li><a href="#3">3. 投资逻辑</a></li>
+<li><a href="#4">4. 商业模式</a></li>
+<li><a href="#5">5. 护城河</a></li>
+<li><a href="#6">6. 财务分析</a></li>
+<li><a href="#7">7. 管理层与资本配置</a></li>
+<li><a href="#8">8. 估值</a></li>
+<li><a href="#9">9. 风险与反方观点</a></li>
+<li><a href="#10">10. 跟踪与退出</a></li>
+<li><a href="#11_1">11. 决策记录</a></li>
+<li><a href="#12_1">12. 数据来源</a></li>
+</ul>
+</div>
+</nav>
+  <main>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>报告版本</td>
+<td>v1.0</td>
+</tr>
+<tr>
+<td>报告日期</td>
+<td>2026-12-12</td>
+</tr>
+<tr>
+<td>数据截止日</td>
+<td>2026-09-30</td>
+</tr>
+<tr>
+<td>研究员</td>
+<td>lead</td>
+</tr>
+<tr>
+<td>复核人</td>
+<td>待复核</td>
+</tr>
+<tr>
+<td>市场 / 行业</td>
+<td>港股 · 互联网/游戏/广告/金融科技/云</td>
+</tr>
+<tr>
+<td>当前价格</td>
+<td>HK$347.20（2026-12-11 收盘）</td>
+</tr>
+<tr>
+<td>总市值</td>
+<td>HK$3.136T（RMB 2.671T / US$400B）</td>
+</tr>
+<tr>
+<td>报告状态</td>
+<td>待复核（买入候选）</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="1">1. 摘要与结论</h2>
+<h3 id="11">1.1 决策摘要</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>建议动作</td>
+<td><strong>分批买入</strong></td>
+</tr>
+<tr>
+<td>建议买入区间</td>
+<td><strong>HK$294 – HK$427</strong>（深度价值价 – 政策买入价）</td>
+</tr>
+<tr>
+<td>当前价格 / 安全边际</td>
+<td>HK$347.20 / <strong>35.0%</strong>（相对中性 HK$534）</td>
+</tr>
+<tr>
+<td>建议仓位</td>
+<td><strong>4%–5%</strong>，上限 6%</td>
+</tr>
+<tr>
+<td>持有期限</td>
+<td>5–10 年</td>
+</tr>
+<tr>
+<td>置信度</td>
+<td><strong>中高</strong></td>
+</tr>
+<tr>
+<td>一句话逻辑</td>
+<td>市场按“AI 永久烧钱”定价，但核心业务仍在增长、投资组合值 RMB 900B、净负债仅 137 亿；现价低于悲观价值，风险收益不对称。</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="12">1.2 估值锚</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>情景</th>
+<th style="text-align: right;">每股内在价值（HKD）</th>
+<th style="text-align: right;">相对当前价格</th>
+<th>关键假设</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>悲观</td>
+<td style="text-align: right;"><strong>367.94</strong></td>
+<td style="text-align: right;"><strong>+5.9%</strong></td>
+<td>收入 2%–3%、利润率 28%–30%、capex 长期 20%</td>
+</tr>
+<tr>
+<td>中性</td>
+<td style="text-align: right;"><strong>534.01</strong></td>
+<td style="text-align: right;"><strong>+53.8%</strong></td>
+<td>收入 8%→3%、利润率 33%、capex 25%→18%</td>
+</tr>
+<tr>
+<td>乐观</td>
+<td style="text-align: right;"><strong>682.22</strong></td>
+<td style="text-align: right;"><strong>+96.4%</strong></td>
+<td>收入 10%→3%、利润率 36%、capex 25%→15%</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>买入价上限（中性 × (1 − 20%)）：<strong>HK$427.21</strong></li>
+<li>深度价值价（悲观 × (1 − 20%)）：<strong>HK$294.35</strong></li>
+<li>结论：<strong>当前价格低于买入价 18.7%，且低于悲观价值 5.6%；处于“买入”区间。</strong></li>
+</ul>
+<h3 id="13">1.3 三条买入理由</h3>
+<ol>
+<li><strong>核心业务没有恶化，AI 是唯一边际拖累。</strong> 2026Q3 剔除新 AI 产品后的经营利润 <strong>RMB 83.3B（+8%）</strong>、利润率 40%；国内游戏 +11%、广告 +19%、云 +35%。总收入 +8%，只是被 AI 成本与高基数压低。</li>
+<li><strong>估值极低，且资产提供硬底。</strong> TTM P/E <strong>11.3x</strong>、扣除投资组合后的 EV/EBIT <strong>7.2x</strong>；上市投资 FV RMB 505.4B + 非上市账面 RMB 397.2B，合计约市值的 34%；净负债仅 RMB 13.7B。现价甚至低于悲观 DCF 价值。</li>
+<li><strong>AI 投入已有收入证据，capex 是周期而非永久。</strong> 云收入 +35%、WorkBuddy 年化毛收入 &gt;US$500M/10M DAU、微信 AI 助手 30M DAU；管理层指引 capex 2026–2027 见顶、2028 改善。即使 AI 回报一般，核心现金流也足以支撑当前价格。</li>
+</ol>
+<h3 id="14">1.4 三个主要风险</h3>
+<ol>
+<li><strong>AI 资本开支长期不回落，回报低于资本成本。</strong> 若 2027–2030 年 capex 仍占收入 25%+、云增速降至 15% 以下，FCF 可能长期停在 RMB 100B 左右，中性价值降至 HK$350–400。</li>
+<li><strong>美国芯片管制实质削弱模型能力。</strong> 2026 年 11 月美国收紧海外 AI 芯片访问；腾讯承认下一代模型训练会放缓，若只能依赖国产芯片，长期可能被阿里/字节拉开。</li>
+<li><strong>监管与宏观。</strong> 游戏版号、金融科技整改、反垄断；中国消费疲软压制广告与金融科技；投资组合（尤其非上市）可能进一步减值。</li>
+</ol>
+<hr />
+<h2 id="2">2. 基本信息</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>股票代码</td>
+<td>0700.HK（人民币柜台 80700.HK）</td>
+</tr>
+<tr>
+<td>公司全称</td>
+<td>Tencent Holdings Limited 腾讯控股有限公司</td>
+</tr>
+<tr>
+<td>上市地 / 上市时间</td>
+<td>香港交易所主板 / 2004 年 6 月</td>
+</tr>
+<tr>
+<td>所属行业</td>
+<td>互联网平台：游戏、社交、广告、金融科技、云与 AI</td>
+</tr>
+<tr>
+<td>主要股东</td>
+<td>Prosus/Naspers 约 24%；马化腾约 8%；其余为机构与公众（未逐笔核验）</td>
+</tr>
+<tr>
+<td>审计机构</td>
+<td>罗兵咸永道（PricewaterhouseCoopers）</td>
+</tr>
+<tr>
+<td>总股本 / 稀释后股本</td>
+<td>90.33 亿股 / <strong>91.25 亿股</strong></td>
+</tr>
+<tr>
+<td>当前价格 / 52 周区间</td>
+<td>HK$347.20 / HK$333.00 – HK$639.00</td>
+</tr>
+<tr>
+<td>股息率</td>
+<td>约 1.5%（2025 年末期股息 HKD 5.30/股）</td>
+</tr>
+<tr>
+<td>净负债 / EBIT</td>
+<td>约 0.05x（净负债 RMB 13.7B / TTM EBIT RMB 254.1B）</td>
+</tr>
+<tr>
+<td>企业价值（核心，扣除投资组合）</td>
+<td>约 HK$2.27T</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>一句话生意描述</strong>：用微信的 14.5 亿关系链锁定用户注意力，通过游戏、广告、支付与云服务把注意力变现；用户不为“微信”付费，但为游戏内容、广告曝光、支付便利与算力付费。</p>
+<hr />
+<h2 id="3">3. 投资逻辑</h2>
+<h3 id="31">3.1 核心逻辑表</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>投资逻辑</th>
+<th>支撑证据（来源/期间）</th>
+<th>验证指标</th>
+<th>失效信号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>核心业务仍有中个位数至高个位数增长</td>
+<td>2026Q3 国内游戏 +11%、广告 +19%、云 +35%；剔除 AI 后经营利润 +8%</td>
+<td>收入增速 ≥5%；剔除 AI 后经营利润率 ≥38%</td>
+<td>收入增速 &lt;3%，或核心利润率 &lt;36%</td>
+</tr>
+<tr>
+<td>2</td>
+<td>市场把 AI capex 当永久损失，但它是 2026–2027 的周期高峰</td>
+<td>9M capex RMB 166B；管理层称 2026–2027 见顶、2028 改善；Q3 剔除预付款 FCF +16.9B</td>
+<td>2027 capex/收入下降；2028 FCF 转正</td>
+<td>2027 capex 仍 &gt;25% 收入，且云增速 &lt;15%</td>
+</tr>
+<tr>
+<td>3</td>
+<td>投资组合与净现金提供估值底</td>
+<td>上市 FV RMB 505.4B + 非上市账面 397.2B；净负债 13.7B；现金资源 456B</td>
+<td>投资组合 FV 稳定/上升；回购恢复</td>
+<td>投资组合 FV &lt;700B，或大额非核心并购</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="32">3.2 逻辑成立的前提</h3>
+<ul>
+<li>微信 MAU 不出现连续两年下降，视频号/小程序广告份额不被字节持续侵蚀；</li>
+<li>AI capex 在 2027 年后回落至收入 20% 以下，云/AI 收入保持 20%+ 增长；</li>
+<li>监管不出现 2021 年级别的结构性打击；</li>
+<li>管理层不把投资组合大规模用于非核心并购/救助。</li>
+</ul>
+<h3 id="33">3.3 与市场共识的差异</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>市场可能怎么看</th>
+<th>我们的不同判断</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“AI capex 是无底洞，FCF 永久性下降”</td>
+<td>capex 是 2026–2027 的周期高峰，2028 起 FCF 修复；核心业务现金流足以支撑</td>
+<td>管理层指引 + 云收入 +35% + WorkBuddy $500M</td>
+</tr>
+<tr>
+<td>“腾讯在 AI 上落后字节/阿里”</td>
+<td>腾讯的优势是微信入口与分发，不是裸算力；Xiaowei 30M DAU 是入口验证</td>
+<td>微信 1.45B MAU、30+ 触点、Hy4 国内 SOTA</td>
+</tr>
+<tr>
+<td>“中国资产只能给 8–10x P/E”</td>
+<td>当前 11.3x 已含中国折价；扣除投资后核心 7.2x，过度悲观</td>
+<td>投资组合 34% 市值、净负债极低</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="4">4. 商业模式</h2>
+<h3 id="41-fy2025">4.1 收入结构（FY2025）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>业务</th>
+<th style="text-align: right;">收入（RMB B）</th>
+<th style="text-align: right;">占比</th>
+<th style="text-align: right;">增速</th>
+<th style="text-align: right;">毛利率（2026Q3）</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>增值服务（游戏+社交）</td>
+<td style="text-align: right;">369.3</td>
+<td style="text-align: right;">49.1%</td>
+<td style="text-align: right;">+16%</td>
+<td style="text-align: right;">64%</td>
+<td>国内游戏 47.6B/季；国际 18.9B/季</td>
+</tr>
+<tr>
+<td>营销服务（广告）</td>
+<td style="text-align: right;">145.0</td>
+<td style="text-align: right;">19.3%</td>
+<td style="text-align: right;">+19%</td>
+<td style="text-align: right;">52%</td>
+<td>视频号、小程序、短剧闭环</td>
+</tr>
+<tr>
+<td>金融科技及企业服务</td>
+<td style="text-align: right;">229.4</td>
+<td style="text-align: right;">30.5%</td>
+<td style="text-align: right;">+8%</td>
+<td style="text-align: right;">50%</td>
+<td>支付/理财/消费贷；云 +35%</td>
+</tr>
+<tr>
+<td>其他</td>
+<td style="text-align: right;">8.1</td>
+<td style="text-align: right;">1.1%</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td>内容与技术</td>
+</tr>
+<tr>
+<td><strong>合计</strong></td>
+<td style="text-align: right;"><strong>751.8</strong></td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;"><strong>+14%</strong></td>
+<td style="text-align: right;">56%</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="42">4.2 客户与价值主张</h3>
+<ul>
+<li>主要客户：14.49 亿微信 MAU、5.33 亿 QQ MAU、2.53 亿付费 VAS 订阅；广告主覆盖消费品、本地服务、游戏、短剧；云客户包括中国 Top 100 企业中的 60%。</li>
+<li>客户为什么选择它：微信是“身份 + 关系 + 支付 + 小程序”的基础设施；游戏是内容 IP；广告是闭环转化；云是算力与模型服务。</li>
+<li>客户转换成本：<strong>高</strong>（社交关系链、支付习惯、小程序资产）。</li>
+<li>客户集中度：<strong>低</strong>（广告主与云客户分散；无单一客户依赖）。</li>
+</ul>
+<h3 id="43">4.3 成本结构与经营杠杆</h3>
+<ul>
+<li>主要成本：收入成本 RMB 91.4B/季（44% 收入），其中内容分成、服务器/带宽、支付通道成本；G&amp;A 44.1B/季（21%），含 AI 基础设施折旧与研发；S&amp;M 12.1B/季（6%）。</li>
+<li>固定/可变：服务器与 AI 基础设施是固定成本，内容采购部分可变；经营杠杆在收入增长时显著，但在 capex 高峰时会被折旧压制。</li>
+<li>规模效应：<strong>显著</strong>（内容采购、支付清算、云算力议价）。</li>
+<li>单位经济：微信单用户 ARPU 不披露；广告加载率仍低于抖音，提升空间存在但受用户体验约束。</li>
+</ul>
+<h3 id="44">4.4 资本密集度与再投资</h3>
+<ul>
+<li>资本开支/收入：2025 年 10.5% → 9M 2026 <strong>27.3%</strong> → 2026E 约 30%。</li>
+<li>维持性资本开支估计：RMB 80–100B/年（服务器、数据中心、办公）。</li>
+<li>再投资机会：<strong>高</strong>（AI 算力、云、游戏、视频号），但回报率尚未验证。</li>
+<li>增量 ROIC：核心经营 ROIC 约 50%（剔除投资组合）；集团 ROIC 约 17%。AI 增量 ROIC 目前为负，需要 2028 年验证。</li>
+</ul>
+<hr />
+<h2 id="5">5. 护城河</h2>
+<h3 id="51">5.1 护城河来源</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>是否存在</th>
+<th>证据</th>
+<th>强度</th>
+<th>趋势</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>无形资产</td>
+<td>是</td>
+<td>游戏 IP、发行牌照、Hunyuan 模型、音乐/视频版权</td>
+<td>强</td>
+<td>稳定</td>
+</tr>
+<tr>
+<td>转换成本</td>
+<td>是</td>
+<td>微信关系链、支付习惯、小程序资产</td>
+<td><strong>强</strong></td>
+<td>稳定</td>
+</tr>
+<tr>
+<td>网络效应</td>
+<td>是</td>
+<td>14.49 亿 MAU、双边广告/小程序生态</td>
+<td><strong>强</strong></td>
+<td>稳定偏增强</td>
+</tr>
+<tr>
+<td>成本优势</td>
+<td>是</td>
+<td>内容/服务器/支付清算规模效应</td>
+<td>中强</td>
+<td>稳定</td>
+</tr>
+<tr>
+<td>有效规模</td>
+<td>是</td>
+<td>中国社交/游戏的双寡头格局</td>
+<td>强</td>
+<td>稳定</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="52">5.2 护城河判断</h3>
+<ul>
+<li>主要护城河：<strong>微信关系链 + 游戏内容 + 支付网络</strong>。</li>
+<li>为什么能持续 10 年：迁移整个社会关系链的成本极高；微信已成为身份、支付、政务、商业的基础设施。</li>
+<li>最可能被攻破的方式：字节用 AI/短视频重新定义内容分发，年轻人社交迁移；或监管强制拆墙/开放外链。</li>
+<li>过去 5 年的反证：抖音抢走大量用户时长，但微信 MAU 仍增长；视频号通过微信生态反击成功。</li>
+<li>护城河评分：<strong>24/25</strong>。</li>
+</ul>
+<h3 id="53">5.3 竞争格局</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>竞争对手</th>
+<th>相对优势</th>
+<th>威胁程度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>字节（抖音/豆包）</td>
+<td>短视频、推荐算法、AI 模型、广告规模</td>
+<td><strong>高</strong></td>
+</tr>
+<tr>
+<td>阿里巴巴（淘宝/阿里云/Qwen）</td>
+<td>电商、云、AI 模型</td>
+<td>中高</td>
+</tr>
+<tr>
+<td>网易/米哈游</td>
+<td>游戏研发与 IP</td>
+<td>中</td>
+</tr>
+<tr>
+<td>百度</td>
+<td>搜索、AI</td>
+<td>中低</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="6">6. 财务分析</h2>
+<h3 id="61-20222025-9m-2026rmb-b">6.1 2022–2025 与 9M 2026（RMB B）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align: right;">2022</th>
+<th style="text-align: right;">2023</th>
+<th style="text-align: right;">2024</th>
+<th style="text-align: right;">2025</th>
+<th style="text-align: right;">9M 2026</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>营业收入</td>
+<td style="text-align: right;">554.6</td>
+<td style="text-align: right;">609.0</td>
+<td style="text-align: right;">660.3</td>
+<td style="text-align: right;">751.8</td>
+<td style="text-align: right;">608.6</td>
+</tr>
+<tr>
+<td>收入增速</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">+9.8%</td>
+<td style="text-align: right;">+8.4%</td>
+<td style="text-align: right;">+13.9%</td>
+<td style="text-align: right;">+9.1%</td>
+</tr>
+<tr>
+<td>毛利率</td>
+<td style="text-align: right;">43.1%</td>
+<td style="text-align: right;">48.1%</td>
+<td style="text-align: right;">52.9%</td>
+<td style="text-align: right;">56.2%</td>
+<td style="text-align: right;">56.8%</td>
+</tr>
+<tr>
+<td>经营利润率</td>
+<td style="text-align: right;">20.5%</td>
+<td style="text-align: right;">27.2%</td>
+<td style="text-align: right;">31.6%</td>
+<td style="text-align: right;">32.1%</td>
+<td style="text-align: right;">31.8%</td>
+</tr>
+<tr>
+<td>归母净利润</td>
+<td style="text-align: right;">188.2</td>
+<td style="text-align: right;">115.2</td>
+<td style="text-align: right;">194.1</td>
+<td style="text-align: right;">224.8</td>
+<td style="text-align: right;">177.7</td>
+</tr>
+<tr>
+<td>ROE（估算）</td>
+<td style="text-align: right;">26%</td>
+<td style="text-align: right;">14%</td>
+<td style="text-align: right;">20%</td>
+<td style="text-align: right;">20%</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>ROIC（核心，估算）</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><strong>~50%</strong></td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>经营现金流</td>
+<td style="text-align: right;">146.1</td>
+<td style="text-align: right;">222.0</td>
+<td style="text-align: right;">258.5</td>
+<td style="text-align: right;">303.1</td>
+<td style="text-align: right;">156.7</td>
+</tr>
+<tr>
+<td>资本开支</td>
+<td style="text-align: right;">50.9</td>
+<td style="text-align: right;">47.4</td>
+<td style="text-align: right;">76.8</td>
+<td style="text-align: right;">79.2</td>
+<td style="text-align: right;">166.2</td>
+</tr>
+<tr>
+<td>自由现金流</td>
+<td style="text-align: right;">95.2</td>
+<td style="text-align: right;">174.6</td>
+<td style="text-align: right;">162.5</td>
+<td style="text-align: right;">~190</td>
+<td style="text-align: right;">约 -25</td>
+</tr>
+<tr>
+<td>净现金/（净负债）</td>
+<td style="text-align: right;">(177.6)*</td>
+<td style="text-align: right;">(176.3)*</td>
+<td style="text-align: right;">(206.1)*</td>
+<td style="text-align: right;"><strong>+107.1</strong></td>
+<td style="text-align: right;"><strong>(13.7)</strong></td>
+</tr>
+<tr>
+<td>稀释后股本（亿股）</td>
+<td style="text-align: right;">95.7</td>
+<td style="text-align: right;">93.9</td>
+<td style="text-align: right;">91.4</td>
+<td style="text-align: right;">90.3</td>
+<td style="text-align: right;">91.25</td>
+</tr>
+</tbody>
+</table></div>
+<p>* 2022–2024 的净负债为 Yahoo/口径估算，包含租赁与票据；2025 年起采用公司“净现金”口径。2025 年净现金 +107.1B；2026Q3 转为净负债 13.7B。</p>
+<h3 id="62">6.2 关键发现</h3>
+<ol>
+<li><strong>盈利能力</strong>：毛利率从 43% 升至 56%，经营利润率从 20.5% 升至 32%，核心 ROIC 约 50%；这是高质量的增长。</li>
+<li><strong>现金质量</strong>：2025 年 OCF/净利润 1.35x；2026 年降至 0.66x，原因是算力预付款，不是应收/存货恶化。</li>
+<li><strong>资产负债</strong>：净负债 13.7B，现金资源 456B，利息保障 &gt;15x；债务期限长（2036/2046/2056），无短期再融资压力。</li>
+<li><strong>增长质量</strong>：内生增长为主；AI capex 是增量投入，尚未产生足够回报；投资组合价值波动大。</li>
+<li><strong>股东回报</strong>：2025 年回购 153.4M 股/HKD 80.0B，股息 HKD 5.30；2026 年 9M 回购 RMB 27.0B，明显减速。</li>
+</ol>
+<h3 id="63">6.3 异常项与红旗</h3>
+<ul>
+<li><span class="check check-on">✓</span> 2026 年 FCF 为负（AI capex 周期）——需持续跟踪，不是永久性。</li>
+<li><span class="check check-on">✓</span> 回购在股价下跌时减速——资本配置扣分项。</li>
+<li><span class="check">☐</span> 应收账款/存货异常——无。</li>
+<li><span class="check">☐</span> 经营现金流长期低于净利润——2026 年特殊，2025 年正常。</li>
+<li><span class="check check-on">✓</span> 投资组合非上市部分 397B，流动性/估值不透明——SOTP 已打折。</li>
+</ul>
+<hr />
+<h2 id="7">7. 管理层与资本配置</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>事实</th>
+<th>评价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>诚信</td>
+<td>长期上市记录，无重大财务造假/占款指控</td>
+<td>正面</td>
+</tr>
+<tr>
+<td>理性</td>
+<td>2025 年回购 HKD 80.0B、分红 HKD 5.30；2026 年转向 AI capex</td>
+<td>有争议，但逻辑自洽</td>
+</tr>
+<tr>
+<td>资本配置</td>
+<td>AI capex 2026E 约 RMB 240B；云/AI 收入已出现</td>
+<td>高风险，潜在回报高</td>
+</tr>
+<tr>
+<td>薪酬/持股</td>
+<td>创始人持股约 8%，管理层股权激励与股东一致</td>
+<td>正面</td>
+</tr>
+<tr>
+<td>关联交易</td>
+<td>投资组合庞大，存在联营/被投企业交易</td>
+<td>需持续跟踪</td>
+</tr>
+<tr>
+<td>大股东</td>
+<td>Prosus 约 24%，长期减持</td>
+<td>结构性 overhang</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>判断</strong>：管理层诚信与执行力是腾讯的核心资产；最大的资本配置争议是“在股价便宜时减少回购、把现金投入 AI”。我们认为这不是“价值毁灭”的证据，但确实降低了每股价值的确定性。<strong>管理层评分 13/15。</strong></p>
+<hr />
+<h2 id="8">8. 估值</h2>
+<h3 id="81-dcf">8.1 三情景 DCF</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>假设</th>
+<th style="text-align: right;">悲观</th>
+<th style="text-align: right;">中性</th>
+<th style="text-align: right;">乐观</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第 1–5 年收入增速</td>
+<td style="text-align: right;">2%–3%</td>
+<td style="text-align: right;">8%→5%</td>
+<td style="text-align: right;">10%→7%</td>
+</tr>
+<tr>
+<td>第 6–10 年收入增速</td>
+<td style="text-align: right;">3%</td>
+<td style="text-align: right;">4%→3%</td>
+<td style="text-align: right;">6%→3%</td>
+</tr>
+<tr>
+<td>经营利润率（第 10 年）</td>
+<td style="text-align: right;">30%</td>
+<td style="text-align: right;">33%</td>
+<td style="text-align: right;">36%</td>
+</tr>
+<tr>
+<td>capex/收入（第 1/第 10 年）</td>
+<td style="text-align: right;">28% / 20%</td>
+<td style="text-align: right;">25% / 18%</td>
+<td style="text-align: right;">25% / 15%</td>
+</tr>
+<tr>
+<td>D&amp;A/收入（第 10 年）</td>
+<td style="text-align: right;">18%</td>
+<td style="text-align: right;">18%</td>
+<td style="text-align: right;">18%</td>
+</tr>
+<tr>
+<td>折现率 / 永续增长</td>
+<td style="text-align: right;">10% / 2.5%</td>
+<td style="text-align: right;">10% / 2.5%</td>
+<td style="text-align: right;">10% / 2.5%</td>
+</tr>
+<tr>
+<td><strong>每股价值（HKD）</strong></td>
+<td style="text-align: right;"><strong>367.94</strong></td>
+<td style="text-align: right;"><strong>534.01</strong></td>
+<td style="text-align: right;"><strong>682.22</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="82-sotp">8.2 SOTP 交叉验证</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>组成部分</th>
+<th style="text-align: right;">估值（RMB B）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>核心经营业务（2027E 正常化 FCF 250–280B，9%–10% 折现）</td>
+<td style="text-align: right;">3,300–4,000</td>
+</tr>
+<tr>
+<td>投资组合（上市 FV 505.4 + 非上市 397.2×70%）</td>
+<td style="text-align: right;">780</td>
+</tr>
+<tr>
+<td>净负债</td>
+<td style="text-align: right;">(13.7)</td>
+</tr>
+<tr>
+<td>少数股东权益</td>
+<td style="text-align: right;">(86.4)</td>
+</tr>
+<tr>
+<td><strong>股权价值</strong></td>
+<td style="text-align: right;"><strong>3,980–4,680</strong></td>
+</tr>
+<tr>
+<td><strong>每股（HKD）</strong></td>
+<td style="text-align: right;"><strong>512–602</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="83-dcf">8.3 倍数与反向 DCF</h3>
+<ul>
+<li>TTM P/E 11.3x；核心 P/E 12.8x；扣除投资后 EV/EBIT <strong>7.2x</strong>；EV/Sales 2.3x。</li>
+<li>2025 年正常化 FCF 收益率约 <strong>7.1%</strong>；当前 TTM FCF 收益率 1.4%（被 capex 压低）。</li>
+<li>反向 DCF：现价隐含 10 年增长比中性情景低 <strong>7.2pp</strong>，接近“零增长 + 利润率回落”。</li>
+</ul>
+<h3 id="84">8.4 价格政策</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th style="text-align: right;">数值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>可预测性</td>
+<td style="text-align: right;">high（3/4）</td>
+</tr>
+<tr>
+<td>误差缓冲</td>
+<td style="text-align: right;">15%</td>
+</tr>
+<tr>
+<td>资金性质溢价</td>
+<td style="text-align: right;">+5%（long_term）</td>
+</tr>
+<tr>
+<td>要求缓冲</td>
+<td style="text-align: right;"><strong>20%</strong></td>
+</tr>
+<tr>
+<td>买入价</td>
+<td style="text-align: right;"><strong>HK$427.21</strong></td>
+</tr>
+<tr>
+<td>深度价值价</td>
+<td style="text-align: right;"><strong>HK$294.35</strong></td>
+</tr>
+<tr>
+<td>现价状态</td>
+<td style="text-align: right;"><strong><code>buy</code></strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="85">8.5 建议建仓节奏</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>价格</th>
+<th style="text-align: right;">动作</th>
+<th style="text-align: right;">累计仓位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>≤ HK$427</td>
+<td style="text-align: right;">建 1/3</td>
+<td style="text-align: right;">1.5%</td>
+</tr>
+<tr>
+<td>≤ HK$390</td>
+<td style="text-align: right;">加 1/3</td>
+<td style="text-align: right;">3.0%</td>
+</tr>
+<tr>
+<td>≤ HK$350（当前）</td>
+<td style="text-align: right;">加 1/3</td>
+<td style="text-align: right;">4.5%</td>
+</tr>
+<tr>
+<td>≤ HK$294（深度价值）</td>
+<td style="text-align: right;">加满</td>
+<td style="text-align: right;">5%–6%</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>当前 HK$347 已触发全部三档；建议不要一次性打满，按 2 个季度分 2–3 次执行，保留加仓弹药给 2027 年 capex 指引公布后的波动。</p>
+</blockquote>
+<h3 id="86">8.6 仓位与组合约束</h3>
+<ul>
+<li>单票目标 4%–5%，上限 6%；行业（中国互联网）合计上限 15%。</li>
+<li>与 GOOGL/AMZN 的相关性：AI capex 主题高度相关；若组合已重仓 AI 资本开支，腾讯的仓位应取下限。</li>
+<li>下行情景：若跌到 HK$294（深度价值），组合回撤约 -1.5%（按 4.5% 仓位、-15% 计算），可承受。</li>
+</ul>
+<hr />
+<h2 id="9">9. 风险与反方观点</h2>
+<h3 id="91">9.1 三条认真的反方观点</h3>
+<ol>
+<li><strong>AI capex 是永久军备竞赛，不是周期。</strong> 若字节/阿里持续翻倍算力，腾讯必须跟进；AI 推理价格战使回报低于资本成本。此时 2025 年 190B FCF 是“最后的高点”，中性价值 350–400。</li>
+<li><strong>芯片管制削弱模型能力。</strong> 美国 2026 年 11 月收紧海外 AI 芯片访问；腾讯承认训练放缓，长期可能被阿里/字节拉开。</li>
+<li><strong>投资组合是账面价值。</strong> 上市 FV 从 800.8B（2025-09）跌到 505.4B（2026-09）；非上市 397.2B 流动性差。SOTP 的 780B 可能仍偏高。</li>
+</ol>
+<h3 id="92-pre-mortem">9.2 Pre-mortem</h3>
+<blockquote>
+<p>三年后亏钱的最可能原因：2027–2028 年 capex 未回落，云增速降到 10%，WorkBuddy 价格战使毛利转负；中国消费疲软使广告增速降到 5%；市场把腾讯重新定价为“公用事业”，P/E 降到 8x，股价在 HK$300–350 横盘三年。</p>
+</blockquote>
+<p><strong>应对</strong>：仓位上限 6%、分批建仓、以 2027 年 capex 指引为加仓/减仓触发，不用杠杆。</p>
+<hr />
+<h2 id="10">10. 跟踪与退出</h2>
+<h3 id="101">10.1 季度跟踪指标</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align: right;">当前</th>
+<th style="text-align: right;">警戒线</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>收入增速</td>
+<td style="text-align: right;">+8%</td>
+<td style="text-align: right;">&lt;3%</td>
+</tr>
+<tr>
+<td>剔除 AI 后经营利润率</td>
+<td style="text-align: right;">40%</td>
+<td style="text-align: right;">&lt;36%</td>
+</tr>
+<tr>
+<td>云收入增速</td>
+<td style="text-align: right;">+35%</td>
+<td style="text-align: right;">&lt;15%</td>
+</tr>
+<tr>
+<td>capex/收入</td>
+<td style="text-align: right;">27%（9M）</td>
+<td style="text-align: right;">2027 仍 &gt;25%</td>
+</tr>
+<tr>
+<td>FCF</td>
+<td style="text-align: right;">-25B（9M）</td>
+<td style="text-align: right;">2027 仍为负</td>
+</tr>
+<tr>
+<td>净负债</td>
+<td style="text-align: right;">13.7B</td>
+<td style="text-align: right;">&gt;150B</td>
+</tr>
+<tr>
+<td>回购</td>
+<td style="text-align: right;">27B（9M）</td>
+<td style="text-align: right;">全年 &lt;30B</td>
+</tr>
+<tr>
+<td>投资组合 FV</td>
+<td style="text-align: right;">902.6B</td>
+<td style="text-align: right;">&lt;700B</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="102">10.2 卖出条件</h3>
+<ol>
+<li>2027 年 capex 仍 &gt;25% 收入，且云增速 &lt;15%；</li>
+<li>微信 MAU 连续两年下降，或广告份额被字节持续侵蚀；</li>
+<li>监管出现 2021 年级别的结构性打击；</li>
+<li>管理层把投资组合大规模用于非核心并购/救助，损害每股价值。</li>
+</ol>
+<h3 id="103">10.3 复核日期</h3>
+<ul>
+<li>下一次复核：<strong>2027-03-31</strong>（FY2026 年报 + Q4）。</li>
+<li>事件驱动：美国芯片管制、Hy5 发布、2027 capex 指引、回购重启。</li>
+</ul>
+<hr />
+<h2 id="11_1">11. 决策记录</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>日期</th>
+<th style="text-align: right;">价格</th>
+<th>动作</th>
+<th style="text-align: right;">仓位</th>
+<th>置信度</th>
+<th>复核人</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-12</td>
+<td style="text-align: right;">HK$347.20</td>
+<td><strong>分批买入（候选）</strong></td>
+<td style="text-align: right;">4%–5%</td>
+<td>中高</td>
+<td>待复核</td>
+<td>中性 HK$534；买入价 HK$427；现价低于买入价 18.7%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结论</strong>：<strong>买入候选，待决策复核后执行。</strong> 这是一笔“用悲观情景的价格买中性情景的公司”的交易；最大的风险是 AI capex 的持续时间，而不是估值本身。建议以 4%–5% 仓位、分 2–3 次建仓，保留加仓弹药给 2027 年 capex 指引后的波动。</p>
+<hr />
+<h2 id="12_1">12. 数据来源</h2>
+<ul>
+<li>腾讯 FY2025 年度业绩公告（HKEX，2026-03-18）</li>
+<li>腾讯 2026Q3 业绩公告（HKEX，2026-11-18；PRNewswire 全文）</li>
+<li>腾讯 2026 中期报告（HKEX，2026-08-25）</li>
+<li>Yahoo Finance：0700.HK、HKDCNY=X、USDHKD=X（2026-12-11 收盘）</li>
+<li>公开新闻：Reuters、Bloomberg、SCMP、Morningstar、Simply Wall St（2026-12）</li>
+</ul>
+<blockquote>
+<p>本报告为内部研究记录，不构成投资建议；估值与结论会随财报更新，历史版本不覆盖。</p>
+</blockquote>
+  </main>
+  <footer class="report-footer">
+    <p>本报告由 Markdown 源文件自动渲染生成，源文件：<code>reports/0700-20261212-建仓评估报告.md</code>。</p>
+    <p>数据与估值有明确截止日；报告不构成投资建议。生成时间：2026-12-13 12:18。</p>
+  </footer>
+</div>
+</body>
+</html>

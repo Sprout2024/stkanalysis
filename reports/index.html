@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="Investment Memo report renderer">
+<title>报告索引 · Investment Memo</title>
+<style>
+:root {
+  --ink: #1b2430;
+  --muted: #5d6b7a;
+  --line: #d9e1ea;
+  --soft: #f4f7fa;
+  --paper: #ffffff;
+  --accent: #164b78;
+  --accent-soft: #e8f0f7;
+  --warning: #8a5a00;
+  --warning-bg: #fff6df;
+  --danger: #9b2c2c;
+  --danger-bg: #fdecec;
+  --success: #1f6b45;
+  --success-bg: #e8f5ee;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: #edf1f5;
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.page {
+  width: min(1080px, calc(100% - 32px));
+  margin: 24px auto;
+  padding: 44px 56px 36px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 18px 50px rgba(25, 45, 70, 0.08);
+}
+
+.report-header {
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: 22px;
+  margin-bottom: 26px;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+h1 {
+  font-size: clamp(26px, 4vw, 38px);
+  line-height: 1.25;
+  margin: 0 0 14px;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 24px;
+  line-height: 1.35;
+  margin: 42px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  color: var(--accent);
+}
+
+h3 {
+  font-size: 19px;
+  line-height: 1.4;
+  margin: 28px 0 10px;
+}
+
+h4 {
+  font-size: 16px;
+  margin: 22px 0 8px;
+}
+
+p { margin: 10px 0; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.6;
+  background: var(--warning-bg);
+  color: var(--warning);
+  border: 1px solid #f0d99a;
+}
+.badge.approved { background: var(--success-bg); color: var(--success); border-color: #b7dfc7; }
+.badge.rejected { background: var(--danger-bg); color: var(--danger); border-color: #efc0c0; }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+button, .button {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+button:hover, .button:hover { background: #0f3b60; text-decoration: none; }
+.button.secondary {
+  background: #fff;
+  color: var(--accent);
+}
+.button.secondary:hover { background: var(--accent-soft); }
+
+.toc {
+  margin: 26px 0 34px;
+  padding: 18px 20px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.toc-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+.toc ul { margin: 0; padding-left: 18px; }
+.toc > ul { columns: 2; column-gap: 34px; }
+.toc li { margin: 2px 0; font-size: 14px; break-inside: avoid; }
+.toc ul ul { margin-top: 2px; }
+.toc a { color: var(--muted); }
+.toc a:hover { color: var(--accent); }
+
+main > p:first-of-type { font-size: 17px; }
+
+blockquote {
+  margin: 18px 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+  color: #2a4055;
+}
+blockquote p { margin: 4px 0; }
+
+ul, ol { padding-left: 26px; }
+li { margin: 4px 0; }
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 16px 0 22px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  display: table;
+}
+th, td {
+  border: 1px solid var(--line);
+  padding: 9px 11px;
+  vertical-align: top;
+}
+th {
+  background: var(--soft);
+  color: #294056;
+  font-weight: 700;
+  text-align: left;
+}
+tr:nth-child(even) td { background: #fbfcfd; }
+td[style*="text-align: right"], th[style*="text-align: right"] { text-align: right; }
+td[style*="text-align: center"], th[style*="text-align: center"] { text-align: center; }
+
+code {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.9em;
+  background: #f1f4f8;
+  border: 1px solid #e3e9f0;
+  border-radius: 5px;
+  padding: 1px 5px;
+}
+
+pre {
+  background: #0f1b28;
+  color: #e6edf5;
+  padding: 16px 18px;
+  border-radius: 10px;
+  overflow-x: auto;
+  line-height: 1.55;
+}
+pre code { background: none; border: 0; color: inherit; padding: 0; }
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 34px 0;
+}
+
+.check {
+  display: inline-block;
+  width: 1.35em;
+  color: var(--muted);
+  font-weight: 700;
+}
+.check-on { color: var(--success); }
+
+.report-footer {
+  margin-top: 44px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.report-footer p { margin: 4px 0; }
+
+.index-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin: 22px 0 30px;
+}
+.report-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px;
+  background: #fff;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+.report-card:hover {
+  box-shadow: 0 8px 24px rgba(25, 45, 70, 0.10);
+  transform: translateY(-1px);
+}
+.report-card .kind { color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; }
+.report-card h3 { margin: 6px 0 8px; font-size: 18px; }
+.report-card p { color: var(--muted); font-size: 13px; margin: 4px 0; }
+.report-card a { font-weight: 600; }
+
+.timeline-note {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: -8px;
+}
+
+@media (max-width: 760px) {
+  .page { margin: 0; width: 100%; border-radius: 0; padding: 28px 20px; }
+  .toc > ul { columns: 1; }
+  h2 { margin-top: 34px; }
+  table { font-size: 12.5px; }
+  th, td { padding: 7px 8px; }
+}
+
+@media print {
+  body { background: #fff; }
+  .page { box-shadow: none; border: 0; margin: 0; width: 100%; padding: 0; }
+  .no-print { display: none !important; }
+  h2, h3 { break-after: avoid; }
+  table, pre, blockquote { break-inside: avoid; }
+  a { color: inherit; text-decoration: underline; }
+}
+</style>
+</head>
+<body>
+<div class="page index-page">
+  <header class="report-header">
+    <div class="eyebrow">Investment Memo · Report Index</div>
+    <h1>报告索引</h1>
+    <p class="timeline-note">按 Markdown 源文件自动生成；新增或更新报告后运行 <code>scripts/render_reports.py</code> 即可刷新本页。</p>
+  </header>
+  <main>
+
+<h2>观察工具</h2>
+<div class="index-grid">
+  <article class="report-card">
+    <div class="kind">价格观察清单</div>
+    <h3><a href="../watchlist/price-check.html">价格对比清单（最新）</a></h3>
+    <p>每周价格对比；距买入价 ≤10% 的标的单独标记。</p>
+    <p><span class="badge draft">自动更新</span></p>
+  </article>
+</div>
+
+<h2>建仓评估报告</h2>
+<div class="index-grid">
+<article class="report-card">
+  <div class="kind">建仓评估报告</div>
+  <h3><a href="GOOGL-20261211-建仓评估报告-v1.1.html">Alphabet（GOOGL）建仓评估报告 v1.1（观察等待；质量例外可建 1/3）</a></h3>
+  <p>GOOGL · 2026-12-11</p>
+  <p><span class="badge draft">草案 / 待复核</span></p>
+</article><article class="report-card">
+  <div class="kind">建仓评估报告</div>
+  <h3><a href="GOOGL-20261211-建仓评估报告-v1.2.html">Alphabet（GOOGL）建仓评估报告 v1.2（接近买入价；等待或申请例外）</a></h3>
+  <p>GOOGL · 2026-12-11</p>
+  <p><span class="badge draft">草案 / 待复核</span></p>
+</article><article class="report-card">
+  <div class="kind">建仓评估报告</div>
+  <h3><a href="GOOGL-20261211-建仓评估报告.html">Alphabet（GOOGL）建仓评估报告（暂不建仓）</a></h3>
+  <p>GOOGL · 研究池 · 2026-12-11</p>
+  <p><span class="badge draft">草案 / 待复核</span></p>
+</article><article class="report-card">
+  <div class="kind">建仓评估报告</div>
+  <h3><a href="AMZN-20261211-建仓评估报告.html">Amazon.com（AMZN）建仓评估报告（暂不建仓）</a></h3>
+  <p>AMZN · 观察池 · 2026-12-11</p>
+  <p><span class="badge draft">草案 / 待复核</span></p>
+</article><article class="report-card">
+  <div class="kind">建仓评估报告</div>
+  <h3><a href="AMZN-20261211-建仓评估报告-v1.1.html">Amazon.com（AMZN）建仓评估报告（暂不建仓）</a></h3>
+  <p>AMZN · 观察池 · 2026-12-11</p>
+  <p><span class="badge draft">草案 / 待复核</span></p>
+</article><article class="report-card">
+  <div class="kind">建仓评估报告</div>
+  <h3><a href="ZTS-20261211-建仓评估报告.html">Zoetis（ZTS）建仓评估报告（接近买入价，暂不建仓）</a></h3>
+  <p>ZTS · 研究池 · 2026-12-11</p>
+  <p><span class="badge draft">草案 / 待复核</span></p>
+</article><article class="report-card">
+  <div class="kind">建仓评估报告</div>
+  <h3><a href="0700-20261212-建仓评估报告.html">腾讯控股（0700.HK）建仓评估报告</a></h3>
+  <p>2026-12-12</p>
+  <p><span class="badge draft">待复核（买入候选）</span></p>
+</article>
+</div><h2>研究报告</h2>
+<div class="index-grid">
+<article class="report-card">
+  <div class="kind">研究报告</div>
+  <h3><a href="../research/GOOGL/2026-12-11-研究报告.html">Alphabet（GOOGL）研究报告</a></h3>
+  <p>GOOGL · 研究池 · 2026-12-11</p>
+  <p><span class="badge draft">待复核</span></p>
+</article><article class="report-card">
+  <div class="kind">研究报告</div>
+  <h3><a href="../research/GOOGL/2026-12-11-研究报告-v1.1.html">Alphabet（GOOGL）研究报告（v1.1）</a></h3>
+  <p>GOOGL · 研究池（等待价格；质量例外可小仓位） · 2026-12-11</p>
+  <p><span class="badge draft">待复核</span></p>
+</article><article class="report-card">
+  <div class="kind">研究报告</div>
+  <h3><a href="../research/GOOGL/2026-12-11-研究报告-v1.2.html">Alphabet（GOOGL）研究报告（v1.2）</a></h3>
+  <p>GOOGL · 研究池（等待 ≤ $252.72；例外需批准） · 2026-12-11</p>
+  <p><span class="badge draft">待复核</span></p>
+</article><article class="report-card">
+  <div class="kind">研究报告</div>
+  <h3><a href="../research/AMZN/2026-12-11-研究报告-v1.1.html">Amazon.com（AMZN）研究报告</a></h3>
+  <p>AMZN · 观察池 · 2026-12-11</p>
+  <p><span class="badge draft">待复核</span></p>
+</article><article class="report-card">
+  <div class="kind">研究报告</div>
+  <h3><a href="../research/AMZN/2026-12-11-研究报告.html">Amazon.com（AMZN）研究报告</a></h3>
+  <p>AMZN · 观察池 · 2026-12-11</p>
+  <p><span class="badge draft">待复核</span></p>
+</article><article class="report-card">
+  <div class="kind">研究报告</div>
+  <h3><a href="../research/BRK/2026-12-12-研究报告.html">Berkshire Hathaway（BRK.B）研究报告</a></h3>
+  <p>BRK · 2026-12-12</p>
+  <p><span class="badge draft">待复核</span></p>
+</article><article class="report-card">
+  <div class="kind">研究报告</div>
+  <h3><a href="../research/BRK/2026-12-12-研究报告-v1.1.html">Berkshire Hathaway（BRK.B）研究报告 v1.1</a></h3>
+  <p>BRK · 2026-12-12</p>
+  <p><span class="badge draft">待复核</span></p>
+</article><article class="report-card">
+  <div class="kind">研究报告</div>
+  <h3><a href="../research/BRK/2026-12-12-研究报告-v1.2.html">Berkshire Hathaway（BRK.B）研究报告 v1.2</a></h3>
+  <p>BRK · 2026-12-12</p>
+  <p><span class="badge draft">待复核</span></p>
+</article><article class="report-card">
+  <div class="kind">研究报告</div>
+  <h3><a href="../research/BRK/2026-12-12-研究笔记.html">Berkshire Hathaway（BRK.B）研究笔记</a></h3>
+  <p>BRK</p>
+  <p><span class="badge draft">待复核</span></p>
+</article><article class="report-card">
+  <div class="kind">研究报告</div>
+  <h3><a href="../research/CRCL/2026-12-12-研究报告.html">Circle Internet Group（CRCL）研究报告：用 ARK 稳定币框架</a></h3>
+  <p>CRCL · 2026-12-12</p>
+  <p><span class="badge draft">待复核</span></p>
+</article><article class="report-card">
+  <div class="kind">研究报告</div>
+  <h3><a href="../research/CRCL/2026-12-12-研究笔记.html">Circle Internet Group（CRCL）研究笔记</a></h3>
+  <p>CRCL</p>
+  <p><span class="badge draft">待复核</span></p>
+</article><article class="report-card">
+  <div class="kind">研究报告</div>
+  <h3><a href="../research/DECK/2026-12-13-研究笔记.html">Deckers Outdoor Corporation（DECK）研究笔记</a></h3>
+  <p>DECK</p>
+  <p><span class="badge draft">待复核</span></p>
+</article><article class="report-card">
+  <div class="kind">研究报告</div>
+  <h3><a href="../research/DECK/2026-12-13-研究报告.html">Deckers（DECK）研究报告</a></h3>
+  <p>DECK · 2026-12-13</p>
+  <p><span class="badge rejected">放弃池（2026-12-13 研究者决定不建仓，保留跟踪档案）</span></p>
+</article><article class="report-card">
+  <div class="kind">研究报告</div>
+  <h3><a href="../research/DECK/2026-12-13-研究报告-林奇视角.html">Deckers（DECK）研究报告 · 彼得·林奇视角（对照篇）</a></h3>
+  <p>DECK · 2026-12-13</p>
+  <p><span class="badge rejected">放弃池（2026-12-13 研究者决定不再建仓，保留跟踪档案）</span></p>
+</article><article class="report-card">
+  <div class="kind">研究报告</div>
+  <h3><a href="../research/NFLX/2026-12-11-研究笔记.html">Netflix, Inc.（NFLX）研究笔记</a></h3>
+  <p>NFLX</p>
+  <p><span class="badge draft">待复核</span></p>
+</article><article class="report-card">
+  <div class="kind">研究报告</div>
+  <h3><a href="../research/NFLX/2026-12-11-研究报告.html">Netflix（NFLX）研究报告</a></h3>
+  <p>NFLX · 2026-12-11</p>
+  <p><span class="badge draft">待复核</span></p>
+</article><article class="report-card">
+  <div class="kind">研究报告</div>
+  <h3><a href="../research/ONON/2026-12-13-研究笔记.html">On Holding AG（ONON）研究笔记</a></h3>
+  <p>ONON</p>
+  <p><span class="badge draft">待复核</span></p>
+</article><article class="report-card">
+  <div class="kind">研究报告</div>
+  <h3><a href="../research/ONON/2026-12-13-研究报告.html">On Holding（ONON）研究报告</a></h3>
+  <p>ONON · 2026-12-13</p>
+  <p><span class="badge draft">待复核</span></p>
+</article><article class="report-card">
+  <div class="kind">研究报告</div>
+  <h3><a href="../research/ONON/2026-12-13-研究报告-林奇视角.html">On Holding（ONON）研究报告 · 彼得·林奇视角</a></h3>
+  <p>ONON · 2026-12-13</p>
+  <p><span class="badge draft">待复核</span></p>
+</article><article class="report-card">
+  <div class="kind">研究报告</div>
+  <h3><a href="../research/PDD/2026-12-11-研究笔记.html">PDD Holdings Inc.（PDD）研究笔记</a></h3>
+  <p>PDD</p>
+  <p><span class="badge draft">待复核</span></p>
+</article><article class="report-card">
+  <div class="kind">研究报告</div>
+  <h3><a href="../research/PDD/2026-12-12-复核.html">PDD Holdings（PDD）复核（2026-12-12）</a></h3>
+  <p>PDD · 研究池 · 2026-12-12</p>
+  <p><span class="badge draft">待复核</span></p>
+</article><article class="report-card">
+  <div class="kind">研究报告</div>
+  <h3><a href="../research/PDD/2026-12-11-研究报告.html">PDD Holdings（PDD）研究报告</a></h3>
+  <p>PDD · 2026-12-11</p>
+  <p><span class="badge draft">待复核</span></p>
+</article><article class="report-card">
+  <div class="kind">研究报告</div>
+  <h3><a href="../research/625/2026-12-12-研究报告.html">SHEIN Global Holdings（0625.HK）研究报告</a></h3>
+  <p>625 · 2026-12-12</p>
+  <p><span class="badge draft">观察（不建仓）</span></p>
+</article><article class="report-card">
+  <div class="kind">研究报告</div>
+  <h3><a href="../research/TEM/2026-12-11-研究笔记.html">Tempus AI, Inc.（TEM）研究笔记</a></h3>
+  <p>TEM</p>
+  <p><span class="badge draft">待复核</span></p>
+</article><article class="report-card">
+  <div class="kind">研究报告</div>
+  <h3><a href="../research/TEM/2026-12-11-研究报告.html">Tempus AI（TEM）研究报告：用 ARK 创新框架，而不是巴菲特模型</a></h3>
+  <p>TEM · 2026-12-11</p>
+  <p><span class="badge draft">待复核</span></p>
+</article><article class="report-card">
+  <div class="kind">研究报告</div>
+  <h3><a href="../research/ZTS/2026-12-11-研究报告.html">Zoetis（ZTS）研究报告</a></h3>
+  <p>ZTS · 研究池（接近买入价，`close`） · 2026-12-11</p>
+  <p><span class="badge draft">待复核</span></p>
+</article><article class="report-card">
+  <div class="kind">研究报告</div>
+  <h3><a href="../research/2026-12-11-第二批标的初筛.html">第二批标的初筛：NFLX / TEM / PDD / ZTS</a></h3>
+  <p>2026-12-11</p>
+  <p><span class="badge draft">待复核</span></p>
+</article><article class="report-card">
+  <div class="kind">研究报告</div>
+  <h3><a href="../research/0700/2026-12-12-研究报告.html">腾讯控股（0700.HK）研究报告</a></h3>
+  <p>0700 · 2026-12-12</p>
+  <p><span class="badge draft">买入候选（待复核）</span></p>
+</article>
+</div>
+    <h2>使用说明</h2>
+    <p>HTML 是阅读与打印格式，Markdown 是编辑格式。每份报告的 HTML 与 Markdown 源文件位于同一目录。报告结论不构成投资建议。</p>
+  </main>
+  <footer class="report-footer">
+    <p>生成时间：2026-12-13 12:18。共 35 份报告。</p>
+  </footer>
+</div>
+</body>
+</html>

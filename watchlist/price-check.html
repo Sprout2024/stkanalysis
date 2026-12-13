@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>价格对比清单 2026-12-13 · Investment Memo</title>
+<style>
+:root {
+  --ink: #1b2430;
+  --muted: #5d6b7a;
+  --line: #d9e1ea;
+  --soft: #f4f7fa;
+  --paper: #ffffff;
+  --accent: #164b78;
+  --accent-soft: #e8f0f7;
+  --warning: #8a5a00;
+  --warning-bg: #fff6df;
+  --danger: #9b2c2c;
+  --danger-bg: #fdecec;
+  --success: #1f6b45;
+  --success-bg: #e8f5ee;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: #edf1f5;
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.page {
+  width: min(1080px, calc(100% - 32px));
+  margin: 24px auto;
+  padding: 44px 56px 36px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 18px 50px rgba(25, 45, 70, 0.08);
+}
+
+.report-header {
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: 22px;
+  margin-bottom: 26px;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+h1 {
+  font-size: clamp(26px, 4vw, 38px);
+  line-height: 1.25;
+  margin: 0 0 14px;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 24px;
+  line-height: 1.35;
+  margin: 42px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  color: var(--accent);
+}
+
+h3 {
+  font-size: 19px;
+  line-height: 1.4;
+  margin: 28px 0 10px;
+}
+
+h4 {
+  font-size: 16px;
+  margin: 22px 0 8px;
+}
+
+p { margin: 10px 0; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.6;
+  background: var(--warning-bg);
+  color: var(--warning);
+  border: 1px solid #f0d99a;
+}
+.badge.approved { background: var(--success-bg); color: var(--success); border-color: #b7dfc7; }
+.badge.rejected { background: var(--danger-bg); color: var(--danger); border-color: #efc0c0; }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+button, .button {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+button:hover, .button:hover { background: #0f3b60; text-decoration: none; }
+.button.secondary {
+  background: #fff;
+  color: var(--accent);
+}
+.button.secondary:hover { background: var(--accent-soft); }
+
+.toc {
+  margin: 26px 0 34px;
+  padding: 18px 20px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.toc-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+.toc ul { margin: 0; padding-left: 18px; }
+.toc > ul { columns: 2; column-gap: 34px; }
+.toc li { margin: 2px 0; font-size: 14px; break-inside: avoid; }
+.toc ul ul { margin-top: 2px; }
+.toc a { color: var(--muted); }
+.toc a:hover { color: var(--accent); }
+
+main > p:first-of-type { font-size: 17px; }
+
+blockquote {
+  margin: 18px 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+  color: #2a4055;
+}
+blockquote p { margin: 4px 0; }
+
+ul, ol { padding-left: 26px; }
+li { margin: 4px 0; }
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 16px 0 22px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  display: table;
+}
+th, td {
+  border: 1px solid var(--line);
+  padding: 9px 11px;
+  vertical-align: top;
+}
+th {
+  background: var(--soft);
+  color: #294056;
+  font-weight: 700;
+  text-align: left;
+}
+tr:nth-child(even) td { background: #fbfcfd; }
+td[style*="text-align: right"], th[style*="text-align: right"] { text-align: right; }
+td[style*="text-align: center"], th[style*="text-align: center"] { text-align: center; }
+
+code {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.9em;
+  background: #f1f4f8;
+  border: 1px solid #e3e9f0;
+  border-radius: 5px;
+  padding: 1px 5px;
+}
+
+pre {
+  background: #0f1b28;
+  color: #e6edf5;
+  padding: 16px 18px;
+  border-radius: 10px;
+  overflow-x: auto;
+  line-height: 1.55;
+}
+pre code { background: none; border: 0; color: inherit; padding: 0; }
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 34px 0;
+}
+
+.check {
+  display: inline-block;
+  width: 1.35em;
+  color: var(--muted);
+  font-weight: 700;
+}
+.check-on { color: var(--success); }
+
+.report-footer {
+  margin-top: 44px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.report-footer p { margin: 4px 0; }
+
+.index-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin: 22px 0 30px;
+}
+.report-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px;
+  background: #fff;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+.report-card:hover {
+  box-shadow: 0 8px 24px rgba(25, 45, 70, 0.10);
+  transform: translateY(-1px);
+}
+.report-card .kind { color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; }
+.report-card h3 { margin: 6px 0 8px; font-size: 18px; }
+.report-card p { color: var(--muted); font-size: 13px; margin: 4px 0; }
+.report-card a { font-weight: 600; }
+
+.timeline-note {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: -8px;
+}
+
+@media (max-width: 760px) {
+  .page { margin: 0; width: 100%; border-radius: 0; padding: 28px 20px; }
+  .toc > ul { columns: 1; }
+  h2 { margin-top: 34px; }
+  table { font-size: 12.5px; }
+  th, td { padding: 7px 8px; }
+}
+
+@media print {
+  body { background: #fff; }
+  .page { box-shadow: none; border: 0; margin: 0; width: 100%; padding: 0; }
+  .no-print { display: none !important; }
+  h2, h3 { break-after: avoid; }
+  table, pre, blockquote { break-inside: avoid; }
+  a { color: inherit; text-decoration: underline; }
+}
+
+.flag-buy { color: #1f6b45; font-weight: 700; }
+.flag-close { color: #8a5a00; font-weight: 700; }
+table td:first-child { white-space: nowrap; }
+
+/* 按股票池着色：研究池蓝、观察池黄、持仓池绿、放弃池灰 */
+tr.pool-research td { background: #eef5fb !important; }
+tr.pool-watch td { background: #fff8e8 !important; }
+tr.pool-holding td { background: #eef8f1 !important; }
+tr.pool-pass td { background: #f3f4f6 !important; }
+tr.pool-research td:first-child { border-left: 4px solid #164b78; }
+tr.pool-watch td:first-child { border-left: 4px solid #b7791f; }
+tr.pool-holding td:first-child { border-left: 4px solid #1f6b45; }
+tr.pool-pass td:first-child { border-left: 4px solid #8a94a6; }
+
+.pool-legend { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; }
+.pool-chip { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 999px; font-size: 12.5px; border: 1px solid var(--line); }
+.pool-chip .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.pool-chip.research .dot { background: #164b78; }
+.pool-chip.watch .dot { background: #b7791f; }
+.pool-chip.holding .dot { background: #1f6b45; }
+.pool-chip.pass .dot { background: #8a94a6; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="report-header">
+    <div class="eyebrow">Investment Memo · 价格观察清单</div>
+    <h1>价格对比清单（2026-12-13）</h1>
+    <div class="meta">
+      <span class="badge draft">8 只接近/可买</span>
+      <span class="chip">生成 2026-12-13 12:18</span>
+      <span class="chip">数据 Yahoo Finance / config</span>
+    </div>
+    <div class="pool-legend no-print">
+      <span class="pool-chip research"><span class="dot"></span>研究池</span>
+      <span class="pool-chip watch"><span class="dot"></span>观察池</span>
+      <span class="pool-chip holding"><span class="dot"></span>持仓池</span>
+      <span class="pool-chip pass"><span class="dot"></span>放弃池</span>
+    </div>
+    <div class="actions no-print">
+      <button type="button" onclick="window.print()">打印 / 保存 PDF</button>
+      <a class="button secondary" href="../reports/index.html">报告索引</a>
+    </div>
+  </header>
+  <main>
+
+<blockquote>
+<p>生成时间：2026-12-13 12:18 ｜ 价格来源：Yahoo Finance 最新收盘；失败时回退 config 静态价 ｜ 规则：现价 ≤ 买入价为 <strong>可买</strong>；现价高于买入价但 ≤10% 为 <strong>接近</strong>；其余为等待。</p>
+<p>本清单是观察工具，不构成投资建议。目标价来源：TEM（valuation.json）；其余来自 watchlist.csv。</p>
+</blockquote>
+<h2>本周重点</h2>
+<p><strong>接近/触发买入价（≤10%）</strong>：<strong>PDD</strong>（-35.4%）、<strong>0700</strong>（-18.7%）、<strong>CRCL</strong>（-9.1%）、<strong>ONON</strong>（+2.1%）、<strong>ZTS</strong>（+5.6%）、<strong>NFLX</strong>（+6.3%）、<strong>GOOGL</strong>（+6.4%）、<strong>625</strong>（+9.3%）</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th style="text-align: right;">数量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>可买（≤买入价）</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>接近（≤10%）</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>等待</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>淘汰（不跟踪）</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>未完成估值/缺价</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<h2>🔔 接近/触发买入价（≤10% 或已可买）</h2>
+<table>
+<thead>
+<tr>
+<th>标记</th>
+<th>代码</th>
+<th>股票池</th>
+<th>现价</th>
+<th>买入价上限</th>
+<th>距买入价</th>
+<th>中性价值</th>
+<th>安全边际</th>
+<th>隐含 IRR</th>
+<th>价格时间</th>
+</tr>
+</thead>
+<tbody>
+<tr class="pool-research">
+<td>✅ 可买</td>
+<td>PDD</td>
+<td>研究池</td>
+<td>$91.52</td>
+<td>$141.62</td>
+<td>-35.4%</td>
+<td>$188.83</td>
+<td>51.5%</td>
+<td>20.9%</td>
+<td>2026-12-12 05:00</td>
+</tr>
+<tr class="pool-research">
+<td>✅ 可买</td>
+<td>0700</td>
+<td>研究池</td>
+<td>HK$347.20</td>
+<td>HK$427.21</td>
+<td>-18.7%</td>
+<td>HK$534.01</td>
+<td>35.0%</td>
+<td>14.8%</td>
+<td>2026-12-11 16:08</td>
+</tr>
+<tr class="pool-watch">
+<td>✅ 可买</td>
+<td>CRCL</td>
+<td>观察池</td>
+<td>$44.08</td>
+<td>$48.49</td>
+<td>-9.1%</td>
+<td>$80.82</td>
+<td>45.5%</td>
+<td>17.5%</td>
+<td>2026-12-12 05:00</td>
+</tr>
+<tr class="pool-watch">
+<td>🔔 接近</td>
+<td>ONON</td>
+<td>观察池</td>
+<td>$29.46</td>
+<td>$28.85</td>
+<td>+2.1%</td>
+<td>$41.21</td>
+<td>28.5%</td>
+<td>10.5%</td>
+<td>2026-12-12 05:00</td>
+</tr>
+<tr class="pool-research">
+<td>🔔 接近</td>
+<td>ZTS</td>
+<td>研究池</td>
+<td>$81.40</td>
+<td>$77.08</td>
+<td>+5.6%</td>
+<td>$102.77</td>
+<td>20.8%</td>
+<td>9.7%</td>
+<td>2026-12-12 05:01</td>
+</tr>
+<tr class="pool-research">
+<td>🔔 接近</td>
+<td>NFLX</td>
+<td>研究池</td>
+<td>$61.89</td>
+<td>$58.22</td>
+<td>+6.3%</td>
+<td>$68.49</td>
+<td>9.6%</td>
+<td>9.1%</td>
+<td>2026-12-12 05:00</td>
+</tr>
+<tr class="pool-research">
+<td>🔔 接近</td>
+<td>GOOGL</td>
+<td>研究池</td>
+<td>$268.85</td>
+<td>$252.72</td>
+<td>+6.4%</td>
+<td>$297.31</td>
+<td>9.6%</td>
+<td>9.0%</td>
+<td>2026-12-12 05:00</td>
+</tr>
+<tr class="pool-watch">
+<td>🔔 接近</td>
+<td>625</td>
+<td>观察池</td>
+<td>HK$34.06</td>
+<td>HK$31.16</td>
+<td>+9.3%</td>
+<td>HK$56.65</td>
+<td>39.9%</td>
+<td>35.5%</td>
+<td>2026-12-11 16:08</td>
+</tr>
+</tbody>
+</table>
+<h2>全部观察清单</h2>
+<table>
+<thead>
+<tr>
+<th>标记</th>
+<th>代码</th>
+<th>股票池</th>
+<th>现价</th>
+<th>买入价上限</th>
+<th>距买入价</th>
+<th>中性价值</th>
+<th>安全边际</th>
+<th>隐含 IRR</th>
+<th>价格时间</th>
+</tr>
+</thead>
+<tbody>
+<tr class="pool-watch">
+<td>⏳ 等待</td>
+<td>BRK</td>
+<td>观察池</td>
+<td>$560.72</td>
+<td>$481.50</td>
+<td>+16.5%</td>
+<td>$535.00</td>
+<td>-4.8%</td>
+<td>8.5%</td>
+<td>2026-12-12 05:00</td>
+</tr>
+<tr class="pool-watch">
+<td>⏳ 等待</td>
+<td>AMZN</td>
+<td>观察池</td>
+<td>$252.39</td>
+<td>$161.49</td>
+<td>+56.3%</td>
+<td>$215.32</td>
+<td>-17.2%</td>
+<td>7.8%</td>
+<td>2026-12-12 05:00</td>
+</tr>
+<tr class="pool-watch">
+<td>⏳ 等待</td>
+<td>TEM</td>
+<td>观察池</td>
+<td>$55.05</td>
+<td>$29.33</td>
+<td>+87.7%</td>
+<td>$48.89</td>
+<td>-12.6%</td>
+<td>9.4%</td>
+<td>2026-12-12 05:00</td>
+</tr>
+</tbody>
+</table>
+<h2>⛔ 已淘汰（不跟踪）</h2>
+<table>
+<thead>
+<tr>
+<th>标记</th>
+<th>代码</th>
+<th>股票池</th>
+<th>现价</th>
+<th>买入价上限</th>
+<th>距买入价</th>
+<th>中性价值</th>
+<th>安全边际</th>
+<th>隐含 IRR</th>
+<th>价格时间</th>
+</tr>
+</thead>
+<tbody>
+<tr class="pool-pass">
+<td>⛔ 淘汰</td>
+<td>DECK</td>
+<td>放弃池</td>
+<td>$75.66</td>
+<td>$104.95</td>
+<td>-27.9%</td>
+<td>$149.93</td>
+<td>49.5%</td>
+<td>14.5%</td>
+<td>2026-12-12 05:00</td>
+</tr>
+</tbody>
+</table>
+<h2>未完成估值 / 缺价</h2>
+<p>无。</p>
+<h2>每周检查步骤</h2>
+<ul>
+<li>[ ] 运行 <code>python scripts/price_check.py</code>（刷新价格）</li>
+<li>[ ] 查看“接近买入价”表；若有新进入 ≤10% 的标的，单独标记</li>
+<li>[ ] 对接近标的核对：投资逻辑是否仍成立、财报/事件是否改变假设</li>
+<li>[ ] 若价格 ≤ 买入价，仍需按 <code>docs/templates/entry-report.md</code> 完成复核</li>
+<li>[ ] 更新 <code>watchlist/watchlist.csv</code> 的 <code>last_review</code>、<code>notes</code> 与 <code>thesis_status</code></li>
+</ul>
+<h2>规则说明</h2>
+<ul>
+<li><strong>可买（buy）</strong>：现价 ≤ 目标买入价上限；仍须通过报告复核与仓位约束。</li>
+<li><strong>接近（close）</strong>：现价高于买入价但不超过 10%；进入单独标记区，优先复核。</li>
+<li><strong>等待（wait）</strong>：现价高于买入价 10% 以上；只跟踪，不追价。</li>
+<li><strong>淘汰（pass）</strong>：已进入放弃池/淘汰池，不参与可买/接近标记；保留研究档案，通常不再跟踪。</li>
+<li><strong>未完成估值</strong>：没有目标价（尚未完成深度研究或未设目标价），不能产生买入信号。</li>
+</ul>
+<p>历史快照：<code>watchlist/price-checks/2026-12-13.md</code> 与 <code>.csv</code>。HTML 版本按股票池着色：研究池（蓝）、观察池（黄）、持仓池（绿）、放弃池（灰）。</p>
+  </main>
+  <footer class="report-footer">
+    <p>本清单由 <code>scripts/price_check.py</code> 自动生成。目标价与政策来自 watchlist / valuation.json。</p>
+    <p>仅供观察，不构成投资建议。生成时间：2026-12-13 12:18。</p>
+  </footer>
+</div>
+</body>
+</html>
