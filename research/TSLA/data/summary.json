@@ -1,0 +1,31 @@
+{
+  "ticker": "TSLA",
+  "company": "Tesla, Inc.",
+  "cik": "0001318605",
+  "as_of": "2026-09-30",
+  "source": "SEC XBRL company facts (CIK 0001318605)",
+  "ttm": {
+    "revenue": 103570000000,
+    "operating_income": 3466000000,
+    "net_income": 3218000000,
+    "cfo": 18710000000,
+    "capex": 15407000000,
+    "da": 5670000000,
+    "sbc": 4300000000,
+    "fcf": 3303000000
+  },
+  "latest_balance": {
+    "equity": 89289000000,
+    "cash": 17853000000,
+    "securities": 27594000000,
+    "debt": 7956000000,
+    "finance_leases": 256000000,
+    "cash_and_securities": 45447000000,
+    "net_debt": -37235000000
+  },
+  "non_operating_assets": 0,
+  "ytd_revenue_growth": 0.12503217687269408,
+  "revenue_cagr_fy2016_fy2025": 0.33585223125112296,
+  "fcf_margin": 0.03189147436516366,
+  "operating_margin": 0.03346528917640244
+}

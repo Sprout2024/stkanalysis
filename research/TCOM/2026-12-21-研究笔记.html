@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="Investment Memo report renderer">
+<title>携程集团（Trip.com Group，TCOM / 9961.HK）研究笔记 · Investment Memo</title>
+<style>
+:root {
+  --ink: #1b2430;
+  --muted: #5d6b7a;
+  --line: #d9e1ea;
+  --soft: #f4f7fa;
+  --paper: #ffffff;
+  --accent: #164b78;
+  --accent-soft: #e8f0f7;
+  --warning: #8a5a00;
+  --warning-bg: #fff6df;
+  --danger: #9b2c2c;
+  --danger-bg: #fdecec;
+  --success: #1f6b45;
+  --success-bg: #e8f5ee;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: #edf1f5;
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.page {
+  width: min(1080px, calc(100% - 32px));
+  margin: 24px auto;
+  padding: 44px 56px 36px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 18px 50px rgba(25, 45, 70, 0.08);
+}
+
+.report-header {
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: 22px;
+  margin-bottom: 26px;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+h1 {
+  font-size: clamp(26px, 4vw, 38px);
+  line-height: 1.25;
+  margin: 0 0 14px;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 24px;
+  line-height: 1.35;
+  margin: 42px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  color: var(--accent);
+}
+
+h3 {
+  font-size: 19px;
+  line-height: 1.4;
+  margin: 28px 0 10px;
+}
+
+h4 {
+  font-size: 16px;
+  margin: 22px 0 8px;
+}
+
+p { margin: 10px 0; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.6;
+  background: var(--warning-bg);
+  color: var(--warning);
+  border: 1px solid #f0d99a;
+}
+.badge.approved { background: var(--success-bg); color: var(--success); border-color: #b7dfc7; }
+.badge.rejected { background: var(--danger-bg); color: var(--danger); border-color: #efc0c0; }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+button, .button {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+button:hover, .button:hover { background: #0f3b60; text-decoration: none; }
+.button.secondary {
+  background: #fff;
+  color: var(--accent);
+}
+.button.secondary:hover { background: var(--accent-soft); }
+
+.toc {
+  margin: 26px 0 34px;
+  padding: 18px 20px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.toc-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+.toc ul { margin: 0; padding-left: 18px; }
+.toc > ul { columns: 2; column-gap: 34px; }
+.toc li { margin: 2px 0; font-size: 14px; break-inside: avoid; }
+.toc ul ul { margin-top: 2px; }
+.toc a { color: var(--muted); }
+.toc a:hover { color: var(--accent); }
+
+main > p:first-of-type { font-size: 17px; }
+
+blockquote {
+  margin: 18px 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+  color: #2a4055;
+}
+blockquote p { margin: 4px 0; }
+
+ul, ol { padding-left: 26px; }
+li { margin: 4px 0; }
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 16px 0 22px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  display: table;
+}
+th, td {
+  border: 1px solid var(--line);
+  padding: 9px 11px;
+  vertical-align: top;
+}
+th {
+  background: var(--soft);
+  color: #294056;
+  font-weight: 700;
+  text-align: left;
+}
+tr:nth-child(even) td { background: #fbfcfd; }
+td[style*="text-align: right"], th[style*="text-align: right"] { text-align: right; }
+td[style*="text-align: center"], th[style*="text-align: center"] { text-align: center; }
+
+code {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.9em;
+  background: #f1f4f8;
+  border: 1px solid #e3e9f0;
+  border-radius: 5px;
+  padding: 1px 5px;
+}
+
+pre {
+  background: #0f1b28;
+  color: #e6edf5;
+  padding: 16px 18px;
+  border-radius: 10px;
+  overflow-x: auto;
+  line-height: 1.55;
+}
+pre code { background: none; border: 0; color: inherit; padding: 0; }
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 34px 0;
+}
+
+.check {
+  display: inline-block;
+  width: 1.35em;
+  color: var(--muted);
+  font-weight: 700;
+}
+.check-on { color: var(--success); }
+
+.report-footer {
+  margin-top: 44px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.report-footer p { margin: 4px 0; }
+
+.index-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin: 22px 0 30px;
+}
+.report-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px;
+  background: #fff;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+.report-card:hover {
+  box-shadow: 0 8px 24px rgba(25, 45, 70, 0.10);
+  transform: translateY(-1px);
+}
+.report-card .kind { color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; }
+.report-card h3 { margin: 6px 0 8px; font-size: 18px; }
+.report-card p { color: var(--muted); font-size: 13px; margin: 4px 0; }
+.report-card a { font-weight: 600; }
+
+.timeline-note {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: -8px;
+}
+
+@media (max-width: 760px) {
+  .page { margin: 0; width: 100%; border-radius: 0; padding: 28px 20px; }
+  .toc > ul { columns: 1; }
+  h2 { margin-top: 34px; }
+  table { font-size: 12.5px; }
+  th, td { padding: 7px 8px; }
+}
+
+/* 打印版：缩小字号、收紧间距，优先保证 A4 页数与可读性 */
+@page { size: A4; margin: 11mm 12mm 12mm; }
+
+@media print {
+  html, body {
+    background: #fff !important;
+    color: #111;
+    font-size: 10pt;
+    line-height: 1.42;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    box-shadow: none;
+    border: 0;
+    margin: 0;
+    width: 100%;
+    max-width: none;
+    padding: 0;
+  }
+  .no-print, .actions, button { display: none !important; }
+
+  .report-header {
+    border-bottom-width: 2px;
+    padding-bottom: 7px;
+    margin-bottom: 11px;
+  }
+  .eyebrow { font-size: 7.5pt; margin-bottom: 3px; letter-spacing: 0.12em; }
+  h1 { font-size: 19pt; line-height: 1.18; margin: 0 0 6px; }
+  h2 { font-size: 13pt; line-height: 1.22; margin: 14px 0 5px; padding-bottom: 3px; }
+  h3 { font-size: 11pt; line-height: 1.25; margin: 10px 0 4px; }
+  h4 { font-size: 10pt; line-height: 1.3; margin: 8px 0 3px; }
+  p { margin: 3px 0; orphans: 2; widows: 2; }
+  main > p:first-of-type { font-size: 10pt; }
+
+  .meta { gap: 4px; margin-top: 2px; }
+  .chip, .badge { font-size: 7.5pt; padding: 1px 6px; line-height: 1.3; }
+
+  .toc {
+    margin: 7px 0 10px;
+    padding: 5px 8px;
+    border-radius: 6px;
+  }
+  .toc-title { font-size: 8pt; margin-bottom: 3px; }
+  .toc > ul { columns: 3; column-gap: 16px; }
+  .toc li { font-size: 8.5pt; margin: 0; line-height: 1.3; }
+
+  blockquote {
+    margin: 6px 0;
+    padding: 5px 8px;
+    border-left-width: 3px;
+  }
+  blockquote p { margin: 2px 0; }
+
+  ul, ol { padding-left: 16px; margin: 3px 0 5px; }
+  li { margin: 1px 0; line-height: 1.35; }
+
+  .table-wrap { margin: 5px 0 8px; overflow: visible; }
+  table { font-size: 8.2pt; line-height: 1.22; break-inside: auto; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  th, td { padding: 2px 4px; }
+  th { font-size: 8pt; }
+  td, th { word-break: break-word; }
+
+  code { font-size: 8pt; padding: 0 2px; }
+  pre {
+    font-size: 8pt;
+    line-height: 1.28;
+    padding: 6px 8px;
+    margin: 5px 0 8px;
+    break-inside: avoid;
+  }
+
+  hr { margin: 10px 0; }
+  .report-footer { margin-top: 14px; padding-top: 6px; font-size: 7.5pt; }
+
+  h2, h3, h4 { break-after: avoid; }
+  pre, blockquote { break-inside: avoid; }
+  a { color: inherit; text-decoration: none; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="report-header">
+    <div class="eyebrow">Investment Memo · 研究报告</div>
+    <h1>携程集团（Trip.com Group，TCOM / 9961.HK）研究笔记</h1>
+    <div class="meta">
+      <span class="badge draft">待复核</span>
+      <span class="chip">代码 TCOM</span><span class="chip">研究员 lead</span><span class="chip">市场 / 行业 美股 / 港股 · 在线旅游平台</span><span class="chip">生成 2026-12-22 16:07</span>
+    </div>
+    <div class="actions no-print">
+      <button type="button" onclick="window.print()">打印 / 保存 PDF</button>
+      <a class="button secondary" href="../../reports/index.html">报告索引</a>
+    </div>
+  </header>
+  <nav class="toc no-print"><div class="toc-title">目录</div><div class="toc">
+<ul>
+<li><a href="#1">1. 结论先行</a></li>
+<li><a href="#2">2. 硬性过滤</a></li>
+<li><a href="#3">3. 评分摘要</a></li>
+<li><a href="#4">4. 关键问题与回答</a></li>
+<li><a href="#5">5. 数据来源与口径</a></li>
+<li><a href="#6">6. 下一步</a></li>
+</ul>
+</div>
+</nav>
+  <main>
+<blockquote>
+<p>研究日期：2026-12-21 ｜ 研究员：lead ｜ 价格日期：2026-12-18 ｜ 数据截止：2026-09-30（2026Q3）
+本笔记记录深度研究过程；完整结论、估值与风险见 <a href="2026-12-21-研究报告.html">研究报告</a>。无法验证的项目明确写“未验证”。</p>
+</blockquote>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>研究日期</td>
+<td>2026-12-21</td>
+</tr>
+<tr>
+<td>研究员</td>
+<td>lead</td>
+</tr>
+<tr>
+<td>市场 / 行业</td>
+<td>美股 / 港股 · 在线旅游平台</td>
+</tr>
+<tr>
+<td>当前价格 / 市值</td>
+<td>$42.43 / $26.24B（618.4M 基本股本）</td>
+</tr>
+<tr>
+<td>企业价值</td>
+<td>$13.23B（净现金 $3.30B，非经营性资产 $9.96B）</td>
+</tr>
+<tr>
+<td>股票池状态</td>
+<td>研究池（建仓候选；价格 <code>buy</code>，深度评分 84）</td>
+</tr>
+<tr>
+<td>一句话生意</td>
+<td>用 Ctrip/Qunar/Trip.com/Skyscanner 的供给网络与用户规模，把酒店、机票、打包游、商旅的预订变成佣金、广告与服务费</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>代码说明</strong>：携程在纳斯达克是 <strong>TCOM</strong>、港股 <strong>9961.HK</strong>；<strong>TRIP</strong> 是 TripAdvisor。本笔记研究携程，不是 TripAdvisor。</p>
+</blockquote>
+<hr />
+<h2 id="1">1. 结论先行</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>初步结论</td>
+<td><strong>研究池 · 建仓候选</strong>；价格已进入买入区间，但本次只研究、不自动建仓</td>
+</tr>
+<tr>
+<td>综合评分</td>
+<td><strong>84/100</strong>（能力圈 8 / 护城河 19 / 管理层 12 / 财务 22 / 估值 23）</td>
+</tr>
+<tr>
+<td>中性价值 / 买入价</td>
+<td>$66.53 / <strong>$46.57</strong>（要求缓冲 30%）；现价 $42.43，状态 <code>buy</code></td>
+</tr>
+<tr>
+<td>安全边际 / 隐含 IRR</td>
+<td><strong>36.2%</strong> / <strong>18.8%</strong>（hurdle 10.5%）</td>
+</tr>
+<tr>
+<td>最大不确定性</td>
+<td>SAMR 整改对平台货币化的长期影响；国内美团/抖音/飞猪竞争；国际增长的利润率</td>
+</tr>
+<tr>
+<td>下一步</td>
+<td>另写建仓报告并通过复核；前置条件：SAMR 整改落地 + 2027 收入 ≥5% + 正常化经营利润率 ≥22%</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="2">2. 硬性过滤</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>检查项</th>
+<th>结论</th>
+<th>证据/理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1</td>
+<td>能否一句话说清生意</td>
+<td>通过</td>
+<td>住宿/交通/打包/商旅/广告佣金；供给网络 + 用户规模</td>
+</tr>
+<tr>
+<td>F2</td>
+<td>是否在能力圈、10 年可预测</td>
+<td>通过</td>
+<td>旅游需求长期存在、平台模式可理解；但监管/竞争让可预测性只有 <code>medium</code></td>
+</tr>
+<tr>
+<td>F3</td>
+<td>管理层诚信</td>
+<td>通过</td>
+<td>20-F/6-K 完整；SAMR 调查/罚款/contra-revenue 如实披露；无造假/占资记录</td>
+</tr>
+<tr>
+<td>F4</td>
+<td>是否依赖股权融资</td>
+<td>通过</td>
+<td>2025 CFO RMB14.4B、FCF RMB13.6B；回购 $4.4B + 股息 $1.4B；无增发</td>
+</tr>
+<tr>
+<td>F5</td>
+<td>会计可信</td>
+<td>通过，需正常化</td>
+<td>XBRL 年报 + 6-K 季报可逐项核对；2025 净利含 RMB15.2B 处置收益，2026Q2 含 RMB5.18B 罚款</td>
+</tr>
+<tr>
+<td>F6</td>
+<td>信息充分</td>
+<td>通过</td>
+<td>20-F、6-K、CNBC 价格；季度无现金流量表，TTM CFO 用 FY2025 代理（已标注）</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>能力圈声明</strong>：</p>
+<ul>
+<li>利润来源：酒店/机票/打包游/商旅的佣金 + 广告/金融等增值服务；成本主要是研发、客服、销售营销与支付。</li>
+<li>我为什么能理解：预订链路简单、分部披露清楚、单位经济可拆（收入 − 成本 − 营销 = 经营利润）。</li>
+<li>未来 10 年最可能改变这门生意的三件事：① SAMR/平台监管改变佣金与规则；② 美团/抖音/飞猪用内容+本地生活切国内份额；③ 国际 OTA（Booking/Expedia/Agoda）与 AI 行程规划改变流量入口。</li>
+<li>我明确不知道的：SAMR 整改的最终规则；国际收入占比与真实利润率（公司只给增速，不给绝对额）；战略股权（MakeMyTrip/同程等）的可变现价值。</li>
+</ul>
+<hr />
+<h2 id="3">3. 评分摘要</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th style="text-align: right;">得分</th>
+<th>关键证据</th>
+<th>扣分理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>能力圈</td>
+<td style="text-align: right;">8/10</td>
+<td>生意简单、数据透明、平台模式可理解</td>
+<td>监管与竞争让 10 年可预测性只有 2/4</td>
+</tr>
+<tr>
+<td>护城河</td>
+<td style="text-align: right;">19/25</td>
+<td>170 万房源、680 航司、6 万伙伴、90% 移动端、26 客服中心；品牌/服务</td>
+<td>国内被美团/抖音/飞猪分流；转换成本低；SAMR 可改规则</td>
+</tr>
+<tr>
+<td>管理层</td>
+<td style="text-align: right;">12/15</td>
+<td>创始人仍在；$5B 回购、$0.30 股息、MakeMyTrip 减持；战略连续</td>
+<td>现金/投资过多拖低 ROE；VIE/ADR 治理折价；关联交易未逐项核对</td>
+</tr>
+<tr>
+<td>财务质量</td>
+<td style="text-align: right;">22/25</td>
+<td>正常化 EBIT $2.34B、FCF $2.02B、ROIC 20.2%、净现金 $3.3B、利息净收入为正</td>
+<td>报表净利受一次性项目扰动；ROE 10%–12%；收入增速降到 5%</td>
+</tr>
+<tr>
+<td>估值</td>
+<td style="text-align: right;">23/25</td>
+<td>三情景 DCF + 反向 DCF + 倍数/净现金；MOS 36.2%、IRR 18.8%</td>
+<td>监管/折现率敏感；非经营性资产 30% 折价；安全 15/15、可信 4/5、隐含 4/5</td>
+</tr>
+<tr>
+<td><strong>合计</strong></td>
+<td style="text-align: right;"><strong>84/100</strong></td>
+<td></td>
+<td><strong>≥80 且价格通过 → 建仓候选</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>护城河类型：<strong>网络效应 + 无形资产（品牌/服务）+ 规模</strong>
+护城河趋势：<strong>整体稳定，国内承压、国际增强</strong></p>
+<hr />
+<h2 id="4">4. 关键问题与回答</h2>
+<h3 id="41-samr">4.1 SAMR 罚款是“一次性”，还是“永久折价”？</h3>
+<ul>
+<li>事实：2026-01 SAMR 立案；2026Q2 罚款 <strong>RMB5.18B</strong>（约 FY2025 收入 8.3%，法定上限 10%），计入 G&amp;A；Q2 还出现“contra-revenue”冲减住宿收入；Q3 没有再罚款。</li>
+<li>影响：罚款本身是一次性现金，但整改可能改变平台规则（价格工具、商家规则、二选一），压低佣金率/广告加载率。我们把罚款加回，同时把 base 的 EBIT 利润率从 25.3% 降到 23.5% 起点，2036 年才回到 25%。</li>
+<li>结论：<strong>一次性罚款可加回，监管折价不能完全加回</strong>；这是 <code>medium</code> 可预测性、30% 缓冲的原因。</li>
+</ul>
+<h3 id="42-q1-17-q3-5">4.2 增长为什么从 Q1 的 +17% 降到 Q3 的 +5%？</h3>
+<ul>
+<li>Q1 收入 +17.2%（16.208B），Q2 +5.5%（15.663B），Q3 +5.0%（19.253B）；9M +8.7%。</li>
+<li>国际平台总预订 Q1 +65%、Q2 +50%、Q3 +50%；入境游 Q1 +90%、Q2/Q3 高双位数。国际是增量。</li>
+<li>国内交通票务 Q3 <strong>-1%</strong>、住宿 +6%；国内酒店/交通基数大、增速低，且 SAMR 整改压制货币化。</li>
+<li>成本：Q3 销售营销 +10.8%、G&amp;A +8.7%、COGS +8.5%，均快于收入 +5%；调整后 EBITDA 利润率 33.0%（仍健康，但比 2025Q3 的 34.6% 低）。</li>
+<li>结论：<strong>国际高增长 + 国内低增长 + 投入上升</strong>，是“用利润率换全球化”的阶段。</li>
+</ul>
+<h3 id="43">4.3 现金/投资到底值多少？</h3>
+<ul>
+<li>2026-09-30：现金 53.37B + 短期投资 26.89B + 长期投资 48.86B = <strong>129.12B</strong>；债务 30.63B + 租赁 0.63B → 净现金 <strong>22.10B</strong>。</li>
+<li>长期投资中含定存/理财 <strong>18.90B</strong>（按账面）、战略股权约 <strong>29.96B</strong>（MakeMyTrip、同程等）。</li>
+<li>估值处理：短期投资 + 长期定存按账面；战略股权 <strong>70%</strong>（30% 流动性/税务折价）；非经营性资产 <strong>66.77B（$9.96B）</strong>；净现金+非经营性资产 <strong>88.87B（$13.26B，市值 50.5%）</strong>。</li>
+<li>结论：<strong>下行缓冲厚，但不能把 129B 全算现金</strong>；战略股权的价值需要折价，且变现受制于市场/监管。</li>
+</ul>
+<h3 id="44">4.4 资本配置是否理性？</h3>
+<ul>
+<li>2025 回购 RMB4.40B + 股息 RMB1.42B（$0.30/ADS）；2025-08 新授权 <strong>$5B</strong>（约当前市值 19%）。</li>
+<li>股本：2025 稀释 698.4M → 2026Q3 639.9M（-8.4%）；基本 618.4M。</li>
+<li>MakeMyTrip 减持 $3.0B，确认 RMB15.2B 收益；仍是最大少数股东。</li>
+<li>结论：<strong>回购价总体理性、股东回报转向明确</strong>；但现金/投资太多，ROE 被稀释；资本配置 4/5。</li>
+</ul>
+<h3 id="45">4.5 现价是否便宜？</h3>
+<ul>
+<li>中性 DCF $66.53（bear $48.78 / bull $76.62）；现价 $42.43，MOS 36.2%；买入价 $46.57，status buy。</li>
+<li>现价对应 <strong>5.7x EV/EBIT、4.6x EV/EBITDA、12.3x 正常化 P/E、7.7% FCF 收益率</strong>；净现金+投资占市值 50.5%。</li>
+<li>反向 DCF：现价隐含 10 年收入增速比 base 低约 <strong>10.7pp</strong>（约 -4% 到 -8%/年），比 bear 更悲观。</li>
+<li>结论：<strong>便宜是真的，但原因是监管/竞争/降速；风险收益偏上行，需仓位纪律</strong>。</li>
+</ul>
+<hr />
+<h2 id="5">5. 数据来源与口径</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>数据</th>
+<th>来源</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FY2017–FY2025</td>
+<td>SEC XBRL company facts（20-F）</td>
+<td>us-gaap 标签；RMB</td>
+</tr>
+<tr>
+<td>2026 9M</td>
+<td>Q1/Q2/Q3 2026 6-K 业绩 exhibit 99.1</td>
+<td>手工转录：收入、COGS、经营利润、净利、D&amp;A、SBC、税</td>
+</tr>
+<tr>
+<td>2026-09-30 资产负债表</td>
+<td>Q3 2026 6-K</td>
+<td>现金、短投、长投、债务、租赁、少数股东、权益</td>
+</tr>
+<tr>
+<td>正常化 EBIT</td>
+<td>报表 EBIT + RMB5.18B SAMR 罚款</td>
+<td>罚款一次性；监管整改影响通过 base 利润率下调体现</td>
+</tr>
+<tr>
+<td>TTM CFO</td>
+<td>FY2025 CFO RMB14.38B（代理）</td>
+<td>季度 6-K 不含现金流量表；capex 估 RMB850M</td>
+</tr>
+<tr>
+<td>非经营性资产</td>
+<td>短投 + 长投定存 + 70% 战略股权</td>
+<td>30% 流动性/税务折价</td>
+</tr>
+<tr>
+<td>价格</td>
+<td>CNBC quote API 2026-12-18</td>
+<td>$42.43；52 周 $78.99/$37.58</td>
+</tr>
+<tr>
+<td>汇率</td>
+<td>6.7045 RMB/USD</td>
+<td>2026-09-30 美联储认证汇率</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>未验证/待补</strong>：</p>
+<ul>
+<li>国际收入绝对额与分部利润率（公司只给增速）。</li>
+<li>战略股权的逐项市值/账面（MakeMyTrip、同程等）。</li>
+<li>2026Q4 与 2027 公司指引。</li>
+<li>SAMR 整改的最终规则与执行细则。</li>
+</ul>
+<hr />
+<h2 id="6">6. 下一步</h2>
+<ol>
+<li>2027-02-25 FY2026 业绩：核对全年收入、正常化经营利润率、SAMR 整改进展、回购、2027 指引。</li>
+<li>若决定建仓：另写建仓报告（模板见 <code>docs/templates/entry-report.md</code>），首笔 ≤1/3、上限 3%，并记录复核人。</li>
+<li>价格触发：≤$40 或 ≥$66.53 即时复核。</li>
+</ol>
+<blockquote>
+<p>本笔记仅为研究记录，不构成投资建议。</p>
+</blockquote>
+  </main>
+  <footer class="report-footer">
+    <p>本报告由 Markdown 源文件自动渲染生成，源文件：<code>research/TCOM/2026-12-21-研究笔记.md</code>。</p>
+    <p>数据与估值有明确截止日；报告不构成投资建议。生成时间：2026-12-22 16:07。</p>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,252 @@
+{
+  "record_type": "position_opening",
+  "version": "v1.0",
+  "record_date": "2026-12-15",
+  "status": "reviewed",
+  "append_only": true,
+  "ticker": "0700",
+  "company": "Tencent Holdings Limited",
+  "market": "HKEX",
+  "currency": "HKD",
+  "capital_pool_usd": 500000,
+  "capital_pool_hkd": 3915000,
+  "fx_usdhkd": 7.83,
+  "capital_pool_confirmed": true,
+  "account": "personal_long_term_capital",
+  "leverage": false,
+  "redeemable": false,
+  "position": {
+    "shares": 100,
+    "avg_cost": 349.0,
+    "cost_basis_hkd": 34900.0,
+    "cost_basis_usd": 4457.22,
+    "fees_hkd": 0.0,
+    "weight_pct": 0.891,
+    "target_weight_pct": 4.75,
+    "max_weight_pct": 6.0,
+    "max_cost_hkd": 234900.0,
+    "pool": "持仓池"
+  },
+  "trade": {
+    "date": "2026-12-14",
+    "record_date": "2026-12-15",
+    "side": "buy",
+    "shares": 100,
+    "price_hkd": 349.0,
+    "amount_hkd": 34900.0,
+    "market_price_at_record_close_hkd": 351.2,
+    "discount_to_close_pct": -0.626,
+    "note": "成交日期按港股最近交易日 2026-12-14 登记；研究者 2026-12-15 盘前确认。若券商对账单日期不同，以对账单为准并在追加记录中更正。"
+  },
+  "add_ladder": [
+    {
+      "tier": 1,
+      "trigger": "349.00",
+      "shares": 100,
+      "cumulative_shares": 100,
+      "cumulative_cost_hkd": 34900.0,
+      "weight_pct": 0.891,
+      "status": "executed",
+      "note": "建仓价低于买入价上限 18.31%，MOS 34.65%"
+    },
+    {
+      "tier": 2,
+      "trigger": "<=330.00",
+      "shares": 200,
+      "cumulative_shares": 300,
+      "cumulative_cost_hkd": 100900.0,
+      "weight_pct": 2.577,
+      "status": "planned"
+    },
+    {
+      "tier": 3,
+      "trigger": "<=310.00",
+      "shares": 100,
+      "cumulative_shares": 400,
+      "cumulative_cost_hkd": 131900.0,
+      "weight_pct": 3.369,
+      "status": "planned"
+    },
+    {
+      "tier": 4,
+      "trigger": "<=294.00",
+      "shares": 100,
+      "cumulative_shares": 500,
+      "cumulative_cost_hkd": 161300.0,
+      "weight_pct": 4.12,
+      "status": "planned",
+      "note": "触发价等于悲观价值 × 0.8 的深度价值价 294.35（取整 294）"
+    },
+    {
+      "tier": 5,
+      "trigger": "<=270.00",
+      "shares": 100,
+      "cumulative_shares": 600,
+      "cumulative_cost_hkd": 188300.0,
+      "weight_pct": 4.809,
+      "status": "optional_top_up"
+    },
+    {
+      "tier": "cap",
+      "trigger": null,
+      "shares": null,
+      "cumulative_shares": 600,
+      "cumulative_cost_hkd": 234900.0,
+      "weight_pct": 6.0,
+      "status": "hard_cap"
+    }
+  ],
+  "valuation_anchor": {
+    "bear_hkd": 367.94,
+    "base_hkd": 534.01,
+    "bull_hkd": 682.22,
+    "required_buffer": 0.2,
+    "predictability": "high",
+    "capital_profile": "long_term",
+    "buy_price_hkd": 427.21,
+    "deep_value_hkd": 294.35,
+    "margin_of_safety_at_entry": 0.3465,
+    "entry_vs_buy_price_pct": -0.1831,
+    "entry_vs_bear_pct": -0.0515,
+    "implied_irr_base": 0.1471,
+    "implied_irr_bull": 0.1787,
+    "implied_irr_bear": 0.1048,
+    "hurdle": 0.1,
+    "discount_rate": 0.1,
+    "terminal_growth": 0.025,
+    "fx_cny_hkd": 1.1737,
+    "fx_usd_hkd": 7.83
+  },
+  "thesis": [
+    {
+      "id": 1,
+      "statement": "核心业务仍有中个位数至高个位数增长，AI 只是边际拖累",
+      "evidence": "2026Q3 收入 RMB207.3B（+8%）；剔除新 AI 产品经营利润 RMB83.3B（+8%）、利润率 40%；国内游戏 +11%、广告 +19%、云 +35%",
+      "kpi": [
+        "revenue_growth>=0.05",
+        "ex_ai_operating_margin>=0.38",
+        "cloud_growth>=0.20"
+      ],
+      "falsifier": "收入增速连续两季 <3%；剔除 AI 后经营利润率 <36%；云增速 <15%"
+    },
+    {
+      "id": 2,
+      "statement": "AI 资本开支是 2026–2027 的周期高峰，2028 起 FCF 修复",
+      "evidence": "9M2026 capex RMB166B；Q3 capex RMB81.4B、FCF -RMB69.1B（剔除算力预付款后 +16.9B）；管理层指引 capex 2026–2027 见顶、2028 改善",
+      "kpi": [
+        "capex_to_revenue_declining_2027",
+        "fcf_positive_2028"
+      ],
+      "falsifier": "2027 capex 仍 >25% 收入且云增速 <15%；FCF 连续两年为负"
+    },
+    {
+      "id": 3,
+      "statement": "投资组合与净现金提供估值底",
+      "evidence": "上市投资 FV RMB505.4B + 非上市账面 RMB397.2B；净负债仅 RMB13.7B；现金资源 RMB456B；2025 年回购 HKD80.0B",
+      "kpi": [
+        "investment_portfolio_fv>=700000",
+        "net_debt<=150000",
+        "buyback_resumed"
+      ],
+      "falsifier": "投资组合 FV <RMB700B；大额非核心并购/救助；净负债 >RMB150B"
+    }
+  ],
+  "entry_gates": {
+    "price": "<=427.21",
+    "implied_irr": ">=0.10",
+    "max_weight_pct": 6.0,
+    "portfolio_check": "<=6% cost cap and no better opportunity with >=3pp higher IRR"
+  },
+  "business_gates": [
+    "季度收入增速连续两季 <3% → 停止加仓",
+    "剔除新 AI 产品经营利润率 <36% → 停止加仓",
+    "云收入增速 <15% → 停止加仓",
+    "2027 capex 仍 >25% 收入且云增速 <15% → 复核减仓",
+    "微信 MAU 连续两年下降 → 复核减仓",
+    "净负债 >RMB150B 或大额非核心并购/救助 → 复核清仓"
+  ],
+  "risk_budget": {
+    "stress_price_hkd": 294.35,
+    "stress_drop_pct": -0.1566,
+    "impact_now_pct": -0.14,
+    "impact_at_planned_4_12_pct": -0.645,
+    "impact_at_optional_4_81_pct": -0.753
+  },
+  "holding_terms": {
+    "horizon_years": "5-10",
+    "minimum_hold_years": 3,
+    "stop_loss": false,
+    "sell_only_on_fundamentals": true,
+    "leverage": false
+  },
+  "sell_conditions": [
+    {
+      "id": "S1",
+      "condition": "收入增速连续两季 <3%，或 2027 capex 仍 >25% 收入且云增速 <15%",
+      "action": "复核后减仓/清仓"
+    },
+    {
+      "id": "S2",
+      "condition": "微信 MAU 连续两年下降；广告份额被字节持续侵蚀；剔除 AI 后经营利润率 <36%",
+      "action": "减仓"
+    },
+    {
+      "id": "S3",
+      "condition": "投资组合被大规模用于非核心并购/救助；高位大额回购同时基本面恶化",
+      "action": "清仓"
+    },
+    {
+      "id": "S4",
+      "condition": "价格 ≥HK$682 且出现 IRR 高出 ≥3pp 的标的",
+      "action": "复核是否减仓"
+    }
+  ],
+  "review_calendar": [
+    {
+      "date": "2027-03-31",
+      "event": "FY2026 全年结果 + 2027 capex 指引",
+      "owner": "lead"
+    },
+    {
+      "date": "2027-08",
+      "event": "2027Q2 半年报（云/广告/游戏与 FCF）",
+      "owner": "lead"
+    },
+    {
+      "date": "2028-03",
+      "event": "年度复检：AI 回报、投资组合、回购",
+      "owner": "lead"
+    }
+  ],
+  "evidence_hashes": {
+    "configs/0700.json": "264e2ee8764867c10ee2e68cc11e9c53a99af0b35fadb91f1b6eca766c67cac4",
+    "research/0700/data/valuation.json": "919c8192e36bb29e19892abe52af3293edaa898ef0d6a2c8ac14bc79e25891c6",
+    "research/0700/2026-12-12-研究报告.md": "b654c80fb4709c52083c486d00d8ea477877da181330a9fffd6d5101c3fccfbb",
+    "reports/0700-20261212-建仓评估报告.md": "8c7b3d024774384f9d90bfdcff773ec53bb51e4f46a2d7254740ef961f404b55"
+  },
+  "signatories": {
+    "decision_maker": {
+      "name": "account_holder",
+      "date": "2026-12-14",
+      "status": "signed"
+    },
+    "reviewer": {
+      "name": "daniel",
+      "date": "2026-12-15",
+      "status": "signed"
+    }
+  },
+  "review": {
+    "reviewer": "daniel",
+    "date": "2026-12-15",
+    "result": "approved",
+    "scope": [
+      "trade",
+      "cumulative_position",
+      "valuation_anchor",
+      "add_ladder",
+      "holding_terms",
+      "sell_conditions"
+    ]
+  }
+}

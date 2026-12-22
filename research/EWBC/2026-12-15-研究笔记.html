@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="Investment Memo report renderer">
+<title>华美银行（East West Bancorp, Inc.，EWBC）研究笔记 · Investment Memo</title>
+<style>
+:root {
+  --ink: #1b2430;
+  --muted: #5d6b7a;
+  --line: #d9e1ea;
+  --soft: #f4f7fa;
+  --paper: #ffffff;
+  --accent: #164b78;
+  --accent-soft: #e8f0f7;
+  --warning: #8a5a00;
+  --warning-bg: #fff6df;
+  --danger: #9b2c2c;
+  --danger-bg: #fdecec;
+  --success: #1f6b45;
+  --success-bg: #e8f5ee;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: #edf1f5;
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.page {
+  width: min(1080px, calc(100% - 32px));
+  margin: 24px auto;
+  padding: 44px 56px 36px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 18px 50px rgba(25, 45, 70, 0.08);
+}
+
+.report-header {
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: 22px;
+  margin-bottom: 26px;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+h1 {
+  font-size: clamp(26px, 4vw, 38px);
+  line-height: 1.25;
+  margin: 0 0 14px;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 24px;
+  line-height: 1.35;
+  margin: 42px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  color: var(--accent);
+}
+
+h3 {
+  font-size: 19px;
+  line-height: 1.4;
+  margin: 28px 0 10px;
+}
+
+h4 {
+  font-size: 16px;
+  margin: 22px 0 8px;
+}
+
+p { margin: 10px 0; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.6;
+  background: var(--warning-bg);
+  color: var(--warning);
+  border: 1px solid #f0d99a;
+}
+.badge.approved { background: var(--success-bg); color: var(--success); border-color: #b7dfc7; }
+.badge.rejected { background: var(--danger-bg); color: var(--danger); border-color: #efc0c0; }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+button, .button {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+button:hover, .button:hover { background: #0f3b60; text-decoration: none; }
+.button.secondary {
+  background: #fff;
+  color: var(--accent);
+}
+.button.secondary:hover { background: var(--accent-soft); }
+
+.toc {
+  margin: 26px 0 34px;
+  padding: 18px 20px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.toc-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+.toc ul { margin: 0; padding-left: 18px; }
+.toc > ul { columns: 2; column-gap: 34px; }
+.toc li { margin: 2px 0; font-size: 14px; break-inside: avoid; }
+.toc ul ul { margin-top: 2px; }
+.toc a { color: var(--muted); }
+.toc a:hover { color: var(--accent); }
+
+main > p:first-of-type { font-size: 17px; }
+
+blockquote {
+  margin: 18px 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+  color: #2a4055;
+}
+blockquote p { margin: 4px 0; }
+
+ul, ol { padding-left: 26px; }
+li { margin: 4px 0; }
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 16px 0 22px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  display: table;
+}
+th, td {
+  border: 1px solid var(--line);
+  padding: 9px 11px;
+  vertical-align: top;
+}
+th {
+  background: var(--soft);
+  color: #294056;
+  font-weight: 700;
+  text-align: left;
+}
+tr:nth-child(even) td { background: #fbfcfd; }
+td[style*="text-align: right"], th[style*="text-align: right"] { text-align: right; }
+td[style*="text-align: center"], th[style*="text-align: center"] { text-align: center; }
+
+code {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.9em;
+  background: #f1f4f8;
+  border: 1px solid #e3e9f0;
+  border-radius: 5px;
+  padding: 1px 5px;
+}
+
+pre {
+  background: #0f1b28;
+  color: #e6edf5;
+  padding: 16px 18px;
+  border-radius: 10px;
+  overflow-x: auto;
+  line-height: 1.55;
+}
+pre code { background: none; border: 0; color: inherit; padding: 0; }
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 34px 0;
+}
+
+.check {
+  display: inline-block;
+  width: 1.35em;
+  color: var(--muted);
+  font-weight: 700;
+}
+.check-on { color: var(--success); }
+
+.report-footer {
+  margin-top: 44px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.report-footer p { margin: 4px 0; }
+
+.index-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin: 22px 0 30px;
+}
+.report-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px;
+  background: #fff;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+.report-card:hover {
+  box-shadow: 0 8px 24px rgba(25, 45, 70, 0.10);
+  transform: translateY(-1px);
+}
+.report-card .kind { color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; }
+.report-card h3 { margin: 6px 0 8px; font-size: 18px; }
+.report-card p { color: var(--muted); font-size: 13px; margin: 4px 0; }
+.report-card a { font-weight: 600; }
+
+.timeline-note {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: -8px;
+}
+
+@media (max-width: 760px) {
+  .page { margin: 0; width: 100%; border-radius: 0; padding: 28px 20px; }
+  .toc > ul { columns: 1; }
+  h2 { margin-top: 34px; }
+  table { font-size: 12.5px; }
+  th, td { padding: 7px 8px; }
+}
+
+/* 打印版：缩小字号、收紧间距，优先保证 A4 页数与可读性 */
+@page { size: A4; margin: 11mm 12mm 12mm; }
+
+@media print {
+  html, body {
+    background: #fff !important;
+    color: #111;
+    font-size: 10pt;
+    line-height: 1.42;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    box-shadow: none;
+    border: 0;
+    margin: 0;
+    width: 100%;
+    max-width: none;
+    padding: 0;
+  }
+  .no-print, .actions, button { display: none !important; }
+
+  .report-header {
+    border-bottom-width: 2px;
+    padding-bottom: 7px;
+    margin-bottom: 11px;
+  }
+  .eyebrow { font-size: 7.5pt; margin-bottom: 3px; letter-spacing: 0.12em; }
+  h1 { font-size: 19pt; line-height: 1.18; margin: 0 0 6px; }
+  h2 { font-size: 13pt; line-height: 1.22; margin: 14px 0 5px; padding-bottom: 3px; }
+  h3 { font-size: 11pt; line-height: 1.25; margin: 10px 0 4px; }
+  h4 { font-size: 10pt; line-height: 1.3; margin: 8px 0 3px; }
+  p { margin: 3px 0; orphans: 2; widows: 2; }
+  main > p:first-of-type { font-size: 10pt; }
+
+  .meta { gap: 4px; margin-top: 2px; }
+  .chip, .badge { font-size: 7.5pt; padding: 1px 6px; line-height: 1.3; }
+
+  .toc {
+    margin: 7px 0 10px;
+    padding: 5px 8px;
+    border-radius: 6px;
+  }
+  .toc-title { font-size: 8pt; margin-bottom: 3px; }
+  .toc > ul { columns: 3; column-gap: 16px; }
+  .toc li { font-size: 8.5pt; margin: 0; line-height: 1.3; }
+
+  blockquote {
+    margin: 6px 0;
+    padding: 5px 8px;
+    border-left-width: 3px;
+  }
+  blockquote p { margin: 2px 0; }
+
+  ul, ol { padding-left: 16px; margin: 3px 0 5px; }
+  li { margin: 1px 0; line-height: 1.35; }
+
+  .table-wrap { margin: 5px 0 8px; overflow: visible; }
+  table { font-size: 8.2pt; line-height: 1.22; break-inside: auto; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  th, td { padding: 2px 4px; }
+  th { font-size: 8pt; }
+  td, th { word-break: break-word; }
+
+  code { font-size: 8pt; padding: 0 2px; }
+  pre {
+    font-size: 8pt;
+    line-height: 1.28;
+    padding: 6px 8px;
+    margin: 5px 0 8px;
+    break-inside: avoid;
+  }
+
+  hr { margin: 10px 0; }
+  .report-footer { margin-top: 14px; padding-top: 6px; font-size: 7.5pt; }
+
+  h2, h3, h4 { break-after: avoid; }
+  pre, blockquote { break-inside: avoid; }
+  a { color: inherit; text-decoration: none; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="report-header">
+    <div class="eyebrow">Investment Memo · 研究报告</div>
+    <h1>华美银行（East West Bancorp, Inc.，EWBC）研究笔记</h1>
+    <div class="meta">
+      <span class="badge draft">待复核</span>
+      <span class="chip">代码 EWBC</span><span class="chip">研究员 lead</span><span class="chip">市场 / 行业 美股（Nasdaq）· 银行/跨境商业金融</span><span class="chip">生成 2026-12-22 16:07</span>
+    </div>
+    <div class="actions no-print">
+      <button type="button" onclick="window.print()">打印 / 保存 PDF</button>
+      <a class="button secondary" href="../../reports/index.html">报告索引</a>
+    </div>
+  </header>
+  <nav class="toc no-print"><div class="toc-title">目录</div><div class="toc">
+<ul>
+<li><a href="#1">1. 结论先行</a></li>
+<li><a href="#2">2. 硬性过滤</a></li>
+<li><a href="#3">3. 关键问题与回答</a></li>
+<li><a href="#4">4. 数据来源与口径</a></li>
+<li><a href="#5">5. 未验证 / 待跟踪</a></li>
+<li><a href="#6">6. 下一步</a></li>
+</ul>
+</div>
+</nav>
+  <main>
+<blockquote>
+<p>过程性工作底稿，不替代完整研究报告。完整结论见 <a href="2026-12-15-研究报告.html">研究报告</a>。</p>
+</blockquote>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>研究日期</td>
+<td>2026-12-15</td>
+</tr>
+<tr>
+<td>研究员</td>
+<td>lead</td>
+</tr>
+<tr>
+<td>市场 / 行业</td>
+<td>美股（Nasdaq）· 银行/跨境商业金融</td>
+</tr>
+<tr>
+<td>当前价格 / 市值</td>
+<td>$110.46 / $15.14B（2026-12-14 收盘）</td>
+</tr>
+<tr>
+<td>估值倍数</td>
+<td>P/E 10.5x、P/B 1.67x、P/TBV 1.77x、股息率 2.9%</td>
+</tr>
+<tr>
+<td>股票池状态</td>
+<td>观察池（深度评分 70）</td>
+</tr>
+<tr>
+<td>一句话生意</td>
+<td>以加州为基地、专注亚裔社区与美国—亚洲跨境业务的商业银行为主，靠低成本存款、关系型贷款与跨境服务赚净息差和手续费</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="1">1. 结论先行</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>初步结论</td>
+<td><strong>观察，不建仓</strong>：优质区域银行（ROTCE 17.2%、效率率 34.4%、CET1 15.4%、NPL 0.29%），但现价仅低于中枢价值 5.2%，未达 30% 要求缓冲</td>
+</tr>
+<tr>
+<td>综合评分</td>
+<td><strong>70/100</strong>（能力圈 8、护城河 19、管理层 13、财务 22、估值 8）</td>
+</tr>
+<tr>
+<td>中性价值 / 买入价</td>
+<td>$116.50 / <strong>$81.55</strong>（要求缓冲 30%）；现价状态 <code>wait</code></td>
+</tr>
+<tr>
+<td>模型区间</td>
+<td>剩余收益 bear $79.92 / base $106.54 / bull $128.00；交叉验证 P/B–ROE $116.72、P/E $126.24</td>
+</tr>
+<tr>
+<td>隐含权益成本（现价）</td>
+<td>9.29%（我们要求 9.5%，低 0.21pp）</td>
+</tr>
+<tr>
+<td>最大不确定性</td>
+<td>加州 CRE（占总贷款 37%、加州占 CRE 68%）的信用周期；45% 的未保险存款占比在压力情景下的稳定性</td>
+</tr>
+<tr>
+<td>下一步</td>
+<td>等待 ≤$93.20（20% 缓冲）或 ≤$81.55（政策 30% 缓冲）；2027-01-20 Q4 复核</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="2">2. 硬性过滤</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>检查项</th>
+<th>结论</th>
+<th>证据/理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1</td>
+<td>能否一句话说清生意</td>
+<td>通过</td>
+<td>净利息收入 2026 9M $2,075M（87%）+ 非利息收入 $313M（13%）；存贷利差 + 手续费</td>
+</tr>
+<tr>
+<td>F2</td>
+<td>能力圈 / 10 年可预测</td>
+<td>通过</td>
+<td>银行模式可理解；但信用/利率周期使 10 年盈利可预测性为 medium，不是“非常确定”</td>
+</tr>
+<tr>
+<td>F3</td>
+<td>管理层诚信</td>
+<td>通过</td>
+<td>1992 年至今的董事长/CEO Dominic Ng；披露透明；无重大监管处罚/造假；2026Q3 主动增加拨备</td>
+</tr>
+<tr>
+<td>F4</td>
+<td>依赖股权融资</td>
+<td>通过</td>
+<td>CET1 15.41%、TCE 10.02%；2026 9M 回购 $98.8M、分红 $333.6M；无增发</td>
+</tr>
+<tr>
+<td>F5</td>
+<td>会计可信</td>
+<td>通过</td>
+<td>10-K/10-Q 标准 US GAAP；审计无保留；AFS 公允价值与 AOCI 披露完整</td>
+</tr>
+<tr>
+<td>F6</td>
+<td>信息充分</td>
+<td>通过</td>
+<td>10-K/10-Q、季度 8-K 新闻稿、Call Report 口径的未保险存款披露</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="3">3. 关键问题与回答</h2>
+<h3 id="31">3.1 净息差能否守住？</h3>
+<ul>
+<li>2026Q3 NIM <strong>3.49%</strong>（环比 +6bp、同比 -4bp）；9M <strong>3.47%</strong>（同比 +6bp）；2025 全年 <strong>3.41%</strong>、2024 <strong>3.27%</strong>。</li>
+<li>资产端：贷款收益率 6.05%（环比 +3bp）、生息资产收益率 5.45%（+4bp）；负债端：计息存款成本 2.81%（环比持平）、总资金成本 2.17%（-2bp）。</li>
+<li>结构：非息存款占存款 <strong>26%</strong>（2026Q3，同比 NIB +15%）；存款总额 $71.5B（+7% YoY）。</li>
+<li>结论：<strong>NIM 在 3.4%–3.5% 附近有支撑</strong>，但若美联储快速降息、贷款重新定价快于存款，NIM 可能回到 3.2%–3.3%。这是 medium 可预测性的核心原因。</li>
+</ul>
+<h3 id="32">3.2 信用质量是否真的稳健？</h3>
+<ul>
+<li>2026Q3：NPL <strong>$174M（0.29%）</strong>、NPA <strong>$256M（0.30%）</strong>、净核销 <strong>$22M（0.15% 年化）</strong>、拨备 <strong>$45M</strong>、拨备覆盖率 <strong>496%</strong>、ALLL/贷款 <strong>1.45%</strong>。</li>
+<li>关注类（criticized）<strong>$1.354B（2.27%）</strong>，同比 +19%，其中 Special Mention $475M、Classified $878M——<strong>在恶化，但绝对水平低</strong>。</li>
+<li>集中度：CRE $22.1B（总贷款 <strong>37%</strong>），其中 office 11%、retail 21%、multifamily 24%、industrial 20%、hotel 12%；CRE 的 <strong>68% 在加州</strong>；加权平均 LTV 49%。</li>
+<li>结论：<strong>当前稳健，但集中度是真实风险</strong>。加州商业地产（尤其 office）若再下探，拨备会上升；公司 2026Q3 已主动增加拨备，方向正确。</li>
+</ul>
+<h3 id="33-franchise">3.3 存款 franchise 的成色？</h3>
+<ul>
+<li>存款 $71.5B，NIB 26%；计息存款成本 2.81%，低于多数同行；贷款/存款 <strong>83.5%</strong>，流动性资产（现金+证券）<strong>$23.1B</strong>。</li>
+<li><strong>未保险存款（剔除抵押与关联方）$28.8B，占国内存款 45%</strong>（2025 年末）——这是硅谷银行事件后市场最关注的指标。</li>
+<li>结论：<strong>成本优势真实，但存款稳定性依赖客户关系</strong>；45% 未保险占比意味着压力情景下可能有流出，需用 FHLB/FRB 贴现窗与证券组合对冲。</li>
+</ul>
+<h3 id="34">3.4 资本回报是否可持续？</h3>
+<ul>
+<li>2026Q3 ROA <strong>1.79%</strong>、ROACE <strong>16.30%</strong>、ROATCE <strong>17.17%</strong>；9M ROACE 16.12%、ROATCE 16.99%；2025 ROAE 16.01%、ROATCE 16.99%。</li>
+<li>2016–2025 EPS CAGR <strong>13.1%</strong>、净利润 CAGR <strong>13.3%</strong>、每股有形账面 CAGR 约 <strong>10.3%</strong>；股本从 138M（2024）降到 137M（2026Q3）。</li>
+<li>结论：<strong>top-quartile 回报，且跨周期</strong>（2020 疫情年 ROE 仍 11%）；但 ROE 从 2023 的 18% 回落到 16.3%，说明高利率红利在消退。</li>
+</ul>
+<h3 id="35">3.5 现价是否便宜？</h3>
+<ul>
+<li>现价 $110.46：P/E <strong>10.5x</strong>（TTM EPS $10.52）、P/B <strong>1.67x</strong>、P/TBV <strong>1.77x</strong>、股息率 <strong>2.9%</strong>。</li>
+<li>剩余收益基准价值 <strong>$106.54</strong>（bear $79.92 / bull $128.00）；P/B–ROE 交叉 <strong>$116.72</strong>、P/E 交叉 <strong>$126.24</strong>；中枢 <strong>$116.50</strong>，MOS <strong>5.2%</strong>。</li>
+<li>现价隐含权益成本 <strong>9.29%</strong>，低于我们要求的 9.5%，但高于项目通用 hurdle 8.5%。</li>
+<li>结论：<strong>合理偏低估，但不够便宜</strong>；1.77x TBV 对 17% ROTCE 不贵，但 30% 缓冲要求价格 ≤$81.55。</li>
+</ul>
+<hr />
+<h2 id="4">4. 数据来源与口径</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>数据</th>
+<th>来源</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FY2016–FY2025 年度表</td>
+<td>SEC XBRL（10-K）</td>
+<td><code>scripts/build_ewbc_financials.py</code></td>
+</tr>
+<tr>
+<td>2026 9M 损益</td>
+<td>10-Q（2026-11-06，accession 0001069157-26-000051）Consolidated Statement of Income p.5</td>
+<td>净利息收入、拨备、非息收入、非息支出</td>
+</tr>
+<tr>
+<td>2026-09-30 资产负债表</td>
+<td>同上 p.4</td>
+<td>资产 $86.01B、贷款 $59.73B、存款 $71.49B、权益 $9.04B</td>
+</tr>
+<tr>
+<td>2026Q3 比率/资产质量/资本</td>
+<td>10-Q p.63、p.89、p.91</td>
+<td>NIM 3.49%、ROACE 16.30%、ROATCE 17.17%、CET1 15.41%、NPL 0.29%、覆盖率 496%</td>
+</tr>
+<tr>
+<td>2026Q3 新闻稿</td>
+<td>8-K 2026-10-20 的 Exhibit 99.1</td>
+<td>净核销 0.15%、拨备 $45M、Q4 股息 $0.80、回购授权余额 $117M</td>
+</tr>
+<tr>
+<td>2025 年报</td>
+<td>10-K（2026-02-27）</td>
+<td>ROAE 16.01%、ROATCE 16.99%、NIM 3.41%、效率率 35.69%、未保险存款 45%</td>
+</tr>
+<tr>
+<td>价格</td>
+<td>Yahoo Finance chart API，2026-12-14 收盘</td>
+<td>52 周区间 $106.76–$131.00</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>口径提醒</strong>：</p>
+<ol>
+<li>银行不用 EV/EBIT、FCF；估值改用<strong>剩余收益（RI）+ P/B–ROE + P/E</strong> 三种方法。</li>
+<li>TTM = FY2025 + 9M2026 − 9M2025：净利润 $1,460.0M、EPS $10.52、NII $2,732.5M。</li>
+<li>ROE 用期初期末平均权益；ROTCE 用“权益 − 商誉”的平均值。</li>
+<li>AOCI 为 <strong>-$906M</strong>，主要是 AFS 证券未实现损失；它压低了 2026Q3 的 BVPS/TBVPS（环比各 -$1.51），但没有计入净利润。</li>
+</ol>
+<hr />
+<h2 id="5">5. 未验证 / 待跟踪</h2>
+<ul>
+<li><strong>CRE 到期墙</strong>：2027–2028 年到期的 CRE 贷款规模与再融资率；office 占比虽仅 11%，但 LTV/租金覆盖率需逐季跟踪。</li>
+<li><strong>未保险存款的稳定性</strong>：2026 年报会更新 45% 的口径；若上升到 50%+，应下调财务质量。</li>
+<li><strong>降息路径对 NIM 的影响</strong>：2027 年若降息 100bp+，NIM 可能跌破 3.3%。</li>
+<li><strong>中国/香港业务</strong>：地缘政治、数据出境规则、跨境贸易融资的信用质量；中国子公司 EWCN 的资本与流动性。</li>
+<li><strong>稳定币（GENIUS Act）</strong>：长期对存款/支付业务的替代，目前影响小，但需跟踪。</li>
+<li><strong>回购</strong>：Q3 未回购，授权余额仅 $117M；若股价继续下跌，管理层是否会加大回购。</li>
+</ul>
+<hr />
+<h2 id="6">6. 下一步</h2>
+<ol>
+<li>等待价格进入 <strong>≤$93.20</strong>（20% 缓冲）或 <strong>≤$81.55</strong>（政策 30% 缓冲）；现价不追。</li>
+<li>2027-01-20 Q4/FY2026：核对 NIM、净核销、CRE criticized、CET1/TCE、未保险存款。</li>
+<li>若信用指标持续稳健且价格 ≤$93，可申请例外建 1/3（≤1% 资金池）；若 CRE 出问题，即使价格下跌也不接。</li>
+</ol>
+  </main>
+  <footer class="report-footer">
+    <p>本报告由 Markdown 源文件自动渲染生成，源文件：<code>research/EWBC/2026-12-15-研究笔记.md</code>。</p>
+    <p>数据与估值有明确截止日；报告不构成投资建议。生成时间：2026-12-22 16:07。</p>
+  </footer>
+</div>
+</body>
+</html>

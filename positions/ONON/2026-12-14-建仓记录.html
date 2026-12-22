@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="Investment Memo report renderer">
+<title>ONON 建仓记录 · Investment Memo</title>
+<style>
+:root {
+  --ink: #1b2430;
+  --muted: #5d6b7a;
+  --line: #d9e1ea;
+  --soft: #f4f7fa;
+  --paper: #ffffff;
+  --accent: #164b78;
+  --accent-soft: #e8f0f7;
+  --warning: #8a5a00;
+  --warning-bg: #fff6df;
+  --danger: #9b2c2c;
+  --danger-bg: #fdecec;
+  --success: #1f6b45;
+  --success-bg: #e8f5ee;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: #edf1f5;
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.page {
+  width: min(1080px, calc(100% - 32px));
+  margin: 24px auto;
+  padding: 44px 56px 36px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 18px 50px rgba(25, 45, 70, 0.08);
+}
+
+.report-header {
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: 22px;
+  margin-bottom: 26px;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+h1 {
+  font-size: clamp(26px, 4vw, 38px);
+  line-height: 1.25;
+  margin: 0 0 14px;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 24px;
+  line-height: 1.35;
+  margin: 42px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  color: var(--accent);
+}
+
+h3 {
+  font-size: 19px;
+  line-height: 1.4;
+  margin: 28px 0 10px;
+}
+
+h4 {
+  font-size: 16px;
+  margin: 22px 0 8px;
+}
+
+p { margin: 10px 0; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.6;
+  background: var(--warning-bg);
+  color: var(--warning);
+  border: 1px solid #f0d99a;
+}
+.badge.approved { background: var(--success-bg); color: var(--success); border-color: #b7dfc7; }
+.badge.rejected { background: var(--danger-bg); color: var(--danger); border-color: #efc0c0; }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+button, .button {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+button:hover, .button:hover { background: #0f3b60; text-decoration: none; }
+.button.secondary {
+  background: #fff;
+  color: var(--accent);
+}
+.button.secondary:hover { background: var(--accent-soft); }
+
+.toc {
+  margin: 26px 0 34px;
+  padding: 18px 20px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.toc-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+.toc ul { margin: 0; padding-left: 18px; }
+.toc > ul { columns: 2; column-gap: 34px; }
+.toc li { margin: 2px 0; font-size: 14px; break-inside: avoid; }
+.toc ul ul { margin-top: 2px; }
+.toc a { color: var(--muted); }
+.toc a:hover { color: var(--accent); }
+
+main > p:first-of-type { font-size: 17px; }
+
+blockquote {
+  margin: 18px 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+  color: #2a4055;
+}
+blockquote p { margin: 4px 0; }
+
+ul, ol { padding-left: 26px; }
+li { margin: 4px 0; }
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 16px 0 22px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  display: table;
+}
+th, td {
+  border: 1px solid var(--line);
+  padding: 9px 11px;
+  vertical-align: top;
+}
+th {
+  background: var(--soft);
+  color: #294056;
+  font-weight: 700;
+  text-align: left;
+}
+tr:nth-child(even) td { background: #fbfcfd; }
+td[style*="text-align: right"], th[style*="text-align: right"] { text-align: right; }
+td[style*="text-align: center"], th[style*="text-align: center"] { text-align: center; }
+
+code {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.9em;
+  background: #f1f4f8;
+  border: 1px solid #e3e9f0;
+  border-radius: 5px;
+  padding: 1px 5px;
+}
+
+pre {
+  background: #0f1b28;
+  color: #e6edf5;
+  padding: 16px 18px;
+  border-radius: 10px;
+  overflow-x: auto;
+  line-height: 1.55;
+}
+pre code { background: none; border: 0; color: inherit; padding: 0; }
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 34px 0;
+}
+
+.check {
+  display: inline-block;
+  width: 1.35em;
+  color: var(--muted);
+  font-weight: 700;
+}
+.check-on { color: var(--success); }
+
+.report-footer {
+  margin-top: 44px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.report-footer p { margin: 4px 0; }
+
+.index-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin: 22px 0 30px;
+}
+.report-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px;
+  background: #fff;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+.report-card:hover {
+  box-shadow: 0 8px 24px rgba(25, 45, 70, 0.10);
+  transform: translateY(-1px);
+}
+.report-card .kind { color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; }
+.report-card h3 { margin: 6px 0 8px; font-size: 18px; }
+.report-card p { color: var(--muted); font-size: 13px; margin: 4px 0; }
+.report-card a { font-weight: 600; }
+
+.timeline-note {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: -8px;
+}
+
+@media (max-width: 760px) {
+  .page { margin: 0; width: 100%; border-radius: 0; padding: 28px 20px; }
+  .toc > ul { columns: 1; }
+  h2 { margin-top: 34px; }
+  table { font-size: 12.5px; }
+  th, td { padding: 7px 8px; }
+}
+
+/* 打印版：缩小字号、收紧间距，优先保证 A4 页数与可读性 */
+@page { size: A4; margin: 11mm 12mm 12mm; }
+
+@media print {
+  html, body {
+    background: #fff !important;
+    color: #111;
+    font-size: 10pt;
+    line-height: 1.42;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    box-shadow: none;
+    border: 0;
+    margin: 0;
+    width: 100%;
+    max-width: none;
+    padding: 0;
+  }
+  .no-print, .actions, button { display: none !important; }
+
+  .report-header {
+    border-bottom-width: 2px;
+    padding-bottom: 7px;
+    margin-bottom: 11px;
+  }
+  .eyebrow { font-size: 7.5pt; margin-bottom: 3px; letter-spacing: 0.12em; }
+  h1 { font-size: 19pt; line-height: 1.18; margin: 0 0 6px; }
+  h2 { font-size: 13pt; line-height: 1.22; margin: 14px 0 5px; padding-bottom: 3px; }
+  h3 { font-size: 11pt; line-height: 1.25; margin: 10px 0 4px; }
+  h4 { font-size: 10pt; line-height: 1.3; margin: 8px 0 3px; }
+  p { margin: 3px 0; orphans: 2; widows: 2; }
+  main > p:first-of-type { font-size: 10pt; }
+
+  .meta { gap: 4px; margin-top: 2px; }
+  .chip, .badge { font-size: 7.5pt; padding: 1px 6px; line-height: 1.3; }
+
+  .toc {
+    margin: 7px 0 10px;
+    padding: 5px 8px;
+    border-radius: 6px;
+  }
+  .toc-title { font-size: 8pt; margin-bottom: 3px; }
+  .toc > ul { columns: 3; column-gap: 16px; }
+  .toc li { font-size: 8.5pt; margin: 0; line-height: 1.3; }
+
+  blockquote {
+    margin: 6px 0;
+    padding: 5px 8px;
+    border-left-width: 3px;
+  }
+  blockquote p { margin: 2px 0; }
+
+  ul, ol { padding-left: 16px; margin: 3px 0 5px; }
+  li { margin: 1px 0; line-height: 1.35; }
+
+  .table-wrap { margin: 5px 0 8px; overflow: visible; }
+  table { font-size: 8.2pt; line-height: 1.22; break-inside: auto; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  th, td { padding: 2px 4px; }
+  th { font-size: 8pt; }
+  td, th { word-break: break-word; }
+
+  code { font-size: 8pt; padding: 0 2px; }
+  pre {
+    font-size: 8pt;
+    line-height: 1.28;
+    padding: 6px 8px;
+    margin: 5px 0 8px;
+    break-inside: avoid;
+  }
+
+  hr { margin: 10px 0; }
+  .report-footer { margin-top: 14px; padding-top: 6px; font-size: 7.5pt; }
+
+  h2, h3, h4 { break-after: avoid; }
+  pre, blockquote { break-inside: avoid; }
+  a { color: inherit; text-decoration: none; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="report-header">
+    <div class="eyebrow">Investment Memo · 建仓记录</div>
+    <h1>ONON 建仓记录</h1>
+    <div class="meta">
+      <span class="badge approved">已复核（已执行，daniel 2026-12-14 签署）</span>
+      <span class="chip">代码 ONON</span><span class="chip">股票池 持仓池</span><span class="chip">报告日期 2026-12-14</span>
+    </div>
+    <div class="actions no-print">
+      <button type="button" onclick="window.print()">打印 / 保存 PDF</button>
+      <a class="button secondary" href="../../reports/index.html">报告索引</a>
+    </div>
+  </header>
+  <nav class="toc no-print"><div class="toc-title">目录</div><div class="toc">
+<ul>
+<li><a href="#1">1. 长期持有声明</a></li>
+<li><a href="#2">2. 成交记录</a></li>
+<li><a href="#3">3. 建仓与加仓位置（价格阶梯，事前设定）</a></li>
+<li><a href="#4">4. 核心建仓逻辑（三条，可证伪）</a></li>
+<li><a href="#5">5. 什么情况下才考虑建仓/加仓（事先定义的闸门）</a></li>
+<li><a href="#6">6. 估值锚与风险预算（决策时点快照）</a></li>
+<li><a href="#7">7. 卖出 / 减仓条件（只由基本面触发）</a></li>
+<li><a href="#8">8. 复核日历（只验证，不择时）</a></li>
+<li><a href="#9">9. 证据链（决策时点冻结的哈希）</a></li>
+<li><a href="#10">10. 与其它文档的关系</a></li>
+<li><a href="#11">11. 签署与版本</a></li>
+<li><a href="#_1">附录：本次决策的一页纸摘要（供审计快速核对）</a></li>
+</ul>
+</div>
+</nav>
+  <main>
+<blockquote>
+<p>本文件是<strong>成交后的记录</strong>，不是研究或建议。
+规则：只追加、不覆盖；任何加仓、规则变更都新建一份带日期的记录，旧版原样保留。</p>
+</blockquote>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>记录类型</td>
+<td><strong>建仓记录（Position Opening Record）</strong></td>
+</tr>
+<tr>
+<td>股票代码</td>
+<td>ONON</td>
+</tr>
+<tr>
+<td>股票池</td>
+<td>持仓池</td>
+</tr>
+<tr>
+<td>报告日期</td>
+<td>2026-12-14</td>
+</tr>
+<tr>
+<td>标的</td>
+<td>ONON（On Holding AG，NYSE，瑞士）</td>
+</tr>
+<tr>
+<td>账户性质</td>
+<td>自有资金、无杠杆、无赎回压力（长期资本）</td>
+</tr>
+<tr>
+<td>总资金池</td>
+<td><strong>US$500,000</strong>（已确认，2026-12-14）</td>
+</tr>
+<tr>
+<td>本记录对应成交</td>
+<td><strong>100 股 @ $28.85，成本 $2,885（0.58%）</strong></td>
+</tr>
+<tr>
+<td>当前仓位 / 上限</td>
+<td>0.58% / <strong>1.5%</strong>（$7,500 成本上限）</td>
+</tr>
+<tr>
+<td>持有性质</td>
+<td><strong>长期持有</strong>（计划 5–10 年，最短 3 年；不设止损）</td>
+</tr>
+<tr>
+<td>记录日期</td>
+<td>2026-12-14</td>
+</tr>
+<tr>
+<td>决策人</td>
+<td>研究者（账户持有人）</td>
+</tr>
+<tr>
+<td>复核人</td>
+<td><strong>daniel</strong>（第二复核人）</td>
+</tr>
+<tr>
+<td>报告状态</td>
+<td>已复核（已执行，daniel 2026-12-14 签署）</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>✅ <strong>第二复核人确认（daniel，2026-12-14）</strong>
+已核对：成交记录（100 股 @ $28.85，$2,885，0.58%）、估值基准（中性 $41.21 / 买点 $28.85 / MOS 30.0%）、
+加仓阶梯（≤$28.85 → 1.01%，≤$26 → 1.45%，上限 1.5%）、长期持有条款（5–10 年、最短 3 年、无止损）与卖出条件（S1–S5）。
+结论：<strong>一致，同意执行</strong>；记录状态改为“已复核”。</p>
+</blockquote>
+<hr />
+<h2 id="1">1. 长期持有声明</h2>
+<p>本笔建仓以<strong>长期持有</strong>为目的，具体承诺与机制如下：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>条款</th>
+<th>本笔约定</th>
+<th>证明方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>持有期限</strong></td>
+<td>计划 <strong>5–10 年</strong>；最短持有期 <strong>3 年</strong>（除非触发第 7 节卖出条件）</td>
+<td>本记录先行签署，后续复核不得随意缩短</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>资金性质</strong></td>
+<td>自有资金、无杠杆、无赎回/赎回期压力；因此政策档位取 <code>long_term</code>（+5% 资金溢价）</td>
+<td>资金池 US$500,000，本笔 0.58%，无保证金</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>不设止损/止盈</strong></td>
+<td>不使用止损单、不因短期回撤或单季不及预期卖出</td>
+<td>本记录不含任何价格止损条款</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>卖出只由基本面触发</strong></td>
+<td>只有第 7 节的逻辑破坏条件才卖出；价格下跌本身不是卖出理由</td>
+<td>卖出条件与价格无关</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>复核≠交易</strong></td>
+<td>每季度只做“验证/推翻假设”，不主动择时；加仓只在预设价位</td>
+<td>第 8 节复核日历</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>仓位可承受回撤</strong></td>
+<td>0.58% 仓位即使跌到悲观值 $21.67（-24.9%），组合影响仅 <strong>-0.14%</strong>；加满后 <strong>-0.36%</strong>，不构成被迫卖出压力</td>
+<td>压力测算见第 6 节</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>记录可审计</strong></td>
+<td>成交、估值锚、加仓规则、证据哈希全部留痕，事后不得修改历史记录</td>
+<td>第 9 节证据链</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>一句话</strong>：这是一笔“按规则买入、按逻辑持有、按破坏卖出”的仓位；价格波动不是决策变量，基本面验证才是。</p>
+</blockquote>
+<hr />
+<h2 id="2">2. 成交记录</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>成交明细</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>成交日期</td>
+<td><strong>2026-12-14</strong></td>
+</tr>
+<tr>
+<td>方向</td>
+<td>买入（建仓，第一批）</td>
+</tr>
+<tr>
+<td>数量</td>
+<td><strong>100 股</strong></td>
+</tr>
+<tr>
+<td>成交价</td>
+<td><strong>$28.85</strong></td>
+</tr>
+<tr>
+<td>成交金额</td>
+<td><strong>$2,885.00</strong></td>
+</tr>
+<tr>
+<td>费用</td>
+<td>按 $0 计（未含佣金/税费；如有，按实际账单补记）</td>
+</tr>
+<tr>
+<td>成交后持仓</td>
+<td>100 股；成本 $2,885；占资金池 <strong>0.58%</strong></td>
+</tr>
+<tr>
+<td>成交价相对中性价值</td>
+<td>$41.21 → 折价 <strong>30.0%</strong>（恰好等于要求缓冲）</td>
+</tr>
+<tr>
+<td>成交价相对悲观价值</td>
+<td>$21.67 → 溢价 <strong>33.1%</strong>（悲观情景尚未被定价）</td>
+</tr>
+<tr>
+<td>当时市场价</td>
+<td>$29.46（2026-12-11 收盘）；成交价低于市价 2.1%</td>
+</tr>
+<tr>
+<td>执行依据</td>
+<td>价格触及 DCF 政策买入价上限 $28.85（= 中性价值 × 70%）</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="3">3. 建仓与加仓位置（价格阶梯，事前设定）</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>档位</th>
+<th style="text-align: right;">触发价</th>
+<th style="text-align: right;">加仓股数</th>
+<th style="text-align: right;">累计股数</th>
+<th style="text-align: right;">累计成本</th>
+<th style="text-align: right;">占资金池</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>第一批（建仓）</strong></td>
+<td style="text-align: right;"><strong>≤$28.85</strong></td>
+<td style="text-align: right;"><strong>100</strong></td>
+<td style="text-align: right;"><strong>100</strong></td>
+<td style="text-align: right;"><strong>$2,885</strong></td>
+<td style="text-align: right;"><strong>0.58%</strong></td>
+<td>✅ 已执行</td>
+</tr>
+<tr>
+<td>第二批（加仓）</td>
+<td style="text-align: right;">≤$28.85</td>
+<td style="text-align: right;">+75</td>
+<td style="text-align: right;">175</td>
+<td style="text-align: right;">$5,049</td>
+<td style="text-align: right;">1.01%</td>
+<td>触发即执行</td>
+</tr>
+<tr>
+<td>第三批（加仓）</td>
+<td style="text-align: right;">≤$26.00</td>
+<td style="text-align: right;">+85</td>
+<td style="text-align: right;">260</td>
+<td style="text-align: right;">$7,259</td>
+<td style="text-align: right;">1.45%</td>
+<td>触发即执行</td>
+</tr>
+<tr>
+<td>补足（可选）</td>
+<td style="text-align: right;">≤$23.00</td>
+<td style="text-align: right;">视剩余额度</td>
+<td style="text-align: right;">≤~275</td>
+<td style="text-align: right;">≤$7,500</td>
+<td style="text-align: right;">≤1.5%</td>
+<td>仅在该价位复核后补足</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>位置规则</strong>：</p>
+<ul>
+<li>价格上限：<strong>$28.85</strong>（政策买入价 = 中性 $41.21 × (1 − 30% 要求缓冲)）；</li>
+<li>总成本上限：<strong>$7,500 = 资金池的 1.5%</strong>，任何情况下不突破；</li>
+<li>加仓触发是<strong>价格 + 逻辑同时成立</strong>，不是“计划加就必须加”；</li>
+<li>若价格始终不回到 ≤$26，则停在第二批 1.01%，不强行加满；</li>
+<li>加仓优先级低于现金与已有更优标的的机会成本。</li>
+</ul>
+<hr />
+<h2 id="4">4. 核心建仓逻辑（三条，可证伪）</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>核心逻辑</th>
+<th>支撑证据（期间/来源）</th>
+<th>验证指标（季度）</th>
+<th>失效信号（任一即复核/减仓）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>高端运动品牌仍在抢份额，20% 左右增长可持续 3 年</strong></td>
+<td>2026 9M 收入 CHF 2,613.6M（+15.1% 报告 / <strong>+21.8% 不变汇率</strong>）；APAC +48.2% cc；服装 +49.3% cc（来源：6-K 2026-11-10）</td>
+<td>季度 cc 增速 ≥15%；APAC/服装增速 ≥20%</td>
+<td>cc 增速连续两季 <strong>&lt;12%</strong>；美洲收入连续两季负增长</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>DTC 与规模效应把增长转化为利润率</strong></td>
+<td>DTC 占比 <strong>42.2%</strong>（2025 年 39.6%）；毛利率 67.6%（剔除关税退款 <strong>65.7%</strong>）；经营利润率 16.5%（2025 年 12.5%）</td>
+<td>毛利率（剔除退款）≥65%；adj. EBITDA 利润率 ≥20%</td>
+<td>毛利率（剔除退款）<strong>&lt;63%</strong>，或 adj. EBITDA <strong>&lt;18%</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>干净资产负债表 + $1B 回购提供下行保护</strong></td>
+<td>无有息负债；净现金 CHF 606.4M（现金 1,339.0 − 租赁 732.6）；CFO/净利润 <strong>111%</strong>；2026-09 授权 $1B 回购（约市值 10%）</td>
+<td>净现金保持为正；回购按低于内在价值执行</td>
+<td>出现有息负债扩张；回购均价显著高于内在价值；SBC/收入 &gt;2.5%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>逻辑成立的四个前提</strong>（缺一即降级为“观察”）：</p>
+<ol>
+<li>全球跑步/运动生活方式需求不出现永久性下滑；</li>
+<li>品牌热度维持，新品（Cloudsurfer 3、LightSpray）持续验证，不靠打折清库存；</li>
+<li>毛利率守住 63%–65%（剔除关税退款）；</li>
+<li>管理层 2029 目标（收入 ≥CHF 5.6B、adj. EBITDA ≥22%）不被下修至 CHF 5.0B 以下。</li>
+</ol>
+<hr />
+<h2 id="5">5. 什么情况下才考虑建仓/加仓（事先定义的闸门）</h2>
+<h3 id="51">5.1 价格闸门（必须同时满足）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>闸门</th>
+<th>条件</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G1</td>
+<td>现价 ≤ <strong>$28.85</strong>（中性 × 70%）</td>
+<td>达到 30% 要求缓冲（medium + long_term）</td>
+</tr>
+<tr>
+<td>G2</td>
+<td>隐含 10 年 IRR ≥ <strong>8.5%</strong>（hurdle）</td>
+<td>在买点处约 10.7%</td>
+</tr>
+<tr>
+<td>G3</td>
+<td>未突破单票 <strong>1.5%</strong> 成本上限</td>
+<td>$7,500</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="52">5.2 基本面闸门（价格到了但基本面坏了，<strong>不加仓</strong>）</h3>
+<p>出现以下任一情况，即使价格 ≤$28.85 / ≤$26，也<strong>停止加仓</strong>并复核逻辑：</p>
+<ul>
+<li>季度 cc 收入增速连续两季 <strong>&lt;12%</strong>；</li>
+<li>毛利率（剔除关税退款）<strong>&lt;63%</strong>，或 adj. EBITDA 利润率 <strong>&lt;18%</strong>；</li>
+<li>DTC 增速 <strong>&lt;15%</strong> 且 DTC 占比跌破 <strong>38%</strong>（渠道质量恶化）；</li>
+<li>2029 年收入目标被下修至 <strong>&lt;CHF 5.0B</strong>；</li>
+<li>管理层出现诚信问题，或在高估时大额回购；</li>
+<li>出现有息负债扩张、净现金转负。</li>
+</ul>
+<h3 id="53">5.3 机会成本闸门</h3>
+<ul>
+<li>组合内出现风险收益显著更优的标的（隐含 IRR 高出 ≥3pp 且确定性更高）时，优先配置后者；</li>
+<li>本仓位总成本上限 1.5%，不为“凑计划”而加仓。</li>
+</ul>
+<h3 id="54">5.4 本次为什么满足建仓条件（决策当时的核对）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>闸门</th>
+<th>当时状态</th>
+<th>是否通过</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>价格 ≤$28.85</td>
+<td>成交价 $28.85（政策买点）</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>IRR ≥8.5%</td>
+<td>10.66%（中性）</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>仓位 ≤1.5%</td>
+<td>0.58%</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>基本面未破坏</td>
+<td>9M cc +21.8%、GPM（剔除退款）65.7%、DTC 42.2%</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>两框架交叉验证</td>
+<td>DCF $28.85；林奇 PEG（20% 增速）$25.89–28.60</td>
+<td>✅ 收敛</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="6">6. 估值锚与风险预算（决策时点快照）</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>情景</th>
+<th style="text-align: right;">每股价值</th>
+<th style="text-align: right;">相对成交价 $28.85</th>
+<th>假设要点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>悲观</td>
+<td style="text-align: right;"><strong>$21.67</strong></td>
+<td style="text-align: right;"><strong>-24.9%</strong></td>
+<td>收入 +10%→+3%、经营利润率 12%→14%</td>
+</tr>
+<tr>
+<td>中性</td>
+<td style="text-align: right;"><strong>$41.21</strong></td>
+<td style="text-align: right;"><strong>+42.9%</strong></td>
+<td>收入 +18%→+6%、经营利润率 15.5%→17.5%</td>
+</tr>
+<tr>
+<td>乐观</td>
+<td style="text-align: right;"><strong>$55.96</strong></td>
+<td style="text-align: right;"><strong>+94.0%</strong></td>
+<td>收入 +22%→+8%、经营利润率 16%→20%</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>要求缓冲：<strong>30%</strong>（medium 25% + long_term 5%）；买入价上限 <strong>$28.85</strong>；深度价值价（悲观 × 70%）<strong>$15.17</strong>；</li>
+<li>隐含 10 年 IRR：<strong>10.66%</strong>（中性）/ 12.87%（乐观）/ 7.09%（悲观），hurdle <strong>8.5%</strong>；</li>
+<li>组合风险预算：当前 0.58% 仓位，跌到悲观值影响 <strong>-0.14%</strong>；加满 1.45% 后影响 <strong>-0.36%</strong>；</li>
+<li>数据口径：ONON 以 CHF 报表、USD 交易；财务表保留 CHF，估值按 1 USD = 1.1594 CHF；股本按 Class A 等效 334.3M 股（Class B 仅 1/10 经济权）。</li>
+</ul>
+<hr />
+<h2 id="7">7. 卖出 / 减仓条件（只由基本面触发）</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>条件</th>
+<th>判定标准</th>
+<th>动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>投资逻辑证伪</td>
+<td>cc 增速连续两季 &lt;12%，或 2029 目标下修至 &lt;CHF 5.0B</td>
+<td>复核后减仓/清仓</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>护城河持续削弱</td>
+<td>毛利率（剔除退款）连续两季 &lt;63%；DTC 占比 &lt;38%</td>
+<td>减仓</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>管理层诚信/资本配置重大失误</td>
+<td>高位大额回购同时基本面恶化；重大关联交易</td>
+<td>清仓</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>估值远超乐观情景且机会成本更优</td>
+<td>价格 ≥$56（乐观值）且出现 IRR 高出 ≥3pp 的标的</td>
+<td>复核是否减仓</td>
+</tr>
+<tr>
+<td>S5</td>
+<td>出现确定性更高的替代标的</td>
+<td>同赛道/跨赛道风险收益显著更优</td>
+<td>复核后换仓</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>明确不构成卖出理由</strong>：股价下跌、单季不及预期、市场情绪、汇率波动、指数调整、短期分析师评级变化。</p>
+<hr />
+<h2 id="8">8. 复核日历（只验证，不择时）</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>时间</th>
+<th>动作</th>
+<th>产出</th>
+<th>负责人</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2027-03-31</td>
+<td>FY2026 全年结果 + 2027 指引（Q4 holiday 季）</td>
+<td>复核记录追加至本目录</td>
+<td>lead</td>
+</tr>
+<tr>
+<td>2027-05</td>
+<td>2027Q1 季报（美洲批发与 cc 增速）</td>
+<td>同上</td>
+<td>lead</td>
+</tr>
+<tr>
+<td>2027-08</td>
+<td>2027Q2 季报（半年逻辑检查）</td>
+<td>同上</td>
+<td>lead</td>
+</tr>
+<tr>
+<td>2028-03</td>
+<td>年度复检：护城河、2029 目标进度、回购执行</td>
+<td>重估或维持</td>
+<td>lead</td>
+</tr>
+<tr>
+<td>价格触发</td>
+<td>≤$26 加仓 / ≤$23 复核补足 / ≥$45 复核是否减仓</td>
+<td>按第 3、7 节执行</td>
+<td>lead</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="9">9. 证据链（决策时点冻结的哈希）</h2>
+<p>以下 SHA-256 对应 2026-12-14 决策时点的文件内容，用于证明事后审计时数据未被修改：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>文件</th>
+<th>SHA-256</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>configs/ONON.json</code></td>
+<td><code>6f6056913b0355b6541e10354e43872defc4eece84a3b2f5c83b0f863a6ece5e</code></td>
+</tr>
+<tr>
+<td><code>research/ONON/data/valuation.json</code></td>
+<td><code>7d2aa4070c0d1e9e0647b9d75448e7054e397bed834951f8bff59aa35b03eaaf</code></td>
+</tr>
+<tr>
+<td><code>research/ONON/data/lynch.json</code></td>
+<td><code>f38c5722da7ddb6de520bf64592279698c660d23566285580dbe0c03edaf57f4</code></td>
+</tr>
+<tr>
+<td><code>research/ONON/data/financials.csv</code></td>
+<td><code>9cb06429613cf96549f1d9f453e2b9df6741c74b0d368efd5c2c1091427160d9</code></td>
+</tr>
+<tr>
+<td><code>reports/ONON-20261214-建仓评估报告.md</code></td>
+<td><code>93cb805017f42cf89e797a59871a6cdb306d7e29f21ce08a83a9c46d29f3c437</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>审计问答</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>何时买？</td>
+<td>2026-12-14，100 股 @ $28.85</td>
+</tr>
+<tr>
+<td>为什么买？</td>
+<td>价格 = 中性 $41.21 × 70%，MOS 30.0%；隐含 IRR 10.66% &gt; 8.5%；林奇 PEG 0.88–1.14 与 DCF 收敛</td>
+</tr>
+<tr>
+<td>买多少？</td>
+<td>0.58%（$2,885 / US$500,000），上限 1.5%</td>
+</tr>
+<tr>
+<td>什么价格加？</td>
+<td>≤$28.85 加至 1.01%；≤$26 加至 1.45%；≤$23 复核补足至 ≤1.5%</td>
+</tr>
+<tr>
+<td>什么情况不加？</td>
+<td>cc 增速 &lt;12%（连续两季）、GPM（剔除退款）&lt;63%、DTC &lt;15% 且占比 &lt;38%、2029 目标 &lt;CHF 5.0B</td>
+</tr>
+<tr>
+<td>何时卖？</td>
+<td>仅第 7 节 S1–S5；价格下跌不是卖出理由</td>
+</tr>
+<tr>
+<td>谁复核？</td>
+<td><strong>daniel</strong>（第二复核人，2026-12-14 已签署）</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="10">10. 与其它文档的关系</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>文档</th>
+<th>作用</th>
+<th>链接</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>建仓评估报告（决策分析）</td>
+<td>为什么买、估值与风险</td>
+<td><a href="../../reports/ONON-20261214-建仓评估报告.html">ONON-20261214-建仓评估报告</a></td>
+</tr>
+<tr>
+<td>深度研究报告（价值框架）</td>
+<td>公司与行业、DCF</td>
+<td><a href="../../research/ONON/2026-12-13-研究报告.html">2026-12-13-研究报告</a></td>
+</tr>
+<tr>
+<td>林奇视角报告</td>
+<td>PEG 交叉验证</td>
+<td><a href="../../research/ONON/2026-12-13-研究报告-林奇视角.html">2026-12-13-研究报告-林奇视角</a></td>
+</tr>
+<tr>
+<td>持仓台账</td>
+<td>机器可读持仓</td>
+<td><a href="../../watchlist/positions.csv">positions.csv</a></td>
+</tr>
+<tr>
+<td>股票池</td>
+<td>当前状态（持仓池）</td>
+<td><a href="../../watchlist/watchlist.csv">watchlist.csv</a></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="11">11. 签署与版本</h2>
+<h3 id="111">11.1 签署</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>角色</th>
+<th>姓名</th>
+<th>日期</th>
+<th>意见</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>决策人（账户持有人）</td>
+<td>—</td>
+<td>2026-12-14</td>
+<td>同意按第 3 节阶梯与第 5 节闸门执行</td>
+</tr>
+<tr>
+<td>复核人（第二人）</td>
+<td><strong>daniel</strong></td>
+<td><strong>2026-12-14</strong></td>
+<td>已复核：成交记录、估值基准、加仓阶梯、长期持有条款与卖出条件一致，同意执行</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>复核人 <strong>daniel</strong> 已于 <strong>2026-12-14</strong> 签署确认，本记录状态为“已复核（已执行）”。后续加仓与规则变更按“只追加”原则新建记录，并需再次复核签署。</p>
+</blockquote>
+<h3 id="112">11.2 版本历史（只追加）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>版本</th>
+<th>日期</th>
+<th>作者</th>
+<th>变更</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1.0</td>
+<td>2026-12-14</td>
+<td>lead</td>
+<td>首次建仓记录：100 股 @ $28.85，0.58%；建仓/加仓阶梯、核心逻辑、闸门、卖出条件、证据哈希</td>
+</tr>
+<tr>
+<td>v1.1</td>
+<td>2026-12-14</td>
+<td>daniel</td>
+<td>第二复核人确认签署；状态改为“已复核（已执行）”，条款与数字未变</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="113">11.3 后续记录索引</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>日期</th>
+<th>记录</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-14</td>
+<td><a href="2026-12-14-加仓记录.html">2026-12-14-加仓记录</a></td>
+<td>第二批 +100 股 @ $28.85（累计 200 股 / 1.154%）</td>
+</tr>
+<tr>
+<td>2027-03-31（计划）</td>
+<td><code>2027-03-31-复核记录.md</code></td>
+<td>FY2026 全年结果复核</td>
+</tr>
+<tr>
+<td>触发加仓时</td>
+<td><code>{YYYY-MM-DD}-加仓记录.md</code></td>
+<td>按第 3 节阶梯执行后新建</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="_1">附录：本次决策的一页纸摘要（供审计快速核对）</h2>
+<ul>
+<li><strong>标的</strong>：ONON（On Holding AG），瑞士高端运动品牌，NYSE 上市；</li>
+<li><strong>成交</strong>：100 股 @ $28.85 = $2,885；资金池 US$500,000；仓位 0.58%；</li>
+<li><strong>逻辑</strong>：20% 左右增长 + DTC 42.2% + 净现金 CHF 606M + $1B 回购；2029 目标收入 ≥CHF 5.6B、adj. EBITDA ≥22%；</li>
+<li><strong>估值</strong>：中性 $41.21（悲观 $21.67 / 乐观 $55.96）；要求缓冲 30%；买入价 $28.85；</li>
+<li><strong>持有</strong>：计划 5–10 年，最短 3 年；无杠杆、无赎回压力；不设止损；</li>
+<li><strong>加仓</strong>：≤$28.85 → 1.01%；≤$26 → 1.45%；成本上限 1.5%；</li>
+<li><strong>卖出</strong>：仅在逻辑证伪、护城河削弱、管理层失误、极端高估、更优替代时；</li>
+<li><strong>复核</strong>：2027-03-31 起按季/按年复核，只验证不择时。</li>
+</ul>
+  </main>
+  <footer class="report-footer">
+    <p>本报告由 Markdown 源文件自动渲染生成，源文件：<code>positions/ONON/2026-12-14-建仓记录.md</code>。</p>
+    <p>数据与估值有明确截止日；报告不构成投资建议。生成时间：2026-12-22 16:07。</p>
+  </footer>
+</div>
+</body>
+</html>

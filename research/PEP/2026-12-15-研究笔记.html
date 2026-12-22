@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="Investment Memo report renderer">
+<title>百事公司（PepsiCo, Inc.，PEP）研究笔记 · Investment Memo</title>
+<style>
+:root {
+  --ink: #1b2430;
+  --muted: #5d6b7a;
+  --line: #d9e1ea;
+  --soft: #f4f7fa;
+  --paper: #ffffff;
+  --accent: #164b78;
+  --accent-soft: #e8f0f7;
+  --warning: #8a5a00;
+  --warning-bg: #fff6df;
+  --danger: #9b2c2c;
+  --danger-bg: #fdecec;
+  --success: #1f6b45;
+  --success-bg: #e8f5ee;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: #edf1f5;
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.page {
+  width: min(1080px, calc(100% - 32px));
+  margin: 24px auto;
+  padding: 44px 56px 36px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 18px 50px rgba(25, 45, 70, 0.08);
+}
+
+.report-header {
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: 22px;
+  margin-bottom: 26px;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+h1 {
+  font-size: clamp(26px, 4vw, 38px);
+  line-height: 1.25;
+  margin: 0 0 14px;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 24px;
+  line-height: 1.35;
+  margin: 42px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  color: var(--accent);
+}
+
+h3 {
+  font-size: 19px;
+  line-height: 1.4;
+  margin: 28px 0 10px;
+}
+
+h4 {
+  font-size: 16px;
+  margin: 22px 0 8px;
+}
+
+p { margin: 10px 0; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.6;
+  background: var(--warning-bg);
+  color: var(--warning);
+  border: 1px solid #f0d99a;
+}
+.badge.approved { background: var(--success-bg); color: var(--success); border-color: #b7dfc7; }
+.badge.rejected { background: var(--danger-bg); color: var(--danger); border-color: #efc0c0; }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+button, .button {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+button:hover, .button:hover { background: #0f3b60; text-decoration: none; }
+.button.secondary {
+  background: #fff;
+  color: var(--accent);
+}
+.button.secondary:hover { background: var(--accent-soft); }
+
+.toc {
+  margin: 26px 0 34px;
+  padding: 18px 20px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.toc-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+.toc ul { margin: 0; padding-left: 18px; }
+.toc > ul { columns: 2; column-gap: 34px; }
+.toc li { margin: 2px 0; font-size: 14px; break-inside: avoid; }
+.toc ul ul { margin-top: 2px; }
+.toc a { color: var(--muted); }
+.toc a:hover { color: var(--accent); }
+
+main > p:first-of-type { font-size: 17px; }
+
+blockquote {
+  margin: 18px 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+  color: #2a4055;
+}
+blockquote p { margin: 4px 0; }
+
+ul, ol { padding-left: 26px; }
+li { margin: 4px 0; }
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 16px 0 22px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  display: table;
+}
+th, td {
+  border: 1px solid var(--line);
+  padding: 9px 11px;
+  vertical-align: top;
+}
+th {
+  background: var(--soft);
+  color: #294056;
+  font-weight: 700;
+  text-align: left;
+}
+tr:nth-child(even) td { background: #fbfcfd; }
+td[style*="text-align: right"], th[style*="text-align: right"] { text-align: right; }
+td[style*="text-align: center"], th[style*="text-align: center"] { text-align: center; }
+
+code {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.9em;
+  background: #f1f4f8;
+  border: 1px solid #e3e9f0;
+  border-radius: 5px;
+  padding: 1px 5px;
+}
+
+pre {
+  background: #0f1b28;
+  color: #e6edf5;
+  padding: 16px 18px;
+  border-radius: 10px;
+  overflow-x: auto;
+  line-height: 1.55;
+}
+pre code { background: none; border: 0; color: inherit; padding: 0; }
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 34px 0;
+}
+
+.check {
+  display: inline-block;
+  width: 1.35em;
+  color: var(--muted);
+  font-weight: 700;
+}
+.check-on { color: var(--success); }
+
+.report-footer {
+  margin-top: 44px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.report-footer p { margin: 4px 0; }
+
+.index-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin: 22px 0 30px;
+}
+.report-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px;
+  background: #fff;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+.report-card:hover {
+  box-shadow: 0 8px 24px rgba(25, 45, 70, 0.10);
+  transform: translateY(-1px);
+}
+.report-card .kind { color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; }
+.report-card h3 { margin: 6px 0 8px; font-size: 18px; }
+.report-card p { color: var(--muted); font-size: 13px; margin: 4px 0; }
+.report-card a { font-weight: 600; }
+
+.timeline-note {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: -8px;
+}
+
+@media (max-width: 760px) {
+  .page { margin: 0; width: 100%; border-radius: 0; padding: 28px 20px; }
+  .toc > ul { columns: 1; }
+  h2 { margin-top: 34px; }
+  table { font-size: 12.5px; }
+  th, td { padding: 7px 8px; }
+}
+
+/* 打印版：缩小字号、收紧间距，优先保证 A4 页数与可读性 */
+@page { size: A4; margin: 11mm 12mm 12mm; }
+
+@media print {
+  html, body {
+    background: #fff !important;
+    color: #111;
+    font-size: 10pt;
+    line-height: 1.42;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    box-shadow: none;
+    border: 0;
+    margin: 0;
+    width: 100%;
+    max-width: none;
+    padding: 0;
+  }
+  .no-print, .actions, button { display: none !important; }
+
+  .report-header {
+    border-bottom-width: 2px;
+    padding-bottom: 7px;
+    margin-bottom: 11px;
+  }
+  .eyebrow { font-size: 7.5pt; margin-bottom: 3px; letter-spacing: 0.12em; }
+  h1 { font-size: 19pt; line-height: 1.18; margin: 0 0 6px; }
+  h2 { font-size: 13pt; line-height: 1.22; margin: 14px 0 5px; padding-bottom: 3px; }
+  h3 { font-size: 11pt; line-height: 1.25; margin: 10px 0 4px; }
+  h4 { font-size: 10pt; line-height: 1.3; margin: 8px 0 3px; }
+  p { margin: 3px 0; orphans: 2; widows: 2; }
+  main > p:first-of-type { font-size: 10pt; }
+
+  .meta { gap: 4px; margin-top: 2px; }
+  .chip, .badge { font-size: 7.5pt; padding: 1px 6px; line-height: 1.3; }
+
+  .toc {
+    margin: 7px 0 10px;
+    padding: 5px 8px;
+    border-radius: 6px;
+  }
+  .toc-title { font-size: 8pt; margin-bottom: 3px; }
+  .toc > ul { columns: 3; column-gap: 16px; }
+  .toc li { font-size: 8.5pt; margin: 0; line-height: 1.3; }
+
+  blockquote {
+    margin: 6px 0;
+    padding: 5px 8px;
+    border-left-width: 3px;
+  }
+  blockquote p { margin: 2px 0; }
+
+  ul, ol { padding-left: 16px; margin: 3px 0 5px; }
+  li { margin: 1px 0; line-height: 1.35; }
+
+  .table-wrap { margin: 5px 0 8px; overflow: visible; }
+  table { font-size: 8.2pt; line-height: 1.22; break-inside: auto; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  th, td { padding: 2px 4px; }
+  th { font-size: 8pt; }
+  td, th { word-break: break-word; }
+
+  code { font-size: 8pt; padding: 0 2px; }
+  pre {
+    font-size: 8pt;
+    line-height: 1.28;
+    padding: 6px 8px;
+    margin: 5px 0 8px;
+    break-inside: avoid;
+  }
+
+  hr { margin: 10px 0; }
+  .report-footer { margin-top: 14px; padding-top: 6px; font-size: 7.5pt; }
+
+  h2, h3, h4 { break-after: avoid; }
+  pre, blockquote { break-inside: avoid; }
+  a { color: inherit; text-decoration: none; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="report-header">
+    <div class="eyebrow">Investment Memo · 研究报告</div>
+    <h1>百事公司（PepsiCo, Inc.，PEP）研究笔记</h1>
+    <div class="meta">
+      <span class="badge draft">待复核</span>
+      <span class="chip">代码 PEP</span><span class="chip">研究员 lead</span><span class="chip">市场 / 行业 美股 · 饮料/方便食品</span><span class="chip">生成 2026-12-22 16:07</span>
+    </div>
+    <div class="actions no-print">
+      <button type="button" onclick="window.print()">打印 / 保存 PDF</button>
+      <a class="button secondary" href="../../reports/index.html">报告索引</a>
+    </div>
+  </header>
+  <nav class="toc no-print"><div class="toc-title">目录</div><div class="toc">
+<ul>
+<li><a href="#1">1. 结论先行</a></li>
+<li><a href="#2">2. 硬性过滤</a></li>
+<li><a href="#3">3. 评分摘要</a></li>
+<li><a href="#4">4. 生意与行业</a></li>
+<li><a href="#5">5. 护城河证据</a></li>
+<li><a href="#6">6. 财务快照</a></li>
+<li><a href="#7">7. 管理层</a></li>
+<li><a href="#8">8. 初步估值</a></li>
+<li><a href="#9">9. 未解决的问题</a></li>
+<li><a href="#10">10. 下一步</a></li>
+<li><a href="#11">11. 资料来源</a></li>
+<li><a href="#12">12. 版本历史</a></li>
+</ul>
+</div>
+</nav>
+  <main>
+<blockquote>
+<p>研究日期：2026-12-15 ｜ 研究员：lead ｜ 价格日期：2026-12-14 ｜ 数据截止：2026-09-05（FY2026 Q3）
+本笔记记录深度研究过程；完整结论、估值与风险见 <a href="2026-12-15-研究报告.html">研究报告</a>。无法验证的项目明确写“未验证”。</p>
+</blockquote>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>研究日期</td>
+<td>2026-12-15</td>
+</tr>
+<tr>
+<td>研究员</td>
+<td>lead</td>
+</tr>
+<tr>
+<td>市场 / 行业</td>
+<td>美股 · 饮料/方便食品</td>
+</tr>
+<tr>
+<td>当前价格 / 市值</td>
+<td>$138.81 / $189.2B（基本股本 1,362.7M）</td>
+</tr>
+<tr>
+<td>股票池状态</td>
+<td>观察池（深度评分 77/100，<code>wait</code>）</td>
+</tr>
+<tr>
+<td>一句话生意</td>
+<td>用 Lay’s、Doritos、Pepsi、Gatorade 等品牌，加上北美 DSD 直送与国际浓缩液/加盟体系，把全球零食与饮料的重复消费变成可预测现金流</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="1">1. 结论先行</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>初步结论</td>
+<td><strong>观察，不建仓</strong>（观察池）</td>
+</tr>
+<tr>
+<td>综合评分</td>
+<td><strong>77/100</strong>（能力圈 9 / 护城河 22 / 管理层 13 / 财务 23 / 估值 10）</td>
+</tr>
+<tr>
+<td>主要理由</td>
+<td>品牌 + DSD + 规模是真实护城河，FCF $10.47B、ROIC 18.9%、股息率 4.3%；但北美销量承压、2026 核心 EPS 增速降到 +2.5%–3.5%，现价 $138.81 高于中性价值 $126.76（MOS -9.5%），隐含 IRR 8.08% 低于 hurdle 8.5%</td>
+</tr>
+<tr>
+<td>最大不确定性</td>
+<td>GLP-1/健康化与私有品牌对北美零食饮料销量的结构性影响；Rockstar/SodaStream 之后是否还有新的品牌减值</td>
+</tr>
+<tr>
+<td>下一步</td>
+<td>等待价格 ≤$114 申请例外 1/3，或 ≤$101.41 政策内建仓；2027-02-15 FY2026 业绩复核</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="2">2. 硬性过滤</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>检查项</th>
+<th>结论</th>
+<th>证据/理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1</td>
+<td>能否一句话说清生意</td>
+<td>通过</td>
+<td>卖零食与饮料：品牌 + 分销 + 规模；收入来自 PFNA/PBNA/IB/EMEA/LatAm/AP 六个板块</td>
+</tr>
+<tr>
+<td>F2</td>
+<td>是否在能力圈内、10 年可预测</td>
+<td>通过</td>
+<td>需求稳定、复购强、全球化；但 GLP-1、健康税与私有品牌让“10 年”不是无脑稳定，可预测性定为 <code>high</code> 而非 <code>very_high</code></td>
+</tr>
+<tr>
+<td>F3</td>
+<td>管理层是否诚信</td>
+<td>通过</td>
+<td>10-K/10-Q 披露完整，非 GAAP 调节表可逐项核对；无造假/占资记录；2023–2025 品牌减值均如实披露</td>
+</tr>
+<tr>
+<td>F4</td>
+<td>是否依赖股权融资输血</td>
+<td>通过</td>
+<td>CFO $14.57B、FCF $10.47B；分红 $7.88B + 回购 $0.99B 由经营现金流覆盖；2026 9M 回购 $739M，无股权增发</td>
+</tr>
+<tr>
+<td>F5</td>
+<td>会计数据是否可信</td>
+<td>通过，需注意口径</td>
+<td>XBRL 年度数据完整；季度核心数据来自 8-K/10-Q；2025 年 $1.99B 品牌减值与 $0.9B 重组费用是“核心”与“报表”差距的主因</td>
+</tr>
+<tr>
+<td>F6</td>
+<td>公开信息是否充分</td>
+<td>通过</td>
+<td>10-K、10-Q、8-K、代理书、价格数据齐全；分部数据按六个板块披露</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>能力圈声明</strong>：</p>
+<ul>
+<li>利润来源：零食（PFNA、LatAm Foods、Asia Pacific Foods、EMEA 的食品）与饮料（PBNA、IB Franchise、EMEA 的饮料）的品牌溢价、定价权与分销效率。</li>
+<li>我为什么能理解：产品日常可见、复购高频、单位经济简单（收入 − 原料/包装/物流/营销 = 经营利润）；分部披露足够拆解。</li>
+<li>未来 10 年最可能改变这门生意的三件事：① GLP-1 与健康化改变零食/含糖饮料需求；② 私有品牌与硬折扣渠道侵蚀北美份额；③ 糖税/警告标签/“超加工食品”监管。</li>
+<li>我明确不知道的：GLP-1 的长期渗透率及其对零食量的净影响；国际业务按当地货币的真实定价能力；Celsius 优先股与 Rockstar 交易的最终经济价值。</li>
+</ul>
+<hr />
+<h2 id="3">3. 评分摘要</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th style="text-align: right;">得分</th>
+<th>关键证据</th>
+<th>扣分理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>能力圈</td>
+<td style="text-align: right;">9/10</td>
+<td>生意简单、分部透明、全球需求稳定</td>
+<td>健康趋势与 200+ 国家经营增加变量</td>
+</tr>
+<tr>
+<td>护城河</td>
+<td style="text-align: right;">22/25</td>
+<td>品牌组合、北美 DSD、全球规模、IB Franchise 40% 经营利润率</td>
+<td>北美销量/份额承压；Rockstar 与 SodaStream 减值说明品牌护城河并非无差别牢固</td>
+</tr>
+<tr>
+<td>管理层</td>
+<td style="text-align: right;">13/15</td>
+<td>54 年连续增息、$10B 回购授权、2025 年收购 poppi/Siete、CFO/北美 CEO 换血</td>
+<td>Rockstar 高价收购后大额减值；SodaStream 2023 减值、2025 公允价值仅“勉强超过”账面</td>
+</tr>
+<tr>
+<td>财务质量</td>
+<td style="text-align: right;">23/25</td>
+<td>TTM 核心 EBIT $15.47B、核心 EPS $8.42、FCF $10.47B、ROIC 18.9%、净负债/EBITDA 2.33x、利息保障 14x</td>
+<td>收入增速仅 2%–4%；2025 报表 ROIC 14.7%；“核心”利润每年加回重组/减值</td>
+</tr>
+<tr>
+<td>估值</td>
+<td style="text-align: right;">10/25</td>
+<td>三情景 DCF + 反向 DCF + 倍数/股息交叉验证</td>
+<td>MOS -9.5%，安全边际 0/15；价格高于中性价值</td>
+</tr>
+<tr>
+<td><strong>合计</strong></td>
+<td style="text-align: right;"><strong>77/100</strong></td>
+<td></td>
+<td><strong>65–79 → 观察池</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>护城河类型：<strong>无形资产（品牌）+ 成本优势（DSD/规模）+ 有效规模</strong>
+护城河趋势：<strong>整体稳定，北美局部削弱</strong></p>
+<hr />
+<h2 id="4">4. 生意与行业</h2>
+<h3 id="41">4.1 商业模式</h3>
+<ul>
+<li>收入结构（FY2025，$93.925B）：PFNA $27.528B（29.3%）、PBNA $28.197B（30.0%）、IB Franchise $4.997B（5.3%）、EMEA $18.025B（19.2%）、LatAm Foods $10.549B（11.2%）、Asia Pacific Foods $4.629B（4.9%）。</li>
+<li>客户与付费原因：零售商、分销商、餐饮渠道与独立装瓶商；消费者为品牌、口味、便利与即时可得性付费。Walmart 及附属公司约占 2025 年合并净收入 <strong>14%</strong>（10-K）。</li>
+<li>成本结构：原料（玉米、马铃薯、油、乳制品、糖、铝、PET）、制造、物流/DSD、广告与营销；2025 年毛利率 54.1%。</li>
+<li>资本密集度：2025 年资本开支 $4.415B（4.7% 收入），D&amp;A $3.451B（3.7%）；2026 指引资本开支 &lt;5% 净收入。</li>
+<li>一句话总结：<strong>品牌把农产品变成有溢价的消费品，DSD 把货架位置变成护城河，规模把单位成本压到对手之下。</strong></li>
+</ul>
+<h3 id="42">4.2 行业与竞争</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>行业空间与增速</td>
+<td>全球零食与饮料均为成熟市场，长期中个位数增长；2026 公司指引有机收入 ~+3%，2025 实际 +1.7%</td>
+</tr>
+<tr>
+<td>主要竞争对手</td>
+<td>饮料：Coca-Cola、Keurig Dr Pepper、Monster、Red Bull、私牌；零食：Mondelez、Mars、Nestlé、Campbell’s、Conagra、Hormel、Kraft Heinz、Utz、Link Snacks</td>
+</tr>
+<tr>
+<td>公司相对优势</td>
+<td>全球零食份额领先；北美 DSD 直送与货架管理；20+ 个十亿美元级品牌；国际浓缩液/加盟模式（IB Franchise 经营利润率 35%–41%）</td>
+</tr>
+<tr>
+<td>行业结构性变化</td>
+<td>GLP-1 与体重管理；减糖/减钠/清洁标签；私有品牌与硬折扣；电商/即时零售；关税与区域化供应链；AI 选品与零售媒体</td>
+</tr>
+<tr>
+<td>监管/政策风险</td>
+<td>糖税（墨西哥 2026-01 上调）、警告标签（德州 2027-01 生效）、儿童广告限制、“超加工食品”审查、包装 EPR</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>竞争的要害</strong>：零食是“口味 + 品牌 + 货架 + 成本”的四维竞争，饮料是“品牌 + 冷柜 + 装瓶网络”的三维竞争。百事的优势在北美零食的 DSD 与货架，以及国际加盟浓缩液的高毛利；弱点在北美饮料的份额与定价，以及健康趋势下“含糖/超加工”标签的长期压力。</p>
+<hr />
+<h2 id="5">5. 护城河证据</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>支持证据</th>
+<th>反证</th>
+<th>可持续性判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>无形资产（品牌）</td>
+<td>Lay’s、Doritos、Cheetos、Tostitos、Ruffles、Quaker、Pepsi、Gatorade、Mountain Dew、SodaStream；2025 年收购 poppi/Siete 补充功能性与健康定位</td>
+<td>Rockstar 2025 年减值约 $1.9B；Be &amp; Cheery 减值 $80M；SodaStream 2023 年减值 $0.9B、2025 年公允价值仅勉强覆盖账面</td>
+<td>强，但不是每个品牌都宽；组合需要持续再投资</td>
+</tr>
+<tr>
+<td>成本优势（DSD/规模）</td>
+<td>北美 DSD 直送、货架陈列与冷柜投放；306,000 名员工、200+ 国家/地区；采购与制造规模</td>
+<td>零售商集中（Walmart 14%）；硬折扣与电商削弱 DSD 价值；关税/物流成本</td>
+<td>稳定，北美受到渠道结构变化的边际侵蚀</td>
+</tr>
+<tr>
+<td>有效规模</td>
+<td>全球零食第一梯队；IB Franchise 以浓缩液授权模式获得 35%–41% 经营利润率；EMEA/LatAm/AP 本地品牌+全球品牌组合</td>
+<td>区域本地对手与私牌在细分品类更灵活</td>
+<td>稳定，国际业务仍在扩张</td>
+</tr>
+<tr>
+<td>转换成本</td>
+<td>消费者对口味/品牌的习惯；零售商对货架与补货体系的依赖；装瓶商合同</td>
+<td>消费者切换成本低；私牌口味接近</td>
+<td>弱到中等，主要靠品牌而非锁定</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>过去 5 年份额变化：全球整体稳定；北美零食 2025 年有机量 <strong>-2%</strong>、2026 9M PFNA 收入 <strong>-0.1%</strong>，份额承压；国际（IB/EMEA/LatAm/AP）2026 9M 收入 +9.7%/+10.7%/+15.0%/+11.3%，是增长来源。</li>
+<li>提价能力：2026Q3 有效净定价 <strong>+3%</strong>（PFNA -1%、PBNA +3%、EMEA +7%），但北美以价换量特征明显；2025 年有机收入 +1.7% 主要靠定价。</li>
+<li>客户留存/续约：与零售商/装瓶商的合同稳定，但 Walmart 14% 的集中度是双刃剑。</li>
+<li>单位成本 vs 对手：规模采购与 DSD 密度带来成本优势；2025 年毛利率 54.1%，高于多数包装食品同行。</li>
+<li>结论：<strong>宽护城河，但北美正在被测试；国际业务是当前的增长与利润率支柱。</strong></li>
+</ul>
+<hr />
+<h2 id="6">6. 财务快照</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align: right;">FY2025</th>
+<th style="text-align: right;">3 年均值（2023–25）</th>
+<th style="text-align: right;">5 年均值（2021–25）</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>营业收入</td>
+<td style="text-align: right;">$93.93B</td>
+<td style="text-align: right;">$92.42B</td>
+<td style="text-align: right;">$88.22B</td>
+<td>2016–2025 CAGR 4.6%</td>
+</tr>
+<tr>
+<td>收入增速</td>
+<td style="text-align: right;">+2.3%</td>
+<td style="text-align: right;">+2.9%</td>
+<td style="text-align: right;">+4.3%</td>
+<td>2026 9M 报告 +6.7%，有机 +2.7%</td>
+</tr>
+<tr>
+<td>毛利率</td>
+<td style="text-align: right;">54.1%</td>
+<td style="text-align: right;">54.3%</td>
+<td style="text-align: right;">54.0%</td>
+<td>稳定，原料/关税是变量</td>
+</tr>
+<tr>
+<td>经营利润率（报表 / 核心）</td>
+<td style="text-align: right;">12.2% / 15.9%</td>
+<td style="text-align: right;">13.1% / —</td>
+<td style="text-align: right;">14.0% / —</td>
+<td>2025 含 $1.99B 品牌减值</td>
+</tr>
+<tr>
+<td>ROE（报表 / 核心）</td>
+<td style="text-align: right;">40.4% / 58.1%</td>
+<td style="text-align: right;">47.5% / —</td>
+<td style="text-align: right;">50.1% / —</td>
+<td>高杠杆+回购压低权益，ROE 不具可比性</td>
+</tr>
+<tr>
+<td>ROIC（报表 / 核心）</td>
+<td style="text-align: right;">14.7% / 19.0%</td>
+<td style="text-align: right;">17.1% / —</td>
+<td style="text-align: right;">17.4% / —</td>
+<td>含商誉/无形；剔除后约 39.8%</td>
+</tr>
+<tr>
+<td>经营现金流</td>
+<td style="text-align: right;">$12.09B</td>
+<td style="text-align: right;">$12.66B</td>
+<td style="text-align: right;">$12.44B</td>
+<td>CFO/净利润 147%</td>
+</tr>
+<tr>
+<td>自由现金流</td>
+<td style="text-align: right;">$7.67B</td>
+<td style="text-align: right;">$7.60B</td>
+<td style="text-align: right;">$7.22B</td>
+<td>TTM $10.47B；2026 指引转换率 ≥80%</td>
+</tr>
+<tr>
+<td>净负债 / EBITDA</td>
+<td style="text-align: right;">2.37x</td>
+<td style="text-align: right;">2.5x</td>
+<td style="text-align: right;">2.4x</td>
+<td>TTM 2.33x；利息保障 14x</td>
+</tr>
+<tr>
+<td>稀释后股本</td>
+<td style="text-align: right;">1,373M</td>
+<td style="text-align: right;">1,376M</td>
+<td style="text-align: right;">1,384M</td>
+<td>每年约 -0.6%，回购抵消激励稀释</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>异常项</strong>：2025 年报表经营利润被 <strong>$1.993B</strong> 品牌减值（Rockstar/Be &amp; Cheery）压低；2025 年还有 <strong>$898M</strong> 重组与 <strong>$453M</strong> 收购/剥离相关费用。2023 年 SodaStream 减值 <strong>$0.9B</strong>（品牌 $0.6B + 商誉 $0.3B）。
+<strong>现金质量判断</strong>：TTM CFO $14.57B / 核心净利润 $11.52B = <strong>126%</strong>；FCF $10.47B，FCF 收益率 5.5%；现金转换良好，但 2025 年现金回报 $8.64B 已略高于当年 FCF $7.67B。
+<strong>增长质量判断</strong>：2026 年报告收入 +6.7% 中，约 <strong>2.0pp 来自并购、2.0pp 来自汇率</strong>，有机仅 +2.7%；增长质量一般，北美靠定价、国际靠量。</p>
+<hr />
+<h2 id="7">7. 管理层</h2>
+<ul>
+<li>诚信记录：10-K/10-Q 披露完整；非 GAAP 调节表逐项列示；2025 年减值、2023 年 SodaStream 减值均未回避。无财务造假或占资记录。</li>
+<li>资本配置：54 年连续增息（2026 年 +4% 至 $5.92）；新 $10B 回购授权（至 2030-02），2026 计划回购 $1.0B；2025 年收购 poppi $1.95B、Siete $1.2B、Sabra $241M；2025 年将 Rockstar 美国/加拿大品牌转入 Celsius 交易（换可转换优先股+现金/资产）。</li>
+<li>持股与激励：CEO Ramon Laguarta（2018 年起任 CEO，董事长兼 CEO）；CFO Stephen T. Schmitt 于 2025-11 上任（前 Walmart U.S. CFO）；北美 CEO Ram Krishnan 于 2025-12 上任。薪酬与核心 EPS/TSR 挂钩，具体比例见代理书（未逐项核验）。</li>
+<li>主要担忧：<strong>买得贵</strong>——Rockstar 2020 年收购后大额减值，SodaStream 2023 年减值且 2025 年公允价值仅“勉强超过”账面；poppi/Siete 的回报仍需 2–3 年验证。</li>
+</ul>
+<hr />
+<h2 id="8">8. 初步估值</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>正常化所有者收益</td>
+<td>TTM 核心 EBIT $15.47B；FCF $10.47B；核心净利润 $11.52B</td>
+</tr>
+<tr>
+<td>中性内在价值</td>
+<td><strong>$126.76</strong>（bear $86.04 / bull $147.44）</td>
+</tr>
+<tr>
+<td>当前价格</td>
+<td>$138.81</td>
+</tr>
+<tr>
+<td>安全边际</td>
+<td><strong>-9.5%</strong>（价格高于中性价值）</td>
+</tr>
+<tr>
+<td>买入价上限</td>
+<td><strong>$101.41</strong>（20% 要求缓冲：high 15% + long_term 5%）</td>
+</tr>
+<tr>
+<td>结论</td>
+<td><strong>偏贵</strong>（fair-to-full）：隐含 IRR 8.08% &lt; hurdle 8.5%；反向 DCF 要求比 base 高约 1pp 的增长</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>详细假设、敏感性、交叉验证见 <a href="2026-12-15-研究报告.html">研究报告第 6 节</a>；底稿见 <a href="data/valuation.json">valuation.json</a> 与 <a href="../../configs/PEP.json">configs/PEP.json</a>。</p>
+</blockquote>
+<hr />
+<h2 id="9">9. 未解决的问题</h2>
+<ol>
+<li>GLP-1 对北美零食/饮料量的净影响：2026 9M 北美饮料量 -3%（Q3 -2%）、PFNA 有机收入 0%，是周期还是结构？</li>
+<li>国际业务的真实定价权：EMEA/LatAm 2026 年提价 +7%/+3%，是否可持续，还是汇率/通胀的被动结果？</li>
+<li>SodaStream 商誉是否会在 2026 年再度减值；poppi/Siete 的收购回报能否覆盖资本成本？</li>
+<li>Celsius 可转换优先股与 Rockstar 交易的经济价值（账面 $2.215B 权益法投资，估值按 75% 计入）。</li>
+</ol>
+<h2 id="10">10. 下一步</h2>
+<ul>
+<li><span class="check check-on">✓</span> 完成 SEC 10-K/10-Q/8-K 数据与财务表</li>
+<li><span class="check check-on">✓</span> 完成三情景 DCF 与反向 DCF</li>
+<li><span class="check check-on">✓</span> 更新 watchlist 与估值底稿</li>
+<li><span class="check">☐</span> 2027-02-15 FY2026 业绩后复核北美量价、核心利润率、FCF 转换、减值</li>
+<li><span class="check">☐</span> 若价格 ≤$114，评估例外建 1/3 的条件（北美有机量转正 + 核心利润率不再下修）</li>
+</ul>
+<h2 id="11">11. 资料来源</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>资料</th>
+<th>来源/链接</th>
+<th>日期</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FY2025 10-K</td>
+<td>SEC accession 0000077476-26-000007</td>
+<td>2026-02-03</td>
+</tr>
+<tr>
+<td>Q3 2026 10-Q</td>
+<td>SEC accession 0000077476-26-000048</td>
+<td>2026-10-08</td>
+</tr>
+<tr>
+<td>Q3 2026 8-K（业绩）</td>
+<td>SEC accession 0000077476-26-000050</td>
+<td>2026-10-08</td>
+</tr>
+<tr>
+<td>Q4 2025 8-K（业绩/指引）</td>
+<td>SEC accession 0000077476-26-000009</td>
+<td>2026-02-03</td>
+</tr>
+<tr>
+<td>Q1/Q2 2026 8-K</td>
+<td>0000077476-26-000019 / 0000077476-26-000037</td>
+<td>2026-04-16 / 2026-07-09</td>
+</tr>
+<tr>
+<td>价格</td>
+<td>Yahoo Finance chart API（2026-12-14 收盘；52 周区间用日线）</td>
+<td>2026-12-14</td>
+</tr>
+<tr>
+<td>可复现脚本</td>
+<td><a href="../../scripts/build_pep_financials.py">build_pep_financials.py</a> · <a href="../../scripts/run_valuation.py">run_valuation.py</a> · <a href="../../configs/PEP.json">configs/PEP.json</a></td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="12">12. 版本历史</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>版本</th>
+<th>日期</th>
+<th>作者</th>
+<th>变更</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1.0</td>
+<td>2026-12-15</td>
+<td>lead</td>
+<td>初稿：完成数据、护城河、财务、估值与风险分析</td>
+</tr>
+</tbody>
+</table></div>
+  </main>
+  <footer class="report-footer">
+    <p>本报告由 Markdown 源文件自动渲染生成，源文件：<code>research/PEP/2026-12-15-研究笔记.md</code>。</p>
+    <p>数据与估值有明确截止日；报告不构成投资建议。生成时间：2026-12-22 16:07。</p>
+  </footer>
+</div>
+</body>
+</html>

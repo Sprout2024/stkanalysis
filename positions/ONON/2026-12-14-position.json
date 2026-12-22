@@ -1,0 +1,233 @@
+{
+  "record_type": "position_opening",
+  "version": "v1.1",
+  "record_date": "2026-12-14",
+  "status": "reviewed",
+  "append_only": true,
+  "ticker": "ONON",
+  "company": "On Holding AG",
+  "market": "NYSE",
+  "currency": "USD",
+  "capital_pool_usd": 500000,
+  "capital_pool_confirmed": true,
+  "account": "personal_long_term_capital",
+  "leverage": false,
+  "redeemable": false,
+  "position": {
+    "shares": 100,
+    "avg_cost": 28.85,
+    "cost_basis_usd": 2885.0,
+    "fees_usd": 0.0,
+    "weight_pct": 0.577,
+    "target_weight_pct": 1.5,
+    "max_cost_usd": 7500.0,
+    "pool": "持仓池"
+  },
+  "add_ladder": [
+    {
+      "tier": 1,
+      "trigger": "<=28.85",
+      "shares": 100,
+      "cumulative_shares": 100,
+      "cumulative_cost_usd": 2885.0,
+      "weight_pct": 0.577,
+      "status": "executed",
+      "note": "建仓价=中性×70%，MOS 30.0%"
+    },
+    {
+      "tier": 2,
+      "trigger": "<=28.85",
+      "shares": 75,
+      "cumulative_shares": 175,
+      "cumulative_cost_usd": 5048.75,
+      "weight_pct": 1.01,
+      "status": "planned"
+    },
+    {
+      "tier": 3,
+      "trigger": "<=26.00",
+      "shares": 85,
+      "cumulative_shares": 260,
+      "cumulative_cost_usd": 7258.75,
+      "weight_pct": 1.45,
+      "status": "planned"
+    },
+    {
+      "tier": 4,
+      "trigger": "<=23.00",
+      "shares": null,
+      "cumulative_shares": 275,
+      "cumulative_cost_usd": 7500.0,
+      "weight_pct": 1.5,
+      "status": "optional_top_up_to_cap"
+    }
+  ],
+  "valuation_anchor": {
+    "bear_usd": 21.67,
+    "base_usd": 41.21,
+    "bull_usd": 55.96,
+    "required_buffer": 0.3,
+    "predictability": "medium",
+    "capital_profile": "long_term",
+    "buy_price_usd": 28.85,
+    "deep_value_usd": 15.17,
+    "margin_of_safety_at_entry": 0.3,
+    "implied_irr_base": 0.1066,
+    "implied_irr_bull": 0.1287,
+    "implied_irr_bear": 0.0709,
+    "hurdle": 0.085,
+    "discount_rate": 0.085,
+    "terminal_growth": 0.03,
+    "fx_chf_per_usd": 1.1594
+  },
+  "thesis": [
+    {
+      "id": 1,
+      "statement": "高端运动品牌仍在抢份额，20% 左右增长可持续 3 年",
+      "evidence": "2026 9M 收入 CHF 2,613.6M（+15.1% 报告 / +21.8% cc）；APAC +48.2% cc；服装 +49.3% cc",
+      "kpi": [
+        "quarterly_cc_growth>=0.15",
+        "apac_growth>=0.20"
+      ],
+      "falsifier": "cc 增速连续两季 <12%；美洲收入连续两季负增长"
+    },
+    {
+      "id": 2,
+      "statement": "DTC 与规模效应把增长转化为利润率",
+      "evidence": "DTC 42.2%（2025 39.6%）；毛利率 67.6%（剔除退款 65.7%）；经营利润率 16.5%（2025 12.5%）",
+      "kpi": [
+        "gpm_ex_refund>=0.65",
+        "adj_ebitda_margin>=0.20"
+      ],
+      "falsifier": "毛利率（剔除退款）<63%，或 adj. EBITDA <18%"
+    },
+    {
+      "id": 3,
+      "statement": "干净资产负债表 + $1B 回购提供下行保护",
+      "evidence": "无有息负债；净现金 CHF 606.4M；CFO/净利润 111%；$1B 回购授权（2026-09）",
+      "kpi": [
+        "net_cash_positive",
+        "buyback_below_intrinsic"
+      ],
+      "falsifier": "有息负债扩张、净现金转负；回购均价显著高于内在价值"
+    }
+  ],
+  "entry_gates": {
+    "price": "<=28.85",
+    "implied_irr": ">=0.085",
+    "max_weight_pct": 1.5,
+    "business_gates": [
+      "cc 增速连续两季 <12% → 停止加仓",
+      "毛利率（剔除退款）<63% → 停止加仓",
+      "DTC 增速 <15% 且占比 <38% → 停止加仓",
+      "2029 目标下修至 <CHF 5.0B → 停止加仓",
+      "有息负债扩张/净现金转负 → 停止加仓"
+    ],
+    "opportunity_cost": "组合内出现 IRR 高出 >=3pp 且确定性更高的标的时优先配置"
+  },
+  "holding_intent": {
+    "horizon": "5-10 years",
+    "minimum_holding_years": 3,
+    "stop_loss": false,
+    "profit_taking_on_price": false,
+    "sell_only_on": [
+      "thesis_break",
+      "moat_erosion",
+      "management_breach",
+      "extreme_overvaluation_with_better_alternative",
+      "better_alternative"
+    ],
+    "review_cadence": "quarterly_plus_annual",
+    "price_drops_are_not_a_sell_reason": true
+  },
+  "sell_conditions": [
+    {
+      "id": "S1",
+      "condition": "cc 增速连续两季 <12%，或 2029 目标下修至 <CHF 5.0B",
+      "action": "复核后减仓/清仓"
+    },
+    {
+      "id": "S2",
+      "condition": "毛利率（剔除退款）连续两季 <63%，或 DTC 占比 <38%",
+      "action": "减仓"
+    },
+    {
+      "id": "S3",
+      "condition": "管理层诚信/资本配置重大失误",
+      "action": "清仓"
+    },
+    {
+      "id": "S4",
+      "condition": "价格 >=$56（乐观值）且出现 IRR 高 >=3pp 的替代标的",
+      "action": "复核是否减仓"
+    },
+    {
+      "id": "S5",
+      "condition": "出现确定性更高的替代标的",
+      "action": "复核后换仓"
+    }
+  ],
+  "review_calendar": [
+    {
+      "date": "2027-03-31",
+      "action": "FY2026 全年结果 + 2027 指引复核"
+    },
+    {
+      "date": "2027-05",
+      "action": "2027Q1 季报复核"
+    },
+    {
+      "date": "2027-08",
+      "action": "2027Q2 季报复核"
+    },
+    {
+      "date": "2028-03",
+      "action": "年度复检：护城河、2029 目标进度、回购执行"
+    },
+    {
+      "trigger": "price<=26",
+      "action": "第三批加仓"
+    },
+    {
+      "trigger": "price>=45",
+      "action": "复核是否减仓"
+    }
+  ],
+  "risk_budget": {
+    "current_weight_pct": 0.577,
+    "max_weight_pct": 1.5,
+    "portfolio_impact_if_bear": -0.14,
+    "portfolio_impact_if_bear_at_max": -0.36
+  },
+  "evidence_hashes": {
+    "configs/ONON.json": "6f6056913b0355b6541e10354e43872defc4eece84a3b2f5c83b0f863a6ece5e",
+    "research/ONON/data/valuation.json": "7d2aa4070c0d1e9e0647b9d75448e7054e397bed834951f8bff59aa35b03eaaf",
+    "research/ONON/data/lynch.json": "f38c5722da7ddb6de520bf64592279698c660d23566285580dbe0c03edaf57f4",
+    "research/ONON/data/financials.csv": "9cb06429613cf96549f1d9f453e2b9df6741c74b0d368efd5c2c1091427160d9",
+    "reports/ONON-20261214-建仓评估报告.md": "93cb805017f42cf89e797a59871a6cdb306d7e29f21ce08a83a9c46d29f3c437"
+  },
+  "signatories": {
+    "decision_maker": {
+      "name": "account_holder",
+      "date": "2026-12-14",
+      "status": "signed"
+    },
+    "reviewer": {
+      "name": "daniel",
+      "date": "2026-12-14",
+      "status": "signed"
+    }
+  },
+  "review": {
+    "reviewer": "daniel",
+    "date": "2026-12-14",
+    "result": "approved",
+    "scope": [
+      "execution_record",
+      "valuation_anchor",
+      "add_ladder",
+      "holding_intent",
+      "sell_conditions"
+    ]
+  }
+}

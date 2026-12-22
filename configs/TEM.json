@@ -1,0 +1,49 @@
+{
+  "ticker": "TEM",
+  "company": "Tempus AI, Inc.",
+  "as_of": "2026-12-10",
+  "price": 54.55,
+  "price_source": "Yahoo Finance chart API (TEM, 2026-12-10 close)",
+  "shares": 181311000,
+  "diluted_shares": 181311000,
+  "base_revenue": 1583000000,
+  "net_debt": -414512000,
+  "non_operating_assets": 0,
+  "minority_interest": 0,
+  "discount_rate": 0.10,
+  "terminal_growth": 0.04,
+  "tax_rate": 0.21,
+  "nwc_pct_incremental_revenue": 0.03,
+  "policy": {
+    "predictability": "low",
+    "capital_profile": "permanent",
+    "moat_score": 15,
+    "financial_score": 8
+  },
+  "scenarios": [
+    {
+      "name": "bear",
+      "revenue_growth": [0.15, 0.12, 0.10, 0.08, 0.06, 0.05, 0.05, 0.04, 0.04, 0.03],
+      "ebit_margin": [0.01, 0.02, 0.04, 0.06, 0.07, 0.08, 0.08, 0.08, 0.08, 0.08],
+      "da_pct_revenue": [0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02],
+      "capex_pct_revenue": [0.03, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03],
+      "rationale": "报销与竞争压力使增长降至 5%–10%，平台始终无法突破 10% 经营利润率；数据资产未能转化为定价权。"
+    },
+    {
+      "name": "base",
+      "revenue_growth": [0.25, 0.24, 0.22, 0.20, 0.18, 0.15, 0.12, 0.10, 0.08, 0.06],
+      "ebit_margin": [0.02, 0.06, 0.10, 0.13, 0.15, 0.17, 0.18, 0.18, 0.18, 0.18],
+      "da_pct_revenue": [0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02],
+      "capex_pct_revenue": [0.03, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03],
+      "rationale": "收入 5 年 CAGR 约 22%，2030 年经营利润率达到 15%；数据服务规模化、诊断毛利改善、SBC 占比下降。"
+    },
+    {
+      "name": "bull",
+      "revenue_growth": [0.35, 0.33, 0.30, 0.26, 0.22, 0.18, 0.15, 0.12, 0.10, 0.08],
+      "ebit_margin": [0.03, 0.08, 0.12, 0.16, 0.19, 0.21, 0.22, 0.22, 0.22, 0.22],
+      "da_pct_revenue": [0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02],
+      "capex_pct_revenue": [0.03, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03],
+      "rationale": "AI 诊断进入主流支付路径、药企数据订单放量，收入 5 年 CAGR 约 29%，2030 年经营利润率 19%–22%。"
+    }
+  ]
+}

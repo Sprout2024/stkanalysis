@@ -1,0 +1,182 @@
+{
+  "ticker": "ONON",
+  "company": "On Holding AG",
+  "as_of": "2026-12-13",
+  "price": 29.46,
+  "price_source": "Yahoo Finance chart API, 2026-12-11 close (USD); CHF/USD 1.1594",
+  "shares": 334300000,
+  "diluted_shares": 336400000,
+  "base_revenue": 3031000000,
+  "net_debt": -523000000,
+  "non_operating_assets": 0,
+  "minority_interest": 0,
+  "discount_rate": 0.085,
+  "terminal_growth": 0.03,
+  "policy": {
+    "predictability": "medium",
+    "capital_profile": "long_term",
+    "moat_score": 18,
+    "financial_score": 22,
+    "note": "高增长运动品牌，10年可预测性 medium；护城河 18/25 满足 medium 质量门槛（18/20），要求缓冲 25%+5%=30%"
+  },
+  "tax_rate": 0.2,
+  "nwc_pct_incremental_revenue": 0.15,
+  "scenarios": [
+    {
+      "name": "bear",
+      "revenue_growth": [
+        0.1,
+        0.08,
+        0.06,
+        0.05,
+        0.04,
+        0.04,
+        0.03,
+        0.03,
+        0.03,
+        0.03
+      ],
+      "ebit_margin": [
+        0.12,
+        0.125,
+        0.13,
+        0.135,
+        0.14,
+        0.14,
+        0.14,
+        0.14,
+        0.14,
+        0.14
+      ],
+      "da_pct_revenue": [
+        0.046,
+        0.046,
+        0.046,
+        0.046,
+        0.046,
+        0.046,
+        0.046,
+        0.046,
+        0.046,
+        0.046
+      ],
+      "capex_pct_revenue": [
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05
+      ],
+      "rationale": "Nike/Deckers/New Balance 在跑鞋与运动生活方式端加大竞争，批发去库存、DTC 增速回落至 10% 以下，关税与促销使经营利润率降至 12%–14%"
+    },
+    {
+      "name": "base",
+      "revenue_growth": [
+        0.18,
+        0.17,
+        0.16,
+        0.13,
+        0.11,
+        0.1,
+        0.09,
+        0.08,
+        0.07,
+        0.06
+      ],
+      "ebit_margin": [
+        0.155,
+        0.16,
+        0.165,
+        0.17,
+        0.175,
+        0.175,
+        0.175,
+        0.175,
+        0.175,
+        0.175
+      ],
+      "da_pct_revenue": [
+        0.045,
+        0.045,
+        0.045,
+        0.045,
+        0.045,
+        0.045,
+        0.045,
+        0.045,
+        0.045,
+        0.045
+      ],
+      "capex_pct_revenue": [
+        0.055,
+        0.055,
+        0.055,
+        0.055,
+        0.055,
+        0.055,
+        0.055,
+        0.055,
+        0.055,
+        0.055
+      ],
+      "rationale": "以 FY2026 收入指引 CHF 3.47–3.56B 为起点，2027–2029 按 Investor Day 高十几个点 CAGR 路径至 CHF 5.6B；经营利润率从 TTM 15.3% 升至 17.5%（对应 adj. EBITDA 22% 目标，扣除 D&A 与 SBC）"
+    },
+    {
+      "name": "bull",
+      "revenue_growth": [
+        0.22,
+        0.2,
+        0.18,
+        0.16,
+        0.14,
+        0.12,
+        0.11,
+        0.1,
+        0.09,
+        0.08
+      ],
+      "ebit_margin": [
+        0.16,
+        0.17,
+        0.18,
+        0.19,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2
+      ],
+      "da_pct_revenue": [
+        0.044,
+        0.044,
+        0.044,
+        0.044,
+        0.044,
+        0.044,
+        0.044,
+        0.044,
+        0.044,
+        0.044
+      ],
+      "capex_pct_revenue": [
+        0.055,
+        0.055,
+        0.055,
+        0.055,
+        0.055,
+        0.055,
+        0.055,
+        0.055,
+        0.055,
+        0.055
+      ],
+      "rationale": "Cloudsurfer 3/LightSpray 打开跑鞋之外（Sneaker、Apparel、足球/高尔夫），DTC 占比继续提升，经营利润率提前达到 20%"
+    }
+  ]
+}

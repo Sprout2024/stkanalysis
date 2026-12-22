@@ -1,0 +1,49 @@
+{
+  "ticker": "ZTS",
+  "company": "Zoetis Inc.",
+  "as_of": "2026-12-10",
+  "price": 81.82,
+  "price_source": "Yahoo Finance chart API (ZTS, 2026-12-10 close)",
+  "shares": 407487227,
+  "diluted_shares": 410000000,
+  "base_revenue": 9270000000,
+  "net_debt": 7523000000,
+  "non_operating_assets": 0,
+  "minority_interest": 0,
+  "discount_rate": 0.085,
+  "terminal_growth": 0.03,
+  "tax_rate": 0.21,
+  "nwc_pct_incremental_revenue": 0.05,
+  "policy": {
+    "predictability": "high",
+    "capital_profile": "permanent",
+    "moat_score": 22,
+    "financial_score": 20
+  },
+  "scenarios": [
+    {
+      "name": "bear",
+      "revenue_growth": [-0.02, 0.0, 0.02, 0.025, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03],
+      "ebit_margin": [0.30, 0.30, 0.31, 0.32, 0.32, 0.32, 0.32, 0.32, 0.32, 0.32],
+      "da_pct_revenue": [0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05],
+      "capex_pct_revenue": [0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05],
+      "rationale": "皮肤科竞争与仿制药侵蚀持续，伴侣动物需求不恢复；收入 2027 仍下滑，利润率回落至 30%–32%。"
+    },
+    {
+      "name": "base",
+      "revenue_growth": [0.02, 0.03, 0.035, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04],
+      "ebit_margin": [0.33, 0.34, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35],
+      "da_pct_revenue": [0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05],
+      "capex_pct_revenue": [0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05],
+      "rationale": "2026 年收入下滑后，2027 年恢复 2% 增长；畜牧与疫苗、诊断抵消伴侣动物压力；经营利润率稳定在 33%–35%。"
+    },
+    {
+      "name": "bull",
+      "revenue_growth": [0.05, 0.06, 0.06, 0.05, 0.05, 0.05, 0.04, 0.04, 0.04, 0.04],
+      "ebit_margin": [0.34, 0.35, 0.36, 0.36, 0.36, 0.36, 0.36, 0.36, 0.36, 0.36],
+      "da_pct_revenue": [0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05],
+      "capex_pct_revenue": [0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05],
+      "rationale": "皮肤科竞争趋稳、Librela 恢复、畜牧与诊断双位数增长；经营利润率提升至 36%。"
+    }
+  ]
+}

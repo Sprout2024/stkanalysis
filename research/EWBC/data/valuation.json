@@ -1,0 +1,433 @@
+{
+  "ticker": "EWBC",
+  "company": "East West Bancorp, Inc.",
+  "model": "residual_income",
+  "as_of": "2026-12-14",
+  "price": 110.46,
+  "shares": 137020000.0,
+  "diluted_shares": 138512000.0,
+  "market_cap": 15135229200.0,
+  "net_debt": 0,
+  "non_operating_assets": 0,
+  "minority_interest": 0,
+  "book_value": 9039209400.0,
+  "tangible_book_value": 8570601000.0,
+  "book_value_per_share": 65.97,
+  "tangible_book_value_per_share": 62.55,
+  "price_to_book": 1.6743974533879036,
+  "price_to_tangible_book": 1.765947242206235,
+  "ttm_eps": 10.52,
+  "ttm_pe": 10.5,
+  "dividend_yield": 0.028969762810066996,
+  "roe_ttm": 0.1631,
+  "rotce_ttm": 0.1718,
+  "scenarios": {
+    "bear": {
+      "name": "bear",
+      "per_share": 79.92,
+      "pv_residual_income": 13.95,
+      "pv_terminal_residual_income": 0.0,
+      "terminal_book_value_per_share": 116.77,
+      "terminal_payout": 0.684,
+      "ddm_cross_check": 79.92,
+      "rationale": "加州 CRE 与住宅抵押贷款信用成本上升，非利息支出因合规/科技投入而反弹，NIM 在降息周期压缩至 3.2%；ROE 从 13.5% 降至 10% 附近，终值 ROE 仅 9.5%（约等于权益成本），估值接近账面价值",
+      "rows": [
+        {
+          "year": 1,
+          "roe": 0.135,
+          "payout": 0.35,
+          "eps": 8.91,
+          "dps": 3.12,
+          "book_value_per_share": 71.76,
+          "residual_income": 2.64
+        },
+        {
+          "year": 2,
+          "roe": 0.133,
+          "payout": 0.3871,
+          "eps": 9.54,
+          "dps": 3.69,
+          "book_value_per_share": 77.61,
+          "residual_income": 2.73
+        },
+        {
+          "year": 3,
+          "roe": 0.13,
+          "payout": 0.4243,
+          "eps": 10.09,
+          "dps": 4.28,
+          "book_value_per_share": 83.42,
+          "residual_income": 2.72
+        },
+        {
+          "year": 4,
+          "roe": 0.126,
+          "payout": 0.4614,
+          "eps": 10.51,
+          "dps": 4.85,
+          "book_value_per_share": 89.08,
+          "residual_income": 2.59
+        },
+        {
+          "year": 5,
+          "roe": 0.122,
+          "payout": 0.4985,
+          "eps": 10.87,
+          "dps": 5.42,
+          "book_value_per_share": 94.53,
+          "residual_income": 2.41
+        },
+        {
+          "year": 6,
+          "roe": 0.118,
+          "payout": 0.5357,
+          "eps": 11.15,
+          "dps": 5.97,
+          "book_value_per_share": 99.71,
+          "residual_income": 2.17
+        },
+        {
+          "year": 7,
+          "roe": 0.114,
+          "payout": 0.5728,
+          "eps": 11.37,
+          "dps": 6.51,
+          "book_value_per_share": 104.56,
+          "residual_income": 1.89
+        },
+        {
+          "year": 8,
+          "roe": 0.11,
+          "payout": 0.6099,
+          "eps": 11.5,
+          "dps": 7.02,
+          "book_value_per_share": 109.05,
+          "residual_income": 1.57
+        },
+        {
+          "year": 9,
+          "roe": 0.106,
+          "payout": 0.6471,
+          "eps": 11.56,
+          "dps": 7.48,
+          "book_value_per_share": 113.13,
+          "residual_income": 1.2
+        },
+        {
+          "year": 10,
+          "roe": 0.102,
+          "payout": 0.6842,
+          "eps": 11.54,
+          "dps": 7.9,
+          "book_value_per_share": 116.77,
+          "residual_income": 0.79
+        }
+      ]
+    },
+    "base": {
+      "name": "base",
+      "per_share": 106.54,
+      "pv_residual_income": 25.27,
+      "pv_terminal_residual_income": 15.3,
+      "terminal_book_value_per_share": 123.24,
+      "terminal_payout": 0.739,
+      "ddm_cross_check": 106.54,
+      "rationale": "以 TTM ROE 16.3%、ROTCE 17.2% 为起点，贷款中个位数增长、NIM 3.3%–3.5%、效率率 35% 附近；ROE 十年内温和回落至 11.8%，终值 11.5%（仍高于 9.5% 权益成本），保留跨境/亚裔客群与低成本存款的结构性优势",
+      "rows": [
+        {
+          "year": 1,
+          "roe": 0.155,
+          "payout": 0.35,
+          "eps": 10.23,
+          "dps": 3.58,
+          "book_value_per_share": 72.62,
+          "residual_income": 3.96
+        },
+        {
+          "year": 2,
+          "roe": 0.153,
+          "payout": 0.3932,
+          "eps": 11.11,
+          "dps": 4.37,
+          "book_value_per_share": 79.36,
+          "residual_income": 4.21
+        },
+        {
+          "year": 3,
+          "roe": 0.15,
+          "payout": 0.4365,
+          "eps": 11.9,
+          "dps": 5.2,
+          "book_value_per_share": 86.07,
+          "residual_income": 4.36
+        },
+        {
+          "year": 4,
+          "roe": 0.147,
+          "payout": 0.4797,
+          "eps": 12.65,
+          "dps": 6.07,
+          "book_value_per_share": 92.65,
+          "residual_income": 4.48
+        },
+        {
+          "year": 5,
+          "roe": 0.143,
+          "payout": 0.5229,
+          "eps": 13.25,
+          "dps": 6.93,
+          "book_value_per_share": 98.97,
+          "residual_income": 4.45
+        },
+        {
+          "year": 6,
+          "roe": 0.138,
+          "payout": 0.5662,
+          "eps": 13.66,
+          "dps": 7.73,
+          "book_value_per_share": 104.89,
+          "residual_income": 4.26
+        },
+        {
+          "year": 7,
+          "roe": 0.133,
+          "payout": 0.6094,
+          "eps": 13.95,
+          "dps": 8.5,
+          "book_value_per_share": 110.34,
+          "residual_income": 3.99
+        },
+        {
+          "year": 8,
+          "roe": 0.128,
+          "payout": 0.6527,
+          "eps": 14.12,
+          "dps": 9.22,
+          "book_value_per_share": 115.25,
+          "residual_income": 3.64
+        },
+        {
+          "year": 9,
+          "roe": 0.123,
+          "payout": 0.6959,
+          "eps": 14.18,
+          "dps": 9.86,
+          "book_value_per_share": 119.56,
+          "residual_income": 3.23
+        },
+        {
+          "year": 10,
+          "roe": 0.118,
+          "payout": 0.7391,
+          "eps": 14.11,
+          "dps": 10.43,
+          "book_value_per_share": 123.24,
+          "residual_income": 2.75
+        }
+      ]
+    },
+    "bull": {
+      "name": "bull",
+      "per_share": 128.0,
+      "pv_residual_income": 34.15,
+      "pv_terminal_residual_income": 27.88,
+      "terminal_book_value_per_share": 128.31,
+      "terminal_payout": 0.769,
+      "ddm_cross_check": 128.0,
+      "rationale": "美国—亚洲跨境业务与财富管理费收入加速，存款成本优势扩大，信用成本维持低位；ROE 保持 16%–17%，终值 13%，效率率降至 33% 以下",
+      "rows": [
+        {
+          "year": 1,
+          "roe": 0.17,
+          "payout": 0.35,
+          "eps": 11.21,
+          "dps": 3.93,
+          "book_value_per_share": 73.26,
+          "residual_income": 4.95
+        },
+        {
+          "year": 2,
+          "roe": 0.168,
+          "payout": 0.3966,
+          "eps": 12.31,
+          "dps": 4.88,
+          "book_value_per_share": 80.69,
+          "residual_income": 5.35
+        },
+        {
+          "year": 3,
+          "roe": 0.165,
+          "payout": 0.4432,
+          "eps": 13.31,
+          "dps": 5.9,
+          "book_value_per_share": 88.1,
+          "residual_income": 5.65
+        },
+        {
+          "year": 4,
+          "roe": 0.161,
+          "payout": 0.4897,
+          "eps": 14.18,
+          "dps": 6.95,
+          "book_value_per_share": 95.34,
+          "residual_income": 5.81
+        },
+        {
+          "year": 5,
+          "roe": 0.157,
+          "payout": 0.5363,
+          "eps": 14.97,
+          "dps": 8.03,
+          "book_value_per_share": 102.28,
+          "residual_income": 5.91
+        },
+        {
+          "year": 6,
+          "roe": 0.152,
+          "payout": 0.5829,
+          "eps": 15.55,
+          "dps": 9.06,
+          "book_value_per_share": 108.76,
+          "residual_income": 5.83
+        },
+        {
+          "year": 7,
+          "roe": 0.147,
+          "payout": 0.6295,
+          "eps": 15.99,
+          "dps": 10.06,
+          "book_value_per_share": 114.69,
+          "residual_income": 5.66
+        },
+        {
+          "year": 8,
+          "roe": 0.142,
+          "payout": 0.6761,
+          "eps": 16.29,
+          "dps": 11.01,
+          "book_value_per_share": 119.96,
+          "residual_income": 5.39
+        },
+        {
+          "year": 9,
+          "roe": 0.137,
+          "payout": 0.7226,
+          "eps": 16.43,
+          "dps": 11.88,
+          "book_value_per_share": 124.52,
+          "residual_income": 5.04
+        },
+        {
+          "year": 10,
+          "roe": 0.132,
+          "payout": 0.7692,
+          "eps": 16.44,
+          "dps": 12.64,
+          "book_value_per_share": 128.31,
+          "residual_income": 4.61
+        }
+      ]
+    }
+  },
+  "cross_check": {
+    "normalized_roe": 0.145,
+    "justified_pb": 1.769,
+    "pb_roe_value": 116.72,
+    "pe_anchor": 12.0,
+    "pe_value": 126.24,
+    "residual_income_base": 106.54,
+    "central_intrinsic": 116.5
+  },
+  "intrinsic_value": 116.5,
+  "base_margin_of_safety": 0.0518313250104131,
+  "implied_return": {
+    "coe": 0.095,
+    "terminal_growth": 0.03,
+    "years": 10,
+    "irr_at_current_price": 0.09290506558945844,
+    "entry_price_at_hurdle": null,
+    "implied_roe_shift": 0.002757732741681014,
+    "price_ladder": [
+      {
+        "label": "price",
+        "value": 110.46
+      },
+      {
+        "label": "central intrinsic",
+        "value": 116.5
+      },
+      {
+        "label": "buy @30% buffer",
+        "value": 81.55
+      },
+      {
+        "label": "buy @20% buffer",
+        "value": 93.2
+      },
+      {
+        "label": "bear value",
+        "value": 79.92
+      },
+      {
+        "label": "bull value",
+        "value": 128.0
+      }
+    ]
+  },
+  "policy": {
+    "predictability": "medium",
+    "effective_tier": "medium",
+    "error_buffer": 0.25,
+    "capital_profile": "long_term",
+    "capital_premium": 0.05,
+    "required_buffer": 0.3,
+    "quality_gate_applied": false,
+    "buy_price": 81.55,
+    "deep_value_price": 55.95,
+    "safety_score": 4,
+    "price_status": "wait",
+    "implied_irr_base": 0.09290506558945844,
+    "hurdle": 0.095
+  },
+  "sensitivity": {
+    "coe": [
+      0.085,
+      0.09,
+      0.095,
+      0.1,
+      0.105
+    ],
+    "terminal_roe": [
+      0.105,
+      0.115,
+      0.125
+    ],
+    "table": [
+      [
+        118.49,
+        127.99,
+        137.3
+      ],
+      [
+        107.97,
+        116.36,
+        124.57
+      ],
+      [
+        99.08,
+        106.54,
+        113.83
+      ],
+      [
+        91.47,
+        98.14,
+        104.66
+      ],
+      [
+        84.88,
+        90.89,
+        96.74
+      ]
+    ]
+  }
+}

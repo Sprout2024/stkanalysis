@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="Investment Memo report renderer">
+<title>携程集团（Trip.com Group，TCOM / 9961.HK）研究报告 · Investment Memo</title>
+<style>
+:root {
+  --ink: #1b2430;
+  --muted: #5d6b7a;
+  --line: #d9e1ea;
+  --soft: #f4f7fa;
+  --paper: #ffffff;
+  --accent: #164b78;
+  --accent-soft: #e8f0f7;
+  --warning: #8a5a00;
+  --warning-bg: #fff6df;
+  --danger: #9b2c2c;
+  --danger-bg: #fdecec;
+  --success: #1f6b45;
+  --success-bg: #e8f5ee;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: #edf1f5;
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.page {
+  width: min(1080px, calc(100% - 32px));
+  margin: 24px auto;
+  padding: 44px 56px 36px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 18px 50px rgba(25, 45, 70, 0.08);
+}
+
+.report-header {
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: 22px;
+  margin-bottom: 26px;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+h1 {
+  font-size: clamp(26px, 4vw, 38px);
+  line-height: 1.25;
+  margin: 0 0 14px;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 24px;
+  line-height: 1.35;
+  margin: 42px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  color: var(--accent);
+}
+
+h3 {
+  font-size: 19px;
+  line-height: 1.4;
+  margin: 28px 0 10px;
+}
+
+h4 {
+  font-size: 16px;
+  margin: 22px 0 8px;
+}
+
+p { margin: 10px 0; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.6;
+  background: var(--warning-bg);
+  color: var(--warning);
+  border: 1px solid #f0d99a;
+}
+.badge.approved { background: var(--success-bg); color: var(--success); border-color: #b7dfc7; }
+.badge.rejected { background: var(--danger-bg); color: var(--danger); border-color: #efc0c0; }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+button, .button {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+button:hover, .button:hover { background: #0f3b60; text-decoration: none; }
+.button.secondary {
+  background: #fff;
+  color: var(--accent);
+}
+.button.secondary:hover { background: var(--accent-soft); }
+
+.toc {
+  margin: 26px 0 34px;
+  padding: 18px 20px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.toc-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+.toc ul { margin: 0; padding-left: 18px; }
+.toc > ul { columns: 2; column-gap: 34px; }
+.toc li { margin: 2px 0; font-size: 14px; break-inside: avoid; }
+.toc ul ul { margin-top: 2px; }
+.toc a { color: var(--muted); }
+.toc a:hover { color: var(--accent); }
+
+main > p:first-of-type { font-size: 17px; }
+
+blockquote {
+  margin: 18px 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+  color: #2a4055;
+}
+blockquote p { margin: 4px 0; }
+
+ul, ol { padding-left: 26px; }
+li { margin: 4px 0; }
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 16px 0 22px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  display: table;
+}
+th, td {
+  border: 1px solid var(--line);
+  padding: 9px 11px;
+  vertical-align: top;
+}
+th {
+  background: var(--soft);
+  color: #294056;
+  font-weight: 700;
+  text-align: left;
+}
+tr:nth-child(even) td { background: #fbfcfd; }
+td[style*="text-align: right"], th[style*="text-align: right"] { text-align: right; }
+td[style*="text-align: center"], th[style*="text-align: center"] { text-align: center; }
+
+code {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.9em;
+  background: #f1f4f8;
+  border: 1px solid #e3e9f0;
+  border-radius: 5px;
+  padding: 1px 5px;
+}
+
+pre {
+  background: #0f1b28;
+  color: #e6edf5;
+  padding: 16px 18px;
+  border-radius: 10px;
+  overflow-x: auto;
+  line-height: 1.55;
+}
+pre code { background: none; border: 0; color: inherit; padding: 0; }
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 34px 0;
+}
+
+.check {
+  display: inline-block;
+  width: 1.35em;
+  color: var(--muted);
+  font-weight: 700;
+}
+.check-on { color: var(--success); }
+
+.report-footer {
+  margin-top: 44px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.report-footer p { margin: 4px 0; }
+
+.index-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin: 22px 0 30px;
+}
+.report-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px;
+  background: #fff;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+.report-card:hover {
+  box-shadow: 0 8px 24px rgba(25, 45, 70, 0.10);
+  transform: translateY(-1px);
+}
+.report-card .kind { color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; }
+.report-card h3 { margin: 6px 0 8px; font-size: 18px; }
+.report-card p { color: var(--muted); font-size: 13px; margin: 4px 0; }
+.report-card a { font-weight: 600; }
+
+.timeline-note {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: -8px;
+}
+
+@media (max-width: 760px) {
+  .page { margin: 0; width: 100%; border-radius: 0; padding: 28px 20px; }
+  .toc > ul { columns: 1; }
+  h2 { margin-top: 34px; }
+  table { font-size: 12.5px; }
+  th, td { padding: 7px 8px; }
+}
+
+/* 打印版：缩小字号、收紧间距，优先保证 A4 页数与可读性 */
+@page { size: A4; margin: 11mm 12mm 12mm; }
+
+@media print {
+  html, body {
+    background: #fff !important;
+    color: #111;
+    font-size: 10pt;
+    line-height: 1.42;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    box-shadow: none;
+    border: 0;
+    margin: 0;
+    width: 100%;
+    max-width: none;
+    padding: 0;
+  }
+  .no-print, .actions, button { display: none !important; }
+
+  .report-header {
+    border-bottom-width: 2px;
+    padding-bottom: 7px;
+    margin-bottom: 11px;
+  }
+  .eyebrow { font-size: 7.5pt; margin-bottom: 3px; letter-spacing: 0.12em; }
+  h1 { font-size: 19pt; line-height: 1.18; margin: 0 0 6px; }
+  h2 { font-size: 13pt; line-height: 1.22; margin: 14px 0 5px; padding-bottom: 3px; }
+  h3 { font-size: 11pt; line-height: 1.25; margin: 10px 0 4px; }
+  h4 { font-size: 10pt; line-height: 1.3; margin: 8px 0 3px; }
+  p { margin: 3px 0; orphans: 2; widows: 2; }
+  main > p:first-of-type { font-size: 10pt; }
+
+  .meta { gap: 4px; margin-top: 2px; }
+  .chip, .badge { font-size: 7.5pt; padding: 1px 6px; line-height: 1.3; }
+
+  .toc {
+    margin: 7px 0 10px;
+    padding: 5px 8px;
+    border-radius: 6px;
+  }
+  .toc-title { font-size: 8pt; margin-bottom: 3px; }
+  .toc > ul { columns: 3; column-gap: 16px; }
+  .toc li { font-size: 8.5pt; margin: 0; line-height: 1.3; }
+
+  blockquote {
+    margin: 6px 0;
+    padding: 5px 8px;
+    border-left-width: 3px;
+  }
+  blockquote p { margin: 2px 0; }
+
+  ul, ol { padding-left: 16px; margin: 3px 0 5px; }
+  li { margin: 1px 0; line-height: 1.35; }
+
+  .table-wrap { margin: 5px 0 8px; overflow: visible; }
+  table { font-size: 8.2pt; line-height: 1.22; break-inside: auto; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  th, td { padding: 2px 4px; }
+  th { font-size: 8pt; }
+  td, th { word-break: break-word; }
+
+  code { font-size: 8pt; padding: 0 2px; }
+  pre {
+    font-size: 8pt;
+    line-height: 1.28;
+    padding: 6px 8px;
+    margin: 5px 0 8px;
+    break-inside: avoid;
+  }
+
+  hr { margin: 10px 0; }
+  .report-footer { margin-top: 14px; padding-top: 6px; font-size: 7.5pt; }
+
+  h2, h3, h4 { break-after: avoid; }
+  pre, blockquote { break-inside: avoid; }
+  a { color: inherit; text-decoration: none; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="report-header">
+    <div class="eyebrow">Investment Memo · 研究报告</div>
+    <h1>携程集团（Trip.com Group，TCOM / 9961.HK）研究报告</h1>
+    <div class="meta">
+      <span class="badge draft">待复核</span>
+      <span class="chip">代码 TCOM</span><span class="chip">报告日期 2026-12-21</span>
+    </div>
+    <div class="actions no-print">
+      <button type="button" onclick="window.print()">打印 / 保存 PDF</button>
+      <a class="button secondary" href="../../reports/index.html">报告索引</a>
+    </div>
+  </header>
+  <nav class="toc no-print"><div class="toc-title">目录</div><div class="toc">
+<ul>
+<li><a href="#1">1. 结论与关键数字</a></li>
+<li><a href="#2">2. 生意与行业</a></li>
+<li><a href="#3">3. 护城河</a></li>
+<li><a href="#4">4. 财务分析</a></li>
+<li><a href="#5">5. 管理层与治理</a></li>
+<li><a href="#6">6. 估值</a></li>
+<li><a href="#7-84100">7. 评分卡（84/100）</a></li>
+<li><a href="#8">8. 风险与反方观点</a></li>
+<li><a href="#9">9. 跟踪与退出</a></li>
+<li><a href="#10">10. 结论与决策记录</a></li>
+<li><a href="#11">11. 数据与来源</a></li>
+</ul>
+</div>
+</nav>
+  <main>
+<blockquote>
+<p>数据截止：2026-09-30（2026Q3）｜ 价格日期：2026-12-18 ｜ 报告日期：2026-12-21 ｜ 研究员：lead ｜ 状态：待复核</p>
+<p><strong>代码说明</strong>：携程在纳斯达克交易代码为 <strong>TCOM</strong>，港股为 <strong>9961.HK</strong>；<strong>TRIP</strong> 是 TripAdvisor 的代码。本报告研究的是携程（TCOM / 9961），不是 TripAdvisor。若您本意是 TripAdvisor，需要另做一份研究。</p>
+</blockquote>
+<p><strong>一句话结论</strong>：携程是中国与全球一站式在线旅游平台，供给网络、品牌与服务构成真实但并非不可摧毁的护城河；TTM 收入 <strong>RMB66.5B（$9.92B）</strong>、正常化 EBIT <strong>RMB15.7B（$2.34B）</strong>、正常化净利 <strong>RMB14.3B（$2.13B）</strong>、FCF <strong>RMB13.5B（$2.02B）</strong>，现金加投资 <strong>RMB129.1B（$19.3B，约市值 73%）</strong>。2026Q2 的 <strong>RMB5.18B SAMR 反垄断罚款</strong>、国内增长降速与国际投入，把股价打到 <strong>$42.43</strong>（较 2026-01 高点 $78.99 下跌 46%），对应 <strong>5.7x EV/EBIT、12.3x 正常化 P/E、7.7% FCF 收益率</strong>。中性 DCF <strong>$66.53</strong>（bear $48.78 / bull $76.62），安全边际 <strong>36.2%</strong>，买入价 <strong>$46.57</strong>，状态 <code>buy</code>。结论：<strong>研究池 · 建仓候选</strong>——价格已进入政策区间，但本次只做研究，不自动建仓；建仓需另写建仓报告、完成决策复核，并把 SAMR 整改与国内竞争作为前置条件。</p>
+<hr />
+<h2 id="1">1. 结论与关键数字</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th style="text-align: right;">数值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>当前价格（2026-12-18 收盘）</td>
+<td style="text-align: right;"><strong>$42.43</strong></td>
+</tr>
+<tr>
+<td>52 周区间</td>
+<td style="text-align: right;">$37.58（2026-10-08）– $78.99（2026-01-12）</td>
+</tr>
+<tr>
+<td>基本股本 / 稀释股本</td>
+<td style="text-align: right;">618.4M / 639.9M（2026Q3 加权平均；1 ADS = 1 股普通股）</td>
+</tr>
+<tr>
+<td>市值 / 企业价值</td>
+<td style="text-align: right;"><strong>$26.24B</strong> / <strong>$13.23B</strong></td>
+</tr>
+<tr>
+<td>TTM 收入</td>
+<td style="text-align: right;"><strong>RMB66.52B / $9.92B</strong>（9M 2026 同比 +8.7%）</td>
+</tr>
+<tr>
+<td>TTM 报表经营利润</td>
+<td style="text-align: right;">RMB10.52B（$1.57B，15.8%）</td>
+</tr>
+<tr>
+<td>TTM 正常化 EBIT</td>
+<td style="text-align: right;"><strong>RMB15.70B / $2.34B</strong>（23.6%；已加回 SAMR 罚款）</td>
+</tr>
+<tr>
+<td>TTM 净利润 / 正常化净利</td>
+<td style="text-align: right;">RMB9.12B / <strong>RMB14.30B（$2.13B）</strong></td>
+</tr>
+<tr>
+<td>TTM 经营现金流 / FCF</td>
+<td style="text-align: right;">RMB14.38B（FY2025 代理）/ <strong>RMB13.53B（$2.02B）</strong></td>
+</tr>
+<tr>
+<td>现金 + 短期投资 + 长期投资</td>
+<td style="text-align: right;"><strong>RMB129.12B（$19.26B）</strong></td>
+</tr>
+<tr>
+<td>有息负债 / 租赁负债</td>
+<td style="text-align: right;">RMB30.63B / RMB0.63B</td>
+</tr>
+<tr>
+<td>净现金（现金−负债−租赁）</td>
+<td style="text-align: right;"><strong>RMB22.10B（$3.30B）</strong></td>
+</tr>
+<tr>
+<td>非经营性资产（存款 + 70% 战略股权）</td>
+<td style="text-align: right;">RMB66.77B（$9.96B）</td>
+</tr>
+<tr>
+<td>净现金 + 非经营性资产 / 市值</td>
+<td style="text-align: right;"><strong>50.5%</strong></td>
+</tr>
+<tr>
+<td>ROIC（正常化，扣除现金与投资）</td>
+<td style="text-align: right;"><strong>20.2%</strong>（正常化 NOPAT / 平均投入资本）</td>
+</tr>
+<tr>
+<td>正常化 P/E / EV/EBIT / EV/EBITDA</td>
+<td style="text-align: right;"><strong>12.3x / 5.7x / 4.6x</strong></td>
+</tr>
+<tr>
+<td>2025 回购 + 分红</td>
+<td style="text-align: right;"><strong>RMB4.40B + RMB1.42B</strong>（合计 RMB5.82B，约 $0.87B；$5B 回购授权，2025-08）</td>
+</tr>
+<tr>
+<td>中性内在价值</td>
+<td style="text-align: right;"><strong>$66.53</strong>（bear $48.78 / bull $76.62）</td>
+</tr>
+<tr>
+<td>安全边际</td>
+<td style="text-align: right;"><strong>36.2%</strong></td>
+</tr>
+<tr>
+<td>要求缓冲 / 买入价</td>
+<td style="text-align: right;"><strong>30%</strong>（medium 25% + long_term 5%）/ <strong>$46.57</strong></td>
+</tr>
+<tr>
+<td>隐含 10 年 IRR</td>
+<td style="text-align: right;"><strong>18.8%</strong>（hurdle 10.5%；bull 21.7%）</td>
+</tr>
+<tr>
+<td>综合评分</td>
+<td style="text-align: right;"><strong>84/100</strong></td>
+</tr>
+<tr>
+<td>股票池 / 价格状态</td>
+<td style="text-align: right;"><strong>研究池（建仓候选）</strong> / <code>buy</code></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>三个容易误读的点：① 2026Q2 的 <strong>RMB5.18B SAMR 罚款</strong>记在 G&amp;A，使 Q2 报表经营亏损 RMB1.46B、净亏损 RMB2.45B；正常化时加回，但<strong>监管整改对平台规则/货币化的持续影响不能简单加回</strong>；② TTM 净利 RMB9.12B 已经剔除 2025Q3 的 RMB17.0B 一次性处置收益（MakeMyTrip 减持），但包含了 2026Q2 罚款；正常化净利 RMB14.30B = 报表净利 + 罚款；③ 现金加投资 RMB129.1B 看起来极便宜，但其中 <strong>RMB30.0B 是战略股权</strong>，我们按 30% 流动性/税务折价计入，长期存款按账面；不是所有资产都能直接分给股东。</p>
+</blockquote>
+<hr />
+<h2 id="2">2. 生意与行业</h2>
+<h3 id="21">2.1 靠什么赚钱</h3>
+<p>携程 1999 年成立，2003 年纳斯达克上市，2021 年香港二次上市；旗下品牌包括 <strong>Ctrip（携程）、Qunar（去哪儿）、Trip.com、Skyscanner</strong>。公司是一个 <strong>一站式旅游平台</strong>，连接旅行者与酒店、航司、旅行社、租车、景区等供给：</p>
+<ul>
+<li><strong>住宿预订</strong>：酒店与民宿佣金，2025 年收入 RMB26.1B（42%），是最大利润来源；</li>
+<li><strong>交通票务</strong>：机票、火车票、汽车票、租车等佣金，2025 年 RMB22.5B（36%）；</li>
+<li><strong>打包旅游</strong>：跟团游、自由行、定制游的推荐费，2025 年 RMB4.7B（7.5%）；</li>
+<li><strong>商旅管理</strong>：企业差旅服务费，2025 年 RMB2.8B（4.5%）；</li>
+<li><strong>其他</strong>：广告、金融、增值服务，2025 年 RMB6.4B（10.3%）。</li>
+</ul>
+<p>2025 年 20-F 披露的平台规模：约 <strong>170 万条全球住宿房源</strong>、<strong>680 家航空公司</strong>、<strong>6 万家其他生态伙伴</strong>；2025 年 <strong>超过 90% 的交易订单通过移动端</strong>完成；全球 <strong>26 个客服中心</strong>；截至 2024 年末 <strong>41,073 名员工</strong>。</p>
+<p>一句话：<strong>用供给密度和用户规模把“搜索—比价—预订—售后”做成闭环，用品牌与服务降低交易摩擦，再从酒店/航司佣金、广告和商旅服务费中赚钱。</strong></p>
+<h3 id="22-fy2025-2026-9m">2.2 收入结构（FY2025 与 2026 9M）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>板块</th>
+<th style="text-align: right;">FY2025 收入(RMB B)</th>
+<th style="text-align: right;">占比</th>
+<th style="text-align: right;">2026 9M 收入(RMB B)</th>
+<th style="text-align: right;">同比</th>
+<th style="text-align: right;">2026Q3 同比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>住宿预订</td>
+<td style="text-align: right;">26.1</td>
+<td style="text-align: right;">41.8%</td>
+<td style="text-align: right;">13.086</td>
+<td style="text-align: right;"><strong>+11%</strong></td>
+<td style="text-align: right;">+6%</td>
+</tr>
+<tr>
+<td>交通票务</td>
+<td style="text-align: right;">22.5</td>
+<td style="text-align: right;">36.0%</td>
+<td style="text-align: right;">11.400</td>
+<td style="text-align: right;">+5%</td>
+<td style="text-align: right;"><strong>-1%</strong></td>
+</tr>
+<tr>
+<td>打包旅游</td>
+<td style="text-align: right;">4.7</td>
+<td style="text-align: right;">7.5%</td>
+<td style="text-align: right;">2.291</td>
+<td style="text-align: right;">+13%</td>
+<td style="text-align: right;">+14%</td>
+</tr>
+<tr>
+<td>商旅管理</td>
+<td style="text-align: right;">2.8</td>
+<td style="text-align: right;">4.5%</td>
+<td style="text-align: right;">1.461</td>
+<td style="text-align: right;">+15%</td>
+<td style="text-align: right;">+9%</td>
+</tr>
+<tr>
+<td>其他</td>
+<td style="text-align: right;">6.4</td>
+<td style="text-align: right;">10.3%</td>
+<td style="text-align: right;">3.633</td>
+<td style="text-align: right;"><strong>+30%</strong></td>
+<td style="text-align: right;">+13%</td>
+</tr>
+<tr>
+<td><strong>合计</strong></td>
+<td style="text-align: right;"><strong>62.409</strong></td>
+<td style="text-align: right;"><strong>100%</strong></td>
+<td style="text-align: right;"><strong>51.124</strong></td>
+<td style="text-align: right;"><strong>+8.7%</strong></td>
+<td style="text-align: right;"><strong>+5%</strong></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>2025 年分项为 20-F 四舍五入到亿元，合计与报表 62.409 有少量尾差。2026 9M 的“其他”+30% 主要来自广告与金融业务，增速高于主业，但基数小。</p>
+</blockquote>
+<ul>
+<li><strong>住宿是利润核心</strong>：佣金率高、复购强、供给碎片化，平台议价权相对强；但 2026Q2 被 SAMR 要求冲减部分收入（“contra-revenue”），Q2 住宿收入仍 +6%，Q3 +6%，说明需求端有韧性。</li>
+<li><strong>交通票务是流量入口，不是利润中心</strong>：Q3 收入 -1%，国内机票/火车票增长放缓，且航司直销与比价透明，佣金率低。交通下滑是 Q3 收入降到 +5% 的主要原因之一。</li>
+<li><strong>国际是增长引擎</strong>：Q1 国际平台总预订 +65%、入境游预订 +90%；Q2 国际平台收入 +50%、入境游收入高双位数增长；Q3 国际平台总预订 +50%、入境游预订高双位数。公司没有披露国际收入占比，但管理层把“全球化 + 高质量（G2）”作为首要战略。</li>
+<li><strong>国内是现金牛，也是压力源</strong>：2026Q1 收入 +17%，Q2 +6%，Q3 +5%，逐季减速；国内酒店与交通的基数是主要原因，SAMR 整改与宏观消费也压制了货币化。</li>
+</ul>
+<h3 id="23-2026">2.3 2026 年增长质量</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>季度</th>
+<th style="text-align: right;">收入(RMB B)</th>
+<th style="text-align: right;">同比</th>
+<th style="text-align: right;">报表经营利润(RMB B)</th>
+<th style="text-align: right;">经营利润率</th>
+<th style="text-align: right;">调整后 EBITDA(RMB B)</th>
+<th style="text-align: right;">调整后 EBITDA 利润率</th>
+<th style="text-align: right;">净利润(RMB B)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026Q1</td>
+<td style="text-align: right;">16.208</td>
+<td style="text-align: right;"><strong>+17.2%</strong></td>
+<td style="text-align: right;">3.945</td>
+<td style="text-align: right;">24.3%</td>
+<td style="text-align: right;">4.830</td>
+<td style="text-align: right;">29.8%</td>
+<td style="text-align: right;">2.525</td>
+</tr>
+<tr>
+<td>2026Q2</td>
+<td style="text-align: right;">15.663</td>
+<td style="text-align: right;"><strong>+5.5%</strong></td>
+<td style="text-align: right;"><strong>-1.462</strong></td>
+<td style="text-align: right;">-9.3%</td>
+<td style="text-align: right;">4.565</td>
+<td style="text-align: right;">29.1%</td>
+<td style="text-align: right;"><strong>-2.445</strong></td>
+</tr>
+<tr>
+<td>2026Q3</td>
+<td style="text-align: right;">19.253</td>
+<td style="text-align: right;"><strong>+5.0%</strong></td>
+<td style="text-align: right;">5.500</td>
+<td style="text-align: right;">28.6%</td>
+<td style="text-align: right;">6.343</td>
+<td style="text-align: right;">33.0%</td>
+<td style="text-align: right;">4.862</td>
+</tr>
+<tr>
+<td><strong>2026 9M</strong></td>
+<td style="text-align: right;"><strong>51.124</strong></td>
+<td style="text-align: right;"><strong>+8.7%</strong></td>
+<td style="text-align: right;">7.983</td>
+<td style="text-align: right;">15.6%</td>
+<td style="text-align: right;">15.738</td>
+<td style="text-align: right;">30.8%</td>
+<td style="text-align: right;">4.942</td>
+</tr>
+<tr>
+<td>2025 9M</td>
+<td style="text-align: right;">47.011</td>
+<td style="text-align: right;">+?（基数）</td>
+<td style="text-align: right;">13.239</td>
+<td style="text-align: right;">28.2%</td>
+<td style="text-align: right;">15.473</td>
+<td style="text-align: right;">32.9%</td>
+<td style="text-align: right;">29.113*</td>
+</tr>
+</tbody>
+</table></div>
+<p>* 2025 9M 净利含 2025Q3 的 RMB17.0B MakeMyTrip 处置收益，不可比。</p>
+<ul>
+<li><strong>Q2 是“罚款季”</strong>：SAMR 罚款 RMB5.18B 计入 G&amp;A，Q2 G&amp;A 从正常的约 RMB1.15B 跳到 RMB6.33B；剔除罚款后 Q2 经营利润约 RMB3.72B（23.7%），调整后 EBITDA RMB4.565B（29.1%），仍低于 2025Q2 的 32.9%。</li>
+<li><strong>Q3 恢复，但增速只有 5%</strong>：Q3 经营利润率 28.6%，调整后 EBITDA 利润率 33.0%，环比改善；但收入增速从 Q1 的 17% 降到 Q3 的 5%，说明国际高增长被国内拖累。</li>
+<li><strong>成本增速快于收入</strong>：Q3 收入 +5.0%，但 COGS +8.5%、产品开发 +3.7%、销售营销 <strong>+10.8%</strong>、G&amp;A +8.7%。销售营销增速最快，反映国际获客与品牌投入；这是“用利润换增长”的阶段。</li>
+<li><strong>2026 全年没有公司指引</strong>：Q2 曾指引“收入 +3%–8%”，实际 +5.5%；Q3 没有给 Q4 指引。市场一致预期大约中个位数增长，不宜外推 Q1 的 17%。</li>
+</ul>
+<h3 id="24">2.4 行业与竞争</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>行业空间</td>
+<td>中国旅游市场巨大但成熟，国内 OTA 渗透率已高；增长来自出境/入境、国际平台、低线休闲游与体验类产品</td>
+</tr>
+<tr>
+<td>主要对手（国内）</td>
+<td>美团（到店/酒旅）、飞猪（阿里）、抖音（内容+本地生活）、同程、航司/酒店直销；价格与流量竞争激烈</td>
+</tr>
+<tr>
+<td>主要对手（国际）</td>
+<td>Booking、Expedia、Agoda、MakeMyTrip、TripAdvisor、区域 OTA；Trip.com 在国际市场仍是挑战者</td>
+</tr>
+<tr>
+<td>携程的相对优势</td>
+<td>中国最完整的旅游供给网络；Ctrip/Qunar 的品牌与服务；26 个客服中心；国际平台 + Skyscanner 的流量；移动端 90%+</td>
+</tr>
+<tr>
+<td>行业结构性变化</td>
+<td>内容化/直播带货、AI 行程规划、入境游政策红利、出境游恢复、酒店直连与比价透明、监管反垄断</td>
+</tr>
+<tr>
+<td>监管/政策风险</td>
+<td>SAMR 反垄断（2026 年已罚款 RMB5.18B）、平台规则/“二选一”/价格工具整改、数据安全、VIE 结构、ADR 上市地位</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>竞争的要害</strong>：国内 OTA 的竞争已经从“有没有线上预订”变成“谁掌握流量入口 + 谁有酒店库存 + 谁的价格更低”。携程的优势是<strong>供给密度、品牌信任和售后</strong>；弱点是在内容/本地生活流量上不如抖音、美团，在低价酒店上被美团/飞猪分流。国际市场上，Trip.com 增长快，但面对 Booking/Expedia/Agoda 的品牌与供应链，仍需要持续买流量。</p>
+<hr />
+<h2 id="3">3. 护城河</h2>
+<h3 id="31">3.1 来源与证据</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>支持证据</th>
+<th>反证</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>网络效应（双边平台）</strong></td>
+<td>170 万住宿房源、680 家航司、6 万生态伙伴；用户越多→供给越全→体验越好→复购；2025 年 90%+ 订单移动端；26 个客服中心</td>
+<td>酒店/航司多栖（同时上美团/飞猪/抖音/Booking）；用户比价成本低；平台之间补贴战</td>
+</tr>
+<tr>
+<td><strong>无形资产（品牌/服务）</strong></td>
+<td>Ctrip/Qunar 在中国市场的品牌信任；Trip.com 国际品牌；客服与售后是差异化；入境游目的地服务</td>
+<td>品牌不足以阻止价格敏感用户迁移；黑猫投诉/负面舆情；国际品牌认知仍弱</td>
+</tr>
+<tr>
+<td><strong>成本/规模</strong></td>
+<td>研发、客服、采购、支付与流量规模摊薄；2025 年毛利率 80.6%、经营利润率 25.3%</td>
+<td>内容平台以流量补贴切入；国际获客成本高；AI/营销投入上升</td>
+</tr>
+<tr>
+<td><strong>转换成本</strong></td>
+<td>会员、订单历史、客服关系、企业差旅协议</td>
+<td>消费者切换成本低；企业客户可换 TMC；酒店可直连</td>
+</tr>
+<tr>
+<td><strong>监管准入/牌照</strong></td>
+<td>旅行社与在线旅游资质、支付/保险合作</td>
+<td><strong>不是护城河，而是风险源</strong>：SAMR 反垄断、数据/牌照监管可改变平台规则</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="32">3.2 判断</h3>
+<ul>
+<li><strong>主要护城河</strong>：网络效应 + 无形资产（品牌/服务）+ 规模，属于“双边平台 + 服务型 OTA”的组合；不是独占牌照型，也不是高转换成本型。</li>
+<li><strong>趋势：整体稳定，结构性分化</strong>。国内份额受到美团/抖音/飞猪的内容与本地生活流量侵蚀，货币化率被 SAMR 整改压制；国际平台与入境游仍在增强。护城河“稳定”，但<strong>不是变宽</strong>。</li>
+<li><strong>评分：19/25</strong>。来源识别 6/8、可持续性 6/8、定价权 3/5、竞争格局 4/4。10 年可预测性 <code>medium</code>（2/4）：旅游需求长期在，但平台竞争与监管规则可能改变货币化路径。</li>
+</ul>
+<blockquote>
+<p>政策档位：<code>medium</code>（误差缓冲 25%）+ <code>long_term</code>（+5%）= <strong>30%</strong>。护城河 19 ≥ 18、财务 22 ≥ 20，满足 medium 档质量门槛，未被自动放宽。</p>
+</blockquote>
+<hr />
+<h2 id="4">4. 财务分析</h2>
+<h3 id="41-rmb">4.1 九年财务表（RMB 百万）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>年度</th>
+<th style="text-align: right;">收入</th>
+<th style="text-align: right;">增速</th>
+<th style="text-align: right;">毛利率</th>
+<th style="text-align: right;">报表经营利润率</th>
+<th style="text-align: right;">净利率</th>
+<th style="text-align: right;">CFO</th>
+<th style="text-align: right;">资本开支</th>
+<th style="text-align: right;">FCF</th>
+<th style="text-align: right;">ROE</th>
+<th style="text-align: right;">ROIC*</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2017</td>
+<td style="text-align: right;">26,796</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">82.5%</td>
+<td style="text-align: right;">11.0%</td>
+<td style="text-align: right;">8.0%</td>
+<td style="text-align: right;">7,069</td>
+<td style="text-align: right;">471</td>
+<td style="text-align: right;">6,598</td>
+<td style="text-align: right;">n.m.</td>
+<td style="text-align: right;">n.m.</td>
+</tr>
+<tr>
+<td>2018</td>
+<td style="text-align: right;">30,965</td>
+<td style="text-align: right;">+15.6%</td>
+<td style="text-align: right;">79.6%</td>
+<td style="text-align: right;">8.4%</td>
+<td style="text-align: right;">3.6%</td>
+<td style="text-align: right;">7,115</td>
+<td style="text-align: right;">673</td>
+<td style="text-align: right;">6,442</td>
+<td style="text-align: right;">1.3%</td>
+<td style="text-align: right;">3.5%</td>
+</tr>
+<tr>
+<td>2019</td>
+<td style="text-align: right;">35,666</td>
+<td style="text-align: right;">+15.2%</td>
+<td style="text-align: right;">79.3%</td>
+<td style="text-align: right;">14.1%</td>
+<td style="text-align: right;">19.7%</td>
+<td style="text-align: right;">7,333</td>
+<td style="text-align: right;">823</td>
+<td style="text-align: right;">6,510</td>
+<td style="text-align: right;">7.4%</td>
+<td style="text-align: right;">6.7%</td>
+</tr>
+<tr>
+<td>2020</td>
+<td style="text-align: right;">18,316</td>
+<td style="text-align: right;"><strong>-48.6%</strong></td>
+<td style="text-align: right;">78.0%</td>
+<td style="text-align: right;">-7.8%</td>
+<td style="text-align: right;">-17.7%</td>
+<td style="text-align: right;">-3,823</td>
+<td style="text-align: right;">532</td>
+<td style="text-align: right;">-4,355</td>
+<td style="text-align: right;">-3.2%</td>
+<td style="text-align: right;">-1.8%</td>
+</tr>
+<tr>
+<td>2021</td>
+<td style="text-align: right;">20,023</td>
+<td style="text-align: right;">+9.3%</td>
+<td style="text-align: right;">77.0%</td>
+<td style="text-align: right;">-7.0%</td>
+<td style="text-align: right;">-2.7%</td>
+<td style="text-align: right;">2,475</td>
+<td style="text-align: right;">570</td>
+<td style="text-align: right;">1,905</td>
+<td style="text-align: right;">-0.5%</td>
+<td style="text-align: right;">-1.7%</td>
+</tr>
+<tr>
+<td>2022</td>
+<td style="text-align: right;">20,039</td>
+<td style="text-align: right;">+0.1%</td>
+<td style="text-align: right;">77.5%</td>
+<td style="text-align: right;">0.4%</td>
+<td style="text-align: right;">7.0%</td>
+<td style="text-align: right;">2,641</td>
+<td style="text-align: right;">497</td>
+<td style="text-align: right;">2,144</td>
+<td style="text-align: right;">1.3%</td>
+<td style="text-align: right;">0.1%</td>
+</tr>
+<tr>
+<td>2023</td>
+<td style="text-align: right;">44,510</td>
+<td style="text-align: right;"><strong>+122.1%</strong></td>
+<td style="text-align: right;">81.8%</td>
+<td style="text-align: right;">25.4%</td>
+<td style="text-align: right;">22.3%</td>
+<td style="text-align: right;">22,004</td>
+<td style="text-align: right;">606</td>
+<td style="text-align: right;">21,398</td>
+<td style="text-align: right;">8.5%</td>
+<td style="text-align: right;">14.7%</td>
+</tr>
+<tr>
+<td>2024</td>
+<td style="text-align: right;">53,294</td>
+<td style="text-align: right;">+19.7%</td>
+<td style="text-align: right;">81.3%</td>
+<td style="text-align: right;">26.6%</td>
+<td style="text-align: right;">32.0%*</td>
+<td style="text-align: right;">19,625</td>
+<td style="text-align: right;">591</td>
+<td style="text-align: right;">19,034</td>
+<td style="text-align: right;">12.9%</td>
+<td style="text-align: right;">19.9%</td>
+</tr>
+<tr>
+<td>2025</td>
+<td style="text-align: right;">62,409</td>
+<td style="text-align: right;">+17.1%</td>
+<td style="text-align: right;">80.6%</td>
+<td style="text-align: right;">25.3%</td>
+<td style="text-align: right;">53.3%*</td>
+<td style="text-align: right;">14,379</td>
+<td style="text-align: right;">797</td>
+<td style="text-align: right;">13,582</td>
+<td style="text-align: right;">21.3%</td>
+<td style="text-align: right;">20.9%</td>
+</tr>
+<tr>
+<td><strong>TTM 2026Q3</strong></td>
+<td style="text-align: right;"><strong>66,522</strong></td>
+<td style="text-align: right;"><strong>+8.7%（9M）</strong></td>
+<td style="text-align: right;"><strong>81.2%</strong></td>
+<td style="text-align: right;"><strong>15.8%</strong></td>
+<td style="text-align: right;"><strong>13.7%</strong></td>
+<td style="text-align: right;"><strong>14,379†</strong></td>
+<td style="text-align: right;"><strong>850†</strong></td>
+<td style="text-align: right;"><strong>13,529</strong></td>
+<td style="text-align: right;"><strong>5.5%</strong></td>
+<td style="text-align: right;"><strong>20.2%‡</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>* 2024/2025 净利率含大额非经营性收益：2024 年其他收益约 RMB2.8B、2025 年 MakeMyTrip 处置收益 RMB15.2B（其他收益合计 RMB23.1B）。看经营利润率和正常化净利，不要看报表净利率。
+† 2026 年季度 6-K 不含现金流量表；TTM CFO 以 FY2025 CFO 为代理，capex 按 2026 年运行率估 RMB850M，报告中明确标注。
+‡ TTM ROIC 用正常化 EBIT RMB15.70B × (1−20%) / 平均投入资本（扣除现金与投资）≈ 20.2%；报表 EBIT 口径约 13.3%。</p>
+<ul>
+<li><strong>收入跨过疫情低谷</strong>：2020 年收入 -48.6%，2021–2022 年停滞，2023 年 +122%、2024 年 +19.7%、2025 年 +17.1%；2026 年 9M +8.7%，增速回到中个位数。</li>
+<li><strong>经营杠杆极强</strong>：2023 年收入恢复后，经营利润率从 0.4% 跳到 25.4%；2025 年 25.3%。但 2026Q2 的罚款证明“非经营性因素”可以瞬间把利润率打负。</li>
+<li><strong>现金流质量</strong>：2017–2025 累计 CFO 约 RMB78.8B，累计 FCF 约 RMB73.3B；2023–2025 年 FCF 合计 RMB54.0B，远高于同期资本开支（合计 RMB2.0B）。这是轻资产平台的特征。</li>
+<li><strong>ROE 被巨额现金/投资压低</strong>：2025 年报表 ROE 21.3% 含 RMB15.2B 处置收益；正常化 ROE 约 10%–12%。ROIC（扣除现金与投资）约 20%，说明<strong>经营业务回报不错，但资本结构把 ROE 拉低</strong>。</li>
+<li><strong>商誉/无形资产</strong>：2025 年 goodwill RMB62.3B + 无形资产 RMB12.9B = RMB75.2B，占权益 44%；主要来自 Ctrip/Skyscanner/去哪儿等收购。若国际增长失速，存在减值风险。</li>
+</ul>
+<h3 id="42">4.2 资产负债与流动性</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目（2026-09-30）</th>
+<th style="text-align: right;">金额</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>现金及受限制现金</td>
+<td style="text-align: right;">RMB53.37B</td>
+</tr>
+<tr>
+<td>短期投资</td>
+<td style="text-align: right;">RMB26.89B</td>
+</tr>
+<tr>
+<td>长期投资（含定存/理财 RMB18.90B）</td>
+<td style="text-align: right;">RMB48.86B</td>
+</tr>
+<tr>
+<td><strong>现金 + 投资合计</strong></td>
+<td style="text-align: right;"><strong>RMB129.12B</strong></td>
+</tr>
+<tr>
+<td>短期债务 + 一年内到期</td>
+<td style="text-align: right;">RMB30.57B</td>
+</tr>
+<tr>
+<td>长期债务</td>
+<td style="text-align: right;">RMB0.07B</td>
+</tr>
+<tr>
+<td>租赁负债</td>
+<td style="text-align: right;">RMB0.63B</td>
+</tr>
+<tr>
+<td><strong>净现金</strong></td>
+<td style="text-align: right;"><strong>RMB22.10B</strong></td>
+</tr>
+<tr>
+<td>少数股东权益</td>
+<td style="text-align: right;">RMB1.68B</td>
+</tr>
+<tr>
+<td>权益（归母）</td>
+<td style="text-align: right;">RMB158.29B</td>
+</tr>
+<tr>
+<td>商誉 / 无形资产</td>
+<td style="text-align: right;">RMB62.57B / RMB13.22B</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>净现金 + 投资约市值的 50.5%</strong>：现金 RMB53.4B + 短期投资 RMB26.9B + 长期投资 RMB48.9B − 债务 RMB30.6B − 租赁 RMB0.6B = RMB98.5B；再对 RMB30.0B 战略股权打 30% 折价，得到 <strong>RMB88.9B（$13.3B）</strong>。即使再保守，投资组合也提供了显著的下行缓冲。</li>
+<li><strong>债务结构</strong>：2027 年到期的 $500M 1.50% 可交换债、2029 年到期的 $1.5B 0.75% 可转债；银行授信 RMB6.3B，已提取 RMB1.9B。净利息收入为正（利息收入 &gt; 利息费用），债务不是风险点。</li>
+<li><strong>流动性充足</strong>：RMB53.4B 现金 + RMB26.9B 短期投资，远覆盖 RMB30.6B 短期债务；2025 年经营现金流 RMB14.4B。</li>
+<li><strong>注意</strong>：现金中有部分来自客户预付款/平台结算款，不能全部视为“多余现金”；我们保留了一个保守 haircut（通过只把投资计入非经营性资产、现金用于净负债计算）。</li>
+</ul>
+<h3 id="43">4.3 资本配置记录</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>年份</th>
+<th>动作</th>
+<th style="text-align: right;">金额</th>
+<th>评价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2023</td>
+<td>回购</td>
+<td style="text-align: right;">RMB1.62B</td>
+<td>股价低位回购，合理</td>
+</tr>
+<tr>
+<td>2024</td>
+<td>回购 + 首次股息</td>
+<td style="text-align: right;">RMB2.17B 回购 + 股息</td>
+<td>启动常规资本回报政策</td>
+</tr>
+<tr>
+<td>2025</td>
+<td>MakeMyTrip 减持</td>
+<td style="text-align: right;">约 $3.0B，确认 RMB15.2B 收益</td>
+<td>变现战略投资，仍为最大少数股东；一次性收益不应当作可持续</td>
+</tr>
+<tr>
+<td>2025</td>
+<td>回购 + 股息</td>
+<td style="text-align: right;">RMB4.40B + RMB1.42B（$0.30/ADS）</td>
+<td>合计 RMB5.82B（约 $0.87B），股东回报力度大</td>
+</tr>
+<tr>
+<td>2025-08</td>
+<td>新回购授权</td>
+<td style="text-align: right;"><strong>$5.0B</strong></td>
+<td>约当前市值 19%，是重要的下行支撑</td>
+</tr>
+<tr>
+<td>2026 9M</td>
+<td>继续回购</td>
+<td style="text-align: right;">股本从 698M（2025 稀释）降到 640M（2026Q3 稀释）</td>
+<td>约 -8.4%，回购价格低于内在价值，增厚每股价值</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>判断</strong>：资本配置在 2023–2026 年明显转向股东回报，回购价总体理性；但公司仍持有 RMB129B 现金/投资，<strong>资本配置的最大问题不是“乱花钱”，而是“钱太多、回报率被稀释”</strong>。$5B 回购授权如果执行到底，相当于再减少约 19% 股本（按当前价格），是价值创造的关键。管理层得分 12/15。</p>
+<hr />
+<h2 id="5">5. 管理层与治理</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>子项</th>
+<th style="text-align: right;">得分</th>
+<th>证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>诚信与透明度</td>
+<td style="text-align: right;">4/5</td>
+<td>20-F/6-K 披露完整；SAMR 调查、罚款、Q2 转负收入均如实披露；无造假/占资记录；但 VIE 结构与关联交易增加治理折价</td>
+</tr>
+<tr>
+<td>资本配置</td>
+<td style="text-align: right;">4/5</td>
+<td>$5B 回购、$0.30 股息、MakeMyTrip 减持变现；现金/投资仍过多，ROE 被稀释</td>
+</tr>
+<tr>
+<td>股东利益一致性</td>
+<td style="text-align: right;">2/3</td>
+<td>创始人梁建章（执行董事长）、孙洁（CEO）长期经营；管理层持股与股权激励披露；但具体持股/薪酬需以代理书为准，未逐项核对</td>
+</tr>
+<tr>
+<td>战略与执行</td>
+<td style="text-align: right;">2/2</td>
+<td>“全球化 + 高质量（G2）”、入境游、AI 行程规划、国际平台投入；2026 年国际预订 +50%–65%，执行可见</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结论</strong>：管理层是携程最稳定的资产之一——创始人仍在、战略连续、资本回报转向明确。治理上的减分项是 <strong>VIE 结构、ADR/港股双重上市、以及监管对平台规则的直接干预</strong>；这不是管理层诚信问题，而是中国平台企业的结构性折价。</p>
+<hr />
+<h2 id="6">6. 估值</h2>
+<h3 id="61">6.1 方法与假设</h3>
+<p>采用<strong>三情景 DCF（FCFF）</strong>，以 TTM 收入 <strong>$9.92B</strong> 为起点，10 年显式预测 + 永续增长。所有金额按 <strong>USD/RMB 6.7045</strong> 折算（2026-09-30 美联储认证汇率）。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>参数</th>
+<th style="text-align: right;">bear</th>
+<th style="text-align: right;">base</th>
+<th style="text-align: right;">bull</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2027–2036 收入增速</td>
+<td style="text-align: right;">0%→2%（CAGR <strong>2.0%</strong>）</td>
+<td style="text-align: right;">7%→3%（CAGR <strong>4.4%</strong>）</td>
+<td style="text-align: right;">10%→3.5%（CAGR <strong>6.0%</strong>）</td>
+</tr>
+<tr>
+<td>正常化 EBIT 利润率</td>
+<td style="text-align: right;">18%→19%</td>
+<td style="text-align: right;">23.5%→25%</td>
+<td style="text-align: right;">25%→27%</td>
+</tr>
+<tr>
+<td>D&amp;A / 收入</td>
+<td style="text-align: right;">1.3%</td>
+<td style="text-align: right;">1.3%</td>
+<td style="text-align: right;">1.3%</td>
+</tr>
+<tr>
+<td>资本开支 / 收入</td>
+<td style="text-align: right;">1.5%</td>
+<td style="text-align: right;">1.3%</td>
+<td style="text-align: right;">1.2%</td>
+</tr>
+<tr>
+<td>税率</td>
+<td style="text-align: right;">20%</td>
+<td style="text-align: right;">20%</td>
+<td style="text-align: right;">20%</td>
+</tr>
+<tr>
+<td>增量营运资本 / 增量收入</td>
+<td style="text-align: right;">1%</td>
+<td style="text-align: right;">1%</td>
+<td style="text-align: right;">1%</td>
+</tr>
+<tr>
+<td>折现率（hurdle）</td>
+<td style="text-align: right;">10.5%</td>
+<td style="text-align: right;">10.5%</td>
+<td style="text-align: right;">10.5%</td>
+</tr>
+<tr>
+<td>永续增长</td>
+<td style="text-align: right;">2.5%</td>
+<td style="text-align: right;">2.5%</td>
+<td style="text-align: right;">2.5%</td>
+</tr>
+<tr>
+<td>净现金</td>
+<td style="text-align: right;">$3.30B</td>
+<td style="text-align: right;">$3.30B</td>
+<td style="text-align: right;">$3.30B</td>
+</tr>
+<tr>
+<td>非经营性资产（股权 70%）</td>
+<td style="text-align: right;">$9.96B</td>
+<td style="text-align: right;">$9.96B</td>
+<td style="text-align: right;">$9.96B</td>
+</tr>
+<tr>
+<td>少数股东权益</td>
+<td style="text-align: right;">$0.25B</td>
+<td style="text-align: right;">$0.25B</td>
+<td style="text-align: right;">$0.25B</td>
+</tr>
+<tr>
+<td>稀释股本</td>
+<td style="text-align: right;">639.9M</td>
+<td style="text-align: right;">639.9M</td>
+<td style="text-align: right;">639.9M</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>为什么用正常化 EBIT</strong>：2026Q2 的 RMB5.18B 罚款是一次性现金支出，但 SAMR 整改对平台规则/货币化的影响是持续的。我们把罚款加回，同时把 base 的 EBIT 利润率从 2025 年的 25.3% 降到 23.5% 起点，并在 2036 年才回到 25%，已经为“监管成本/合规投入”留了缓冲。bear 的 18%–19% 则假设整改显著压低货币化率。</p>
+<p><strong>为什么折现率 10.5%</strong>：项目默认 8.5%（美国大盘）；携程是中国 ADR/港股、平台监管与汇率风险，叠加约 2pp 国家/治理溢价。作为对照，9.5% 折现的 base 价值为 <strong>$73.33</strong>，11.5% 为 <strong>$61.25</strong>。</p>
+<p><strong>为什么非经营性资产打 30% 折价</strong>：RMB30.0B 战略股权（MakeMyTrip、同程等）不是随时可变现的现金；长期存款 RMB18.9B 按账面，短期投资 RMB26.9B 按账面。折价后非经营性资产 $9.96B，仍占市值 38%。</p>
+<h3 id="62">6.2 三情景结果</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>情景</th>
+<th style="text-align: right;">每股价值</th>
+<th style="text-align: right;">企业价值</th>
+<th style="text-align: right;">终值占比</th>
+<th style="text-align: right;">相对现价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>bear</td>
+<td style="text-align: right;"><strong>$48.78</strong></td>
+<td style="text-align: right;">$18.21B</td>
+<td style="text-align: right;">47%</td>
+<td style="text-align: right;">+15.0%</td>
+</tr>
+<tr>
+<td><strong>base</strong></td>
+<td style="text-align: right;"><strong>$66.53</strong></td>
+<td style="text-align: right;"><strong>$29.57B</strong></td>
+<td style="text-align: right;"><strong>49%</strong></td>
+<td style="text-align: right;"><strong>+56.8%</strong></td>
+</tr>
+<tr>
+<td>bull</td>
+<td style="text-align: right;"><strong>$76.62</strong></td>
+<td style="text-align: right;">$36.03B</td>
+<td style="text-align: right;">50%</td>
+<td style="text-align: right;">+80.6%</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>现价低于 bear 价值</strong>：$42.43 &lt; $48.78。市场定价的不是“增长放缓”，而是“监管永久性折价 + 增长停滞”。这既可能是机会，也可能是价值陷阱。</li>
+<li>终值占 EV 的 47%–50%，在平台公司中不算异常；但 DCF 对折现率/永续增长敏感。</li>
+<li>敏感性（base 现金流，永续 2.5%）：折现率 9.5% → <strong>$73.33</strong>；10.0% → <strong>$69.70</strong>；10.5% → <strong>$66.53</strong>；11.0% → <strong>$63.73</strong>；11.5% → <strong>$61.25</strong>。永续 2.0% → $65.10；3.0% → $68.15。</li>
+</ul>
+<h3 id="63">6.3 交叉验证</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>结果</th>
+<th>判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EV/EBIT（正常化 $2.34B）</td>
+<td><strong>5.7x</strong></td>
+<td>全球 OTA 通常 10–15x；5.7x 反映中国/监管折价与增长降速，便宜但需要“监管不进一步恶化”</td>
+</tr>
+<tr>
+<td>EV/EBITDA（正常化 $2.86B）</td>
+<td><strong>4.6x</strong></td>
+<td>轻资产平台，EBITDA 倍数低；但 SBC 是真实成本，EV/EBITDA 会高估</td>
+</tr>
+<tr>
+<td>正常化 P/E（$2.13B）</td>
+<td><strong>12.3x</strong></td>
+<td>对应 2026–2030 年 EPS CAGR 约 8%–10%，PEG 约 1.2–1.5；不贵，但不是“深度折价”</td>
+</tr>
+<tr>
+<td>FCF 收益率（$2.02B）</td>
+<td><strong>7.7%</strong></td>
+<td>加 3% 增长 + 回购 2%–3% ≈ 12%–14%，与 IRR 18.8% 的差异来自净现金/投资的重估</td>
+</tr>
+<tr>
+<td>净现金 + 投资 / 市值</td>
+<td><strong>50.5%</strong></td>
+<td>下行缓冲厚；但其中 30% 是战略股权，不能全算现金</td>
+</tr>
+<tr>
+<td>反向 DCF</td>
+<td>现价隐含 10 年收入增速比 base <strong>低约 10.7pp</strong>（即约 -4% 到 -8%/年）</td>
+<td>市场在定价“收入长期萎缩”，比我们的 bear 更悲观</td>
+</tr>
+<tr>
+<td>历史价格</td>
+<td>2026-01 高点 $78.99 → 现价 $42.43（<strong>-46%</strong>）；YTD <strong>-40.4%</strong></td>
+<td>估值已大幅压缩，但盈利预期也下修</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结论</strong>：现价便宜是“真的便宜”，不是“看起来便宜”——EV/EBIT 5.7x、FCF 收益率 7.7%、净现金/投资占市值一半。但便宜的原因是 <strong>SAMR 监管、国内竞争、增长降速</strong>，这些风险不会因为估值低而消失。我们的 base 已经给了 23.5%–25% 的正常化利润率，仍得到 $66.53；即使 bear 也有 $48.78。<strong>风险收益不对称偏向上行，但需要仓位纪律与监管前置条件。</strong></p>
+<h3 id="64">6.4 政策与买入价</h3>
+<ul>
+<li>可预测性 <code>medium</code>（中国旅游需求、平台竞争、SAMR 监管），护城河 19、财务 22 满足 medium 档质量门槛 → 误差缓冲 25% + 资金溢价 5% = <strong>30%</strong>。</li>
+<li>中性价值 $66.53 × (1−30%) = <strong>买入价 $46.57</strong>；现价 $42.43 低于买入价 <strong>8.9%</strong>，状态 <code>buy</code>。</li>
+<li>深度价值价 = bear $48.78 × (1−30%) = <strong>$34.14</strong>。</li>
+<li>隐含 10 年 IRR <strong>18.8%</strong>（hurdle 10.5%；bull 21.7%）。</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: right;">价格</th>
+<th style="text-align: right;">相对中性值 MOS</th>
+<th style="text-align: right;">隐含 IRR（base 现金流）</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">$76.62</td>
+<td style="text-align: right;">-15.2%</td>
+<td style="text-align: right;">6.8%</td>
+<td>bull 价值，明显高估</td>
+</tr>
+<tr>
+<td style="text-align: right;">$66.53</td>
+<td style="text-align: right;">0%</td>
+<td style="text-align: right;">10.5%</td>
+<td>中性价值，等于 hurdle</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>$46.57</strong></td>
+<td style="text-align: right;"><strong>30%</strong></td>
+<td style="text-align: right;"><strong>16.3%</strong></td>
+<td><strong>政策买入价</strong></td>
+</tr>
+<tr>
+<td style="text-align: right;">$42.43</td>
+<td style="text-align: right;"><strong>36.2%</strong></td>
+<td style="text-align: right;"><strong>18.8%</strong></td>
+<td><strong>现价</strong>：已进入区间</td>
+</tr>
+<tr>
+<td style="text-align: right;">$34.14</td>
+<td style="text-align: right;">48.7%</td>
+<td style="text-align: right;">24%+</td>
+<td>深度价值（bear ×0.7）</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>操作建议</strong>：现价已进入政策买入区间，但本次只做研究、不执行。若未来写建仓报告并通过复核，建议 <strong>首笔 ≤1/3 仓位（≤1% 资金池）</strong>，≤$40 加 1/3，≤$34 加满，上限 <strong>3%</strong>。前置条件：① SAMR 整改方案落地且不进一步恶化货币化率；② 2027 年收入增速 ≥5%、正常化经营利润率 ≥22%；③ 回购继续执行、股本不再反弹。若 2027 年收入连续两季 &lt;3% 或 SAMR 再出重大处罚，暂停建仓。</p>
+<hr />
+<h2 id="7-84100">7. 评分卡（84/100）</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th style="text-align: right;">得分</th>
+<th>关键证据</th>
+<th>扣分理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>能力圈与可理解性</td>
+<td style="text-align: right;"><strong>8/10</strong></td>
+<td>生意一句话讲清；平台/佣金/广告/商旅的利润来源透明；20-F/6-K 数据完整</td>
+<td>中国监管与平台竞争让 10 年可预测性只有 2/4</td>
+</tr>
+<tr>
+<td>护城河</td>
+<td style="text-align: right;"><strong>19/25</strong></td>
+<td>170 万房源、680 航司、6 万伙伴、90% 移动端、26 客服中心；品牌与服务</td>
+<td>国内被美团/抖音/飞猪分流；转换成本低；SAMR 可改变平台规则</td>
+</tr>
+<tr>
+<td>管理层与资本配置</td>
+<td style="text-align: right;"><strong>12/15</strong></td>
+<td>创始人仍在；$5B 回购、$0.30 股息、MakeMyTrip 减持；战略连续</td>
+<td>现金/投资过多拖低 ROE；VIE/ADR 治理折价；关联交易细节未逐项核对</td>
+</tr>
+<tr>
+<td>财务质量</td>
+<td style="text-align: right;"><strong>22/25</strong></td>
+<td>正常化 EBIT $2.34B、FCF $2.02B、ROIC 20.2%、净现金 $3.3B、利息净收入为正</td>
+<td>报表净利受一次性收益/罚款扰动；ROE 仅 10%–12%；收入增速降到 5%</td>
+</tr>
+<tr>
+<td>估值与安全边际</td>
+<td style="text-align: right;"><strong>23/25</strong></td>
+<td>三情景 DCF + 反向 DCF + 倍数/净现金交叉；MOS 36.2%，IRR 18.8%</td>
+<td>折现率/监管假设敏感；非经营性资产有 30% 折价；安全边际 15/15、可信度 4/5、隐含 4/5</td>
+</tr>
+<tr>
+<td><strong>合计</strong></td>
+<td style="text-align: right;"><strong>84/100</strong></td>
+<td></td>
+<td><strong>≥80 且价格通过 → 建仓候选</strong></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>护城河类型：<strong>网络效应 + 无形资产（品牌/服务）+ 规模</strong>；趋势：<strong>整体稳定，国内承压、国际增强</strong>。</li>
+<li>可预测性：<code>medium</code>；要求缓冲 <strong>30%</strong>（medium 25% + long_term 5%）；质量门槛通过（护城河 19≥18、财务 22≥20）。</li>
+<li>股票池：<strong>研究池（建仓候选）</strong>。价格 <code>buy</code>，但未写建仓报告、未完成决策复核，因此不自动进入持仓池。</li>
+</ul>
+<hr />
+<h2 id="8">8. 风险与反方观点</h2>
+<h3 id="81">8.1 我最可能错的三个地方</h3>
+<ol>
+<li><strong>低估 SAMR 整改对货币化的长期影响</strong>。2026Q2 罚款 RMB5.18B 只是一次性现金；更麻烦的是“contra-revenue”与平台规则整改（价格工具、商家规则、二选一）。如果整改把住宿佣金率/广告加载率长期压低 2–3pp，正常化 EBIT 利润率可能停在 20%–22%，而不是 base 的 25%。<strong>证伪信号</strong>：2027 年住宿收入增速 &lt;5%；经营利润率（剔除罚款）连续两季 &lt;22%；SAMR 再出重大处罚或强制改变佣金规则。</li>
+<li><strong>把国际增长当成无限引擎</strong>。Q1 国际预订 +65%、Q2 +50%、Q3 +50%，但国际获客成本高、利润率低；Q3 销售营销 +10.8% 远高于收入 +5%。如果国际收入占比上升但利润率下降，整体利润率会被摊薄。<strong>证伪信号</strong>：国际平台收入增速 &lt;20%；销售营销/收入 &gt;25% 且经营利润率 &lt;20%。</li>
+<li><strong>低估国内竞争的结构性变化</strong>。美团/抖音/飞猪用内容与本地生活流量切酒店/到店；携程的交通票务 Q3 已经 -1%，住宿 +6% 也在减速。如果国内份额持续流失，携程会变成“低增长的现金牛”，估值中枢继续下移。<strong>证伪信号</strong>：国内住宿/交通连续两季负增长；MAU/订单份额被第三方数据确认下滑；OTA 价格战导致佣金率下降。</li>
+</ol>
+<h3 id="82">8.2 其他风险</h3>
+<ul>
+<li><strong>监管/ADR/VIE</strong>：SAMR、数据安全、平台经济监管；VIE 结构使境外股东只能通过服务协议控制境内实体；港股二次上市降低了 ADR 退市风险，但没有消除治理折价。</li>
+<li><strong>宏观/地缘</strong>：中国消费信心、出境游政策、国际航班恢复、能源价格、地缘冲突；旅游需求对可支配收入高度敏感。</li>
+<li><strong>汇率</strong>：收入/成本主要是 RMB，股价/估值为 USD；RMB 贬值会压低 USD 计价的每股价值。</li>
+<li><strong>竞争/技术</strong>：AI 行程规划可能降低平台中介价值；抖音/美团的内容+交易闭环；Booking/Expedia 的全球供应链。</li>
+<li><strong>资本配置</strong>：RMB129B 现金/投资的回报率低；战略股权（MakeMyTrip、同程等）可能减值；回购价格若高于内在价值会毁损价值。</li>
+<li><strong>会计/一次性项目</strong>：报表净利被处置收益、公允价值变动、罚款反复扰动；TTM CFO 是代理值，不是公司披露的 TTM。</li>
+</ul>
+<h3 id="83-pre-mortem">8.3 Pre-mortem（五年后回看，什么情况下这笔投资会失败？）</h3>
+<blockquote>
+<p>2031 年，SAMR 整改把携程的住宿佣金率与广告加载率压到行业公用事业水平；美团/抖音用内容+本地生活切走国内 20%–30% 的酒店预订；携程国际平台增长到一定规模后获客成本高企、利润率只有 15%；国内收入每年 0%–2%，国际 10% 但摊薄利润率；公司把 RMB129B 现金拿去做低回报的战略投资，而不是回购；股价从 $42 跌到 $30，估值一直便宜但盈利不增长。<strong>这不是“公司变坏”，而是“平台被监管与竞争重新定价，现金无法转化为每股价值”。</strong></p>
+</blockquote>
+<hr />
+<h2 id="9">9. 跟踪与退出</h2>
+<h3 id="91">9.1 季度跟踪清单</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>关注点</th>
+<th>阈值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>总收入增速</td>
+<td>国内 vs 国际</td>
+<td>连续两季 &lt;3% → 逻辑削弱</td>
+</tr>
+<tr>
+<td>住宿/交通增速</td>
+<td>住宿佣金率、交通票务量</td>
+<td>住宿连续两季 &lt;5%、交通连续两季负增长 → 国内份额流失</td>
+</tr>
+<tr>
+<td>国际平台预订/收入</td>
+<td>是否保持 +30% 以上</td>
+<td>&lt;20% → 增长引擎失速</td>
+</tr>
+<tr>
+<td>经营利润率（剔除罚款）</td>
+<td>正常化盈利能力</td>
+<td>连续两季 &lt;22% → 下修</td>
+</tr>
+<tr>
+<td>销售营销/收入</td>
+<td>获客效率</td>
+<td>&gt;25% 且收入 &lt;8% → 增长质量差</td>
+</tr>
+<tr>
+<td>SAMR/监管</td>
+<td>整改方案、罚款、规则变化</td>
+<td>新增大额处罚/佣金规则强制改变 → 重估</td>
+</tr>
+<tr>
+<td>回购/股本</td>
+<td>股本是否继续下降</td>
+<td>股本反弹/回购停止 → 资本配置扣分</td>
+</tr>
+<tr>
+<td>现金/投资</td>
+<td>战略股权减值、净现金</td>
+<td>大额减值 &gt;RMB5B → 折价扩大</td>
+</tr>
+<tr>
+<td>ROIC（正常化）</td>
+<td>经营回报</td>
+<td>&lt;15% → 质量下降</td>
+</tr>
+<tr>
+<td>股价</td>
+<td>买入价/深度价值</td>
+<td>≤$46.57 / ≤$34.14 触发复核</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="92">9.2 复核日期</h3>
+<ul>
+<li><strong>2027-02-25</strong>：2026Q4/FY2026 业绩；核对全年收入增速、正常化经营利润率、SAMR 整改进展、回购、2027 指引。</li>
+<li><strong>2027-05/08/11</strong>：2027Q1–Q3；验证国内/国际增速、利润率、竞争。</li>
+<li>价格触发：≤$40 或 ≥$66.53 时即时复核。</li>
+</ul>
+<h3 id="93">9.3 卖出/移出条件</h3>
+<ul>
+<li>投资逻辑被证伪：国内住宿/交通连续两年负增长、正常化经营利润率连续两年 &lt;18%、国际增长 &lt;15%；</li>
+<li>监管出现结构性问题：SAMR 强制改变佣金/平台规则、数据/牌照监管导致业务收缩、ADR/VIE 出现实质性风险；</li>
+<li>资本配置重大失误：&gt;RMB10B 的低回报并购/投资减值、回购价显著高于内在价值、股本重新扩张；</li>
+<li>估值极端高估：价格 &gt; bull $76.62 且基本面未超预期，机会成本明显更优。</li>
+</ul>
+<hr />
+<h2 id="10">10. 结论与决策记录</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>结论</td>
+<td><strong>研究池 · 建仓候选</strong>（价格已进入区间；不自动建仓）</td>
+</tr>
+<tr>
+<td>综合评分</td>
+<td><strong>84/100</strong></td>
+</tr>
+<tr>
+<td>中性价值 / 区间</td>
+<td><strong>$66.53</strong>（$48.78–$76.62）</td>
+</tr>
+<tr>
+<td>要求缓冲 / 买入价</td>
+<td>30% / <strong>$46.57</strong></td>
+</tr>
+<tr>
+<td>现价 / 安全边际 / 状态</td>
+<td>$42.43 / <strong>36.2%</strong> / <code>buy</code></td>
+</tr>
+<tr>
+<td>隐含 IRR</td>
+<td><strong>18.8%</strong>（hurdle 10.5%；bull 21.7%）</td>
+</tr>
+<tr>
+<td>建议仓位</td>
+<td>0%（本次仅研究）；若建仓，首笔 ≤1/3、上限 3% 资金池</td>
+</tr>
+<tr>
+<td>置信度</td>
+<td>中</td>
+</tr>
+<tr>
+<td>下次复核</td>
+<td><strong>2027-02-25</strong></td>
+</tr>
+<tr>
+<td>决策日期 / 价格</td>
+<td>2026-12-21 / $42.43</td>
+</tr>
+<tr>
+<td>研究员 / 复核人</td>
+<td>lead / 待复核</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>一句话</strong>：携程是“好平台、被监管和国内竞争压价”的典型：5.7x EV/EBIT、7.7% FCF 收益率、净现金+投资占市值一半，价格已经进入政策买入区间；但 SAMR 整改与国内份额流失是真实风险，不能因为便宜就忽略。<strong>先研究、后建仓；建仓前必须看到整改落地与增长企稳。</strong></p>
+<hr />
+<h2 id="11">11. 数据与来源</h2>
+<ul>
+<li>FY2025 Form 20-F（2026-04-28 提交，SEC accession <strong>0001193125-26-183379</strong>）：业务、平台规模、收入分项、风险因素、SAMR 调查、资本回报政策、资产负债表。</li>
+<li>2026Q1 业绩 6-K（2026-06-25，accession <strong>0001193125-26-281805</strong>，exhibit 99.1）：Q1 收入/利润/调整后 EBITDA/资产负债表。</li>
+<li>2026Q2 业绩 6-K（2026-09-16，accession <strong>0001193125-26-392473</strong>，exhibit 99.1）：Q2/H1 收入、SAMR 罚款、调整后 EBITDA、资产负债表。</li>
+<li>2026Q3 业绩 6-K（2026-12-02，accession <strong>0001193125-26-484283</strong>，exhibit 99.1）：Q3 收入、利润、资产负债表、非 GAAP 调节。</li>
+<li>2025Q4/FY2025 业绩 6-K（2026-02-26，accession <strong>0001193125-26-073204</strong>，exhibit 99.1）：FY2025 业绩与 Q4。</li>
+<li>价格：CNBC quote API，2026-12-18 收盘 $42.43；52 周高低 $78.99 / $37.58；市值按 618.4M 基本股本计算。</li>
+<li>可复现脚本：<a href="../../scripts/build_tcom_financials.py"><code>scripts/build_tcom_financials.py</code></a>、<a href="../../scripts/run_valuation.py"><code>scripts/run_valuation.py</code></a>、<a href="../../configs/TCOM.json"><code>configs/TCOM.json</code></a>；底稿 <a href="data/financials.csv"><code>research/TCOM/data/financials.csv</code></a> 与 <a href="data/valuation.json"><code>valuation.json</code></a>。</li>
+<li>过程记录见 <a href="2026-12-21-研究笔记.html">研究笔记</a>。</li>
+</ul>
+<blockquote>
+<p>本报告仅为研究记录，不构成投资建议。</p>
+</blockquote>
+  </main>
+  <footer class="report-footer">
+    <p>本报告由 Markdown 源文件自动渲染生成，源文件：<code>research/TCOM/2026-12-21-研究报告.md</code>。</p>
+    <p>数据与估值有明确截止日；报告不构成投资建议。生成时间：2026-12-22 16:07。</p>
+  </footer>
+</div>
+</body>
+</html>

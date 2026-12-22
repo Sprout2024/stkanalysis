@@ -1,0 +1,48 @@
+{
+  "ticker": "EWBC",
+  "company": "East West Bancorp, Inc.",
+  "as_of": "2026-12-14",
+  "price": 110.46,
+  "price_source": "Yahoo Finance chart API, 2026-12-14 close (USD)",
+  "shares": 137020000,
+  "diluted_shares": 138512000,
+  "model": "residual_income",
+  "book_value_per_share": 65.97,
+  "tangible_book_value_per_share": 62.55,
+  "cost_of_equity": 0.095,
+  "terminal_growth": 0.03,
+  "years": 10,
+  "payout_start": 0.35,
+  "policy": {
+    "predictability": "medium",
+    "capital_profile": "long_term",
+    "moat_score": 19,
+    "financial_score": 22,
+    "note": "银行受信用/利率周期影响，10年可预测性 medium；护城河 19/25、财务 22/25 满足 medium 质量门槛（18/20），误差缓冲 25% + 资金溢价 5% = 30%"
+  },
+  "scenarios": [
+    {
+      "name": "bear",
+      "roe_path": [0.135, 0.133, 0.130, 0.126, 0.122, 0.118, 0.114, 0.110, 0.106, 0.102],
+      "terminal_roe": 0.095,
+      "rationale": "加州 CRE 与住宅抵押贷款信用成本上升，非利息支出因合规/科技投入而反弹，NIM 在降息周期压缩至 3.2%；ROE 从 13.5% 降至 10% 附近，终值 ROE 仅 9.5%（约等于权益成本），估值接近账面价值"
+    },
+    {
+      "name": "base",
+      "roe_path": [0.155, 0.153, 0.150, 0.147, 0.143, 0.138, 0.133, 0.128, 0.123, 0.118],
+      "terminal_roe": 0.115,
+      "rationale": "以 TTM ROE 16.3%、ROTCE 17.2% 为起点，贷款中个位数增长、NIM 3.3%–3.5%、效率率 35% 附近；ROE 十年内温和回落至 11.8%，终值 11.5%（仍高于 9.5% 权益成本），保留跨境/亚裔客群与低成本存款的结构性优势"
+    },
+    {
+      "name": "bull",
+      "roe_path": [0.170, 0.168, 0.165, 0.161, 0.157, 0.152, 0.147, 0.142, 0.137, 0.132],
+      "terminal_roe": 0.130,
+      "rationale": "美国—亚洲跨境业务与财富管理费收入加速，存款成本优势扩大，信用成本维持低位；ROE 保持 16%–17%，终值 13%，效率率降至 33% 以下"
+    }
+  ],
+  "cross_check": {
+    "normalized_roe": 0.145,
+    "justified_pe": 12.0,
+    "notes": "P/B–ROE 交叉验证：(ROE-g)/(COE-g) = (14.5%-3%)/(9.5%-3%) = 1.77x 账面；TTM EPS $10.52 × 11x = $115.7；两项与剩余收益模型基础值 $106.5 的均值约 $111.6"
+  }
+}

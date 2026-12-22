@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="Investment Memo report renderer">
+<title>SpaceX（SPCX）研究报告：太空 + 连接 + 超级智能的期权组合 · Investment Memo</title>
+<style>
+:root {
+  --ink: #1b2430;
+  --muted: #5d6b7a;
+  --line: #d9e1ea;
+  --soft: #f4f7fa;
+  --paper: #ffffff;
+  --accent: #164b78;
+  --accent-soft: #e8f0f7;
+  --warning: #8a5a00;
+  --warning-bg: #fff6df;
+  --danger: #9b2c2c;
+  --danger-bg: #fdecec;
+  --success: #1f6b45;
+  --success-bg: #e8f5ee;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: #edf1f5;
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.page {
+  width: min(1080px, calc(100% - 32px));
+  margin: 24px auto;
+  padding: 44px 56px 36px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 18px 50px rgba(25, 45, 70, 0.08);
+}
+
+.report-header {
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: 22px;
+  margin-bottom: 26px;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+h1 {
+  font-size: clamp(26px, 4vw, 38px);
+  line-height: 1.25;
+  margin: 0 0 14px;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 24px;
+  line-height: 1.35;
+  margin: 42px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  color: var(--accent);
+}
+
+h3 {
+  font-size: 19px;
+  line-height: 1.4;
+  margin: 28px 0 10px;
+}
+
+h4 {
+  font-size: 16px;
+  margin: 22px 0 8px;
+}
+
+p { margin: 10px 0; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.6;
+  background: var(--warning-bg);
+  color: var(--warning);
+  border: 1px solid #f0d99a;
+}
+.badge.approved { background: var(--success-bg); color: var(--success); border-color: #b7dfc7; }
+.badge.rejected { background: var(--danger-bg); color: var(--danger); border-color: #efc0c0; }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+button, .button {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+button:hover, .button:hover { background: #0f3b60; text-decoration: none; }
+.button.secondary {
+  background: #fff;
+  color: var(--accent);
+}
+.button.secondary:hover { background: var(--accent-soft); }
+
+.toc {
+  margin: 26px 0 34px;
+  padding: 18px 20px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.toc-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+.toc ul { margin: 0; padding-left: 18px; }
+.toc > ul { columns: 2; column-gap: 34px; }
+.toc li { margin: 2px 0; font-size: 14px; break-inside: avoid; }
+.toc ul ul { margin-top: 2px; }
+.toc a { color: var(--muted); }
+.toc a:hover { color: var(--accent); }
+
+main > p:first-of-type { font-size: 17px; }
+
+blockquote {
+  margin: 18px 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+  color: #2a4055;
+}
+blockquote p { margin: 4px 0; }
+
+ul, ol { padding-left: 26px; }
+li { margin: 4px 0; }
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 16px 0 22px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  display: table;
+}
+th, td {
+  border: 1px solid var(--line);
+  padding: 9px 11px;
+  vertical-align: top;
+}
+th {
+  background: var(--soft);
+  color: #294056;
+  font-weight: 700;
+  text-align: left;
+}
+tr:nth-child(even) td { background: #fbfcfd; }
+td[style*="text-align: right"], th[style*="text-align: right"] { text-align: right; }
+td[style*="text-align: center"], th[style*="text-align: center"] { text-align: center; }
+
+code {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.9em;
+  background: #f1f4f8;
+  border: 1px solid #e3e9f0;
+  border-radius: 5px;
+  padding: 1px 5px;
+}
+
+pre {
+  background: #0f1b28;
+  color: #e6edf5;
+  padding: 16px 18px;
+  border-radius: 10px;
+  overflow-x: auto;
+  line-height: 1.55;
+}
+pre code { background: none; border: 0; color: inherit; padding: 0; }
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 34px 0;
+}
+
+.check {
+  display: inline-block;
+  width: 1.35em;
+  color: var(--muted);
+  font-weight: 700;
+}
+.check-on { color: var(--success); }
+
+.report-footer {
+  margin-top: 44px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.report-footer p { margin: 4px 0; }
+
+.index-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin: 22px 0 30px;
+}
+.report-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px;
+  background: #fff;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+.report-card:hover {
+  box-shadow: 0 8px 24px rgba(25, 45, 70, 0.10);
+  transform: translateY(-1px);
+}
+.report-card .kind { color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; }
+.report-card h3 { margin: 6px 0 8px; font-size: 18px; }
+.report-card p { color: var(--muted); font-size: 13px; margin: 4px 0; }
+.report-card a { font-weight: 600; }
+
+.timeline-note {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: -8px;
+}
+
+@media (max-width: 760px) {
+  .page { margin: 0; width: 100%; border-radius: 0; padding: 28px 20px; }
+  .toc > ul { columns: 1; }
+  h2 { margin-top: 34px; }
+  table { font-size: 12.5px; }
+  th, td { padding: 7px 8px; }
+}
+
+/* 打印版：缩小字号、收紧间距，优先保证 A4 页数与可读性 */
+@page { size: A4; margin: 11mm 12mm 12mm; }
+
+@media print {
+  html, body {
+    background: #fff !important;
+    color: #111;
+    font-size: 10pt;
+    line-height: 1.42;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    box-shadow: none;
+    border: 0;
+    margin: 0;
+    width: 100%;
+    max-width: none;
+    padding: 0;
+  }
+  .no-print, .actions, button { display: none !important; }
+
+  .report-header {
+    border-bottom-width: 2px;
+    padding-bottom: 7px;
+    margin-bottom: 11px;
+  }
+  .eyebrow { font-size: 7.5pt; margin-bottom: 3px; letter-spacing: 0.12em; }
+  h1 { font-size: 19pt; line-height: 1.18; margin: 0 0 6px; }
+  h2 { font-size: 13pt; line-height: 1.22; margin: 14px 0 5px; padding-bottom: 3px; }
+  h3 { font-size: 11pt; line-height: 1.25; margin: 10px 0 4px; }
+  h4 { font-size: 10pt; line-height: 1.3; margin: 8px 0 3px; }
+  p { margin: 3px 0; orphans: 2; widows: 2; }
+  main > p:first-of-type { font-size: 10pt; }
+
+  .meta { gap: 4px; margin-top: 2px; }
+  .chip, .badge { font-size: 7.5pt; padding: 1px 6px; line-height: 1.3; }
+
+  .toc {
+    margin: 7px 0 10px;
+    padding: 5px 8px;
+    border-radius: 6px;
+  }
+  .toc-title { font-size: 8pt; margin-bottom: 3px; }
+  .toc > ul { columns: 3; column-gap: 16px; }
+  .toc li { font-size: 8.5pt; margin: 0; line-height: 1.3; }
+
+  blockquote {
+    margin: 6px 0;
+    padding: 5px 8px;
+    border-left-width: 3px;
+  }
+  blockquote p { margin: 2px 0; }
+
+  ul, ol { padding-left: 16px; margin: 3px 0 5px; }
+  li { margin: 1px 0; line-height: 1.35; }
+
+  .table-wrap { margin: 5px 0 8px; overflow: visible; }
+  table { font-size: 8.2pt; line-height: 1.22; break-inside: auto; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  th, td { padding: 2px 4px; }
+  th { font-size: 8pt; }
+  td, th { word-break: break-word; }
+
+  code { font-size: 8pt; padding: 0 2px; }
+  pre {
+    font-size: 8pt;
+    line-height: 1.28;
+    padding: 6px 8px;
+    margin: 5px 0 8px;
+    break-inside: avoid;
+  }
+
+  hr { margin: 10px 0; }
+  .report-footer { margin-top: 14px; padding-top: 6px; font-size: 7.5pt; }
+
+  h2, h3, h4 { break-after: avoid; }
+  pre, blockquote { break-inside: avoid; }
+  a { color: inherit; text-decoration: none; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="report-header">
+    <div class="eyebrow">Investment Memo · 研究报告</div>
+    <h1>SpaceX（SPCX）研究报告：太空 + 连接 + 超级智能的期权组合</h1>
+    <div class="meta">
+      <span class="badge draft">待复核</span>
+      <span class="chip">代码 SPCX</span><span class="chip">报告日期 2026-12-22</span>
+    </div>
+    <div class="actions no-print">
+      <button type="button" onclick="window.print()">打印 / 保存 PDF</button>
+      <a class="button secondary" href="../../reports/index.html">报告索引</a>
+    </div>
+  </header>
+  <nav class="toc no-print"><div class="toc-title">目录</div><div class="toc">
+<ul>
+<li><a href="#1">1. 结论与关键数字</a></li>
+<li><a href="#2-ark">2. 为什么用 ARK 框架，而不是巴菲特模型</a></li>
+<li><a href="#3">3. 生意：三个分部，一个平台</a></li>
+<li><a href="#4-2026q3">4. 经营拐点：2026Q3 是最重要的一页</a></li>
+<li><a href="#5">5. 市场在定价什么</a></li>
+<li><a href="#6-ark">6. ARK 式五年概率加权估值</a></li>
+<li><a href="#7">7. 长期期权型仓位</a></li>
+<li><a href="#8">8. 风险与反方观点</a></li>
+<li><a href="#9">9. 跟踪清单与复核日历</a></li>
+<li><a href="#10">10. 创新框架评分（非价值评分）</a></li>
+<li><a href="#11">11. 数据来源与说明</a></li>
+<li><a href="#12">12. 版本历史</a></li>
+</ul>
+</div>
+</nav>
+  <main>
+<blockquote>
+<p>数据截止：2026-09-30 ｜ 价格日期：2026-12-19 收盘 ｜ 报告日期：2026-12-22 ｜ 研究员：lead ｜ 状态：待复核</p>
+<p><strong>框架声明</strong>：本文不使用巴菲特价值评分卡与三阶段 DCF 作为决策主框架。SpaceX 在 2026 年 6 月 IPO，2026 年 9M 收入 +97.5%，但 TTM 自由现金流 <strong>-$39.2B</strong>、经营利润仍为负，按 <a href="../../docs/model.md">投资模型细则</a> 的财务质量与 FCF 门槛会被直接淘汰。它同时是“复用火箭 + 低轨宽带 + AI 算力/模型/分发”的平台型公司，适合用 <a href="../../docs/ark-option-model.md">ARK 创新框架 + 长期期权型仓位模型</a> 研究：TAM、S 曲线、Wright's Law、平台收敛与五年概率加权。<strong>这不是价值投资结论，ARK 分数不可与价值分直接比较。</strong></p>
+</blockquote>
+<p><strong>一句话结论</strong>：SpaceX 是当前公开市场上最完整的“太空 + 连接 + 超级智能”平台：2026Q3 收入 <strong>$14.575B（+161.4%）</strong>、经营利润 <strong>$2.791B（19.1%）</strong>、Connectivity 经营利润率 <strong>45.1%</strong>、SI 单季扭亏为盈、Starlink 用户 <strong>13.6M</strong>、backlog <strong>$62.959B</strong>。但 9M capex <strong>$48.1B</strong>、TTM FCF <strong>-$39.2B</strong>，AI 算力是“用今天的现金流换 2031 年的平台”；当前市值 <strong>$2.06T</strong>、EV/Sales（TTM）<strong>62.7x</strong>，已大致等于我们的概率加权价值。<strong>结论：观察池；ARK 框架下不追高，等 ≤$113.6 或 SI 云合同/Starship 复用给出更强证据。</strong></p>
+<hr />
+<h2 id="1">1. 结论与关键数字</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th style="text-align: right;">数值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>当前价格</td>
+<td style="text-align: right;">$151.77</td>
+</tr>
+<tr>
+<td>52 周高 / 低</td>
+<td style="text-align: right;">$225.64 / $104.83（-32.7% / +44.8%）</td>
+</tr>
+<tr>
+<td>基本股本 / 稀释后股本</td>
+<td style="text-align: right;">13.581B / 14.0B</td>
+</tr>
+<tr>
+<td>市值 / 企业价值（9/30 净现金）</td>
+<td style="text-align: right;">$2.061T / $2.010T</td>
+</tr>
+<tr>
+<td>TTM 收入</td>
+<td style="text-align: right;">$32.043B</td>
+</tr>
+<tr>
+<td>2026 年 9M 收入</td>
+<td style="text-align: right;">$27.083B（+97.5%）</td>
+</tr>
+<tr>
+<td>2026Q3 收入</td>
+<td style="text-align: right;">$14.575B（+161.4%）</td>
+</tr>
+<tr>
+<td>TTM 经营利润 / 利润率</td>
+<td style="text-align: right;">-$668M / -2.1%</td>
+</tr>
+<tr>
+<td>2026Q3 经营利润 / 利润率</td>
+<td style="text-align: right;"><strong>$2.791B / 19.1%</strong></td>
+</tr>
+<tr>
+<td>2026 年 9M 经营利润 / 利润率</td>
+<td style="text-align: right;">$705M / 2.6%</td>
+</tr>
+<tr>
+<td>2026Q3 净利润</td>
+<td style="text-align: right;"><strong>$4.404B</strong>（含其他收益 $1.025B）</td>
+</tr>
+<tr>
+<td>2026 年 9M 净利润</td>
+<td style="text-align: right;">-$413M</td>
+</tr>
+<tr>
+<td>TTM FCF</td>
+<td style="text-align: right;"><strong>-$39.198B</strong></td>
+</tr>
+<tr>
+<td>2026 年 9M capex</td>
+<td style="text-align: right;"><strong>$48.069B</strong>（SI $39.995B）</td>
+</tr>
+<tr>
+<td>现金 + 流动证券 / 债务 + 融资租赁</td>
+<td style="text-align: right;">$89.855B / $38.989B</td>
+</tr>
+<tr>
+<td>净现金（9/30）</td>
+<td style="text-align: right;"><strong>$50.866B</strong></td>
+</tr>
+<tr>
+<td>2026Q3 经营现金流</td>
+<td style="text-align: right;">$13.097B（9M）</td>
+</tr>
+<tr>
+<td>Starlink 消费者用户</td>
+<td style="text-align: right;"><strong>13.6M</strong>（2025Q3：7.2M）</td>
+</tr>
+<tr>
+<td>Starlink 消费者 ARPU</td>
+<td style="text-align: right;">$69/月（2025Q3：$83）</td>
+</tr>
+<tr>
+<td>SI 名plate compute</td>
+<td style="text-align: right;"><strong>1.7 GW</strong>（2025Q3：0.6 GW）</td>
+</tr>
+<tr>
+<td>Backlog / 递延收入</td>
+<td style="text-align: right;"><strong>$62.959B / $17.520B</strong></td>
+</tr>
+<tr>
+<td>EV/Sales（TTM / Q3 年化）</td>
+<td style="text-align: right;">62.7x / 34.5x</td>
+</tr>
+<tr>
+<td>ARK 概率加权价值</td>
+<td style="text-align: right;"><strong>$151.47</strong>（bear $32.77 / base $148.79 / bull $298.71）</td>
+</tr>
+<tr>
+<td>5 年隐含 IRR</td>
+<td style="text-align: right;">约 <strong>-0.0%</strong></td>
+</tr>
+<tr>
+<td>期权买入价（加权 −25%）</td>
+<td style="text-align: right;"><strong>$113.60</strong></td>
+</tr>
+<tr>
+<td>创新框架评分（非价值评分）</td>
+<td style="text-align: right;"><strong>74/100</strong></td>
+</tr>
+<tr>
+<td>股票池 / 价格状态</td>
+<td style="text-align: right;">观察池 / <code>wait</code></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>一句话：<strong>基本面是“拐点 + 平台”，价格是“按 base case 全额付款”。</strong> 2026Q3 的经营拐点是真的（经营利润转正、SI 单季盈利、Connectivity 45% 利润率），但 2026 年的自由现金流被 AI capex 打到 -$39B；现价没有为“概率分布”留折扣。</p>
+</blockquote>
+<hr />
+<h2 id="2-ark">2. 为什么用 ARK 框架，而不是巴菲特模型</h2>
+<h3 id="21">2.1 价值模型会直接淘汰它</h3>
+<p>按项目规则：</p>
+<ul>
+<li><strong>F4（依赖股权融资输血）</strong>：TTM FCF -$39.2B，2026 年 IPO 募资约 $75B、债务融资约 $51.8B——不通过；</li>
+<li><strong>财务质量</strong>：TTM 经营利润 -$668M、净利 -$2.76B、ROIC 为负——不通过；</li>
+<li><strong>估值</strong>：EV/Sales 62.7x、无 P/E、无 FCF 收益率——无法用安全边际定价；</li>
+<li><strong>10 年可预测性</strong>：技术路线（Starship 复用、轨道算力）、监管（频谱/轨道/发射）、竞争（AI 模型/云）变化极快——low。</li>
+</ul>
+<p>所以它在价值模型里只能“观察/淘汰”。这个判断没有错：<strong>用 10 年 DCF 给一家 2026 年 capex $65B、FCF -$39B 的公司定价，终值假设会决定 100% 的结果。</strong></p>
+<h3 id="22-ark">2.2 ARK 框架看什么</h3>
+<p>Cathie Wood / ARK Invest 的方法论可以压缩为五句话：</p>
+<ol>
+<li><strong>创新是平台级的</strong>：太空、连接、AI 算力、模型与分发在同一家公司收敛；</li>
+<li><strong>成本按 Wright's Law 下降</strong>：复用火箭把每公斤入轨成本持续压低，Starlink 终端与卫星成本随产量下降；</li>
+<li><strong>采用是 S 曲线</strong>：Starlink 用户从 7.2M 到 13.6M（+89%），仍处早期渗透；</li>
+<li><strong>五年、概率加权</strong>：不预测单点，给 bull/base/bear 概率，接受高波动；</li>
+<li><strong>平台价值来自“未来现金流的选择权”</strong>：当期亏损是算力/卫星/发射能力的投资，不是失败。</li>
+</ol>
+<p>SpaceX 正好在 <strong>太空运输 × 低轨连接 × AI 算力/模型/分发</strong> 的交叉点。它不是“火箭公司 + 卫星公司 + AI 公司”的简单相加，而是共用发射能力、垂直整合、工程文化与全球分发的平台。</p>
+<h3 id="23">2.3 局限（必须先说清）</h3>
+<ul>
+<li><strong>资本强度</strong>：2026 年 9M capex $48.1B，超过收入 1.8 倍；AI 算力租赁/云合同的回报期未验证；</li>
+<li><strong>客户集中</strong>：Q3 单一 SI 客户（Customer B）占收入 <strong>34.5%</strong>；</li>
+<li><strong>关键人/治理</strong>：Musk 持有约 82% 投票权，关联交易、并购与稀释风险高；</li>
+<li><strong>估值</strong>：EV/Sales 62.7x，任何“增速降到 20%”都会导致倍数压缩；</li>
+<li><strong>数据短</strong>：2026 年 6 月 IPO，公开季度只有 Q2/Q3，历史可比性弱。</li>
+</ul>
+<hr />
+<h2 id="3">3. 生意：三个分部，一个平台</h2>
+<h3 id="31">3.1 分部结构</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>分部</th>
+<th style="text-align: right;">2026Q3 收入</th>
+<th style="text-align: right;">2025Q3 收入</th>
+<th style="text-align: right;">同比</th>
+<th style="text-align: right;">2026Q3 经营利润</th>
+<th style="text-align: right;">经营利润率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Space（发射与开发）</td>
+<td style="text-align: right;">$1,767M</td>
+<td style="text-align: right;">$1,666M</td>
+<td style="text-align: right;">+6.1%</td>
+<td style="text-align: right;">-$7M</td>
+<td style="text-align: right;">-0.4%</td>
+</tr>
+<tr>
+<td>Connectivity（Starlink）</td>
+<td style="text-align: right;">$5,248M</td>
+<td style="text-align: right;">$3,097M</td>
+<td style="text-align: right;">+69.5%</td>
+<td style="text-align: right;"><strong>$2,367M</strong></td>
+<td style="text-align: right;"><strong>45.1%</strong></td>
+</tr>
+<tr>
+<td>SI（Grok/Cursor/X/云）</td>
+<td style="text-align: right;">$7,560M</td>
+<td style="text-align: right;">$813M</td>
+<td style="text-align: right;"><strong>+829.6%</strong></td>
+<td style="text-align: right;"><strong>$431M</strong></td>
+<td style="text-align: right;">5.7%</td>
+</tr>
+<tr>
+<td><strong>合计</strong></td>
+<td style="text-align: right;"><strong>$14,575M</strong></td>
+<td style="text-align: right;"><strong>$5,576M</strong></td>
+<td style="text-align: right;"><strong>+161.4%</strong></td>
+<td style="text-align: right;"><strong>$2,791M</strong></td>
+<td style="text-align: right;"><strong>19.1%</strong></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Space</strong>：Falcon 9/Heavy、Dragon、Starship；2026Q3 Falcon 发射 33 次（ customer 12 / internal 21）、Starship 2 次；9M Falcon 110 次、Starship 3 次。Space 收入只确认外部客户，内部发射不确认收入，所以它是“能力”而不是“增长引擎”。</li>
+<li><strong>Connectivity</strong>：Starlink 宽带、Starlink Mobile、企业/政府；Q3 消费者 $3,121M、企业/政府 $2,127M；用户 13.6M，ARPU $69。经营利润率 45.1%，是当前真正的现金牛。</li>
+<li><strong>SI（Super Intelligence）</strong>：xAI 于 2026-02-02 并入；Cursor 于 2026-08-14 以 <strong>$60B 隐含股权价值</strong> 并入；X 于 2025-03-28 并入 xAI。Q3 广告 $538M、SI 解决方案与基础设施 $7,022M；后者包括 Grok/Cursor/X 订阅、数据授权、API、云服务（固定月费）。Q3 SI 经营利润 $431M，较 9M -$3,295M 大幅改善。</li>
+</ul>
+<p>一句话：<strong>Space 是能力，Connectivity 是现金流，SI 是期权；三者共用发射、算力、工程与全球分发。</strong></p>
+<h3 id="32">3.2 数据/算力飞轮</h3>
+<pre><code>更多发射 → 更低单位成本 → 更多卫星/算力入轨
+        ↓
+更多 Starlink 用户/企业合同 → 更多现金流
+        ↓
+更多 AI 算力（1.7 GW → 更高）→ 更强 Grok/Cursor/X
+        ↓
+更多订阅/云合同/数据授权 → 更多现金流
+        ↓
+（回到起点）
+</code></pre>
+<p>飞轮的关键不是“故事”，而是三个可验证指标：</p>
+<ol>
+<li><strong>Starlink 用户与 ARPU</strong>：用户增长能否覆盖 ARPU 下降？</li>
+<li><strong>SI 云合同续约/集中度</strong>：Customer B 的 34.5% 收入能否变成多年合同？</li>
+<li><strong>capex/收入</strong>：2027 年 capex 能否见顶，FCF 何时转正？</li>
+</ol>
+<h3 id="33">3.3 护城河与反证</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>支持证据</th>
+<th>反证</th>
+<th>判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>有效规模（发射）</td>
+<td>全球 80%+ 入轨质量、复用火箭、99%+ 成功率</td>
+<td>竞争对手（Rocket Lab/Blue Origin/中国商业航天）追赶</td>
+<td>强</td>
+</tr>
+<tr>
+<td>成本优势</td>
+<td>复用、垂直整合、内部发射摊薄</td>
+<td>Starship 复用仍在早期，资本开支巨大</td>
+<td>中强</td>
+</tr>
+<tr>
+<td>网络效应/频谱/轨道</td>
+<td>Starlink 13.6M 用户、164 国、频谱与轨道资源</td>
+<td>地面宽带/5G、竞争星座、监管</td>
+<td>强</td>
+</tr>
+<tr>
+<td>数据/平台</td>
+<td>X 7 亿级用户、Grok、Cursor、1.7 GW 算力</td>
+<td>AI 模型竞争激烈、客户集中、云合同可替代</td>
+<td>中强，待验证</td>
+</tr>
+<tr>
+<td>品牌/人才</td>
+<td>Musk 工程文化、招聘与执行</td>
+<td>关键人风险、治理/关联交易</td>
+<td>中强</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>护城河判断</strong>：SpaceX 的护城河是“发射规模 + 频谱/轨道 + 垂直整合 + 全球分发”的组合，不是单一专利。它在“入轨”这个环节接近垄断，但在“AI 模型/云”环节仍是挑战者。创新框架护城河 <strong>17/20</strong>。</p>
+<h3 id="34">3.4 竞争</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>对手</th>
+<th>优势</th>
+<th>威胁</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Blue Origin</td>
+<td>贝索斯资金、New Glenn、发动机</td>
+<td>中高（发射/星座）</td>
+</tr>
+<tr>
+<td>Rocket Lab</td>
+<td>小型发射、Neutron</td>
+<td>中</td>
+</tr>
+<tr>
+<td>中国商业航天/国家队</td>
+<td>成本、政策支持、卫星互联网</td>
+<td>中高（长期）</td>
+</tr>
+<tr>
+<td>Amazon Kuiper</td>
+<td>资金、AWS、频谱</td>
+<td>高（连接）</td>
+</tr>
+<tr>
+<td>地面 5G/光纤</td>
+<td>成本、时延、覆盖</td>
+<td>中（城市）</td>
+</tr>
+<tr>
+<td>OpenAI/Anthropic/Google</td>
+<td>模型、算力、企业分发</td>
+<td>高（SI）</td>
+</tr>
+<tr>
+<td>Microsoft/Amazon/Oracle 云</td>
+<td>云合同、客户关系</td>
+<td>高（SI 基础设施）</td>
+</tr>
+</tbody>
+</table></div>
+<p>SpaceX 的差异化是“自有发射 + 自有星座 + 自有算力 + 自有模型/分发”，代价是资本强度与治理复杂度。</p>
+<hr />
+<h2 id="4-2026q3">4. 经营拐点：2026Q3 是最重要的一页</h2>
+<h3 id="41-ttmm">4.1 年度与 TTM（$M）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align: right;">FY2023</th>
+<th style="text-align: right;">FY2024</th>
+<th style="text-align: right;">FY2025</th>
+<th style="text-align: right;">TTM 2026Q3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>收入</td>
+<td style="text-align: right;">10,387</td>
+<td style="text-align: right;">14,015</td>
+<td style="text-align: right;">18,674</td>
+<td style="text-align: right;">32,043</td>
+</tr>
+<tr>
+<td>收入增速</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">+34.9%</td>
+<td style="text-align: right;">+33.2%</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>经营利润</td>
+<td style="text-align: right;">-3,505</td>
+<td style="text-align: right;">+466</td>
+<td style="text-align: right;">-2,589</td>
+<td style="text-align: right;">-668</td>
+</tr>
+<tr>
+<td>经营利润率</td>
+<td style="text-align: right;">-33.7%</td>
+<td style="text-align: right;">+3.3%</td>
+<td style="text-align: right;">-13.9%</td>
+<td style="text-align: right;">-2.1%</td>
+</tr>
+<tr>
+<td>净利润</td>
+<td style="text-align: right;">-4,628</td>
+<td style="text-align: right;">+791</td>
+<td style="text-align: right;">-4,937</td>
+<td style="text-align: right;">-2,760</td>
+</tr>
+<tr>
+<td>经营现金流</td>
+<td style="text-align: right;">4,520</td>
+<td style="text-align: right;">5,776</td>
+<td style="text-align: right;">6,785</td>
+<td style="text-align: right;">15,762</td>
+</tr>
+<tr>
+<td>资本开支</td>
+<td style="text-align: right;">4,415</td>
+<td style="text-align: right;">11,163</td>
+<td style="text-align: right;">20,737</td>
+<td style="text-align: right;">54,960</td>
+</tr>
+<tr>
+<td>自由现金流</td>
+<td style="text-align: right;">+105</td>
+<td style="text-align: right;">-5,387</td>
+<td style="text-align: right;">-13,952</td>
+<td style="text-align: right;"><strong>-39,198</strong></td>
+</tr>
+<tr>
+<td>D&amp;A</td>
+<td style="text-align: right;">2,635</td>
+<td style="text-align: right;">3,824</td>
+<td style="text-align: right;">6,701</td>
+<td style="text-align: right;">10,851</td>
+</tr>
+<tr>
+<td>SBC</td>
+<td style="text-align: right;">679</td>
+<td style="text-align: right;">784</td>
+<td style="text-align: right;">1,947</td>
+<td style="text-align: right;">4,736</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>FY2025 经营亏损 -$2.589B，主要来自 R&amp;D $8.643B（含 xAI/X 的投入）与重组 $487M；FY2024 是唯一经营盈利年。</li>
+<li>TTM FCF -$39.2B，几乎全部来自 SI capex（9M $40.0B）与 Space/Connectivity capex（$8.1B）。</li>
+<li>2026Q3 经营利润 +$2.791B，单季转正；但 9M 仍只有 +$705M，因为 Q1 亏损 -$1.943B、Q2 -$0.143B。</li>
+</ul>
+<h3 id="42-m">4.2 季度数据（$M）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>季度</th>
+<th style="text-align: right;">收入</th>
+<th style="text-align: right;">同比</th>
+<th style="text-align: right;">经营利润</th>
+<th style="text-align: right;">经营利润率</th>
+<th style="text-align: right;">净利润</th>
+<th style="text-align: right;">经营现金流</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2025Q3</td>
+<td style="text-align: right;">5,576</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">-273</td>
+<td style="text-align: right;">-4.9%</td>
+<td style="text-align: right;">-1,054</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>2026Q1</td>
+<td style="text-align: right;">4,694</td>
+<td style="text-align: right;">+15.4%</td>
+<td style="text-align: right;">-1,943</td>
+<td style="text-align: right;">-41.4%</td>
+<td style="text-align: right;">-4,276</td>
+<td style="text-align: right;">1,047</td>
+</tr>
+<tr>
+<td>2026Q2</td>
+<td style="text-align: right;">7,814</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">-143</td>
+<td style="text-align: right;">-1.8%</td>
+<td style="text-align: right;">-541</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>2026Q3</td>
+<td style="text-align: right;"><strong>14,575</strong></td>
+<td style="text-align: right;"><strong>+161.4%</strong></td>
+<td style="text-align: right;"><strong>+2,791</strong></td>
+<td style="text-align: right;"><strong>+19.1%</strong></td>
+<td style="text-align: right;"><strong>+4,404</strong></td>
+<td style="text-align: right;">13,097（9M）</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Q3 收入跳升</strong>主要来自 SI：SI Q3 $7.560B，其中 SI 解决方案与基础设施 $7.022B，包含新的云服务合同与 Cursor 并表；Connectivity +$2.151B、Space +$101M。</li>
+<li><strong>Q3 经营利润</strong>：Connectivity $2.367B、SI $431M、Space -$7M；SI 从 9M -$3.295B 转为单季盈利，是拐点的核心。</li>
+<li><strong>Q3 净利润 $4.404B</strong> 含其他收益 $1.025B（投资/公允价值变动）与利息收入 $873M；不能当作经营利润外推。Q1 净亏损 -$4.276B，含 <strong>$1.526B 债务清偿损失</strong>与 $1.876B 其他费用；Q2 净亏损 -$0.541B。</li>
+<li><strong>9M 经营现金流 $13.097B</strong>，但 capex $48.069B，FCF 仍深度为负。</li>
+</ul>
+<h3 id="43">4.3 拐点的含义</h3>
+<p>这是本文最重要的判断：<strong>SpaceX 的“连接现金牛 + AI 期权”开始同时出现经营杠杆。</strong></p>
+<ul>
+<li>Connectivity 45% 经营利润率，用户 +89%；</li>
+<li>SI 单季经营利润转正，云合同开始贡献；</li>
+<li>集团 Q3 经营利润率 19.1%，经营现金流 9M $13.1B；</li>
+<li>但 capex 仍在加速（Q3 $19.6B，其中 SI $16.4B），自由现金流要到 2027–2028 才可能转正。</li>
+</ul>
+<p>如果 2027 年 capex 见顶、SI 云合同续约、Starlink 用户继续 20%+ 增长，拐点就是真的；如果 Q4 因云合同一次性/季节性回落，拐点就是“单季现象”。</p>
+<h3 id="44-apollo">4.4 现金、债务与 Apollo 租赁</h3>
+<ul>
+<li>9/30 现金 $51.294B + 流动证券 $38.561B = <strong>$89.855B</strong>；债务 $38.006B + 融资租赁 $0.983B = <strong>$38.989B</strong>；净现金 <strong>$50.866B</strong>。</li>
+<li>2026 年 6 月 IPO 发行价 $135，发行 555.6M 股，毛募资 <strong>$75B</strong>；9M 债务融资 $51.8B、偿还 $39.8B。</li>
+<li><strong>2026-12-01 Apollo GPU 融资租赁</strong>：最高 <strong>$51.3B</strong> 的 GPU pods，5 年期，加权利率 <strong>8.28%</strong>，每期付 1/19 融资成本 + 利息，首付 15%（约 $7.7B），期末名义价购买。把它当作债务，pro forma 净负债约 <strong>+$8B</strong>（现金减少 $7.7B）；2027 年起年租金约 $10B+。</li>
+<li>2026-10-24 另有最高 $40B 的 GPU 租赁承诺（定价时确定），说明算力扩张仍在上半场。</li>
+</ul>
+<blockquote>
+<p>估值中我们用 pro forma 净负债 +$8B，而不是 9/30 的净现金 $50.9B；这是本文最保守的资产负债表假设之一。</p>
+</blockquote>
+<h3 id="45">4.5 客户集中与合同质量</h3>
+<ul>
+<li>Q3 <strong>Customer B 占收入 34.5%</strong>，全部来自 SI；Customer A 占 16.6%，来自三个分部。</li>
+<li>9/30 应收账款中单一客户占 27.7%。</li>
+<li>Backlog $62.959B，其中 67% 一年内确认、27% 1–3 年、6% 之后；递延收入 $17.520B。</li>
+<li>云服务合同是“固定月费 + 预留算力”的 stand-ready 义务，收入随容量交付确认；这类合同的质量取决于客户信用、期限与续约，而不是“年化 run-rate”。</li>
+</ul>
+<hr />
+<h2 id="5">5. 市场在定价什么</h2>
+<h3 id="51">5.1 当前倍数</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align: right;">数值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>市值 / EV（9/30 净现金 / pro forma）</td>
+<td style="text-align: right;">$2.061T / $2.010T / $2.068T</td>
+</tr>
+<tr>
+<td>EV/Sales（TTM $32.0B）</td>
+<td style="text-align: right;"><strong>62.7x</strong></td>
+</tr>
+<tr>
+<td>EV/Sales（2026Q3 年化 $58.3B）</td>
+<td style="text-align: right;"><strong>34.5x</strong></td>
+</tr>
+<tr>
+<td>EV/Sales（2026E $44.0B，pro forma）</td>
+<td style="text-align: right;"><strong>47.0x</strong></td>
+</tr>
+<tr>
+<td>2026E 收入增速</td>
+<td style="text-align: right;">+135%</td>
+</tr>
+<tr>
+<td>2027E 收入增速（本文 base）</td>
+<td style="text-align: right;">+27%</td>
+</tr>
+</tbody>
+</table></div>
+<p>市场显然在为“2026 年的收入跳升不是一次性、SI 云合同延续、Starlink 继续增长”付钱。</p>
+<h3 id="52">5.2 反向推导：现价需要什么</h3>
+<p>用 2031 年退出 EV/Sales 倒推（以 2026E 收入 $44B、净负债 +$8B、14B 股为基准）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: right;">2031 退出 EV/Sales</th>
+<th style="text-align: right;">需要的 2031 收入</th>
+<th style="text-align: right;">2026–2031 收入 CAGR</th>
+<th style="text-align: right;">对应 2031 EV</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">8x</td>
+<td style="text-align: right;">$258B</td>
+<td style="text-align: right;"><strong>42.4%</strong></td>
+<td style="text-align: right;">$2.06T</td>
+</tr>
+<tr>
+<td style="text-align: right;">10x</td>
+<td style="text-align: right;">$206B</td>
+<td style="text-align: right;"><strong>36.3%</strong></td>
+<td style="text-align: right;">$2.06T</td>
+</tr>
+<tr>
+<td style="text-align: right;">12x</td>
+<td style="text-align: right;">$172B</td>
+<td style="text-align: right;"><strong>31.4%</strong></td>
+<td style="text-align: right;">$2.06T</td>
+</tr>
+<tr>
+<td style="text-align: right;">16x</td>
+<td style="text-align: right;">$129B</td>
+<td style="text-align: right;"><strong>24.0%</strong></td>
+<td style="text-align: right;">$2.06T</td>
+</tr>
+<tr>
+<td style="text-align: right;">20x</td>
+<td style="text-align: right;">$103B</td>
+<td style="text-align: right;"><strong>18.6%</strong></td>
+<td style="text-align: right;">$2.06T</td>
+</tr>
+</tbody>
+</table></div>
+<p>也就是说：<strong>现价大致要求 2031 年收入 $130B–$260B，取决于退出倍数。</strong> 我们的 base 是 2031 年 $145B、混合退出倍数约 14.4x（SI 16x / Connectivity 12x / Space 5x），对应每股 $148.79——<strong>现价基本等于 base case</strong>。</p>
+<h3 id="53">5.3 为什么市场愿意付这个价</h3>
+<ol>
+<li><strong>稀缺性</strong>：公开市场没有第二家“发射 + 星座 + AI 算力/模型/分发”；</li>
+<li><strong>Q3 拐点</strong>：SI 单季盈利、集团经营利润率 19.1%；</li>
+<li><strong>Starlink 现金流</strong>：13.6M 用户、45% 经营利润率；</li>
+<li><strong>Starship/轨道算力</strong>：如果复用成功，单位成本与算力部署会非线性下降；</li>
+<li><strong>指数纳入/被动资金</strong>：IPO 后市值进入大盘指数，带来结构性买盘；</li>
+<li><strong>Musk 溢价</strong>：市场愿意为“执行极端目标”付期权费。</li>
+</ol>
+<hr />
+<h2 id="6-ark">6. ARK 式五年概率加权估值</h2>
+<h3 id="61">6.1 假设</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>参数</th>
+<th style="text-align: right;">悲观</th>
+<th style="text-align: right;">中性</th>
+<th style="text-align: right;">乐观</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026E 收入（$B）</td>
+<td style="text-align: right;">44.0</td>
+<td style="text-align: right;">44.0</td>
+<td style="text-align: right;">44.0</td>
+</tr>
+<tr>
+<td>Space 2026E / 2031 CAGR / 退出倍数</td>
+<td style="text-align: right;">4.65 / 5% / 3x</td>
+<td style="text-align: right;">4.65 / 8% / 5x</td>
+<td style="text-align: right;">4.65 / 12% / 6x</td>
+</tr>
+<tr>
+<td>Connectivity 2026E / CAGR / 倍数</td>
+<td style="text-align: right;">17.3 / 12% / 6x</td>
+<td style="text-align: right;">17.3 / 18% / 12x</td>
+<td style="text-align: right;">17.3 / 25% / 15x</td>
+</tr>
+<tr>
+<td>SI 2026E / CAGR / 倍数</td>
+<td style="text-align: right;">22.05 / 15% / 6x</td>
+<td style="text-align: right;">22.05 / 35% / 16x</td>
+<td style="text-align: right;">22.05 / 50% / 20x</td>
+</tr>
+<tr>
+<td>2031 收入（$B）</td>
+<td style="text-align: right;">80.8</td>
+<td style="text-align: right;">145.3</td>
+<td style="text-align: right;">228.3</td>
+</tr>
+<tr>
+<td>2031 企业价值（$B）</td>
+<td style="text-align: right;">466.8</td>
+<td style="text-align: right;">2,090.7</td>
+<td style="text-align: right;">4,187.2</td>
+</tr>
+<tr>
+<td>净负债（pro forma，$B）</td>
+<td style="text-align: right;">8.0</td>
+<td style="text-align: right;">8.0</td>
+<td style="text-align: right;">8.0</td>
+</tr>
+<tr>
+<td>稀释后股本（B）</td>
+<td style="text-align: right;">14.0</td>
+<td style="text-align: right;">14.0</td>
+<td style="text-align: right;">14.0</td>
+</tr>
+<tr>
+<td><strong>每股价值</strong></td>
+<td style="text-align: right;"><strong>$32.77</strong></td>
+<td style="text-align: right;"><strong>$148.79</strong></td>
+<td style="text-align: right;"><strong>$298.71</strong></td>
+</tr>
+<tr>
+<td>概率</td>
+<td style="text-align: right;">30%</td>
+<td style="text-align: right;">45%</td>
+<td style="text-align: right;">25%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>概率加权价值</strong> = 0.30×32.77 + 0.45×148.79 + 0.25×298.71 = <strong>$151.47</strong>。
+相对现价 $151.77，5 年 IRR ≈ <strong>-0.0%</strong>；下行至 bear <strong>-78.4%</strong>，上行至 bull <strong>+96.8%</strong>，风险回报约 <strong>1.23:1</strong>（以 bull 上行/bear 下行计）。</p>
+<h3 id="62">6.2 为什么用这些退出倍数</h3>
+<ul>
+<li><strong>Space 3–6x EV/Sales</strong>：发射是项目型、政府/商业混合，成熟后更像“太空基础设施”，不应给软件倍数；</li>
+<li><strong>Connectivity 6–15x</strong>：Starlink 是 45% 经营利润率、20%+ 增长的订阅网络，成熟期可给 8–12x；bull 给 15x 反映 Starlink Mobile/企业扩张；</li>
+<li><strong>SI 6–20x</strong>：SI 同时含低毛利云基础设施与高毛利订阅/数据授权；base 16x 是“平台溢价”，对应 2031 年 ~30% EBIT margin 时约 53x EBIT；bear 6x 是“云合同流失/商品化”；</li>
+<li><strong>混合倍数</strong>：base 的 2031 EV/收入 = 2,090.7/145.3 = <strong>14.4x</strong>；对应 2031 EBIT（假设 25% 利润率）约 <strong>57.6x EV/EBIT</strong>——这是平台溢价，不是价值倍数。</li>
+</ul>
+<h3 id="63-2031">6.3 敏感性：2031 收入 × 混合退出倍数（每股价值，美元）</h3>
+<p>固定净负债 $8B、14B 股；混合倍数按 base 的分部结构近似：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: right;">2031 收入 \ 混合 EV/Sales</th>
+<th style="text-align: right;">8x</th>
+<th style="text-align: right;">10x</th>
+<th style="text-align: right;">12x</th>
+<th style="text-align: right;">14x</th>
+<th style="text-align: right;">16x</th>
+<th style="text-align: right;">20x</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">$80B</td>
+<td style="text-align: right;">45.1</td>
+<td style="text-align: right;">56.6</td>
+<td style="text-align: right;">68.0</td>
+<td style="text-align: right;">79.4</td>
+<td style="text-align: right;">90.9</td>
+<td style="text-align: right;">113.7</td>
+</tr>
+<tr>
+<td style="text-align: right;">$100B</td>
+<td style="text-align: right;">56.6</td>
+<td style="text-align: right;">70.9</td>
+<td style="text-align: right;">85.1</td>
+<td style="text-align: right;">99.4</td>
+<td style="text-align: right;">113.7</td>
+<td style="text-align: right;">142.3</td>
+</tr>
+<tr>
+<td style="text-align: right;">$120B</td>
+<td style="text-align: right;">68.0</td>
+<td style="text-align: right;">85.1</td>
+<td style="text-align: right;">102.3</td>
+<td style="text-align: right;">119.4</td>
+<td style="text-align: right;">136.6</td>
+<td style="text-align: right;">170.9</td>
+</tr>
+<tr>
+<td style="text-align: right;">$145B</td>
+<td style="text-align: right;">82.3</td>
+<td style="text-align: right;">103.0</td>
+<td style="text-align: right;">123.7</td>
+<td style="text-align: right;">144.4</td>
+<td style="text-align: right;">165.1</td>
+<td style="text-align: right;">206.6</td>
+</tr>
+<tr>
+<td style="text-align: right;">$170B</td>
+<td style="text-align: right;">96.6</td>
+<td style="text-align: right;">120.9</td>
+<td style="text-align: right;">145.1</td>
+<td style="text-align: right;">169.4</td>
+<td style="text-align: right;">193.7</td>
+<td style="text-align: right;">242.3</td>
+</tr>
+<tr>
+<td style="text-align: right;">$200B</td>
+<td style="text-align: right;">113.7</td>
+<td style="text-align: right;">142.3</td>
+<td style="text-align: right;">170.9</td>
+<td style="text-align: right;">199.4</td>
+<td style="text-align: right;">228.0</td>
+<td style="text-align: right;">285.1</td>
+</tr>
+<tr>
+<td style="text-align: right;">$230B</td>
+<td style="text-align: right;">130.9</td>
+<td style="text-align: right;">163.7</td>
+<td style="text-align: right;">196.6</td>
+<td style="text-align: right;">229.4</td>
+<td style="text-align: right;">262.3</td>
+<td style="text-align: right;">327.9</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>现价 $151.77 大致落在“$145B + 14x”到“$170B + 13x”之间；</li>
+<li>只要 2031 收入 ≥$170B、混合倍数 ≥12x，价值就 ≥$141；若收入只有 $80B、倍数 8x，价值 $45（-70%）；</li>
+<li>本文 base 的 $145B + 14.4x = $148.8，与现价几乎一致。</li>
+</ul>
+<h3 id="64-sotp-dcf">6.4 交叉检查：分部 SOTP 与 DCF</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th style="text-align: right;">base 每股价值</th>
+<th style="text-align: right;">与现价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ARK 分部 SOTP（本文主模型）</td>
+<td style="text-align: right;">$148.79</td>
+<td style="text-align: right;">-1.9%</td>
+</tr>
+<tr>
+<td>合并收入 × 12x EV/Sales（$145B）</td>
+<td style="text-align: right;">$118.8</td>
+<td style="text-align: right;">-21.7%</td>
+</tr>
+<tr>
+<td>合并收入 × 16x EV/Sales（$145B）</td>
+<td style="text-align: right;">$160.4</td>
+<td style="text-align: right;">+5.7%</td>
+</tr>
+<tr>
+<td>2026Q3 年化收入 $58.3B × 10x</td>
+<td style="text-align: right;">$41.0</td>
+<td style="text-align: right;">-73.0%</td>
+</tr>
+<tr>
+<td>传统 DCF（不适用，仅思想实验）</td>
+<td style="text-align: right;">不提供</td>
+<td style="text-align: right;">—</td>
+</tr>
+</tbody>
+</table></div>
+<p>我们不把 DCF 作为决策依据：2026 年 FCF -$39B、capex 仍在加速，任何永续增长假设都会主导结果。ARK 分部 SOTP 至少把“Space/Connectivity/SI”分开，避免用一个混合倍数掩盖业务差异。</p>
+<hr />
+<h2 id="7">7. 长期期权型仓位</h2>
+<h3 id="71-payoff">7.1  payoff 表</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>情景</th>
+<th style="text-align: right;">每股价值</th>
+<th style="text-align: right;">相对现价</th>
+<th style="text-align: right;">概率</th>
+<th style="text-align: right;">对组合的贡献（3% 仓位）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bear</td>
+<td style="text-align: right;">$32.77</td>
+<td style="text-align: right;"><strong>-78.4%</strong></td>
+<td style="text-align: right;">30%</td>
+<td style="text-align: right;">-2.35%</td>
+</tr>
+<tr>
+<td>Base</td>
+<td style="text-align: right;">$148.79</td>
+<td style="text-align: right;">-2.0%</td>
+<td style="text-align: right;">45%</td>
+<td style="text-align: right;">-0.09%</td>
+</tr>
+<tr>
+<td>Bull</td>
+<td style="text-align: right;">$298.71</td>
+<td style="text-align: right;"><strong>+96.8%</strong></td>
+<td style="text-align: right;">25%</td>
+<td style="text-align: right;">+2.90%</td>
+</tr>
+<tr>
+<td>概率加权</td>
+<td style="text-align: right;">$151.47</td>
+<td style="text-align: right;">-0.2%</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">+0.02%</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>期望值几乎为 0：<strong>这不是一个“便宜期权”</strong>；</li>
+<li>上行/下行 1.23:1，低于我们要求的 2:1；</li>
+<li>若现价跌到期权买入价 $113.60，bear 回撤收窄到 -71.2%，加权 IRR 升至 5.9%（仍低于 15%  hurdle）；</li>
+<li>若 SI 云合同延续、Starship 复用超预期，base/bull 会上移，届时可重新评估。</li>
+</ul>
+<h3 id="72">7.2 仓位</h3>
+<ul>
+<li>风险预算 1.5% 组合；bear 回撤 -78.4% → 按风险仓位 <strong>1.91%</strong>；硬上限 3%；</li>
+<li>当前 <code>wait</code>，不建仓；</li>
+<li>若价格 ≤$113.60，首笔 1%，确认 Q4/FY2026 FCF 与 SI 合同后再加至 2%，上限 3%；</li>
+<li>不加仓：SI 云合同连续两季下滑、Customer B 流失、capex/收入 &gt;2x、净负债 &gt;$50B、Starlink 用户连续两季 &lt;10% 增长；</li>
+<li>减仓/退出：Starship 复用里程碑连续失败、SI 经营利润率回到 -10% 以下、监管/频谱出现结构性逆转、现价 ≥bull $298.71 且基本面未超预期。</li>
+</ul>
+<h3 id="73">7.3 期权执行（可选）</h3>
+<p>默认用股权。若用 LEAPS：单名权利金 ≤0.5% 组合、总权利金 ≤1.5%、到期 ≥2 年、Delta 调整后敞口 ≤3%、到期前 6 个月滚仓或退出；不得卖出期权或加杠杆。</p>
+<hr />
+<h2 id="8">8. 风险与反方观点</h2>
+<h3 id="81">8.1 主要风险</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>风险</th>
+<th>概率</th>
+<th>影响</th>
+<th>监测指标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI capex 回报低于预期</td>
+<td>中高</td>
+<td>高</td>
+<td>SI 经营利润率、云合同续约、capex/收入</td>
+</tr>
+<tr>
+<td>客户集中（Customer B 34.5%）</td>
+<td>中高</td>
+<td>高</td>
+<td>客户 B 收入占比、应收账款、合同期限</td>
+</tr>
+<tr>
+<td>Starship 复用/轨道算力延迟</td>
+<td>中</td>
+<td>高</td>
+<td>Starship 发射/复用次数、单位成本</td>
+</tr>
+<tr>
+<td>Starlink ARPU 下降/竞争</td>
+<td>中高</td>
+<td>中高</td>
+<td>用户、ARPU、份额、Kuiper</td>
+</tr>
+<tr>
+<td>监管/频谱/发射许可</td>
+<td>中</td>
+<td>高</td>
+<td>FCC/ITU、各国牌照</td>
+</tr>
+<tr>
+<td>关键人/治理/关联交易</td>
+<td>中高</td>
+<td>中高</td>
+<td>投票权、关联交易、董事会</td>
+</tr>
+<tr>
+<td>稀释/融资</td>
+<td>中高</td>
+<td>高</td>
+<td>股本、SBC、债务/租赁</td>
+</tr>
+<tr>
+<td>估值倍数压缩</td>
+<td>高</td>
+<td>高</td>
+<td>EV/Sales、利率、风险偏好</td>
+</tr>
+<tr>
+<td>Tesla 合并谈判反复</td>
+<td>低到中</td>
+<td>中</td>
+<td>8-K、特别委员会</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="82-pre-mortem">8.2 Pre-mortem：三年后这笔投资失败，最可能的原因</h3>
+<ol>
+<li><strong>AI 算力变成重资产商品</strong>：云合同价格战，SI 经营利润率回到 -10%，capex 无法回收；</li>
+<li><strong>Customer B 不续约</strong>：SI 收入掉 30%+，市场重新按“发射+Starlink”估值；</li>
+<li><strong>Starship 复用里程碑延迟</strong>：轨道算力/Starlink Mobile 的第二曲线无法兑现；</li>
+<li><strong>Starlink ARPU 持续下降</strong>：用户增长但收入增长放缓，Connectivity 利润率从 45% 降到 30%；</li>
+<li><strong>监管/频谱逆转</strong>：Starlink Mobile 或许可被限制；</li>
+<li><strong>估值从 62x sales 压到 20x</strong>：即使收入增长，股价也会腰斩。</li>
+</ol>
+<h3 id="83">8.3 我可能错在哪里</h3>
+<ul>
+<li>把 Q3 SI 单季盈利当成可持续，实际包含一次性云合同/并表；</li>
+<li>低估 AI capex 的回报期，2027–2028 FCF 仍为负；</li>
+<li>高估 Starlink 的定价权，ARPU 从 $83 降到 $69 是结构性而非暂时；</li>
+<li>低估客户集中风险，Customer B 的合同可能只有 1–2 年；</li>
+<li>用 16x SI EV/Sales 过于乐观，成熟云基础设施可能只有 6–8x；</li>
+<li>低估治理/关键人折价，Musk 的 82% 投票权会让外部股东无法约束资本配置。</li>
+</ul>
+<hr />
+<h2 id="9">9. 跟踪清单与复核日历</h2>
+<h3 id="91">9.1 跟踪指标</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align: right;">当前值</th>
+<th style="text-align: right;">警戒线</th>
+<th>频率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>收入增速（集团）</td>
+<td style="text-align: right;">+161.4%（Q3）</td>
+<td style="text-align: right;">连续两季 &lt;25%</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>Connectivity 经营利润率</td>
+<td style="text-align: right;">45.1%</td>
+<td style="text-align: right;">&lt;35%</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>SI 经营利润率</td>
+<td style="text-align: right;">5.7%</td>
+<td style="text-align: right;">连续两季 &lt;0%</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>SI 云合同/客户 B 占比</td>
+<td style="text-align: right;">34.5%</td>
+<td style="text-align: right;">&gt;40% 或客户流失</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>Starlink 用户</td>
+<td style="text-align: right;">13.6M</td>
+<td style="text-align: right;">连续两季 &lt;10% 增长</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>Starlink ARPU</td>
+<td style="text-align: right;">$69</td>
+<td style="text-align: right;">&lt;$60</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>capex/收入（9M）</td>
+<td style="text-align: right;">1.78x</td>
+<td style="text-align: right;">&gt;2.0x</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>TTM FCF</td>
+<td style="text-align: right;">-$39.2B</td>
+<td style="text-align: right;">2027 年仍 &lt; -$20B</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>净负债（pro forma）</td>
+<td style="text-align: right;">+$8B</td>
+<td style="text-align: right;">&gt;$50B</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>稀释后股本</td>
+<td style="text-align: right;">14.0B</td>
+<td style="text-align: right;">&gt;15.0B</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>EV/Sales（TTM）</td>
+<td style="text-align: right;">62.7x</td>
+<td style="text-align: right;">&gt;80x 或 &lt;25x</td>
+<td>每周</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="92">9.2 复核日历</h3>
+<ul>
+<li>2027-02-15：2026Q4/FY2026 财报（SI 云合同、capex 指引、FCF、2027 展望）；</li>
+<li>2027-05-15：2027Q1；</li>
+<li>2027-08-15：2027Q2；</li>
+<li>事件驱动：Starship 复用/轨道算力、Starlink Mobile 牌照、Customer B 合同、Apollo/GPU 租赁、Tesla 合并谈判、指数调整。</li>
+</ul>
+<hr />
+<h2 id="10">10. 创新框架评分（非价值评分）</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th style="text-align: right;">得分</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TAM / 需求空间</td>
+<td style="text-align: right;">20/20</td>
+<td>发射、全球宽带、AI 算力/模型/分发，TAM 均为万亿级；Starlink 渗透率仍低</td>
+</tr>
+<tr>
+<td>平台/护城河</td>
+<td style="text-align: right;">17/20</td>
+<td>发射规模、频谱/轨道、垂直整合、X/Cursor 分发；SI 竞争与客户集中扣分</td>
+</tr>
+<tr>
+<td>单位经济/经营杠杆</td>
+<td style="text-align: right;">12/20</td>
+<td>Connectivity 45% 利润率、SI 单季转正；但 TTM FCF -$39B、capex/收入 1.78x</td>
+</tr>
+<tr>
+<td>管理层/执行</td>
+<td style="text-align: right;">15/20</td>
+<td>工程交付记录强；治理/关键人/关联交易/稀释扣分</td>
+</tr>
+<tr>
+<td>估值/风险回报</td>
+<td style="text-align: right;">10/20</td>
+<td>加权 $151.5 ≈ 现价，5 年 IRR 0%，上行/下行 1.23:1</td>
+</tr>
+<tr>
+<td><strong>合计</strong></td>
+<td style="text-align: right;"><strong>74/100</strong></td>
+<td>观察池；质量分高、估值分低</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>这个分数只用于创新公司内部排序；按巴菲特价值模型，SpaceX 的负 FCF、资本强度与治理结构不适合作为核心复利股。</p>
+</blockquote>
+<hr />
+<h2 id="11">11. 数据来源与说明</h2>
+<ul>
+<li>SEC EDGAR，Space Exploration Technologies Corp.（CIK 0001181412）：2026-06-12 424B4、2026-09-30 10-Q、2026-12-07 8-K、2026-12-04 8-K、2026-10-26 8-K；</li>
+<li>本地数据：<code>data/raw/SPCX-2026-424B4.txt</code>、<code>data/raw/SPCX-2026Q3-10Q.txt</code>、<code>data/raw/SPCX-8K-*.txt</code>、<code>data/raw/SPCX-companyfacts.json</code>、<code>data/raw/SPCX-prices*.json</code>；</li>
+<li>财务表：<code>research/SPCX/data/financials.csv</code>（FY2023–FY2025 来自 424B4，TTM 来自 10-Q）；估值：<code>research/SPCX/data/valuation.json</code>；模型：<code>scripts/run_ark_valuation.py</code> + <code>configs/SPCX.json</code>；</li>
+<li>价格：Yahoo Finance chart API（SPCX，2026-12-19 收盘）。</li>
+</ul>
+<p><strong>口径说明</strong>：</p>
+<ul>
+<li>TTM = FY2025 + 2026 年 9M − 2025 年 9M；2026E 收入 $44.0B = 9M $27.083B + Q4E $16.9B（Q3 $14.575B 环比 +16%，低于 Q3 的环比增速，偏保守）；</li>
+<li>2026E 分部收入：Space $4.65B、Connectivity $17.3B、SI $22.05B；</li>
+<li>净负债 pro forma：9/30 净现金 $50.866B → 加 Apollo 租赁 $51.3B、减首付 $7.7B ≈ 净负债 +$8B；2026-10-24 的 $40B GPU 租赁承诺未计入（定价未定）；</li>
+<li>稀释后股本 14.0B = 13.581B 基本股本 + 约 3% SBC/并购/期权稀释；未计未披露的 earnout；</li>
+<li>客户 B 的 34.5% 为 2026Q3 收入占比；公司未披露客户名称；</li>
+<li>Q3 净利润含其他收益 $1.025B、利息收入 $873M，不能按经营利润外推；</li>
+<li>ARK 五年模型是本文自建框架复现，不是 ARK 官方目标价；所有 CAGR、倍数、概率均为显式假设；</li>
+<li>本报告不构成投资建议。</li>
+</ul>
+<h2 id="12">12. 版本历史</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>版本</th>
+<th>日期</th>
+<th>作者</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1.0</td>
+<td>2026-12-22</td>
+<td>lead</td>
+<td>初稿：2026Q3 10-Q + 424B4 + 2026-12 8-K；ARK 分部 SOTP + 期权型仓位</td>
+</tr>
+</tbody>
+</table></div>
+  </main>
+  <footer class="report-footer">
+    <p>本报告由 Markdown 源文件自动渲染生成，源文件：<code>research/SPCX/2026-12-22-研究报告.md</code>。</p>
+    <p>数据与估值有明确截止日；报告不构成投资建议。生成时间：2026-12-22 16:07。</p>
+  </footer>
+</div>
+</body>
+</html>

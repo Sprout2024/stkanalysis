@@ -1,0 +1,257 @@
+{
+  "record_type": "position_opening",
+  "version": "v1.0",
+  "record_date": "2026-12-22",
+  "status": "pending_review",
+  "append_only": true,
+  "ticker": "PDD",
+  "company": "PDD Holdings Inc.",
+  "market": "NASDAQ (ADS)",
+  "currency": "USD",
+  "capital_pool_usd": 500000,
+  "capital_pool_confirmed": true,
+  "account": "personal_long_term_capital",
+  "leverage": false,
+  "redeemable": false,
+  "position": {
+    "shares": 1200,
+    "avg_cost": 84.0,
+    "cost_basis_usd": 100800.0,
+    "fees_usd": 0.0,
+    "weight_pct": 20.16,
+    "target_weight_pct": 4.0,
+    "max_weight_pct": 8.0,
+    "max_cost_usd": 40000.0,
+    "pool": "持仓池",
+    "note": "1200 ADS = 4800 股 Class A 普通股；远超研究 8% 上限（2.52 倍），按实际成交登记，待复核选择 A/B/C（A 保留 20.16%；B 减至 476 股/8%；C 减至 297 股/5%）"
+  },
+  "trade": {
+    "date": "2026-12-22",
+    "record_date": "2026-12-22",
+    "side": "buy",
+    "shares": 1200,
+    "price_usd": 84.0,
+    "amount_usd": 100800.0,
+    "market_price_at_record_close_usd": 87.74,
+    "discount_to_close_pct": -4.26,
+    "note": "成交价 $84 低于 2026-12-21 收盘 $87.74 约 4.3%；若为盘前/限价成交以对账单为准；费用按 0 计"
+  },
+  "add_ladder": [
+    {
+      "tier": 1,
+      "trigger": "84.00",
+      "shares": 1200,
+      "cumulative_shares": 1200,
+      "cumulative_cost_usd": 100800.0,
+      "weight_pct": 20.16,
+      "status": "executed",
+      "note": "低于研究首笔区间 $85–90；MOS 55.5%；超 8% 上限"
+    },
+    {
+      "tier": "cap",
+      "trigger": null,
+      "shares": null,
+      "cumulative_shares": 1200,
+      "cumulative_cost_usd": 100800.0,
+      "weight_pct": 20.16,
+      "status": "hard_cap_breached",
+      "note": "研究硬上限 8%（$40,000）；当前已超 2.52 倍，复核前不得加仓"
+    }
+  ],
+  "trim_plan": [
+    {
+      "scheme": "A",
+      "shares": 1200,
+      "weight_pct": 20.16,
+      "stress_impact_pct": -5.31,
+      "condition": "确认资金池 ≥$1.26M（使 1200 股 ≤8%）或明确接受单票 20% 集中度与 VIE 尾部风险"
+    },
+    {
+      "scheme": "B",
+      "shares": 476,
+      "weight_pct": 8.0,
+      "stress_impact_pct": -2.11,
+      "condition": "资金池 $500k；符合研究硬上限（推荐）"
+    },
+    {
+      "scheme": "C",
+      "shares": 297,
+      "weight_pct": 4.99,
+      "stress_impact_pct": -1.31,
+      "condition": "资金池 $500k；落在研究目标区间 3%–5%"
+    }
+  ],
+  "valuation_anchor": {
+    "bear_usd": 104.35,
+    "base_usd": 188.83,
+    "bull_usd": 227.15,
+    "severe_stress_usd": 61.88,
+    "cash_only_usd": 47.72,
+    "required_buffer": 0.25,
+    "predictability": "medium",
+    "capital_profile": "permanent",
+    "buy_price_usd": 141.62,
+    "deep_value_usd": 78.26,
+    "margin_of_safety": 0.5552,
+    "entry_vs_buy_pct": -0.4064,
+    "entry_vs_bear_pct": -0.1953,
+    "implied_irr_base": 0.2353,
+    "hurdle": 0.095,
+    "discount_rate": 0.095,
+    "terminal_growth": 0.025
+  },
+  "thesis": [
+    {
+      "id": 1,
+      "statement": "扣现金后经营业务极便宜",
+      "evidence": "市值 $119.6B（$84）；现金 $67.9B；EV/EBIT 3.43x；P/E 9.1x",
+      "kpi": [
+        "ev_ebit<=6",
+        "cash>=55bn"
+      ],
+      "falsifier": "现金无回报减少 >$10B，或 EV/EBIT 升破 8x"
+    },
+    {
+      "id": 2,
+      "statement": "Temu 下滑是模式切换/关税的一次性冲击，2027 恢复",
+      "evidence": "交易服务 -12%（Q3）；在线营销 +12%；Temu 转向本地履约",
+      "kpi": [
+        "transaction_service_growth_2027>=0",
+        "revenue_growth>=0.06"
+      ],
+      "falsifier": "交易服务连续两季 <-15%；收入连续两年负增长"
+    },
+    {
+      "id": 3,
+      "statement": "利润率可维持 22%–24%",
+      "evidence": "Q3 经营利润率 28.8%；9M 23.3%",
+      "kpi": [
+        "operating_margin>=0.20"
+      ],
+      "falsifier": "经营利润率 <18%，或靠削减研发换利润"
+    },
+    {
+      "id": 4,
+      "statement": "监管/VIE 是折价项而非否决项",
+      "evidence": "VIE 收入占比 13.1%；DSA 为合规框架；ADS 折价 10%–20%",
+      "kpi": [
+        "vie_revenue_share<=0.20"
+      ],
+      "falsifier": "VIE 合约失效、DSA 禁令/罚款 >$5B、ADS 退市"
+    }
+  ],
+  "entry_gates": {
+    "price": "<=141.62",
+    "max_weight_pct": 8.0,
+    "position_deviation": "1200 股=20.16%，超上限 2.52 倍；复核前不得加仓",
+    "portfolio_check": "中国/VIE 合计敞口不超过组合 15%；PDD 单票 ≤8%"
+  },
+  "business_gates": [
+    "交易服务连续两季 <-15% 或收入连续两季 <0% → 停止加仓/复核减仓",
+    "经营利润率 <18% → 复核减仓",
+    "现金无回报减少 >$10B → 复核减仓",
+    "VIE 收入占比回升 >25% 或 ADS 极端事件 → 复核清仓"
+  ],
+  "risk_budget": {
+    "stress_price_usd": 61.88,
+    "stress_drop_pct": -0.2633,
+    "impact_now_pct": -5.31,
+    "impact_at_8pct": -2.11,
+    "impact_at_5pct": -1.31,
+    "bear_upside_pct": 4.88,
+    "base_upside_pct": 25.16
+  },
+  "holding_terms": {
+    "horizon_years": "5-10",
+    "minimum_hold_years": 3,
+    "stop_loss": false,
+    "sell_only_on_fundamentals": true,
+    "leverage": false
+  },
+  "sell_conditions": [
+    {
+      "id": "P1",
+      "condition": "资金池 $500k 且不批准 A 方案",
+      "action": "按 B 减至 476 股或按 C 减至 297 股"
+    },
+    {
+      "id": "P2",
+      "condition": "收入连续两年负增长，或交易服务连续两季 <-15% 且总收入转负",
+      "action": "减仓/清仓"
+    },
+    {
+      "id": "P3",
+      "condition": "经营利润率 <15%，或现金无回报减少 >$10B",
+      "action": "减仓"
+    },
+    {
+      "id": "P4",
+      "condition": "VIE/ADS 极端事件（合约失效、退市、资本管制）",
+      "action": "清仓"
+    },
+    {
+      "id": "P5",
+      "condition": "DSA 禁令/罚款 >$5B，或美国关税导致美国业务停摆",
+      "action": "复核减仓"
+    },
+    {
+      "id": "P6",
+      "condition": "价格 ≥$188.83 且出现 IRR 高 ≥3pp 的替代标的",
+      "action": "复核减仓"
+    }
+  ],
+  "review_calendar": [
+    {
+      "date": "2027-03-31",
+      "event": "FY2026 20-F（收入/利润/现金/VIE 占比）",
+      "owner": "lead"
+    },
+    {
+      "date": "2027-05-31",
+      "event": "2027Q1 6-K",
+      "owner": "lead"
+    },
+    {
+      "date": "2027-08-31",
+      "event": "2027Q2 6-K",
+      "owner": "lead"
+    },
+    {
+      "date": "2027-12-31",
+      "event": "FY2027 20-F；年度复检 Temu/现金配置/监管",
+      "owner": "lead"
+    }
+  ],
+  "evidence_hashes": {
+    "configs/PDD.json": "089ff7700018a5dae418f137633b533b7c54a9176ec152fbecc13d1798560b39",
+    "research/PDD/data/valuation.json": "d575cb8ad9e291a01065b1da5afd2d974e23ca9d6fac5ba8a3c9f91f2276531c",
+    "research/PDD/2026-12-11-研究报告.md": "345888073d00a25eff75b932dd529c29d3215840272e073813bd8ad6ae13a77d",
+    "research/PDD/2026-12-12-复核.md": "9dc509e853d3bf0893c21e883863d6c74874d45838fe6e36476c7d00fab4da38",
+    "reports/PDD-20261222-建仓评估报告.md": "1545631ea346359784f31f3cc99a4191e0c087f8e965163687c9aece9358c8e0"
+  },
+  "signatories": {
+    "decision_maker": {
+      "name": "account_holder",
+      "date": "2026-12-22",
+      "status": "signed"
+    },
+    "reviewer": {
+      "name": "daniel",
+      "date": null,
+      "status": "pending"
+    }
+  },
+  "review": {
+    "reviewer": "daniel",
+    "date": null,
+    "result": "pending",
+    "scope": [
+      "trade",
+      "position_size_deviation",
+      "trim_scheme",
+      "valuation_anchor",
+      "holding_terms",
+      "sell_conditions"
+    ]
+  }
+}

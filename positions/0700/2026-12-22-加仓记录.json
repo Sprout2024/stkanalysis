@@ -1,0 +1,174 @@
+{
+  "record_type": "position_addon",
+  "version": "v1.1",
+  "record_date": "2026-12-22",
+  "status": "reviewed",
+  "append_only": true,
+  "ticker": "0700",
+  "company": "Tencent Holdings Limited",
+  "market": "HKEX",
+  "currency": "HKD",
+  "sequence": 2,
+  "previous_record": "positions/0700/2026-12-15-建仓记录.md",
+  "capital_pool_usd": 500000,
+  "capital_pool_hkd": 3915000,
+  "fx_usdhkd": 7.83,
+  "trade": {
+    "date": "2026-12-22",
+    "side": "buy",
+    "shares": 200,
+    "price_hkd": 344.0,
+    "amount_hkd": 68800.0,
+    "fees_hkd": 0.0,
+    "amount_usd": 8786.72,
+    "market_price_at_trade_hkd": 344.6
+  },
+  "cumulative": {
+    "shares": 300,
+    "cost_basis_hkd": 103700.0,
+    "cost_basis_usd": 13243.93,
+    "avg_cost_hkd": 345.667,
+    "weight_pct": 2.649,
+    "capital_pool_hkd": 3915000
+  },
+  "plan_vs_actual": {
+    "planned_trigger": "<=330.00",
+    "actual_price_hkd": 344.0,
+    "delta_vs_trigger_pct": 4.24,
+    "planned_shares": 200,
+    "actual_shares": 200,
+    "delta_cost_hkd": 2800.0,
+    "reason": "提前加仓：价格仍低于政策买入价上限 19.48%，MOS 35.58%，IRR 14.92%；以低于首批 349 的价格摊低均价",
+    "discipline_issue": true,
+    "status": "accepted_by_reviewer"
+  },
+  "revised_ladder": [
+    {
+      "tier": 1,
+      "trigger": "349.00",
+      "shares": 100,
+      "cumulative_shares": 100,
+      "cumulative_cost_hkd": 34900.0,
+      "weight_pct": 0.891,
+      "status": "executed"
+    },
+    {
+      "tier": 2,
+      "trigger": "344.00",
+      "shares": 200,
+      "cumulative_shares": 300,
+      "cumulative_cost_hkd": 103700.0,
+      "weight_pct": 2.649,
+      "status": "executed"
+    },
+    {
+      "tier": 3,
+      "trigger": "<=330.00",
+      "shares": 200,
+      "cumulative_shares": 500,
+      "cumulative_cost_hkd": 169700.0,
+      "weight_pct": 4.335,
+      "status": "planned"
+    },
+    {
+      "tier": 4,
+      "trigger": "<=310.00",
+      "shares": 100,
+      "cumulative_shares": 600,
+      "cumulative_cost_hkd": 200700.0,
+      "weight_pct": 5.126,
+      "status": "planned"
+    },
+    {
+      "tier": 5,
+      "trigger": "<=294.00",
+      "shares": 100,
+      "cumulative_shares": 700,
+      "cumulative_cost_hkd": 230100.0,
+      "weight_pct": 5.877,
+      "status": "planned"
+    },
+    {
+      "tier": "cap",
+      "trigger": null,
+      "cumulative_shares": 700,
+      "cumulative_cost_hkd": 234900.0,
+      "weight_pct": 6.0,
+      "status": "hard_cap"
+    }
+  ],
+  "valuation_anchor": {
+    "bear_hkd": 367.94,
+    "base_hkd": 534.01,
+    "bull_hkd": 682.22,
+    "required_buffer": 0.2,
+    "buy_price_hkd": 427.21,
+    "deep_value_hkd": 294.35,
+    "margin_of_safety_at_trade": 0.3558,
+    "trade_vs_buy_price_pct": -0.1948,
+    "trade_vs_bear_pct": -0.0651,
+    "trade_vs_previous_fill_pct": -0.0143,
+    "implied_irr_base": 0.1492,
+    "implied_irr_bull": 0.1812,
+    "implied_irr_bear": 0.1062,
+    "hurdle": 0.1,
+    "fx_usd_hkd": 7.83,
+    "fx_cny_hkd": 1.1737
+  },
+  "gates": {
+    "price": "<=427.21",
+    "implied_irr": ">=0.10",
+    "max_weight_pct": 6.0,
+    "fundamentals_ok": true,
+    "tier_trigger_respected": false,
+    "tier_deviation_accepted": true
+  },
+  "risk_budget": {
+    "stress_price_hkd": 294.35,
+    "stress_drop_from_avg_pct": -0.1485,
+    "impact_now_pct": -0.39,
+    "impact_at_500_pct": -0.64,
+    "impact_at_600_pct": -0.76,
+    "impact_at_700_pct": -0.87
+  },
+  "holding_intent_unchanged": true,
+  "sell_conditions": "unchanged (S1-S4 in opening record)",
+  "review_calendar_unchanged": true,
+  "evidence_hashes": {
+    "configs/0700.json": "264e2ee8764867c10ee2e68cc11e9c53a99af0b35fadb91f1b6eca766c67cac4",
+    "research/0700/data/valuation.json": "919c8192e36bb29e19892abe52af3293edaa898ef0d6a2c8ac14bc79e25891c6",
+    "positions/0700/2026-12-15-建仓记录.md": "35027c244e097b21cf057d9197153e7b71616e694a30d124ec1d06979b4b0401",
+    "reports/0700-20261212-建仓评估报告-v1.1.md": "5a87d3ac6f4b34ad9c9d4fc9f36252a045b9d4d0a7144c6c8e306ecd9af53020"
+  },
+  "signatories": {
+    "decision_maker": {
+      "name": "account_holder",
+      "date": "2026-12-22",
+      "status": "signed"
+    },
+    "reviewer": {
+      "name": "daniel",
+      "date": "2026-12-22",
+      "status": "signed"
+    }
+  },
+  "review": {
+    "reviewer": "daniel",
+    "date": "2026-12-22",
+    "result": "approved",
+    "plan_vs_actual_accepted": true,
+    "revised_ladder_effective": true,
+    "ruling": "接受“提前加仓”偏差（344 高于原 ≤330 触发价 4.24%）；额度已计入累计，修订阶梯自签署起生效",
+    "scope": [
+      "trade",
+      "cumulative_position",
+      "plan_vs_actual_delta",
+      "revised_ladder",
+      "gates",
+      "risk_budget",
+      "holding_terms",
+      "sell_conditions"
+    ],
+    "note": "若未来再次提前于档位加仓，仍按例外逐次复核，不构成先例"
+  }
+}

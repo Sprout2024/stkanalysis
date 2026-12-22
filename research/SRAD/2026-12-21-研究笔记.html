@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="Investment Memo report renderer">
+<title>Stelrad Group plc（SRAD.L）研究笔记 · Investment Memo</title>
+<style>
+:root {
+  --ink: #1b2430;
+  --muted: #5d6b7a;
+  --line: #d9e1ea;
+  --soft: #f4f7fa;
+  --paper: #ffffff;
+  --accent: #164b78;
+  --accent-soft: #e8f0f7;
+  --warning: #8a5a00;
+  --warning-bg: #fff6df;
+  --danger: #9b2c2c;
+  --danger-bg: #fdecec;
+  --success: #1f6b45;
+  --success-bg: #e8f5ee;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: #edf1f5;
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.page {
+  width: min(1080px, calc(100% - 32px));
+  margin: 24px auto;
+  padding: 44px 56px 36px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 18px 50px rgba(25, 45, 70, 0.08);
+}
+
+.report-header {
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: 22px;
+  margin-bottom: 26px;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+h1 {
+  font-size: clamp(26px, 4vw, 38px);
+  line-height: 1.25;
+  margin: 0 0 14px;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 24px;
+  line-height: 1.35;
+  margin: 42px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  color: var(--accent);
+}
+
+h3 {
+  font-size: 19px;
+  line-height: 1.4;
+  margin: 28px 0 10px;
+}
+
+h4 {
+  font-size: 16px;
+  margin: 22px 0 8px;
+}
+
+p { margin: 10px 0; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.6;
+  background: var(--warning-bg);
+  color: var(--warning);
+  border: 1px solid #f0d99a;
+}
+.badge.approved { background: var(--success-bg); color: var(--success); border-color: #b7dfc7; }
+.badge.rejected { background: var(--danger-bg); color: var(--danger); border-color: #efc0c0; }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+button, .button {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+button:hover, .button:hover { background: #0f3b60; text-decoration: none; }
+.button.secondary {
+  background: #fff;
+  color: var(--accent);
+}
+.button.secondary:hover { background: var(--accent-soft); }
+
+.toc {
+  margin: 26px 0 34px;
+  padding: 18px 20px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.toc-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+.toc ul { margin: 0; padding-left: 18px; }
+.toc > ul { columns: 2; column-gap: 34px; }
+.toc li { margin: 2px 0; font-size: 14px; break-inside: avoid; }
+.toc ul ul { margin-top: 2px; }
+.toc a { color: var(--muted); }
+.toc a:hover { color: var(--accent); }
+
+main > p:first-of-type { font-size: 17px; }
+
+blockquote {
+  margin: 18px 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+  color: #2a4055;
+}
+blockquote p { margin: 4px 0; }
+
+ul, ol { padding-left: 26px; }
+li { margin: 4px 0; }
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 16px 0 22px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  display: table;
+}
+th, td {
+  border: 1px solid var(--line);
+  padding: 9px 11px;
+  vertical-align: top;
+}
+th {
+  background: var(--soft);
+  color: #294056;
+  font-weight: 700;
+  text-align: left;
+}
+tr:nth-child(even) td { background: #fbfcfd; }
+td[style*="text-align: right"], th[style*="text-align: right"] { text-align: right; }
+td[style*="text-align: center"], th[style*="text-align: center"] { text-align: center; }
+
+code {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.9em;
+  background: #f1f4f8;
+  border: 1px solid #e3e9f0;
+  border-radius: 5px;
+  padding: 1px 5px;
+}
+
+pre {
+  background: #0f1b28;
+  color: #e6edf5;
+  padding: 16px 18px;
+  border-radius: 10px;
+  overflow-x: auto;
+  line-height: 1.55;
+}
+pre code { background: none; border: 0; color: inherit; padding: 0; }
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 34px 0;
+}
+
+.check {
+  display: inline-block;
+  width: 1.35em;
+  color: var(--muted);
+  font-weight: 700;
+}
+.check-on { color: var(--success); }
+
+.report-footer {
+  margin-top: 44px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.report-footer p { margin: 4px 0; }
+
+.index-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin: 22px 0 30px;
+}
+.report-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px;
+  background: #fff;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+.report-card:hover {
+  box-shadow: 0 8px 24px rgba(25, 45, 70, 0.10);
+  transform: translateY(-1px);
+}
+.report-card .kind { color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; }
+.report-card h3 { margin: 6px 0 8px; font-size: 18px; }
+.report-card p { color: var(--muted); font-size: 13px; margin: 4px 0; }
+.report-card a { font-weight: 600; }
+
+.timeline-note {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: -8px;
+}
+
+@media (max-width: 760px) {
+  .page { margin: 0; width: 100%; border-radius: 0; padding: 28px 20px; }
+  .toc > ul { columns: 1; }
+  h2 { margin-top: 34px; }
+  table { font-size: 12.5px; }
+  th, td { padding: 7px 8px; }
+}
+
+/* 打印版：缩小字号、收紧间距，优先保证 A4 页数与可读性 */
+@page { size: A4; margin: 11mm 12mm 12mm; }
+
+@media print {
+  html, body {
+    background: #fff !important;
+    color: #111;
+    font-size: 10pt;
+    line-height: 1.42;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    box-shadow: none;
+    border: 0;
+    margin: 0;
+    width: 100%;
+    max-width: none;
+    padding: 0;
+  }
+  .no-print, .actions, button { display: none !important; }
+
+  .report-header {
+    border-bottom-width: 2px;
+    padding-bottom: 7px;
+    margin-bottom: 11px;
+  }
+  .eyebrow { font-size: 7.5pt; margin-bottom: 3px; letter-spacing: 0.12em; }
+  h1 { font-size: 19pt; line-height: 1.18; margin: 0 0 6px; }
+  h2 { font-size: 13pt; line-height: 1.22; margin: 14px 0 5px; padding-bottom: 3px; }
+  h3 { font-size: 11pt; line-height: 1.25; margin: 10px 0 4px; }
+  h4 { font-size: 10pt; line-height: 1.3; margin: 8px 0 3px; }
+  p { margin: 3px 0; orphans: 2; widows: 2; }
+  main > p:first-of-type { font-size: 10pt; }
+
+  .meta { gap: 4px; margin-top: 2px; }
+  .chip, .badge { font-size: 7.5pt; padding: 1px 6px; line-height: 1.3; }
+
+  .toc {
+    margin: 7px 0 10px;
+    padding: 5px 8px;
+    border-radius: 6px;
+  }
+  .toc-title { font-size: 8pt; margin-bottom: 3px; }
+  .toc > ul { columns: 3; column-gap: 16px; }
+  .toc li { font-size: 8.5pt; margin: 0; line-height: 1.3; }
+
+  blockquote {
+    margin: 6px 0;
+    padding: 5px 8px;
+    border-left-width: 3px;
+  }
+  blockquote p { margin: 2px 0; }
+
+  ul, ol { padding-left: 16px; margin: 3px 0 5px; }
+  li { margin: 1px 0; line-height: 1.35; }
+
+  .table-wrap { margin: 5px 0 8px; overflow: visible; }
+  table { font-size: 8.2pt; line-height: 1.22; break-inside: auto; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  th, td { padding: 2px 4px; }
+  th { font-size: 8pt; }
+  td, th { word-break: break-word; }
+
+  code { font-size: 8pt; padding: 0 2px; }
+  pre {
+    font-size: 8pt;
+    line-height: 1.28;
+    padding: 6px 8px;
+    margin: 5px 0 8px;
+    break-inside: avoid;
+  }
+
+  hr { margin: 10px 0; }
+  .report-footer { margin-top: 14px; padding-top: 6px; font-size: 7.5pt; }
+
+  h2, h3, h4 { break-after: avoid; }
+  pre, blockquote { break-inside: avoid; }
+  a { color: inherit; text-decoration: none; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="report-header">
+    <div class="eyebrow">Investment Memo · 研究报告</div>
+    <h1>Stelrad Group plc（SRAD.L）研究笔记</h1>
+    <div class="meta">
+      <span class="badge draft">待复核</span>
+      <span class="chip">代码 SRAD</span><span class="chip">研究员 lead</span><span class="chip">市场 / 行业 英国 LSE · 建材/暖通（钢制板式散热器）</span><span class="chip">生成 2026-12-22 16:07</span>
+    </div>
+    <div class="actions no-print">
+      <button type="button" onclick="window.print()">打印 / 保存 PDF</button>
+      <a class="button secondary" href="../../reports/index.html">报告索引</a>
+    </div>
+  </header>
+  <nav class="toc no-print"><div class="toc-title">目录</div><div class="toc">
+<ul>
+<li><a href="#1">1. 结论先行</a></li>
+<li><a href="#2">2. 硬性过滤</a></li>
+<li><a href="#3">3. 评分摘要</a></li>
+<li><a href="#4">4. 关键问题与回答</a></li>
+<li><a href="#5">5. 数据来源与口径</a></li>
+<li><a href="#6">6. 下一步</a></li>
+</ul>
+</div>
+</nav>
+  <main>
+<blockquote>
+<p>研究日期：2026-12-21 ｜ 研究员：lead ｜ 价格日期：2026-12-18 ｜ 数据截止：2026-06-30（H1 2026），含 2026-11-27 交易更新
+本笔记记录深度研究过程；完整结论、估值与风险见 <a href="2026-12-21-研究报告.html">研究报告</a>。无法验证的项目明确写“未验证”。</p>
+</blockquote>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>研究日期</td>
+<td>2026-12-21</td>
+</tr>
+<tr>
+<td>研究员</td>
+<td>lead</td>
+</tr>
+<tr>
+<td>市场 / 行业</td>
+<td>英国 LSE · 建材/暖通（钢制板式散热器）</td>
+</tr>
+<tr>
+<td>当前价格 / 市值</td>
+<td>128.0p / £163.1m（127.35M 股）</td>
+</tr>
+<tr>
+<td>企业价值</td>
+<td>£227.2m（净负债 incl. leases £64.1m）</td>
+</tr>
+<tr>
+<td>股票池状态</td>
+<td>观察池（深度评分 69，<code>wait</code>）</td>
+</tr>
+<tr>
+<td>一句话生意</td>
+<td>从钢厂买钢，在多基地工厂做成散热器，通过英国/欧洲建材商与 specifier 卖给新建/翻新住宅，靠成本领先、交付率与品牌拿份额</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="1">1. 结论先行</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>初步结论</td>
+<td><strong>观察，不建仓</strong>（观察池）</td>
+</tr>
+<tr>
+<td>综合评分</td>
+<td><strong>69/100</strong>（能力圈 7 / 护城河 16 / 管理层 12 / 财务 21 / 估值 13）</td>
+</tr>
+<tr>
+<td>中性价值 / 买入价</td>
+<td>191.8p / <strong>105.5p</strong>（要求缓冲 45%）；现价 128p，status <code>wait</code></td>
+</tr>
+<tr>
+<td>安全边际 / 隐含 IRR</td>
+<td><strong>33.3%</strong> / <strong>14.3%</strong>（hurdle 11%）</td>
+</tr>
+<tr>
+<td>最大不确定性</td>
+<td>英国 RMI/新-build 2027 是否复苏；H1 2026 的 13.5% 利润率能否持续；DL Radiators 的资本配置</td>
+</tr>
+<tr>
+<td>下一步</td>
+<td>2027-03-31 FY2026 结果 + FY2027 指引；价格 ≤105.5p 才进入政策买入区间</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="2">2. 硬性过滤</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>检查项</th>
+<th>结论</th>
+<th>证据/理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1</td>
+<td>能否一句话说清生意</td>
+<td>通过</td>
+<td>钢制板式散热器制造+分销；UK/Europe/Turkey 三个市场</td>
+</tr>
+<tr>
+<td>F2</td>
+<td>是否在能力圈、10 年可预测</td>
+<td>通过（偏难）</td>
+<td>产品简单、需求来自替换/新建；但强周期、热泵/电暖替代、钢材成本 → <code>medium</code></td>
+</tr>
+<tr>
+<td>F3</td>
+<td>管理层诚信</td>
+<td>通过</td>
+<td>年报/半年报完整；2025 减值、2026 预警如实披露；审计无保留；无造假/占资</td>
+</tr>
+<tr>
+<td>F4</td>
+<td>是否依赖股权融资</td>
+<td>通过</td>
+<td>2025 CFO £34.1m、FCF £20.5m；分红 £10.0m；无增发</td>
+</tr>
+<tr>
+<td>F5</td>
+<td>会计可信</td>
+<td>通过，需调整</td>
+<td>IFRS/UK GAAP；2025 年 £14.9m 非现金减值/重组、2022 年 IAS 29 影响需正常化</td>
+</tr>
+<tr>
+<td>F6</td>
+<td>信息充分</td>
+<td>通过</td>
+<td>年报、半年报、交易更新、FT/LSE 价格；非 SEC 发行人，无 XBRL</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>能力圈声明</strong>：</p>
+<ul>
+<li>利润来源：散热器单价 − 钢材/能源/人工/物流/分销成本；靠 contribution per radiator 与产能利用率。</li>
+<li>我为什么能理解：产品标准化、渠道清晰、单位经济可拆；年报披露量价、分部、contribution。</li>
+<li>未来 10 年最可能改变这门生意的三件事：① 英国/欧洲 RMI 与新-build 周期；② 热泵/电暖/地板采暖对散热器的替代；③ 钢材/能源/关税与进口竞争。</li>
+<li>我明确不知道的：英国 RMI 何时复苏；H1 2026 的 13.5% 利润率有多少是一次性 mix；DL Radiators 的长期回报；管理层中期目标的可实现性。</li>
+</ul>
+<hr />
+<h2 id="3">3. 评分摘要</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th style="text-align: right;">得分</th>
+<th>关键证据</th>
+<th>扣分理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>能力圈</td>
+<td style="text-align: right;">7/10</td>
+<td>生意简单、披露清楚、单位经济可拆</td>
+<td>强周期；UK 利润集中；可预测性 2/4</td>
+</tr>
+<tr>
+<td>护城河</td>
+<td style="text-align: right;">16/25</td>
+<td>24.0% 欧洲份额、#1 in 7 国、UK 51.3%、98% OTIF、多基地成本领先</td>
+<td>产品同质化、转换成本低、份额 24.4%→24.0%、进口/私牌</td>
+</tr>
+<tr>
+<td>管理层</td>
+<td style="text-align: right;">12/15</td>
+<td>分红渐进、降杠杆、退出亏损合同；H1 利润率执行到位</td>
+<td>DL Radiators 收购减值；IPO 后连续下修；无回购</td>
+</tr>
+<tr>
+<td>财务质量</td>
+<td style="text-align: right;">21/25</td>
+<td>ROCE 30.1%、FCF £20.5m、净负债 1.16x、股息覆盖 1.7x</td>
+<td>收入三年 -11.6%、EPS 19.11p→13.08p；周期底部；养老金</td>
+</tr>
+<tr>
+<td>估值</td>
+<td style="text-align: right;">13/25</td>
+<td>三情景 DCF + 反向 DCF + 倍数/股息；MOS 33.3%、IRR 14.3%</td>
+<td>MOS &lt;45% 要求缓冲，安全 4/15；盈利可能继续下修</td>
+</tr>
+<tr>
+<td><strong>合计</strong></td>
+<td style="text-align: right;"><strong>69/100</strong></td>
+<td></td>
+<td><strong>65–79 → 观察池</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>护城河类型：<strong>成本优势 + 有效规模 + 渠道/品牌关系</strong>
+护城河趋势：<strong>稳定，份额略降</strong></p>
+<blockquote>
+<p><strong>政策关键</strong>：护城河 16 &lt; 18，<code>medium</code> 档（25% 误差缓冲）不成立，自动放宽到 <code>low</code>：40% + 5% = <strong>45%</strong>。买入价 = 191.8p × 0.55 = <strong>105.5p</strong>。若未来护城河升到 18、财务 20+，可回到 30% 缓冲，买入价约 134p。</p>
+</blockquote>
+<hr />
+<h2 id="4">4. 关键问题与回答</h2>
+<h3 id="41-2026-11-27">4.1 2026-11-27 预警有多严重？</h3>
+<ul>
+<li>公司把 FY2026 调整后 EBIT 从共识 <strong>£33.9m</strong> 降到 <strong>£28–29m</strong>（-14%–16%），理由是英国 H2 宏观不确定性、竞争加剧、销量弱；2027 仍艰难，等 2027-03 给指引。</li>
+<li>H1 2026 调整后 EBIT £16.7m → 隐含 H2 <strong>£11.3–12.3m</strong>，比 H1 下降约 26%–32%；H2 2025 是 £16.6m。</li>
+<li>股价从 11-13 的 165p 跌到 11-27 的 <strong>114p</strong>，当前 128p；市场已经定价“H2 明显下修”。</li>
+<li>结论：<strong>预警是真实的周期/竞争问题，不是会计问题</strong>；但 H1 的利润率韧性说明成本领先仍在。</li>
+</ul>
+<h3 id="42-h1-2026-135">4.2 H1 2026 的 13.5% 利润率能持续吗？</h3>
+<ul>
+<li>H1 调整后 EBIT 利润率 13.5%（2025 同期 11.7%），驱动：退出亏损的德国合同（约 £5.0m 收入影响）、法国低毛利 DIY 量下降、产品组合、成本优化。</li>
+<li>公司明确说：这些有利 mix 在市场上行时<strong>不会持续</strong>；contribution per radiator £24.32 会向 &gt;£21 的中期目标回落。</li>
+<li>结论：<strong>H1 13.5% 是周期底部的“有利 mix”峰值，不是新常态</strong>；base 假设 2027 10.8% → 2036 12.5%，已留出回落空间。</li>
+</ul>
+<h3 id="43-uk">4.3 UK 利润集中是不是护城河？</h3>
+<ul>
+<li>FY2025：UK 收入 47.0%，但调整后 EBIT 30.0/32.5 = <strong>92.3%</strong>；Europe 收入 47.8%，EBIT 仅 7.3（5.5% 利润率）。</li>
+<li>H1 2026：UK 收入 50.3%，EBIT 14.1/16.7 = <strong>84.4%</strong>；Europe 6.3（10.8% 利润率，因退出亏损合同）。</li>
+<li>含义：Stelrad 的利润引擎是英国，英国 RMI/新-build 弱 → 利润弱；欧洲是收入规模，不是利润缓冲。</li>
+<li>结论：<strong>这是“利润集中风险”，不是护城河</strong>；护城河来自成本/份额/交付，不来自地域。</li>
+</ul>
+<h3 id="44">4.4 资本配置是否理性？</h3>
+<ul>
+<li>2022 年 7 月收购 DL Radiators（Radiators SpA）€28.3m；2025 年计提 <strong>£14.9m</strong> 减值/重组（含 Radiators SpA、土耳其/丹麦重组）。这是资本配置的减分项。</li>
+<li>分红：2022 7.64p、2023 7.64p、2024 7.79p、2025 8.09p；2026 中期 +5% 至 3.19p。渐进但保守。</li>
+<li>降杠杆：净负债 68.4m（2022）→ 51.2m（2025）；2025-12 再融资降低利息成本。</li>
+<li>无回购：128p、10x P/E 的位置，回购可能比“只分红”更增厚，但管理层选择保守。</li>
+<li>结论：<strong>运营执行强、资本配置一般</strong>；12/15。</li>
+</ul>
+<h3 id="45">4.5 现价是否便宜？</h3>
+<ul>
+<li>中性 DCF 191.8p（bear 123.2 / bull 259.4）；现价 128p，MOS 33.3%；但要求缓冲 45%，买入价 105.5p，status wait。</li>
+<li>现价对应 <strong>5.1x TTM EV/EBITDA、6.8x EV/EBIT、9.1x 调整后 P/E、11.3% FCF 收益率、6.3% 股息率</strong>。</li>
+<li>反向 DCF：现价隐含 10 年收入增速比 base 低约 <strong>4.5pp</strong>（约 -4% 到 -5%/年），比 bear 更悲观；现价仅高于 bear 价值 123.2p 约 3.9%。</li>
+<li>结论：<strong>便宜，但“便宜”已经反映了不复苏；缺少 45% 缓冲与 2027 催化</strong>。</li>
+</ul>
+<hr />
+<h2 id="5">5. 数据来源与口径</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>数据</th>
+<th>来源</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FY2020–FY2025</td>
+<td>Annual Reports 2021–2025 + FY2025 prelim</td>
+<td>手工转录；GBP</td>
+</tr>
+<tr>
+<td>H1 2026 / H1 2025</td>
+<td>H1 2026 interim report</td>
+<td>收入、毛利、调整后 EBIT、净利、现金流、资产负债表</td>
+</tr>
+<tr>
+<td>2026-11-27 预警</td>
+<td>trading update</td>
+<td>FY2026 调整后 EBIT £28–29m；2027 仍艰难</td>
+</tr>
+<tr>
+<td>净负债</td>
+<td>公司 reconciliation</td>
+<td>before leases £57.5m；incl. leases £64.1m</td>
+</tr>
+<tr>
+<td>价格/股息</td>
+<td>FT/LSE 2026-12-18</td>
+<td>128.0p；52 周 114–165p；股息 8.24p、6.54%</td>
+</tr>
+<tr>
+<td>估值单位</td>
+<td>GBp</td>
+<td>与 LSE 报价一致；财务表仍为 GBP</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>未验证/待补</strong>：</p>
+<ul>
+<li>FY2027 公司指引（2027-03 发布）。</li>
+<li>英国三大客户的具体收入占比（年报只说“significant proportion from a small number of customers”）。</li>
+<li>H2 2026 的实际营运资本释放/净负债。</li>
+<li>DL Radiators 的当前盈利能力与是否还会减值。</li>
+</ul>
+<hr />
+<h2 id="6">6. 下一步</h2>
+<ol>
+<li>2027-03-31 FY2026 结果：核对收入、调整后 EBIT、净负债、股息、FY2027 指引。</li>
+<li>若价格 ≤105.5p 且 FY2027 指引不再下修：可申请建仓（首笔 ≤1/3、上限 2%–3%）。</li>
+<li>若价格反弹 ≥197p：不再新增，复核是否高估。</li>
+</ol>
+<blockquote>
+<p>本笔记仅为研究记录，不构成投资建议。</p>
+</blockquote>
+  </main>
+  <footer class="report-footer">
+    <p>本报告由 Markdown 源文件自动渲染生成，源文件：<code>research/SRAD/2026-12-21-研究笔记.md</code>。</p>
+    <p>数据与估值有明确截止日；报告不构成投资建议。生成时间：2026-12-22 16:07。</p>
+  </footer>
+</div>
+</body>
+</html>

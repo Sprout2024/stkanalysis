@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="Investment Memo report renderer">
+<title>Tesla（TSLA）研究报告：汽车现金牛 + 自动驾驶/机器人的长期期权 · Investment Memo</title>
+<style>
+:root {
+  --ink: #1b2430;
+  --muted: #5d6b7a;
+  --line: #d9e1ea;
+  --soft: #f4f7fa;
+  --paper: #ffffff;
+  --accent: #164b78;
+  --accent-soft: #e8f0f7;
+  --warning: #8a5a00;
+  --warning-bg: #fff6df;
+  --danger: #9b2c2c;
+  --danger-bg: #fdecec;
+  --success: #1f6b45;
+  --success-bg: #e8f5ee;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: #edf1f5;
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.page {
+  width: min(1080px, calc(100% - 32px));
+  margin: 24px auto;
+  padding: 44px 56px 36px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 18px 50px rgba(25, 45, 70, 0.08);
+}
+
+.report-header {
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: 22px;
+  margin-bottom: 26px;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+h1 {
+  font-size: clamp(26px, 4vw, 38px);
+  line-height: 1.25;
+  margin: 0 0 14px;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 24px;
+  line-height: 1.35;
+  margin: 42px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  color: var(--accent);
+}
+
+h3 {
+  font-size: 19px;
+  line-height: 1.4;
+  margin: 28px 0 10px;
+}
+
+h4 {
+  font-size: 16px;
+  margin: 22px 0 8px;
+}
+
+p { margin: 10px 0; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.6;
+  background: var(--warning-bg);
+  color: var(--warning);
+  border: 1px solid #f0d99a;
+}
+.badge.approved { background: var(--success-bg); color: var(--success); border-color: #b7dfc7; }
+.badge.rejected { background: var(--danger-bg); color: var(--danger); border-color: #efc0c0; }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+button, .button {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+button:hover, .button:hover { background: #0f3b60; text-decoration: none; }
+.button.secondary {
+  background: #fff;
+  color: var(--accent);
+}
+.button.secondary:hover { background: var(--accent-soft); }
+
+.toc {
+  margin: 26px 0 34px;
+  padding: 18px 20px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.toc-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+.toc ul { margin: 0; padding-left: 18px; }
+.toc > ul { columns: 2; column-gap: 34px; }
+.toc li { margin: 2px 0; font-size: 14px; break-inside: avoid; }
+.toc ul ul { margin-top: 2px; }
+.toc a { color: var(--muted); }
+.toc a:hover { color: var(--accent); }
+
+main > p:first-of-type { font-size: 17px; }
+
+blockquote {
+  margin: 18px 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+  color: #2a4055;
+}
+blockquote p { margin: 4px 0; }
+
+ul, ol { padding-left: 26px; }
+li { margin: 4px 0; }
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 16px 0 22px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  display: table;
+}
+th, td {
+  border: 1px solid var(--line);
+  padding: 9px 11px;
+  vertical-align: top;
+}
+th {
+  background: var(--soft);
+  color: #294056;
+  font-weight: 700;
+  text-align: left;
+}
+tr:nth-child(even) td { background: #fbfcfd; }
+td[style*="text-align: right"], th[style*="text-align: right"] { text-align: right; }
+td[style*="text-align: center"], th[style*="text-align: center"] { text-align: center; }
+
+code {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.9em;
+  background: #f1f4f8;
+  border: 1px solid #e3e9f0;
+  border-radius: 5px;
+  padding: 1px 5px;
+}
+
+pre {
+  background: #0f1b28;
+  color: #e6edf5;
+  padding: 16px 18px;
+  border-radius: 10px;
+  overflow-x: auto;
+  line-height: 1.55;
+}
+pre code { background: none; border: 0; color: inherit; padding: 0; }
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 34px 0;
+}
+
+.check {
+  display: inline-block;
+  width: 1.35em;
+  color: var(--muted);
+  font-weight: 700;
+}
+.check-on { color: var(--success); }
+
+.report-footer {
+  margin-top: 44px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.report-footer p { margin: 4px 0; }
+
+.index-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin: 22px 0 30px;
+}
+.report-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px;
+  background: #fff;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+.report-card:hover {
+  box-shadow: 0 8px 24px rgba(25, 45, 70, 0.10);
+  transform: translateY(-1px);
+}
+.report-card .kind { color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; }
+.report-card h3 { margin: 6px 0 8px; font-size: 18px; }
+.report-card p { color: var(--muted); font-size: 13px; margin: 4px 0; }
+.report-card a { font-weight: 600; }
+
+.timeline-note {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: -8px;
+}
+
+@media (max-width: 760px) {
+  .page { margin: 0; width: 100%; border-radius: 0; padding: 28px 20px; }
+  .toc > ul { columns: 1; }
+  h2 { margin-top: 34px; }
+  table { font-size: 12.5px; }
+  th, td { padding: 7px 8px; }
+}
+
+/* 打印版：缩小字号、收紧间距，优先保证 A4 页数与可读性 */
+@page { size: A4; margin: 11mm 12mm 12mm; }
+
+@media print {
+  html, body {
+    background: #fff !important;
+    color: #111;
+    font-size: 10pt;
+    line-height: 1.42;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    box-shadow: none;
+    border: 0;
+    margin: 0;
+    width: 100%;
+    max-width: none;
+    padding: 0;
+  }
+  .no-print, .actions, button { display: none !important; }
+
+  .report-header {
+    border-bottom-width: 2px;
+    padding-bottom: 7px;
+    margin-bottom: 11px;
+  }
+  .eyebrow { font-size: 7.5pt; margin-bottom: 3px; letter-spacing: 0.12em; }
+  h1 { font-size: 19pt; line-height: 1.18; margin: 0 0 6px; }
+  h2 { font-size: 13pt; line-height: 1.22; margin: 14px 0 5px; padding-bottom: 3px; }
+  h3 { font-size: 11pt; line-height: 1.25; margin: 10px 0 4px; }
+  h4 { font-size: 10pt; line-height: 1.3; margin: 8px 0 3px; }
+  p { margin: 3px 0; orphans: 2; widows: 2; }
+  main > p:first-of-type { font-size: 10pt; }
+
+  .meta { gap: 4px; margin-top: 2px; }
+  .chip, .badge { font-size: 7.5pt; padding: 1px 6px; line-height: 1.3; }
+
+  .toc {
+    margin: 7px 0 10px;
+    padding: 5px 8px;
+    border-radius: 6px;
+  }
+  .toc-title { font-size: 8pt; margin-bottom: 3px; }
+  .toc > ul { columns: 3; column-gap: 16px; }
+  .toc li { font-size: 8.5pt; margin: 0; line-height: 1.3; }
+
+  blockquote {
+    margin: 6px 0;
+    padding: 5px 8px;
+    border-left-width: 3px;
+  }
+  blockquote p { margin: 2px 0; }
+
+  ul, ol { padding-left: 16px; margin: 3px 0 5px; }
+  li { margin: 1px 0; line-height: 1.35; }
+
+  .table-wrap { margin: 5px 0 8px; overflow: visible; }
+  table { font-size: 8.2pt; line-height: 1.22; break-inside: auto; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  th, td { padding: 2px 4px; }
+  th { font-size: 8pt; }
+  td, th { word-break: break-word; }
+
+  code { font-size: 8pt; padding: 0 2px; }
+  pre {
+    font-size: 8pt;
+    line-height: 1.28;
+    padding: 6px 8px;
+    margin: 5px 0 8px;
+    break-inside: avoid;
+  }
+
+  hr { margin: 10px 0; }
+  .report-footer { margin-top: 14px; padding-top: 6px; font-size: 7.5pt; }
+
+  h2, h3, h4 { break-after: avoid; }
+  pre, blockquote { break-inside: avoid; }
+  a { color: inherit; text-decoration: none; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="report-header">
+    <div class="eyebrow">Investment Memo · 研究报告</div>
+    <h1>Tesla（TSLA）研究报告：汽车现金牛 + 自动驾驶/机器人的长期期权</h1>
+    <div class="meta">
+      <span class="badge draft">待复核</span>
+      <span class="chip">代码 TSLA</span><span class="chip">报告日期 2026-12-22</span>
+    </div>
+    <div class="actions no-print">
+      <button type="button" onclick="window.print()">打印 / 保存 PDF</button>
+      <a class="button secondary" href="../../reports/index.html">报告索引</a>
+    </div>
+  </header>
+  <nav class="toc no-print"><div class="toc-title">目录</div><div class="toc">
+<ul>
+<li><a href="#1">1. 结论与关键数字</a></li>
+<li><a href="#2-ark">2. 为什么用 ARK 框架，而不是巴菲特模型</a></li>
+<li><a href="#3">3. 生意：汽车、储能、服务与期权</a></li>
+<li><a href="#4-robotaxicybercaboptimus">4. Robotaxi、Cybercab、Optimus：期权在哪</a></li>
+<li><a href="#5">5. 市场在定价什么</a></li>
+<li><a href="#6-ark">6. ARK 式五年概率加权估值</a></li>
+<li><a href="#7">7. 长期期权型仓位</a></li>
+<li><a href="#8">8. 风险与反方观点</a></li>
+<li><a href="#9">9. 跟踪清单与复核日历</a></li>
+<li><a href="#10">10. 创新框架评分（非价值评分）</a></li>
+<li><a href="#11">11. 数据来源与说明</a></li>
+<li><a href="#12">12. 版本历史</a></li>
+</ul>
+</div>
+</nav>
+  <main>
+<blockquote>
+<p>数据截止：2026-09-30 ｜ 价格日期：2026-12-19 收盘 ｜ 报告日期：2026-12-22 ｜ 研究员：lead ｜ 状态：待复核</p>
+<p><strong>框架声明</strong>：本文不使用巴菲特价值评分卡与三阶段 DCF 作为决策主框架。Tesla 仍盈利，但 2026Q3 经营利润率只有 <strong>2.6%</strong>、TTM FCF $3.3B、P/E 约 <strong>481x</strong>，按 <a href="../../docs/model.md">投资模型细则</a> 的估值与安全边际门槛会被淘汰。它的价格主要由 Robotaxi、Cybercab、Optimus、FSD 与储能期权驱动，适合用 <a href="../../docs/ark-option-model.md">ARK 创新框架 + 长期期权型仓位模型</a> 研究。<strong>这不是价值投资结论，ARK 分数不可与价值分直接比较。</strong></p>
+</blockquote>
+<p><strong>一句话结论</strong>：Tesla 的核心汽车业务在 2026 年几乎不增长（Q3 收入 -0.2%、汽车 -3%、储能 -16%），经营利润率被 R&amp;D 与 AI 投入压到 <strong>2.6%</strong>；但 Robotaxi 已于 2025-06 上线、Cybercab 于 2026-09 推出、Semi 开始交付，储能 9M 部署 36 GWh，FSD 订阅与 Optimus 提供长期期权。当前市值 <strong>$1.548T</strong>、EV/Sales（TTM）<strong>14.5x</strong>，略高于我们的概率加权价值 <strong>$416</strong>（现价 $391.54，5 年 IRR 仅 <strong>1.2%</strong>）。<strong>结论：观察池；不追高，等 ≤$312 或 Robotaxi 单位经济/FSD 渗透率给出硬证据。</strong></p>
+<hr />
+<h2 id="1">1. 结论与关键数字</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th style="text-align: right;">数值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>当前价格</td>
+<td style="text-align: right;">$391.54</td>
+</tr>
+<tr>
+<td>52 周高 / 低</td>
+<td style="text-align: right;">$498.83 / $297.38（-21.5% / +31.7%）</td>
+</tr>
+<tr>
+<td>股本（2026-10-15） / 稀释后（模型）</td>
+<td style="text-align: right;">3.953B / 4.05B</td>
+</tr>
+<tr>
+<td>市值 / 企业价值</td>
+<td style="text-align: right;">$1.548T / $1.501T</td>
+</tr>
+<tr>
+<td>TTM 收入</td>
+<td style="text-align: right;">$103.57B</td>
+</tr>
+<tr>
+<td>2026 年 9M 收入</td>
+<td style="text-align: right;">$78.669B（+12.5%）</td>
+</tr>
+<tr>
+<td>2026Q3 收入</td>
+<td style="text-align: right;">$28.046B（-0.2%）</td>
+</tr>
+<tr>
+<td>TTM 经营利润 / 利润率</td>
+<td style="text-align: right;">$3.466B / 3.3%</td>
+</tr>
+<tr>
+<td>2026Q3 经营利润 / 利润率</td>
+<td style="text-align: right;"><strong>$718M / 2.6%</strong></td>
+</tr>
+<tr>
+<td>2026 年 9M 经营利润 / 利润率</td>
+<td style="text-align: right;">$2.057B / 2.6%</td>
+</tr>
+<tr>
+<td>2026Q3 净利润 / 净利率</td>
+<td style="text-align: right;">$787M / 2.8%</td>
+</tr>
+<tr>
+<td>2026 年 9M 净利润</td>
+<td style="text-align: right;">$2.378B</td>
+</tr>
+<tr>
+<td>TTM FCF</td>
+<td style="text-align: right;">$3.303B（FCF 收益率 0.21%）</td>
+</tr>
+<tr>
+<td>2026 年 9M capex</td>
+<td style="text-align: right;">$13.014B</td>
+</tr>
+<tr>
+<td>现金 + 短期投资 / 债务 + 融资租赁</td>
+<td style="text-align: right;">$45.447B / $8.212B</td>
+</tr>
+<tr>
+<td>净现金</td>
+<td style="text-align: right;"><strong>$37.235B</strong></td>
+</tr>
+<tr>
+<td>2026 年 9M 交付 / 储能部署</td>
+<td style="text-align: right;">1.32M 辆 / 36.0 GWh</td>
+</tr>
+<tr>
+<td>Robotaxi / Cybercab / Semi</td>
+<td style="text-align: right;">2025-06 上线 / 2026-09 推出 / 2026 开始交付</td>
+</tr>
+<tr>
+<td>P/E（TTM） / EV/Sales（TTM）</td>
+<td style="text-align: right;"><strong>约 481x / 14.5x</strong></td>
+</tr>
+<tr>
+<td>ARK 概率加权价值</td>
+<td style="text-align: right;"><strong>$416.23</strong>（bear $135.41 / base $374.31 / bull $828.66）</td>
+</tr>
+<tr>
+<td>5 年隐含 IRR</td>
+<td style="text-align: right;">约 <strong>1.2%</strong></td>
+</tr>
+<tr>
+<td>期权买入价（加权 −25%）</td>
+<td style="text-align: right;"><strong>$312.17</strong></td>
+</tr>
+<tr>
+<td>创新框架评分（非价值评分）</td>
+<td style="text-align: right;"><strong>72/100</strong></td>
+</tr>
+<tr>
+<td>股票池 / 价格状态</td>
+<td style="text-align: right;">观察池 / <code>wait</code></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>一句话：<strong>汽车业务是“低增长的现金牛”，储能是“高增长的硬件”，Robotaxi/Optimus/FSD 是“长期期权”。</strong> 现价略低于概率加权值，但 5 年 IRR 只有 1.2%，不满足 15%  hurdle；这不是“便宜”，只是“没有明显高估”。</p>
+</blockquote>
+<hr />
+<h2 id="2-ark">2. 为什么用 ARK 框架，而不是巴菲特模型</h2>
+<h3 id="21">2.1 价值模型会怎么判</h3>
+<p>按项目规则：</p>
+<ul>
+<li><strong>财务质量</strong>：TTM 经营利润率 3.3%、ROIC 约 5%–6%，低于资本成本；P/E 481x、FCF 收益率 0.21%——不通过；</li>
+<li><strong>估值</strong>：EV/Sales 14.5x、EV/EBIT 约 433x——无法用安全边际定价；</li>
+<li><strong>10 年可预测性</strong>：汽车价格战、Robotaxi 监管、Optimus 量产、FSD 事故/监管——low；</li>
+<li><strong>护城河</strong>：品牌、垂直整合、充电网络、FSD 数据仍强，但汽车份额被中国/传统车企侵蚀——中强。</li>
+</ul>
+<p>所以它在价值模型里会被判“太贵/太不可预测”。这个判断也是对：<strong>用 10 年 DCF 给 Tesla 定价，终值取决于“Robotaxi 是否成功”，而不是当前汽车利润率。</strong></p>
+<h3 id="22-ark">2.2 ARK 框架看什么</h3>
+<ol>
+<li><strong>TAM</strong>：全球出行（Robotaxi）、人形机器人（Optimus）、储能（Megapack/Powerwall）、FSD 软件；</li>
+<li><strong>S 曲线</strong>：Robotaxi 2025 年上线、Cybercab 2026 年推出，渗透率仍接近 0；储能 9M 36 GWh，仍在早期；</li>
+<li><strong>Wright's Law</strong>：电池、电驱、整车平台、Optimus 执行器随产量降本；</li>
+<li><strong>平台收敛</strong>：AI（Dojo/FSD 芯片/Optimus）与制造、能源、出行收敛；</li>
+<li><strong>五年概率加权</strong>：汽车/储能给现金流价值，Robotaxi/Optimus 给期权价值。</li>
+</ol>
+<p>Tesla 的独特之处是：<strong>它同时拥有“真实制造能力”与“AI 软件/机器人期权”</strong>，而不是纯叙事公司。Ark 框架适合把这两部分分开定价。</p>
+<h3 id="23">2.3 局限</h3>
+<ul>
+<li><strong>汽车业务负增长</strong>：2026Q3 收入 -0.2%，汽车 -3%，价格战/产品老化；2026 年 9M 增长 +12.5% 主要靠服务/储能/交付回升；</li>
+<li><strong>利润率被 AI 投入压缩</strong>：9M R&amp;D $7.078B（+53%）、SG&amp;A $5.830B（+39.5%），经营利润率 2.6%；</li>
+<li><strong>Robotaxi 监管/事故</strong>：城市扩张、安全员、事故责任、保险；</li>
+<li><strong>Optimus 量产不确定</strong>：尚未披露有意义的收入；</li>
+<li><strong>稀释</strong>：2026 年 Musk 行使 2018 年期权 304M 股，股本从 3.24B 升至 3.953B；2025 年 CEO 绩效奖还有 12 档潜在稀释；</li>
+<li><strong>关键人/治理</strong>：Musk 的政治活动、注意力分配、关联交易（SpaceX 合并谈判、xAI 投资）。</li>
+</ul>
+<hr />
+<h2 id="3">3. 生意：汽车、储能、服务与期权</h2>
+<h3 id="31-2026q3">3.1 2026Q3 分部</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>分部</th>
+<th style="text-align: right;">2026Q3 收入</th>
+<th style="text-align: right;">2025Q3 收入</th>
+<th style="text-align: right;">同比</th>
+<th style="text-align: right;">2026Q3 毛利率</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>汽车销售</td>
+<td style="text-align: right;">$20,094M</td>
+<td style="text-align: right;">$20,359M</td>
+<td style="text-align: right;">-1.3%</td>
+<td style="text-align: right;">17.5%</td>
+<td>交付 -2%，Model S/X 停产，FSD 订阅部分抵消</td>
+</tr>
+<tr>
+<td>汽车监管积分</td>
+<td style="text-align: right;">$113M</td>
+<td style="text-align: right;">$417M</td>
+<td style="text-align: right;">-72.9%</td>
+<td style="text-align: right;">—</td>
+<td>积分收入持续下降</td>
+</tr>
+<tr>
+<td>汽车租赁</td>
+<td style="text-align: right;">$353M</td>
+<td style="text-align: right;">$429M</td>
+<td style="text-align: right;">-17.7%</td>
+<td style="text-align: right;">—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>汽车合计</strong></td>
+<td style="text-align: right;"><strong>$20,560M</strong></td>
+<td style="text-align: right;"><strong>$21,205M</strong></td>
+<td style="text-align: right;"><strong>-3.0%</strong></td>
+<td style="text-align: right;"><strong>18.5%</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td>储能</td>
+<td style="text-align: right;">$2,881M</td>
+<td style="text-align: right;">$3,415M</td>
+<td style="text-align: right;"><strong>-15.6%</strong></td>
+<td style="text-align: right;">33.1%</td>
+<td>关税退款、Megapack ASP 下降、Powerwall 减少</td>
+</tr>
+<tr>
+<td>服务及其他</td>
+<td style="text-align: right;">$4,605M</td>
+<td style="text-align: right;">$3,475M</td>
+<td style="text-align: right;"><strong>+32.5%</strong></td>
+<td style="text-align: right;">—</td>
+<td>二手车、充电、保险、维修</td>
+</tr>
+<tr>
+<td><strong>合计</strong></td>
+<td style="text-align: right;"><strong>$28,046M</strong></td>
+<td style="text-align: right;"><strong>$28,095M</strong></td>
+<td style="text-align: right;"><strong>-0.2%</strong></td>
+<td style="text-align: right;"><strong>19.6%</strong></td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>汽车</strong>：Q3 交付 -2%，主要因 Model S/X 2026 年中停产；9M 交付 +10%，受 New Model Y 换产与需求回升；FSD（Supervised）订阅收入增长部分抵消。</li>
+<li><strong>储能</strong>：Q3 -15.6%，公司归因于对 Megapack 客户的关税退款 <strong>$339M</strong>、Megapack ASP 下降、Powerwall 部署减少、太阳能改造减少；9M 部署 36.0 GWh，仍同比增长。</li>
+<li><strong>服务及其他</strong>：+32.5%，是增速最快的分部，包含 Supercharging、二手车、保险、维修；毛利率较低，但提升客户留存。</li>
+</ul>
+<p>一句话：<strong>汽车是现金流基础，储能是第二增长曲线，服务是粘性，Robotaxi/Optimus/FSD 是期权。</strong></p>
+<h3 id="32">3.2 利润率</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align: right;">2026Q3</th>
+<th style="text-align: right;">2025Q3</th>
+<th style="text-align: right;">2026 9M</th>
+<th style="text-align: right;">2025 9M</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>毛利率</td>
+<td style="text-align: right;">19.6%</td>
+<td style="text-align: right;">18.0%</td>
+<td style="text-align: right;">19.0%</td>
+<td style="text-align: right;">17.3%</td>
+</tr>
+<tr>
+<td>汽车毛利率</td>
+<td style="text-align: right;">18.5%</td>
+<td style="text-align: right;">17.0%</td>
+<td style="text-align: right;">18.7%</td>
+<td style="text-align: right;">16.9%</td>
+</tr>
+<tr>
+<td>储能毛利率</td>
+<td style="text-align: right;">33.1%</td>
+<td style="text-align: right;">31.4%</td>
+<td style="text-align: right;">30.2%</td>
+<td style="text-align: right;">30.3%</td>
+</tr>
+<tr>
+<td>R&amp;D / 收入</td>
+<td style="text-align: right;">9.8%</td>
+<td style="text-align: right;">5.8%</td>
+<td style="text-align: right;">9.0%</td>
+<td style="text-align: right;">6.6%</td>
+</tr>
+<tr>
+<td>SG&amp;A / 收入</td>
+<td style="text-align: right;">7.2%</td>
+<td style="text-align: right;">5.6%</td>
+<td style="text-align: right;">7.4%</td>
+<td style="text-align: right;">6.0%</td>
+</tr>
+<tr>
+<td>经营利润率</td>
+<td style="text-align: right;"><strong>2.6%</strong></td>
+<td style="text-align: right;">5.8%</td>
+<td style="text-align: right;"><strong>2.6%</strong></td>
+<td style="text-align: right;">4.2%</td>
+</tr>
+<tr>
+<td>净利率</td>
+<td style="text-align: right;">2.8%</td>
+<td style="text-align: right;">4.9%</td>
+<td style="text-align: right;">3.0%</td>
+<td style="text-align: right;">4.3%</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>毛利率改善（19.6% vs 18.0%）来自关税退款、成本下降、储能/服务结构；</li>
+<li>但 R&amp;D +69.4%、SG&amp;A +29.0%，把经营利润率压到 2.6%；</li>
+<li>9M R&amp;D $7.078B、SG&amp;A $5.830B，合计 $12.908B，超过毛利 $14.965B 的 86%。</li>
+</ul>
+<h3 id="33">3.3 现金与资产负债表</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th style="text-align: right;">2026-09-30</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>现金及等价物</td>
+<td style="text-align: right;">$17.853B</td>
+</tr>
+<tr>
+<td>短期投资</td>
+<td style="text-align: right;">$27.594B</td>
+</tr>
+<tr>
+<td><strong>现金 + 短期投资</strong></td>
+<td style="text-align: right;"><strong>$45.447B</strong></td>
+</tr>
+<tr>
+<td>长期债务</td>
+<td style="text-align: right;">$7.956B</td>
+</tr>
+<tr>
+<td>融资租赁</td>
+<td style="text-align: right;">$0.256B</td>
+</tr>
+<tr>
+<td><strong>净现金</strong></td>
+<td style="text-align: right;"><strong>$37.235B</strong></td>
+</tr>
+<tr>
+<td>股东权益</td>
+<td style="text-align: right;">$89.289B</td>
+</tr>
+<tr>
+<td>总资产</td>
+<td style="text-align: right;">$157.517B</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>9M CFO $14.897B、capex $13.014B、FCF <strong>$1.883B</strong>；TTM FCF $3.303B；</li>
+<li>净现金 $37.2B，短期没有融资压力，但 AI/机器人/储能 capex 仍在上升；</li>
+<li>2026 年 3 月投资 <strong>$2.0B</strong> 于 SpaceX 普通股（原 xAI 优先股），持股 &lt;1%，权益法核算；9M 确认 $863M 未实现收益。本文按 <strong>$10B</strong> 非经营性资产计入（保守估计，按 SpaceX 市值 &lt;1%）。</li>
+</ul>
+<h3 id="34">3.4 股权与稀释</h3>
+<ul>
+<li>2026-10-15 流通股 <strong>3.9528B</strong>（2025 年末约 3.75B；2026Q2 Musk 行使 2018 年期权约 304M 股，净结算 17.5M 股）；</li>
+<li>2025 年 CEO 绩效奖 12 档，潜在新增 <strong>约 423.7M 股</strong>（若全部达成，股本约 4.38B）；</li>
+<li>2026 年 9M SBC $3.346B（2025 年同期 $1.871B），稀释是真实的成本；</li>
+<li>本文用 <strong>4.05B</strong> 稀释后股本（含部分未来稀释），若全部 CEO 绩效奖达成，每股价值约低 7.5%。</li>
+</ul>
+<hr />
+<h2 id="4-robotaxicybercaboptimus">4. Robotaxi、Cybercab、Optimus：期权在哪</h2>
+<h3 id="41-robotaxi-cybercab">4.1 Robotaxi / Cybercab</h3>
+<ul>
+<li>Robotaxi 服务 <strong>2025-06</strong> 上线；2026-09 推出 <strong>Cybercab</strong>（专为无人驾驶设计的两座车）；2026 年开始交付 <strong>Tesla Semi</strong>；</li>
+<li>2026 年 9M 生产/交付约 <strong>1.32M</strong> 辆消费者汽车；</li>
+<li>公司把未来增长描述为“autonomy-enabled products + next-generation platform”，资本开支投向 AI、Optimus、半导体、太阳能；</li>
+<li>关键验证指标：Robotaxi 城市数、每车日均单量、安全员比例、事故率、单位经济（每英里成本 vs 价格）。</li>
+</ul>
+<h3 id="42-optimus">4.2 Optimus</h3>
+<ul>
+<li>10-Q 提到“develop and commercialize SI robots (including Optimus)”；</li>
+<li>CEO 绩效奖的运营里程碑包括 <strong>1 million bots delivered</strong>、<strong>1 million Robotaxis in commercial operation</strong>、<strong>20 million Tesla vehicles delivered</strong>、<strong>10 million active FSD subscriptions</strong>、调整后 EBITDA $50B→$400B；</li>
+<li>这些里程碑本身就是“长期期权”的条款：管理层只有把公司做到极大，才能拿到全部奖励。</li>
+</ul>
+<h3 id="43-fsd">4.3 FSD / 软件</h3>
+<ul>
+<li>FSD（Supervised）订阅收入增长，递延收入 $4.08B（9/30）；</li>
+<li>9M 确认递延收入 $668M；</li>
+<li>FSD 渗透率、订阅价格、监管批准（无人监督）是核心变量；</li>
+<li>如果 FSD 从“卖车选装”变成“软件订阅”，汽车业务的毛利率与估值框架都会重估。</li>
+</ul>
+<h3 id="44">4.4 储能</h3>
+<ul>
+<li>9M 部署 36.0 GWh；Q3 收入 -15.6% 是价格/关税/结构问题，不是需求崩塌；</li>
+<li>Megapack 是电网级储能的核心产品，客户包括公用事业、数据中心、SpaceX（关联交易）；</li>
+<li>储能毛利率 30%+，是汽车之外最确定的增长曲线。</li>
+</ul>
+<hr />
+<h2 id="5">5. 市场在定价什么</h2>
+<h3 id="51">5.1 当前倍数</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align: right;">数值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>市值 / EV</td>
+<td style="text-align: right;">$1.548T / $1.501T</td>
+</tr>
+<tr>
+<td>EV/Sales（TTM $103.57B）</td>
+<td style="text-align: right;"><strong>14.5x</strong></td>
+</tr>
+<tr>
+<td>EV/Sales（2026E $107B）</td>
+<td style="text-align: right;"><strong>14.0x</strong></td>
+</tr>
+<tr>
+<td>P/E（TTM $3.218B）</td>
+<td style="text-align: right;"><strong>约 481x</strong></td>
+</tr>
+<tr>
+<td>FCF 收益率（TTM $3.303B）</td>
+<td style="text-align: right;"><strong>0.21%</strong></td>
+</tr>
+<tr>
+<td>EV/EBIT（TTM $3.466B）</td>
+<td style="text-align: right;"><strong>约 433x</strong></td>
+</tr>
+<tr>
+<td>2026E 收入增速</td>
+<td style="text-align: right;">+8.7%</td>
+</tr>
+<tr>
+<td>2026Q3 经营利润率</td>
+<td style="text-align: right;">2.6%</td>
+</tr>
+</tbody>
+</table></div>
+<p>市场显然不是按当前汽车现金流定价，而是按“Robotaxi/Optimus/FSD 成功后，Tesla 变成 AI/出行平台”定价。</p>
+<h3 id="52">5.2 反向推导：现价需要什么</h3>
+<p>以 2026E 收入 $107B、净现金 $37.2B、SpaceX 持股 $10B、4.05B 股为基准：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: right;">2031 退出 EV/Sales</th>
+<th style="text-align: right;">需要的 2031 收入</th>
+<th style="text-align: right;">2026–2031 收入 CAGR</th>
+<th style="text-align: right;">对应 2031 EV</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">3.5x</td>
+<td style="text-align: right;">$429B</td>
+<td style="text-align: right;"><strong>32.0%</strong></td>
+<td style="text-align: right;">$1.50T</td>
+</tr>
+<tr>
+<td style="text-align: right;">4.5x</td>
+<td style="text-align: right;">$334B</td>
+<td style="text-align: right;"><strong>25.6%</strong></td>
+<td style="text-align: right;">$1.50T</td>
+</tr>
+<tr>
+<td style="text-align: right;">6x</td>
+<td style="text-align: right;">$250B</td>
+<td style="text-align: right;"><strong>18.5%</strong></td>
+<td style="text-align: right;">$1.50T</td>
+</tr>
+<tr>
+<td style="text-align: right;">8x</td>
+<td style="text-align: right;">$188B</td>
+<td style="text-align: right;"><strong>11.9%</strong></td>
+<td style="text-align: right;">$1.50T</td>
+</tr>
+<tr>
+<td style="text-align: right;">9x</td>
+<td style="text-align: right;">$167B</td>
+<td style="text-align: right;"><strong>9.3%</strong></td>
+<td style="text-align: right;">$1.50T</td>
+</tr>
+</tbody>
+</table></div>
+<p>也就是说：<strong>现价大致要求 2031 年收入 $170B–$430B，取决于退出倍数。</strong> 我们的 base 是 2031 年 $245B、6x EV/Sales，对应每股 $374.31——现价 $391.54 略高于 base，但低于概率加权 $416.23（因为 bull 的概率被计入）。</p>
+<h3 id="53">5.3 市场为什么愿意付这个价</h3>
+<ol>
+<li><strong>Robotaxi 已上线</strong>：不是纯 PPT，2025-06 开始运营，2026-09 Cybercab 推出；</li>
+<li><strong>Optimus 期权</strong>：人形机器人 TAM 大，Tesla 有制造/执行器/ AI 能力；</li>
+<li><strong>储能高增长</strong>：36 GWh 9M，Megapack 供不应求；</li>
+<li><strong>FSD 软件化</strong>：如果订阅/无人监督落地，毛利率与估值框架重估；</li>
+<li><strong>Musk 溢价/指数权重</strong>：散户与被动资金；</li>
+<li><strong>SpaceX 合并期权</strong>：2026-12-07 谈判终止，但未来仍可能重启。</li>
+</ol>
+<hr />
+<h2 id="6-ark">6. ARK 式五年概率加权估值</h2>
+<h3 id="61">6.1 假设</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>参数</th>
+<th style="text-align: right;">悲观</th>
+<th style="text-align: right;">中性</th>
+<th style="text-align: right;">乐观</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026E 收入（$B）</td>
+<td style="text-align: right;">107.0</td>
+<td style="text-align: right;">107.0</td>
+<td style="text-align: right;">107.0</td>
+</tr>
+<tr>
+<td>2026–2031 收入 CAGR</td>
+<td style="text-align: right;">6%</td>
+<td style="text-align: right;">18%</td>
+<td style="text-align: right;">28%</td>
+</tr>
+<tr>
+<td>2031 收入（$B）</td>
+<td style="text-align: right;">143.2</td>
+<td style="text-align: right;">244.8</td>
+<td style="text-align: right;">367.7</td>
+</tr>
+<tr>
+<td>2031 退出 EV/Sales</td>
+<td style="text-align: right;">3.5x</td>
+<td style="text-align: right;">6.0x</td>
+<td style="text-align: right;">9.0x</td>
+</tr>
+<tr>
+<td>2031 企业价值（$B）</td>
+<td style="text-align: right;">501.2</td>
+<td style="text-align: right;">1,468.5</td>
+<td style="text-align: right;">3,308.9</td>
+</tr>
+<tr>
+<td>净现金（$B）</td>
+<td style="text-align: right;">37.235</td>
+<td style="text-align: right;">37.235</td>
+<td style="text-align: right;">37.235</td>
+</tr>
+<tr>
+<td>SpaceX 持股（$B）</td>
+<td style="text-align: right;">10.0</td>
+<td style="text-align: right;">10.0</td>
+<td style="text-align: right;">10.0</td>
+</tr>
+<tr>
+<td>稀释后股本（B）</td>
+<td style="text-align: right;">4.05</td>
+<td style="text-align: right;">4.05</td>
+<td style="text-align: right;">4.05</td>
+</tr>
+<tr>
+<td><strong>每股价值</strong></td>
+<td style="text-align: right;"><strong>$135.41</strong></td>
+<td style="text-align: right;"><strong>$374.31</strong></td>
+<td style="text-align: right;"><strong>$828.66</strong></td>
+</tr>
+<tr>
+<td>概率</td>
+<td style="text-align: right;">30%</td>
+<td style="text-align: right;">45%</td>
+<td style="text-align: right;">25%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>概率加权价值</strong> = 0.30×135.41 + 0.45×374.31 + 0.25×828.66 = <strong>$416.23</strong>。
+相对现价 $391.54，5 年 IRR ≈ <strong>1.2%</strong>；下行至 bear <strong>-65.4%</strong>，上行至 bull <strong>+111.6%</strong>，风险回报约 <strong>1.71:1</strong>。</p>
+<h3 id="62">6.2 为什么用这些退出倍数</h3>
+<ul>
+<li><strong>3.5x EV/Sales（bear）</strong>：汽车/储能成熟硬件，约 12–15x EV/EBIT；Robotaxi 失败；</li>
+<li><strong>6.0x EV/Sales（base）</strong>：汽车 1.5x、储能 6x、FSD/软件 10x、Robotaxi/Optimus 期权部分兑现的混合；</li>
+<li><strong>9.0x EV/Sales（bull）</strong>：Robotaxi 规模商业化 + Optimus 出货 + FSD 高渗透，给平台溢价；</li>
+<li>base 的 6x 对应 2031 年 EBIT margin 12% 时约 50x EV/EBIT，是“平台期权”倍数，不是价值倍数。</li>
+</ul>
+<h3 id="63-2031-evsales">6.3 敏感性：2031 收入 × 退出 EV/Sales（每股价值，美元）</h3>
+<p>固定净现金 $37.235B、SpaceX 持股 $10B、4.05B 股：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: right;">2031 收入 \ 退出倍数</th>
+<th style="text-align: right;">3.5x</th>
+<th style="text-align: right;">4.5x</th>
+<th style="text-align: right;">6x</th>
+<th style="text-align: right;">7.5x</th>
+<th style="text-align: right;">9x</th>
+<th style="text-align: right;">12x</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">$143B</td>
+<td style="text-align: right;">135.3</td>
+<td style="text-align: right;">170.6</td>
+<td style="text-align: right;">223.5</td>
+<td style="text-align: right;">276.5</td>
+<td style="text-align: right;">329.4</td>
+<td style="text-align: right;">435.4</td>
+</tr>
+<tr>
+<td style="text-align: right;">$180B</td>
+<td style="text-align: right;">167.4</td>
+<td style="text-align: right;">211.9</td>
+<td style="text-align: right;">278.4</td>
+<td style="text-align: right;">344.9</td>
+<td style="text-align: right;">411.5</td>
+<td style="text-align: right;">544.5</td>
+</tr>
+<tr>
+<td style="text-align: right;">$245B</td>
+<td style="text-align: right;">223.4</td>
+<td style="text-align: right;">283.9</td>
+<td style="text-align: right;"><strong>374.6</strong></td>
+<td style="text-align: right;">465.4</td>
+<td style="text-align: right;">556.1</td>
+<td style="text-align: right;">737.6</td>
+</tr>
+<tr>
+<td style="text-align: right;">$300B</td>
+<td style="text-align: right;">270.9</td>
+<td style="text-align: right;">344.1</td>
+<td style="text-align: right;">456.1</td>
+<td style="text-align: right;">568.1</td>
+<td style="text-align: right;">680.1</td>
+<td style="text-align: right;">900.1</td>
+</tr>
+<tr>
+<td style="text-align: right;">$368B</td>
+<td style="text-align: right;">329.6</td>
+<td style="text-align: right;">419.1</td>
+<td style="text-align: right;">556.7</td>
+<td style="text-align: right;">694.4</td>
+<td style="text-align: right;">832.0</td>
+<td style="text-align: right;">1,101.4</td>
+</tr>
+<tr>
+<td style="text-align: right;">$430B</td>
+<td style="text-align: right;">383.2</td>
+<td style="text-align: right;">487.1</td>
+<td style="text-align: right;">647.9</td>
+<td style="text-align: right;">808.7</td>
+<td style="text-align: right;">969.5</td>
+<td style="text-align: right;">1,282.9</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>现价 $391.54 大致落在“$245B + 6.3x”到“$300B + 5.2x”之间；</li>
+<li>只要 2031 收入 ≥$300B、退出 ≥7.5x，价值就 ≥$560；若收入只有 $143B、3.5x，价值 $135（-65%）。</li>
+</ul>
+<h3 id="64-sotp">6.4 交叉检查：分部 SOTP</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>分部</th>
+<th>2031 假设</th>
+<th style="text-align: right;">价值（$B）</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>汽车（含服务）</td>
+<td>收入 $107B，1.5–2.0x EV/Sales</td>
+<td style="text-align: right;">160–214</td>
+<td>低增长硬件，给 1.5–2x</td>
+</tr>
+<tr>
+<td>储能</td>
+<td>收入 $27B，6–8x</td>
+<td style="text-align: right;">164–219</td>
+<td>30% 毛利率、20% 增长</td>
+</tr>
+<tr>
+<td>FSD/软件</td>
+<td>收入 $15B，10–15x</td>
+<td style="text-align: right;">149–224</td>
+<td>订阅/无人监督期权</td>
+</tr>
+<tr>
+<td>Robotaxi</td>
+<td>2031 收入 $100B，10x，概率 60%</td>
+<td style="text-align: right;">600</td>
+<td>期权价值，按概率折算</td>
+</tr>
+<tr>
+<td>Optimus</td>
+<td>2031 收入 $60B，10x，概率 40%</td>
+<td style="text-align: right;">240</td>
+<td>期权价值，按概率折算</td>
+</tr>
+<tr>
+<td>SpaceX 持股</td>
+<td>&lt;1%，按市值</td>
+<td style="text-align: right;">10</td>
+<td>非经营性</td>
+</tr>
+<tr>
+<td>净现金</td>
+<td>9/30</td>
+<td style="text-align: right;">37</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>合计（概率加权）</strong></td>
+<td>—</td>
+<td style="text-align: right;"><strong>约 1,543</strong></td>
+<td>每股约 <strong>$381</strong></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>这个 SOTP 与合并收入法的 base $374 接近，说明 base 假设大致自洽；</li>
+<li>现价 $1.548T 略高于 SOTP 的 $1.543T，市场大致定价“Robotaxi 60% 成功 + Optimus 40% 成功”；</li>
+<li>如果 Robotaxi 成功率被定价到 80%、Optimus 60%，价值约 $1.9T→$469/股；如果都失败，核心业务约 $500B→$123/股。</li>
+</ul>
+<hr />
+<h2 id="7">7. 长期期权型仓位</h2>
+<h3 id="71-payoff">7.1 payoff 表</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>情景</th>
+<th style="text-align: right;">每股价值</th>
+<th style="text-align: right;">相对现价</th>
+<th style="text-align: right;">概率</th>
+<th style="text-align: right;">对组合的贡献（3% 仓位）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bear</td>
+<td style="text-align: right;">$135.41</td>
+<td style="text-align: right;"><strong>-65.4%</strong></td>
+<td style="text-align: right;">30%</td>
+<td style="text-align: right;">-1.96%</td>
+</tr>
+<tr>
+<td>Base</td>
+<td style="text-align: right;">$374.31</td>
+<td style="text-align: right;">-4.4%</td>
+<td style="text-align: right;">45%</td>
+<td style="text-align: right;">-0.20%</td>
+</tr>
+<tr>
+<td>Bull</td>
+<td style="text-align: right;">$828.66</td>
+<td style="text-align: right;"><strong>+111.6%</strong></td>
+<td style="text-align: right;">25%</td>
+<td style="text-align: right;">+3.35%</td>
+</tr>
+<tr>
+<td>概率加权</td>
+<td style="text-align: right;">$416.23</td>
+<td style="text-align: right;">+6.3%</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">+0.19%</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>概率加权略高于现价（+6.3%），但 5 年 IRR 只有 1.2%，远低于 15% hurdle；</li>
+<li>上行/下行 1.71:1，低于我们要求的 2:1；</li>
+<li>如果现价跌到期权买入价 $312.17，bear 回撤收窄到 -56.6%，加权 IRR 升至 5.9%（仍低于 hurdle）；</li>
+<li>只有 Robotaxi 单位经济/FSD 渗透率超预期，才能把 base/bull 上移。</li>
+</ul>
+<h3 id="72">7.2 仓位</h3>
+<ul>
+<li>风险预算 1.5%；bear 回撤 -65.4% → 按风险仓位 <strong>2.29%</strong>；硬上限 3%；</li>
+<li>当前 <code>wait</code>，不建仓；</li>
+<li>若价格 ≤$312.17，首笔 1%，确认 Robotaxi 城市扩张/FSD 订阅后再加至 2%，上限 3%；</li>
+<li>不加仓：汽车交付连续两季下降、储能毛利率 &lt;25%、Robotaxi 事故/监管暂停、Optimus 跳票、SBC/收入 &gt;5%、股本 &gt;4.4B；</li>
+<li>减仓/退出：Robotaxi 单位经济为负且无改善、FSD 监管逆转、汽车经营利润率 &lt;0%、现价 ≥bull $828 且基本面未超预期。</li>
+</ul>
+<h3 id="73">7.3 期权执行（可选）</h3>
+<p>默认用股权。若用 LEAPS：单名权利金 ≤0.5% 组合、总权利金 ≤1.5%、到期 ≥2 年、Delta 调整后敞口 ≤3%、到期前 6 个月滚仓或退出；不得卖出期权或加杠杆。</p>
+<hr />
+<h2 id="8">8. 风险与反方观点</h2>
+<h3 id="81">8.1 主要风险</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>风险</th>
+<th>概率</th>
+<th>影响</th>
+<th>监测指标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>汽车价格战/需求下滑</td>
+<td>高</td>
+<td>高</td>
+<td>交付、ASP、汽车毛利率</td>
+</tr>
+<tr>
+<td>Robotaxi 事故/监管</td>
+<td>中高</td>
+<td>高</td>
+<td>城市数、安全员、事故率、监管</td>
+</tr>
+<tr>
+<td>Optimus 量产/需求</td>
+<td>中高</td>
+<td>中高</td>
+<td>产量、订单、单位成本</td>
+</tr>
+<tr>
+<td>FSD 渗透率/监管</td>
+<td>中高</td>
+<td>高</td>
+<td>订阅数、递延收入、无人监督批准</td>
+</tr>
+<tr>
+<td>储能竞争/关税</td>
+<td>中</td>
+<td>中高</td>
+<td>毛利率、Megapack ASP、订单</td>
+</tr>
+<tr>
+<td>AI capex/利润率</td>
+<td>高</td>
+<td>中高</td>
+<td>R&amp;D/收入、经营利润率、FCF</td>
+</tr>
+<tr>
+<td>稀释（CEO 绩效奖）</td>
+<td>中高</td>
+<td>中高</td>
+<td>股本、SBC、里程碑</td>
+</tr>
+<tr>
+<td>关键人/治理</td>
+<td>中高</td>
+<td>中高</td>
+<td>Musk 投票权、关联交易、SpaceX 合并</td>
+</tr>
+<tr>
+<td>估值倍数压缩</td>
+<td>高</td>
+<td>高</td>
+<td>EV/Sales、利率、风险偏好</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="82-pre-mortem">8.2 Pre-mortem：三年后这笔投资失败，最可能的原因</h3>
+<ol>
+<li><strong>Robotaxi 扩张慢于预期</strong>：监管/事故导致城市数停滞，单位经济无法覆盖安全员/保险/折旧；</li>
+<li><strong>汽车业务继续负增长</strong>：中国/欧洲份额流失，价格战压缩毛利率，现金流无法支撑 AI capex；</li>
+<li><strong>Optimus 无法量产</strong>：人形机器人停留在演示，资本开支打水漂；</li>
+<li><strong>FSD 监管逆转</strong>：无人监督批准延迟，订阅渗透率低；</li>
+<li><strong>储能价格战</strong>：Megapack ASP 继续下降，毛利率从 30% 降到 20%；</li>
+<li><strong>估值从 14.5x sales 压到 6x</strong>：即使 Robotaxi 成功，股价也可能腰斩。</li>
+</ol>
+<h3 id="83">8.3 我可能错在哪里</h3>
+<ul>
+<li>低估 Robotaxi 的扩张速度，2027 年城市数/单量超预期；</li>
+<li>低估 Optimus 的 TAM，人形机器人成为比汽车更大的业务；</li>
+<li>高估汽车业务的衰退，New Model Y/低价车型带来交付回升；</li>
+<li>低估储能增长，Megapack 成为数据中心/电网的标配；</li>
+<li>用 6x EV/Sales 过于保守，AI/出行平台可以给 10x+；</li>
+<li>低估稀释，CEO 绩效奖全部达成后每股价值低 7.5%。</li>
+</ul>
+<hr />
+<h2 id="9">9. 跟踪清单与复核日历</h2>
+<h3 id="91">9.1 跟踪指标</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align: right;">当前值</th>
+<th style="text-align: right;">警戒线</th>
+<th>频率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>汽车交付增速</td>
+<td style="text-align: right;">-2%（Q3）</td>
+<td style="text-align: right;">连续两季 &lt; -5%</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>汽车毛利率</td>
+<td style="text-align: right;">18.5%</td>
+<td style="text-align: right;">&lt;15%</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>储能毛利率</td>
+<td style="text-align: right;">33.1%</td>
+<td style="text-align: right;">&lt;25%</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>经营利润率</td>
+<td style="text-align: right;">2.6%</td>
+<td style="text-align: right;">&lt;1%</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>R&amp;D/收入</td>
+<td style="text-align: right;">9.0%（9M）</td>
+<td style="text-align: right;">&gt;11%</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>FCF</td>
+<td style="text-align: right;">$1.883B（9M）</td>
+<td style="text-align: right;">连续两季为负</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>净现金</td>
+<td style="text-align: right;">$37.2B</td>
+<td style="text-align: right;">&lt;$20B</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>Robotaxi 城市数</td>
+<td style="text-align: right;">未披露</td>
+<td style="text-align: right;">停滞/监管暂停</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>FSD 递延收入</td>
+<td style="text-align: right;">$4.08B</td>
+<td style="text-align: right;">连续两季下降</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>股本</td>
+<td style="text-align: right;">3.953B</td>
+<td style="text-align: right;">&gt;4.4B</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>EV/Sales（TTM）</td>
+<td style="text-align: right;">14.5x</td>
+<td style="text-align: right;">&gt;20x 或 &lt;7x</td>
+<td>每周</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="92">9.2 复核日历</h3>
+<ul>
+<li>2027-01-27：2026Q4/FY2026 财报（交付、储能、Robotaxi 进展、2027 capex 指引）；</li>
+<li>2027-04-22：2027Q1；</li>
+<li>2027-07-22：2027Q2；</li>
+<li>事件驱动：Robotaxi 新城市/事故、Cybercab 量产、Optimus 更新、FSD 无人监督批准、SpaceX 合并谈判、CEO 绩效奖里程碑。</li>
+</ul>
+<hr />
+<h2 id="10">10. 创新框架评分（非价值评分）</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th style="text-align: right;">得分</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TAM / 需求空间</td>
+<td style="text-align: right;">19/20</td>
+<td>出行、机器人、储能、FSD 软件均为万亿级；Robotaxi 渗透率接近 0</td>
+</tr>
+<tr>
+<td>平台/护城河</td>
+<td style="text-align: right;">14/20</td>
+<td>品牌、垂直整合、充电网络、FSD 数据；汽车份额/价格战、Robotaxi 竞争扣分</td>
+</tr>
+<tr>
+<td>单位经济/经营杠杆</td>
+<td style="text-align: right;">11/20</td>
+<td>毛利率 19.6% 改善，但经营利润率 2.6%、R&amp;D/收入 9%、FCF 仅 $3.3B</td>
+</tr>
+<tr>
+<td>管理层/执行</td>
+<td style="text-align: right;">13/20</td>
+<td>交付/制造执行力强；治理、关键人、稀释、政治风险扣分</td>
+</tr>
+<tr>
+<td>估值/风险回报</td>
+<td style="text-align: right;">15/20</td>
+<td>加权 $416 vs 现价 $392，5 年 IRR 1.2%，上行/下行 1.71:1</td>
+</tr>
+<tr>
+<td><strong>合计</strong></td>
+<td style="text-align: right;"><strong>72/100</strong></td>
+<td>观察池；期权价值大，但价格已计入较多成功</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>这个分数只用于创新公司内部排序；按巴菲特价值模型，Tesla 的 481x P/E、2.6% 经营利润率与治理结构不适合作为核心复利股。</p>
+</blockquote>
+<hr />
+<h2 id="11">11. 数据来源与说明</h2>
+<ul>
+<li>SEC EDGAR，Tesla, Inc.（CIK 0001318605）：2026-09-30 10-Q、2025-12-31 10-K、2026-10-21 8-K、2026-12-07 8-K、2026-12-04 8-K；</li>
+<li>本地数据：<code>data/raw/TSLA-2026Q3-10Q.txt</code>、<code>data/raw/TSLA-2025-10K.txt</code>、<code>data/raw/TSLA-8K-*.txt</code>、<code>data/raw/TSLA-companyfacts.json</code>、<code>data/raw/TSLA-prices*.json</code>；</li>
+<li>财务表：<code>research/TSLA/data/financials.csv</code>（<code>scripts/build_financials.py TSLA</code>）；估值：<code>research/TSLA/data/valuation.json</code>；模型：<code>scripts/run_ark_valuation.py</code> + <code>configs/TSLA.json</code>；</li>
+<li>价格：Yahoo Finance chart API（TSLA，2026-12-19 收盘）。</li>
+</ul>
+<p><strong>口径说明</strong>：</p>
+<ul>
+<li>TTM = FY2025 + 2026 年 9M − 2025 年 9M；2026E 收入 $107.0B = 9M $78.669B + Q4E $28.3B；</li>
+<li>2026Q3 储能收入含对 Megapack 客户的关税退款 <strong>$339M</strong>（冲减收入），以及 Megapack ASP 下降/Powerwall 减少；</li>
+<li>净现金 $37.235B = 现金+短期投资 $45.447B − 长期债务 $7.956B − 融资租赁 $0.256B；</li>
+<li>非经营性资产 $10B = SpaceX &lt;1% 持股，按 SpaceX 市值约 $2.06T 的保守折价；公司账面按权益法，9M 确认 $863M 未实现收益；</li>
+<li>稀释后股本 4.05B = 3.9528B 流通股 + 约 2.5% 未来 SBC/期权；2025 CEO 绩效奖全部达成则约 4.38B，每股价值低约 7.5%；</li>
+<li>P/E 481x = 市值 $1.548T / TTM 净利润 $3.218B；EV/EBIT 433x = EV $1.501T / TTM 经营利润 $3.466B；</li>
+<li>ARK 五年模型是本文自建框架复现，不是 ARK 官方目标价；所有 CAGR、倍数、概率均为显式假设；</li>
+<li>2026-12-07 双方 8-K 披露 SpaceX/Tesla 合并谈判因估值等条款未达成而终止；本文不把合并期权计入 base；</li>
+<li>本报告不构成投资建议。</li>
+</ul>
+<h2 id="12">12. 版本历史</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>版本</th>
+<th>日期</th>
+<th>作者</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1.0</td>
+<td>2026-12-22</td>
+<td>lead</td>
+<td>初稿：2026Q3 10-Q + 2025 10-K + 2026-12 8-K；ARK 概率加权 + 期权型仓位</td>
+</tr>
+</tbody>
+</table></div>
+  </main>
+  <footer class="report-footer">
+    <p>本报告由 Markdown 源文件自动渲染生成，源文件：<code>research/TSLA/2026-12-22-研究报告.md</code>。</p>
+    <p>数据与估值有明确截止日；报告不构成投资建议。生成时间：2026-12-22 16:07。</p>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,82 @@
+{
+  "ticker": "TSLA",
+  "company": "Tesla, Inc.",
+  "currency": "USD",
+  "as_of": "2026-12-19",
+  "price": 391.54,
+  "price_source": "Yahoo Finance chart API (TSLA, 2026-12-19 close)",
+  "shares": 3952757946.0,
+  "diluted_shares": 4050000000.0,
+  "market_cap": 1547662846176.84,
+  "net_debt": -37235000000.0,
+  "non_operating_assets": 10000000000.0,
+  "operating_enterprise_value": 1500427846176.84,
+  "model": "ark_growth",
+  "base_revenue": 107000000000.0,
+  "forecast_years": 5,
+  "weighted_value": 416.22927426974815,
+  "intrinsic_value": 416.22927426974815,
+  "scenarios": {
+    "bear": {
+      "name": "bear",
+      "probability": 0.3,
+      "segment_2031": {
+        "Tesla": 143190136803.20004
+      },
+      "enterprise_value": 501165478811.20013,
+      "equity_value": 548400478811.20013,
+      "per_share": 135.4075256323951,
+      "rationale": "汽车价格战持续、Robotaxi 扩张慢于预期、Optimus 仍无法量产；2031 收入约 $143B，退出倍数 3.5x。"
+    },
+    "base": {
+      "name": "base",
+      "probability": 0.45,
+      "segment_2031": {
+        "Tesla": 244790079977.59995
+      },
+      "enterprise_value": 1468740479865.5996,
+      "equity_value": 1515975479865.5996,
+      "per_share": 374.314933300148,
+      "rationale": "汽车企稳、储能 20%+ 增长、Robotaxi 与 FSD 订阅贡献增量；2031 收入约 $245B，退出倍数 6x。"
+    },
+    "bull": {
+      "name": "bull",
+      "probability": 0.25,
+      "segment_2031": {
+        "Tesla": 367649200537.60004
+      },
+      "enterprise_value": 3308842804838.4004,
+      "equity_value": 3356077804838.4004,
+      "per_share": 828.661186379852,
+      "rationale": "Robotaxi 规模商业化、Optimus 出货、FSD 渗透率大幅提升；2031 收入约 $376B，退出倍数 9x。"
+    }
+  },
+  "policy": {
+    "framework": "ark_option",
+    "option_buffer": 0.25,
+    "buy_price": 312.1719557023111,
+    "price_status": "wait",
+    "bear_drawdown": -0.654166814035871,
+    "bull_upside": 1.1164151462937424,
+    "asymmetry": 1.7066214952208265,
+    "risk_budget": 0.015,
+    "max_position": 0.03,
+    "position_by_risk": 0.022929931140128857,
+    "expected_5y_irr": 0.012304802170177043,
+    "expected_return_multiple": 1.0630568377937073,
+    "required_buffer": 0.25,
+    "implied_irr_base": 0.012304802170177043,
+    "implied_irr_bear": -0.19132627379487954,
+    "implied_irr_bull": 0.16177003890544617,
+    "hurdle": 0.15
+  },
+  "option_model": {
+    "description": "probability-weighted terminal value; position capped by loss budget",
+    "risk_budget": 0.015,
+    "max_position": 0.03,
+    "option_buffer": 0.25,
+    "bear_drawdown": -0.654166814035871,
+    "bull_upside": 1.1164151462937424,
+    "asymmetry": 1.7066214952208265
+  }
+}

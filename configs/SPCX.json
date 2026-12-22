@@ -1,0 +1,55 @@
+{
+  "ticker": "SPCX",
+  "company": "Space Exploration Technologies Corp.",
+  "as_of": "2026-12-19",
+  "price": 151.77,
+  "price_source": "Yahoo Finance chart API (SPCX, 2026-12-19 close)",
+  "shares": 13581000000,
+  "diluted_shares": 14000000000,
+  "net_debt": 8000000000,
+  "non_operating_assets": 0,
+  "model": "ark_growth",
+  "base_revenue": 44000000000,
+  "forecast_years": 5,
+  "option_buffer": 0.25,
+  "risk_budget": 0.015,
+  "max_position": 0.03,
+  "hurdle": 0.15,
+  "policy": {
+    "framework": "ark_option",
+    "predictability": "low",
+    "capital_profile": "long_term"
+  },
+  "scenarios": [
+    {
+      "name": "bear",
+      "probability": 0.30,
+      "segments": [
+        {"name": "Space", "base_revenue": 4650000000, "revenue_cagr": 0.05, "exit_ev_sales": 3.0},
+        {"name": "Connectivity", "base_revenue": 17300000000, "revenue_cagr": 0.12, "exit_ev_sales": 6.0},
+        {"name": "SI", "base_revenue": 22050000000, "revenue_cagr": 0.15, "exit_ev_sales": 6.0}
+      ],
+      "rationale": "Starship 复用与 Starlink Mobile 进度慢，SI 云合同续约/集中度问题暴露；2031 收入约 $81B，退出倍数回到 3–6x。"
+    },
+    {
+      "name": "base",
+      "probability": 0.45,
+      "segments": [
+        {"name": "Space", "base_revenue": 4650000000, "revenue_cagr": 0.08, "exit_ev_sales": 5.0},
+        {"name": "Connectivity", "base_revenue": 17300000000, "revenue_cagr": 0.18, "exit_ev_sales": 12.0},
+        {"name": "SI", "base_revenue": 22050000000, "revenue_cagr": 0.35, "exit_ev_sales": 16.0}
+      ],
+      "rationale": "Starlink 用户 13.6M 继续增长、SI 云合同延续且 Grok/Cursor 订阅放量；2031 收入约 $145B，给平台溢价。"
+    },
+    {
+      "name": "bull",
+      "probability": 0.25,
+      "segments": [
+        {"name": "Space", "base_revenue": 4650000000, "revenue_cagr": 0.12, "exit_ev_sales": 6.0},
+        {"name": "Connectivity", "base_revenue": 17300000000, "revenue_cagr": 0.25, "exit_ev_sales": 15.0},
+        {"name": "SI", "base_revenue": 22050000000, "revenue_cagr": 0.50, "exit_ev_sales": 20.0}
+      ],
+      "rationale": "Starship 完全复用、轨道 AI 算力与 Starlink Mobile 成为第二曲线，SI 收入五年 50% 复合；2031 收入约 $228B，给 15–20x 平台倍数。"
+    }
+  ]
+}

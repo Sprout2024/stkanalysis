@@ -1,0 +1,40 @@
+{
+  "ticker": "ALC",
+  "company": "Alcon Inc.",
+  "cik": "0001167379",
+  "as_of": "2026-09-30",
+  "source": "SEC XBRL company facts (ifrs-full, 20-F) + Q3 2026 6-K exhibits",
+  "ttm": {
+    "revenue": 10984000000,
+    "net_sales": 10886000000,
+    "operating_income": 1688000000,
+    "reported_operating_income": 997000000,
+    "core_operating_income": 2251000000,
+    "amortization": 563000000,
+    "net_income": 666000000,
+    "core_net_income": 1649000000,
+    "cfo": 2347000000,
+    "capex": 681000000,
+    "fcf": 1666000000,
+    "fcf_company": 1834000000,
+    "da": 1385000000,
+    "sbc": 174000000
+  },
+  "latest_balance": {
+    "equity": 21733000000,
+    "cash": 1705000000,
+    "securities": 102000000,
+    "debt": 4767000000,
+    "finance_leases": 573000000,
+    "cash_and_securities": 1807000000,
+    "net_debt": 3533000000,
+    "minority_interest": 1000000
+  },
+  "non_operating_assets": 587250000.0,
+  "shares": 481000000,
+  "diluted_shares": 483300000,
+  "ytd_net_sales_growth": 0.07443875541551792,
+  "revenue_cagr_fy2018_fy2025": 0.054937415902749365,
+  "normalization": "ttm.operating_income is normalized EBIT = TTM core operating income minus amortization of acquired intangibles; it excludes the $402m pre-tax non-cash PowerVision charge and efficiency-measure costs. Reported TTM operating income is shown separately as ttm.reported_operating_income.",
+  "data_note": "2026 9M flows are transcribed from the Q3 2026 6-K (not in companyfacts XBRL); FY2025/FY2024 amortization and core results are from the 20-F core reconciliation. D&A for 9M2026 = 946 is derived from the cash-flow add-back (1,424) less the 402 PowerVision impairment, 38 product intangible impairment and 38 fair-value adjustment; 9M2025 = 896 is derived from disclosed amortization 521 + PP&E/ROU depreciation. Alcon's own FCF excludes intangible purchases and is shown as fcf_company; fcf_adjusted also deducts intangible purchases."
+}

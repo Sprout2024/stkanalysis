@@ -1,0 +1,1921 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="Investment Memo report renderer">
+<title>On Holding（ONON）建仓评估报告 · Investment Memo</title>
+<style>
+:root {
+  --ink: #1b2430;
+  --muted: #5d6b7a;
+  --line: #d9e1ea;
+  --soft: #f4f7fa;
+  --paper: #ffffff;
+  --accent: #164b78;
+  --accent-soft: #e8f0f7;
+  --warning: #8a5a00;
+  --warning-bg: #fff6df;
+  --danger: #9b2c2c;
+  --danger-bg: #fdecec;
+  --success: #1f6b45;
+  --success-bg: #e8f5ee;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: #edf1f5;
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.page {
+  width: min(1080px, calc(100% - 32px));
+  margin: 24px auto;
+  padding: 44px 56px 36px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 18px 50px rgba(25, 45, 70, 0.08);
+}
+
+.report-header {
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: 22px;
+  margin-bottom: 26px;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+h1 {
+  font-size: clamp(26px, 4vw, 38px);
+  line-height: 1.25;
+  margin: 0 0 14px;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 24px;
+  line-height: 1.35;
+  margin: 42px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  color: var(--accent);
+}
+
+h3 {
+  font-size: 19px;
+  line-height: 1.4;
+  margin: 28px 0 10px;
+}
+
+h4 {
+  font-size: 16px;
+  margin: 22px 0 8px;
+}
+
+p { margin: 10px 0; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.6;
+  background: var(--warning-bg);
+  color: var(--warning);
+  border: 1px solid #f0d99a;
+}
+.badge.approved { background: var(--success-bg); color: var(--success); border-color: #b7dfc7; }
+.badge.rejected { background: var(--danger-bg); color: var(--danger); border-color: #efc0c0; }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+button, .button {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+button:hover, .button:hover { background: #0f3b60; text-decoration: none; }
+.button.secondary {
+  background: #fff;
+  color: var(--accent);
+}
+.button.secondary:hover { background: var(--accent-soft); }
+
+.toc {
+  margin: 26px 0 34px;
+  padding: 18px 20px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.toc-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+.toc ul { margin: 0; padding-left: 18px; }
+.toc > ul { columns: 2; column-gap: 34px; }
+.toc li { margin: 2px 0; font-size: 14px; break-inside: avoid; }
+.toc ul ul { margin-top: 2px; }
+.toc a { color: var(--muted); }
+.toc a:hover { color: var(--accent); }
+
+main > p:first-of-type { font-size: 17px; }
+
+blockquote {
+  margin: 18px 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+  color: #2a4055;
+}
+blockquote p { margin: 4px 0; }
+
+ul, ol { padding-left: 26px; }
+li { margin: 4px 0; }
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 16px 0 22px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  display: table;
+}
+th, td {
+  border: 1px solid var(--line);
+  padding: 9px 11px;
+  vertical-align: top;
+}
+th {
+  background: var(--soft);
+  color: #294056;
+  font-weight: 700;
+  text-align: left;
+}
+tr:nth-child(even) td { background: #fbfcfd; }
+td[style*="text-align: right"], th[style*="text-align: right"] { text-align: right; }
+td[style*="text-align: center"], th[style*="text-align: center"] { text-align: center; }
+
+code {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.9em;
+  background: #f1f4f8;
+  border: 1px solid #e3e9f0;
+  border-radius: 5px;
+  padding: 1px 5px;
+}
+
+pre {
+  background: #0f1b28;
+  color: #e6edf5;
+  padding: 16px 18px;
+  border-radius: 10px;
+  overflow-x: auto;
+  line-height: 1.55;
+}
+pre code { background: none; border: 0; color: inherit; padding: 0; }
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 34px 0;
+}
+
+.check {
+  display: inline-block;
+  width: 1.35em;
+  color: var(--muted);
+  font-weight: 700;
+}
+.check-on { color: var(--success); }
+
+.report-footer {
+  margin-top: 44px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.report-footer p { margin: 4px 0; }
+
+.index-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin: 22px 0 30px;
+}
+.report-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px;
+  background: #fff;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+.report-card:hover {
+  box-shadow: 0 8px 24px rgba(25, 45, 70, 0.10);
+  transform: translateY(-1px);
+}
+.report-card .kind { color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; }
+.report-card h3 { margin: 6px 0 8px; font-size: 18px; }
+.report-card p { color: var(--muted); font-size: 13px; margin: 4px 0; }
+.report-card a { font-weight: 600; }
+
+.timeline-note {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: -8px;
+}
+
+@media (max-width: 760px) {
+  .page { margin: 0; width: 100%; border-radius: 0; padding: 28px 20px; }
+  .toc > ul { columns: 1; }
+  h2 { margin-top: 34px; }
+  table { font-size: 12.5px; }
+  th, td { padding: 7px 8px; }
+}
+
+/* 打印版：缩小字号、收紧间距，优先保证 A4 页数与可读性 */
+@page { size: A4; margin: 11mm 12mm 12mm; }
+
+@media print {
+  html, body {
+    background: #fff !important;
+    color: #111;
+    font-size: 10pt;
+    line-height: 1.42;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    box-shadow: none;
+    border: 0;
+    margin: 0;
+    width: 100%;
+    max-width: none;
+    padding: 0;
+  }
+  .no-print, .actions, button { display: none !important; }
+
+  .report-header {
+    border-bottom-width: 2px;
+    padding-bottom: 7px;
+    margin-bottom: 11px;
+  }
+  .eyebrow { font-size: 7.5pt; margin-bottom: 3px; letter-spacing: 0.12em; }
+  h1 { font-size: 19pt; line-height: 1.18; margin: 0 0 6px; }
+  h2 { font-size: 13pt; line-height: 1.22; margin: 14px 0 5px; padding-bottom: 3px; }
+  h3 { font-size: 11pt; line-height: 1.25; margin: 10px 0 4px; }
+  h4 { font-size: 10pt; line-height: 1.3; margin: 8px 0 3px; }
+  p { margin: 3px 0; orphans: 2; widows: 2; }
+  main > p:first-of-type { font-size: 10pt; }
+
+  .meta { gap: 4px; margin-top: 2px; }
+  .chip, .badge { font-size: 7.5pt; padding: 1px 6px; line-height: 1.3; }
+
+  .toc {
+    margin: 7px 0 10px;
+    padding: 5px 8px;
+    border-radius: 6px;
+  }
+  .toc-title { font-size: 8pt; margin-bottom: 3px; }
+  .toc > ul { columns: 3; column-gap: 16px; }
+  .toc li { font-size: 8.5pt; margin: 0; line-height: 1.3; }
+
+  blockquote {
+    margin: 6px 0;
+    padding: 5px 8px;
+    border-left-width: 3px;
+  }
+  blockquote p { margin: 2px 0; }
+
+  ul, ol { padding-left: 16px; margin: 3px 0 5px; }
+  li { margin: 1px 0; line-height: 1.35; }
+
+  .table-wrap { margin: 5px 0 8px; overflow: visible; }
+  table { font-size: 8.2pt; line-height: 1.22; break-inside: auto; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  th, td { padding: 2px 4px; }
+  th { font-size: 8pt; }
+  td, th { word-break: break-word; }
+
+  code { font-size: 8pt; padding: 0 2px; }
+  pre {
+    font-size: 8pt;
+    line-height: 1.28;
+    padding: 6px 8px;
+    margin: 5px 0 8px;
+    break-inside: avoid;
+  }
+
+  hr { margin: 10px 0; }
+  .report-footer { margin-top: 14px; padding-top: 6px; font-size: 7.5pt; }
+
+  h2, h3, h4 { break-after: avoid; }
+  pre, blockquote { break-inside: avoid; }
+  a { color: inherit; text-decoration: none; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="report-header">
+    <div class="eyebrow">Investment Memo · 建仓评估报告</div>
+    <h1>On Holding（ONON）建仓评估报告</h1>
+    <div class="meta">
+      <span class="badge draft">已执行首笔（待第二人复核）</span>
+      <span class="chip">代码 ONON</span><span class="chip">报告日期 2026-12-14</span><span class="chip">研究员 lead</span><span class="chip">市场 / 行业 美股 · 鞋类/运动服饰</span>
+    </div>
+    <div class="actions no-print">
+      <button type="button" onclick="window.print()">打印 / 保存 PDF</button>
+      <a class="button secondary" href="index.html">报告索引</a>
+    </div>
+  </header>
+  <nav class="toc no-print"><div class="toc-title">目录</div><div class="toc">
+<ul>
+<li><a href="#1">1. 摘要与结论</a></li>
+<li><a href="#2">2. 基本信息</a></li>
+<li><a href="#3">3. 投资逻辑</a></li>
+<li><a href="#4">4. 商业模式</a></li>
+<li><a href="#5">5. 护城河</a></li>
+<li><a href="#6">6. 财务分析</a></li>
+<li><a href="#7">7. 管理层与资本配置</a></li>
+<li><a href="#8">8. 估值</a></li>
+<li><a href="#9">9. 风险与反方观点</a></li>
+<li><a href="#10">10. 跟踪与退出</a></li>
+<li><a href="#11_1">11. 决策记录</a></li>
+<li><a href="#a">附录 A：数据来源</a></li>
+<li><a href="#b">附录 B：假设日志</a></li>
+<li><a href="#c">附录 C：版本历史</a></li>
+<li><a href="#d">附录 D：提交前检查清单</a></li>
+</ul>
+</div>
+</nav>
+  <main>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>报告版本</td>
+<td>v1.0</td>
+</tr>
+<tr>
+<td>报告日期</td>
+<td>2026-12-14</td>
+</tr>
+<tr>
+<td>数据截止日</td>
+<td>2026-09-30</td>
+</tr>
+<tr>
+<td>研究员</td>
+<td>lead</td>
+</tr>
+<tr>
+<td>复核人</td>
+<td>待第二人复核</td>
+</tr>
+<tr>
+<td>市场 / 行业</td>
+<td>美股 · 鞋类/运动服饰</td>
+</tr>
+<tr>
+<td>成交价格</td>
+<td><strong>$28.85</strong>（政策买入价上限，2026-12-14 执行）</td>
+</tr>
+<tr>
+<td>总市值</td>
+<td>$9.85B（经济口径，Class A 等效 334.3M 股）</td>
+</tr>
+<tr>
+<td>资金池</td>
+<td><strong>US$500,000</strong>（已确认）</td>
+</tr>
+<tr>
+<td>报告状态</td>
+<td>已执行首笔（待第二人复核）</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="1">1. 摘要与结论</h2>
+<h3 id="11">1.1 决策摘要</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>决策动作</td>
+<td><strong>分批买入（第一批已执行）</strong></td>
+</tr>
+<tr>
+<td>成交</td>
+<td><strong>100 股 @ $28.85 = $2,885</strong></td>
+</tr>
+<tr>
+<td>仓位</td>
+<td><strong>0.58%</strong>（$2,885 / $500,000）；目标 1.5%，上限 1.5%</td>
+</tr>
+<tr>
+<td>建议加仓区间</td>
+<td>≤$28.85 加至 1.01%；≤$26.00 加至 1.45%；总成本上限 1.5%（$7,500），不突破</td>
+</tr>
+<tr>
+<td>成交价 / 安全边际</td>
+<td>$28.85 / <strong>30.0%</strong>（相对中性 $41.21）</td>
+</tr>
+<tr>
+<td>持有期限</td>
+<td>5–10 年（以 2027–2029 年经营验证为节点）</td>
+</tr>
+<tr>
+<td>置信度</td>
+<td><strong>中</strong></td>
+</tr>
+<tr>
+<td>一句话逻辑</td>
+<td>用“2029 目标打八折”的价格（PEG≈1.0、DCF 30% 缓冲）买入一个 20% 增速、净现金、DTC 占比 42% 的高端运动品牌，等增长与利润率验证后加仓。</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="12">1.2 估值锚</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>情景</th>
+<th style="text-align: right;">每股内在价值</th>
+<th style="text-align: right;">相对成交价 $28.85</th>
+<th>关键假设</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>悲观</td>
+<td style="text-align: right;"><strong>$21.67</strong></td>
+<td style="text-align: right;"><strong>-24.9%</strong></td>
+<td>收入 +10%→+3%、经营利润率 12%–14%、NWC 20%</td>
+</tr>
+<tr>
+<td>中性</td>
+<td style="text-align: right;"><strong>$41.21</strong></td>
+<td style="text-align: right;"><strong>+42.9%</strong></td>
+<td>收入 +18%→+6%、经营利润率 15.5%→17.5%</td>
+</tr>
+<tr>
+<td>乐观</td>
+<td style="text-align: right;"><strong>$55.96</strong></td>
+<td style="text-align: right;"><strong>+94.0%</strong></td>
+<td>收入 +22%→+8%、经营利润率 16%→20%</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>买入价上限（中性 × (1 − 30%)）：<strong>$28.85</strong></li>
+<li>深度价值价（悲观 × (1 − 30%)）：<strong>$15.17</strong>（仅作下行情景参考，不作为加仓价）</li>
+<li>结论：<strong>成交价恰好等于政策买入价上限</strong>，安全边际 30.0% ≥ 要求缓冲 30%，估值安全边际子项 8/15–15/15 之间；隐含 10 年 IRR <strong>10.7%</strong> &gt; hurdle 8.5%。</li>
+</ul>
+<h3 id="13">1.3 三条买入理由</h3>
+<ol>
+<li><strong>增长仍在 20% 区间，且质量在提升。</strong> 2026 年 9M 收入 CHF 2,613.6M（+15.1% 报告 / <strong>+21.8% 不变汇率</strong>），DTC 占比 <strong>42.2%</strong>（2025 年 39.6%），APAC +48.2% cc，服装 +49.3% cc；毛利率 67.6%（剔除关税退款 65.7%）、经营利润率 16.5%。这不是靠打折堆出来的增长。</li>
+<li><strong>资产负债表干净，估值有底。</strong> 无有息负债，现金 CHF 1,339.0M、租赁负债 CHF 732.6M，净现金 <strong>CHF 606.4M</strong>（约市值 5.3%）；TTM FCF CHF 413.2M，CFO/净利润 111%；2026-09 授权 <strong>$1B 回购</strong>（约市值 10%）。现价对应 21x EV/EBIT、22.8x 调整后 P/E、3.6% FCF 收益率，对 20%+ 增速不贵。</li>
+<li><strong>两套独立框架在 $26–29 收敛。</strong> DCF 30% 缓冲买点 <strong>$28.85</strong>；林奇 PEG（20% 保守增速、调整后 EPS）公允 <strong>$25.89</strong>、“好球区” $21–23。两个框架都说“$29 附近是合理买点，再低更好”，而不是“只有 DCF 说便宜”。买在 $28.85，等于<strong>同时接受两套纪律</strong>。</li>
+</ol>
+<h3 id="14">1.4 三个主要风险</h3>
+<ol>
+<li><strong>增速减速比预期快。</strong> 不变汇率增速从 Q1 +26.4% 降到 Q3 +17.8%；美洲批发 Q3 仅 +14.2% cc（主动控 sell-in）。若 2027 年降到 10% 以下，bear $21.67 就是现实，-25%。</li>
+<li><strong>竞争与品牌热度。</strong> Nike、HOKA、New Balance 都在“厚底 + 高端 + 运动生活方式”投入；On 的溢价来自新鲜感，爆款生命周期短。DTC 增速一旦跌破 15%，估值会先杀倍数。</li>
+<li><strong>汇率、关税与治理。</strong> CHF 升值使报表增速比 cc 低 6.7pp；美国关税退款（Q3 CHF 52.6M）不可持续；创始人 56.1% 投票权、仅 13.8% 经济权，小股东难以制约资本配置。</li>
+</ol>
+<h3 id="15">1.5 资金池口径（已确认）</h3>
+<p>资金池为 <strong>US$500,000</strong>（研究者 2026-12-14 确认，无币种折算问题）。</p>
+<ul>
+<li>本笔仓位：$2,885 / $500,000 = <strong>0.58%</strong>；</li>
+<li>ONON 单票上限 <strong>1.5% = $7,500</strong>；按成本计，加满后仍不突破；</li>
+<li>下行情景（跌到悲观 $21.67，-24.9%）对组合影响：当前 <strong>-0.14%</strong>，加满后 <strong>-0.36%</strong>；</li>
+<li>组合约束：单票 1.5%、鞋类/运动服饰行业合计 3%。</li>
+</ul>
+<hr />
+<h2 id="2">2. 基本信息</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>股票代码</td>
+<td>ONON（NYSE）</td>
+</tr>
+<tr>
+<td>公司全称</td>
+<td>On Holding AG（瑞士苏黎世）</td>
+</tr>
+<tr>
+<td>上市地 / 上市时间</td>
+<td>纽约证券交易所 / 2021 年 9 月 IPO</td>
+</tr>
+<tr>
+<td>所属行业</td>
+<td>运动鞋服：高性能跑鞋、运动生活方式鞋、服装与配件</td>
+</tr>
+<tr>
+<td>主要股东</td>
+<td>创始团队（Bernhard/Coppetti/Allemann）投票权 56.1%、经济权 13.8%；FMR LLC 10.0%（Class A）；Morgan Stanley 6.5%；Sicupira 6.7%；Lemann 6.1%</td>
+</tr>
+<tr>
+<td>审计机构</td>
+<td>PricewaterhouseCoopers AG（瑞士）</td>
+</tr>
+<tr>
+<td>股本</td>
+<td>Class A 296.9M + Class B 341.2M（Class B = 1/10 经济权）= <strong>334.3M 等效</strong>；稀释后 336.4M</td>
+</tr>
+<tr>
+<td>成交价 / 52 周区间</td>
+<td>$28.85 / <strong>$26.37 – $51.08</strong>（成交价距高点 -43.5%，距低点 +9.4%）</td>
+</tr>
+<tr>
+<td>报告日现价（2026-12-14）</td>
+<td><strong>$29.05</strong>（浮盈 +0.7%，$+20）</td>
+</tr>
+<tr>
+<td>股息率</td>
+<td>0%（成长阶段不分红）</td>
+</tr>
+<tr>
+<td>净负债 / EBIT</td>
+<td><strong>-1.18x</strong>（净现金 CHF 606.4M / TTM EBIT CHF 514.4M）</td>
+</tr>
+<tr>
+<td>企业价值（EV）</td>
+<td>$9.33B（市值 $9.85B − 净现金 $0.52B）</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>一句话生意描述</strong>：On 设计、营销并分销高性能跑鞋、运动生活方式鞋与服装，生产全部外包；消费者为“技术差异化 + 高端品牌体验”支付溢价，公司通过批发铺货、DTC（42.2%）提利润率，并用运动员背书与新品周期维持品牌热度。</p>
+<hr />
+<h2 id="3">3. 投资逻辑</h2>
+<h3 id="31">3.1 核心逻辑表</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>投资逻辑</th>
+<th>支撑证据（来源/期间）</th>
+<th>验证指标</th>
+<th>失效信号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>高端运动品牌仍在抢份额，增长可持续 5 年</td>
+<td>2026 9M 收入 +21.8% cc；APAC +48.2% cc；服装 +49.3% cc；2029 目标收入 ≥CHF 5.6B</td>
+<td>季度 cc 增速 ≥15%；DTC 增速 ≥20%</td>
+<td>cc 增速连续两季 &lt;12%</td>
+</tr>
+<tr>
+<td>2</td>
+<td>DTC 与规模效应把增长转化为利润率</td>
+<td>DTC 占比 42.2%（+2.6pp yoy）；毛利率 67.6%（剔除退款 65.7%）；经营利润率 16.5%（2025 年 12.5%）</td>
+<td>毛利率（剔除退款）≥65%；adj. EBITDA 利润率 ≥20%</td>
+<td>毛利率 &lt;63%，或 adj. EBITDA &lt;18%</td>
+</tr>
+<tr>
+<td>3</td>
+<td>干净资产负债表 + 回购提供下行保护</td>
+<td>净现金 CHF 606.4M；无有息负债；$1B 回购授权（2026-09）；CFO/净利润 111%</td>
+<td>净现金不转负；回购按低于内在价值执行</td>
+<td>出现有息负债扩张；回购均价显著高于价值</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="32">3.2 逻辑成立的前提</h3>
+<ul>
+<li>全球跑步/运动生活方式需求不出现永久性下滑（不是“鞋类整体负增长”）；</li>
+<li>On 的品牌热度维持，Cloudsurfer/LightSpray 等新品持续验证，而不是靠打折清库存；</li>
+<li>毛利率守住 63%–65%（剔除关税退款），关税不退坡到更差的情形；</li>
+<li>管理层 2029 目标不是“口号”：收入 ≥CHF 5.6B、adj. EBITDA ≥22%；</li>
+<li>CHF 不再大幅升值（否则报表增速与美元 EPS 会被持续压缩）。</li>
+</ul>
+<h3 id="33">3.3 与市场共识的差异</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>市场可能怎么看</th>
+<th>我们的不同判断</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“On 是又一个被 Nike 挤压的网红品牌，增速会掉到个位数”</td>
+<td>增速会降，但 2027–2029 仍有 15%+ 空间：APAC 仅占 20%、服装/配件仅 8.5%，渗透远未结束</td>
+<td>9M26 区域/品类结构；2029 目标</td>
+</tr>
+<tr>
+<td>“21x EV/EBIT 太贵，等跌到 15x 再说”</td>
+<td>对 20% 增速 + 净现金 + 42% DTC 的品牌，21x 是合理；真正的问题是“你是否相信 2029 目标”</td>
+<td>PEG 0.88（26% 增速）/1.14（20% 增速）</td>
+</tr>
+<tr>
+<td>“关税退款让 Q3 利润率虚高”</td>
+<td>同意，所以用剔除退款的 65.7% 毛利率、21.9% adj. EBITDA 利润率判断，仍高于 2025 年</td>
+<td>Q3 6-K 披露的 ex-refund 口径</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>差异点：<strong>我们不赌“品牌永远热”，只赌“未来 3 年 15%–20% 增长 + 利润率温和扩张”</strong>，并用 30% 缓冲为这个假设付费。</p>
+</blockquote>
+<hr />
+<h2 id="4">4. 商业模式</h2>
+<h3 id="41-2026-9mchf">4.1 收入结构（2026 年 9M，CHF）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th style="text-align: right;">收入</th>
+<th style="text-align: right;">占比</th>
+<th style="text-align: right;">同比（报告 / cc）</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>鞋类</td>
+<td style="text-align: right;">2,389.1</td>
+<td style="text-align: right;">91.4%</td>
+<td style="text-align: right;">+12.8% / +19.6%</td>
+<td>跑鞋 + 运动生活方式鞋（Cloud 系列）</td>
+</tr>
+<tr>
+<td>服装</td>
+<td style="text-align: right;">179.0</td>
+<td style="text-align: right;">6.8%</td>
+<td style="text-align: right;">+43.3% / +49.3%</td>
+<td>Her/Zendaya 系列，增长最快</td>
+</tr>
+<tr>
+<td>配件</td>
+<td style="text-align: right;">45.6</td>
+<td style="text-align: right;">1.7%</td>
+<td style="text-align: right;">+61.7% / +69.4%</td>
+<td>帽子/包等，基数小</td>
+</tr>
+<tr>
+<td>批发</td>
+<td style="text-align: right;">1,509.9</td>
+<td style="text-align: right;">57.8%</td>
+<td style="text-align: right;">+10.2% / +16.9%</td>
+<td>专业跑鞋店、运动零售、百货</td>
+</tr>
+<tr>
+<td>DTC</td>
+<td style="text-align: right;">1,103.8</td>
+<td style="text-align: right;">42.2%</td>
+<td style="text-align: right;">+22.7% / +29.2%</td>
+<td>自营电商 + 门店（67 家）</td>
+</tr>
+<tr>
+<td>美洲</td>
+<td style="text-align: right;">1,392.3</td>
+<td style="text-align: right;">53.3%</td>
+<td style="text-align: right;">+6.6% / +14.2%</td>
+<td>最大区域，主动控 sell-in</td>
+</tr>
+<tr>
+<td>EMEA</td>
+<td style="text-align: right;">686.8</td>
+<td style="text-align: right;">26.3%</td>
+<td style="text-align: right;">+18.5% / +21.5%</td>
+<td>稳健</td>
+</tr>
+<tr>
+<td>APAC</td>
+<td style="text-align: right;">534.5</td>
+<td style="text-align: right;">20.4%</td>
+<td style="text-align: right;">+39.0% / +48.2%</td>
+<td>中国/日韩驱动</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="42">4.2 客户与价值主张</h3>
+<ul>
+<li><strong>主要客户</strong>：跑步人群（专业/业余）、运动生活方式消费者、年轻女性（服装/Cloudtilt）、APAC 新兴中产。</li>
+<li><strong>为什么买</strong>：CloudTec/LightSpray 的脚感差异 + 瑞士设计 + 运动员背书 + 高端门店体验；鞋是消耗品（500–800 公里换新），有复购属性。</li>
+<li><strong>转换成本</strong>：<strong>低</strong>（消费者可换品牌），但<strong>品牌偏好 + 社区 + 门店体验</strong>提供软性粘性；这是护城河评 18/25 而非更高的原因。</li>
+<li><strong>客户集中度</strong>：批发依赖全球 key accounts（Foot Locker、JD、Nordstrom 等），未披露单一客户 &gt;10%；DTC 直接触达消费者，降低集中度。</li>
+</ul>
+<h3 id="43">4.3 成本结构与经营杠杆</h3>
+<ul>
+<li><strong>主要成本</strong>：外包制造成本（COGS，约收入 32%）、SG&amp;A（销售/营销/门店租金/人力，约收入 50%）。</li>
+<li><strong>固定 vs 可变</strong>：制造与物流可变；门店租金与品牌营销偏固定，因此同店增长对利润率弹性大。</li>
+<li><strong>规模效应</strong>：<strong>显著</strong>——毛利率从 2021 年 59.4% 升到 2025 年 62.8%、9M26 67.6%；经营利润率从 -19.5% 升到 16.5%。</li>
+<li><strong>单位经济</strong>：未披露单店模型；粗略收入/门店 CHF 45.0M（2025，含批发，不能直接当单店产出）。</li>
+</ul>
+<h3 id="44">4.4 资本密集度与再投资</h3>
+<ul>
+<li><strong>资本开支/收入</strong>：约 5.5%（含门店租赁投入与仓库自动化）；D&amp;A/收入约 4.5%（含使用权资产折旧）。</li>
+<li><strong>再投资机会</strong>：<strong>高</strong>——新门店、APAC、服装、足球/高尔夫新品类。</li>
+<li><strong>增量 ROIC</strong>：2025 年增量 NOPAT CHF 132.3M / 增量投入资本 319.0M ≈ <strong>41.5%</strong>（2025 vs 2024），高于 8.5% 资本成本。</li>
+</ul>
+<hr />
+<h2 id="5">5. 护城河</h2>
+<h3 id="51">5.1 护城河来源</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>是否存在</th>
+<th>证据</th>
+<th>强度</th>
+<th>趋势</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>无形资产</td>
+<td>✅</td>
+<td>CloudTec/LightSpray 技术叙事、运动员背书、高端定位、全价销售</td>
+<td>中</td>
+<td>稳定偏增强</td>
+</tr>
+<tr>
+<td>转换成本</td>
+<td>❌/弱</td>
+<td>消费者换鞋品牌成本低；无订阅/生态锁定</td>
+<td>弱</td>
+<td>稳定</td>
+</tr>
+<tr>
+<td>网络效应</td>
+<td>❌</td>
+<td>无平台型网络效应；社区是品牌资产但不是网络</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>成本优势</td>
+<td>⚠️</td>
+<td>外包生产、规模采购；但无独占产能，关税会侵蚀</td>
+<td>弱–中</td>
+<td>稳定</td>
+</tr>
+<tr>
+<td>有效规模</td>
+<td>❌</td>
+<td>运动鞋服高度分散，新进入者持续</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="52">5.2 护城河判断</h3>
+<ul>
+<li><strong>主要护城河</strong>：品牌无形资产（技术 + 设计 + 运动员 + 高端体验）叠加 DTC 渠道控制。</li>
+<li><strong>为什么能持续 10 年</strong>：跑步是长期运动需求；品牌已进入 90+ 国家、67 家门店、~10,500 批发门；DTC 数据闭环让新品迭代更快。</li>
+<li><strong>最可能被攻破的方式</strong>：Nike/HOKA/New Balance 推出更强产品 + 更激进营销；或品牌“酷度”下降导致全价销售失效（毛利率跌破 63%）。</li>
+<li><strong>过去 5 年的反证</strong>：2025 年调整后 EPS 下降 17.4%（CHF 升值），2026 年美洲批发主动收缩（Q3 报告仅 +6.6%）——说明增长并非线性，汇率与渠道节奏会制造波动。</li>
+<li><strong>护城河评分</strong>：<strong>18/25</strong>（行业竞争 2/4 是最大扣分项）。</li>
+</ul>
+<h3 id="53">5.3 竞争格局</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>竞争对手</th>
+<th>相对位置</th>
+<th>相对优势</th>
+<th>威胁程度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nike</td>
+<td>全球第一，跑鞋与生活方式全线</td>
+<td>规模、研发、渠道、营销预算</td>
+<td>高</td>
+</tr>
+<tr>
+<td>Deckers（HOKA）</td>
+<td>厚底跑鞋/徒步强势</td>
+<td>同价位带直接竞争、UGG 互补</td>
+<td>高</td>
+</tr>
+<tr>
+<td>New Balance</td>
+<td>跑鞋 + 生活方式</td>
+<td>品牌复兴、复古潮流</td>
+<td>中高</td>
+</tr>
+<tr>
+<td>Brooks / ASICS / Saucony</td>
+<td>专业跑鞋</td>
+<td>跑鞋专业渠道与口碑</td>
+<td>中</td>
+</tr>
+<tr>
+<td>Lululemon</td>
+<td>服装/生活方式</td>
+<td>女性客群与门店体验</td>
+<td>中（服装端）</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="6">6. 财务分析</h2>
+<h3 id="61-5-chf">6.1 近 5 年关键数据（CHF，百万）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align: right;">2021</th>
+<th style="text-align: right;">2022</th>
+<th style="text-align: right;">2023</th>
+<th style="text-align: right;">2024</th>
+<th style="text-align: right;">2025</th>
+<th style="text-align: right;">5 年平均/最新</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>营业收入</td>
+<td style="text-align: right;">724.6</td>
+<td style="text-align: right;">1,222.1</td>
+<td style="text-align: right;">1,792.1</td>
+<td style="text-align: right;">2,318.3</td>
+<td style="text-align: right;">3,014.0</td>
+<td style="text-align: right;">CAGR 42.8%</td>
+</tr>
+<tr>
+<td>收入增速</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">+68.7%</td>
+<td style="text-align: right;">+46.6%</td>
+<td style="text-align: right;">+29.4%</td>
+<td style="text-align: right;">+30.0%</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>毛利率</td>
+<td style="text-align: right;">59.4%</td>
+<td style="text-align: right;">56.0%</td>
+<td style="text-align: right;">59.6%</td>
+<td style="text-align: right;">60.6%</td>
+<td style="text-align: right;">62.8%</td>
+<td style="text-align: right;">59.7%</td>
+</tr>
+<tr>
+<td>经营利润率</td>
+<td style="text-align: right;">-19.5%</td>
+<td style="text-align: right;">7.0%</td>
+<td style="text-align: right;">10.1%</td>
+<td style="text-align: right;">9.1%</td>
+<td style="text-align: right;">12.5%</td>
+<td style="text-align: right;">3.8%</td>
+</tr>
+<tr>
+<td>归母净利润</td>
+<td style="text-align: right;">-170.2</td>
+<td style="text-align: right;">57.7</td>
+<td style="text-align: right;">79.6</td>
+<td style="text-align: right;">242.3</td>
+<td style="text-align: right;">203.7</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>经营现金流</td>
+<td style="text-align: right;">16.9</td>
+<td style="text-align: right;">-227.0</td>
+<td style="text-align: right;">232.1</td>
+<td style="text-align: right;">510.6</td>
+<td style="text-align: right;">359.5</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>自由现金流</td>
+<td style="text-align: right;">-19.3</td>
+<td style="text-align: right;">-310.0</td>
+<td style="text-align: right;">184.9</td>
+<td style="text-align: right;">445.6</td>
+<td style="text-align: right;">280.9</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>净负债 / EBIT</td>
+<td style="text-align: right;">净现金</td>
+<td style="text-align: right;">净现金</td>
+<td style="text-align: right;">净现金</td>
+<td style="text-align: right;">净现金</td>
+<td style="text-align: right;">净现金</td>
+<td style="text-align: right;">无有息负债</td>
+</tr>
+<tr>
+<td>稀释后股本（百万）</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">336.4（2026Q3）</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>口径：IFRS，CHF；TTM = FY2025 + 9M2026 − 9M2025，数据来自 SEC 20-F/6-K，见 <a href="../research/ONON/data/financials.csv">financials.csv</a>。</p>
+</blockquote>
+<p><strong>TTM（2026Q3）</strong>：收入 CHF 3,357.4M（+11.4% 报表）、经营利润 CHF 514.4M（15.3%）、净利润 CHF 440.1M、CFO CHF 526.4M、FCF CHF 413.2M、D&amp;A CHF 151.2M、SBC CHF 63.3M。</p>
+<h3 id="62">6.2 关键发现</h3>
+<ol>
+<li><strong>盈利能力</strong>：ROIC <strong>26.2%</strong>（NOPAT 411.5M / 投入资本 1,569.5M），显著高于 8.5% 资本成本；ROE 23.1%。利润率仍处扩张期，不是周期顶点。</li>
+<li><strong>现金质量</strong>：9M26 CFO/净利润 <strong>111%</strong>；TTM FCF 413.2M，FCF 利润率 12.3%。营运资本占用大是批发扩张的正常成本（NWC 740.7M，占收入 28%）。</li>
+<li><strong>资产负债</strong>：无有息负债；租赁负债 732.6M（门店扩张）已在 EV 中扣除；净现金 606.4M。利息保障倍数无意义（净利息收入）。</li>
+<li><strong>增长质量</strong>：内生增长，无大额并购；增量 ROIC 41.5%；SBC 占收入 1.9%（高于 DECK 的 0.8%），但 $1B 回购可对冲。</li>
+<li><strong>股东回报</strong>：无股息；2026-09 首次 $1B 回购授权（至 2029 年底），尚未大额执行。</li>
+</ol>
+<h3 id="63">6.3 异常项与红旗</h3>
+<ul>
+<li><span class="check check-on">✓</span> 经营现金流长期低于净利润？<strong>否</strong>（111%）</li>
+<li><span class="check check-on">✓</span> 应收账款增速持续高于收入？<strong>部分</strong>——应收 +41.7%（9M26），高于收入 +15.1%，但基数小、批发扩张期；需季度复核</li>
+<li><span class="check">☐</span> 存货周转显著恶化？<strong>否</strong>——存货 +18.1%，略高于收入 +15.1%，但低于 2024 年的 +18.7%</li>
+<li><span class="check">☐</span> 资本化支出异常？<strong>否</strong>——capex/收入 5.5%，属门店扩张正常水平</li>
+<li><span class="check">☐</span> 关联交易占比高？<strong>未见重大</strong>（20-F 披露）</li>
+<li><span class="check">☐</span> 频繁变更会计政策/审计师？<strong>否</strong></li>
+<li><span class="check">☐</span> 商誉占净资产过高？<strong>否</strong>（商誉与无形资产合计 54.2M，占权益 2.5%）</li>
+<li><span class="check">☐</span> 大股东质押/减持异常？<strong>需跟踪</strong>——创始人 Class B 转换、PE 股东减持是常态</li>
+</ul>
+<p><strong>结论</strong>：<strong>无重大异常</strong>；两项需跟踪：应收增速、SBC/回购执行。</p>
+<h3 id="64">6.4 会计调整</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>调整项</th>
+<th>处理方式</th>
+<th>对利润/现金流的影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>股权激励（SBC）</td>
+<td>估值用 EBIT 税后（不含 SBC），另用调整后 EPS 交叉验证</td>
+<td>SBC 1.9% 收入；对 FCF 无影响（非现金）</td>
+</tr>
+<tr>
+<td>经营租赁</td>
+<td>租赁负债 732.6M 计入净负债；D&amp;A 含使用权资产折旧；capex 含新租赁投入</td>
+<td>避免高估 FCF</td>
+</tr>
+<tr>
+<td>一次性损益</td>
+<td>关税退款（Q3 CHF 52.6M）、FX 损益从正常化利润率中剔除</td>
+<td>9M26 毛利率 67.6% → 正常化 65.7%</td>
+</tr>
+<tr>
+<td>汇率</td>
+<td>报表 CHF、交易 USD；按 1 USD = 1.1594 CHF 折算</td>
+<td>报表增速与 cc 增速差 6.7pp</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="7">7. 管理层与资本配置</h2>
+<h3 id="71">7.1 诚信与承诺</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>年份</th>
+<th>管理层承诺</th>
+<th>实际结果</th>
+<th>评价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2023</td>
+<td>Investor Day 2026 目标（收入约 CHF 3.4B、adj. EBITDA ~18%）</td>
+<td>2026 指引收入 CHF 3.47–3.56B、adj. EBITDA 21.0–21.5%</td>
+<td><strong>超额完成</strong></td>
+</tr>
+<tr>
+<td>2026-05</td>
+<td>FY2026 cc 增速 ≥23%、GPM ≥64.5%</td>
+<td>9M cc +21.8%、GPM 67.6%</td>
+<td>基本兑现（增速略低，利润率超预期）</td>
+</tr>
+<tr>
+<td>2026-08</td>
+<td>Q2 主动控批发 sell-in，保护品牌</td>
+<td>Q3 批发 +12.2%、DTC +25.0%</td>
+<td>兑现（短期增速换质量）</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="72">7.2 资本配置记录</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>金额/比例</th>
+<th>价格或估值</th>
+<th>评价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>分红</td>
+<td>0</td>
+<td>—</td>
+<td>成长阶段合理</td>
+</tr>
+<tr>
+<td>回购</td>
+<td>$1B 授权（2026-09，至 2029）</td>
+<td>尚未执行</td>
+<td>方向正确；需看执行价格</td>
+</tr>
+<tr>
+<td>并购</td>
+<td>无大额并购</td>
+<td>—</td>
+<td>无帝国式扩张，加分</td>
+</tr>
+<tr>
+<td>负债</td>
+<td>0 有息负债；租赁 732.6M</td>
+<td>—</td>
+<td>财务保守</td>
+</tr>
+<tr>
+<td>股权融资</td>
+<td>2021 IPO 后无大额增发</td>
+<td>—</td>
+<td>无输血依赖</td>
+</tr>
+<tr>
+<td>新品类</td>
+<td>足球、高尔夫（2026）</td>
+<td>投入未披露</td>
+<td>长期期权，执行风险中等</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="73">7.3 激励与利益一致性</h3>
+<ul>
+<li><strong>管理层/创始团队持股</strong>：经济权 16.8%、投票权 57.1%（三人分别 5.0%/3.9%/3.9% 经济权）。</li>
+<li><strong>股权激励</strong>：SBC 1.9% 收入（9M26 CHF 50.4M）；稀释有限，但需回购对冲。</li>
+<li><strong>薪酬</strong>：未逐项核验（proxy 未获取全文）。</li>
+<li><strong>关联交易/占资</strong>：20-F 未见重大关联交易。</li>
+</ul>
+<h3 id="74">7.4 评价</h3>
+<ul>
+<li>诚信：<strong>中高</strong>（目标兑现、披露充分；双层股权降低透明度）。</li>
+<li>资本配置：<strong>良好</strong>（无负债、无乱并购、开始回购）；尚未经历完整周期。</li>
+<li>主要担忧：<strong>创始人控制权集中、经济权低</strong>；回购执行价格未知。</li>
+<li>管理层评分：<strong>13/15</strong>。</li>
+</ul>
+<hr />
+<h2 id="8">8. 估值</h2>
+<h3 id="81-ttmchf">8.1 所有者收益（TTM，CHF 百万）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th style="text-align: right;">2025</th>
+<th style="text-align: right;">TTM 2026Q3</th>
+<th style="text-align: right;">正常化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>归母净利润</td>
+<td style="text-align: right;">203.7</td>
+<td style="text-align: right;">440.1</td>
+<td style="text-align: right;">440.1</td>
+</tr>
+<tr>
+<td>+ 折旧摊销</td>
+<td style="text-align: right;">127.4</td>
+<td style="text-align: right;">151.2</td>
+<td style="text-align: right;">151.2</td>
+</tr>
+<tr>
+<td>+ SBC（非现金）</td>
+<td style="text-align: right;">62.6</td>
+<td style="text-align: right;">63.3</td>
+<td style="text-align: right;">63.3</td>
+</tr>
+<tr>
+<td>− 维持性资本开支（估）</td>
+<td style="text-align: right;">~45</td>
+<td style="text-align: right;">~50</td>
+<td style="text-align: right;">~50</td>
+</tr>
+<tr>
+<td>− 营运资金增量（正常化）</td>
+<td style="text-align: right;">~60</td>
+<td style="text-align: right;">~110</td>
+<td style="text-align: right;">~85</td>
+</tr>
+<tr>
+<td>= 所有者收益（粗算）</td>
+<td style="text-align: right;">~289</td>
+<td style="text-align: right;">~495</td>
+<td style="text-align: right;">~520</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>交叉检查：TTM FCF（CFO − capex）CHF 413.2M；所有者收益略高，因为 FCF 受营运资本占用拖累。估值仍以 DCF 的 FCFF 为准。</p>
+</blockquote>
+<h3 id="82-10-20272036">8.2 三情景假设（10 年，2027–2036）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>假设</th>
+<th style="text-align: right;">悲观</th>
+<th style="text-align: right;">中性</th>
+<th style="text-align: right;">乐观</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>起点收入（FY2026E 中值）</td>
+<td style="text-align: right;">$3.031B</td>
+<td style="text-align: right;">$3.031B</td>
+<td style="text-align: right;">$3.031B</td>
+<td>指引 CHF 3.47–3.56B，按 1.1594 折算约 USD 3.03B</td>
+</tr>
+<tr>
+<td>收入增速（前 5 年）</td>
+<td style="text-align: right;">10%→4%</td>
+<td style="text-align: right;">18%→11%</td>
+<td style="text-align: right;">22%→14%</td>
+<td>2029 目标高十几个点 CAGR；悲观按竞争加剧</td>
+</tr>
+<tr>
+<td>收入增速（后 5 年）</td>
+<td style="text-align: right;">3%</td>
+<td style="text-align: right;">6%</td>
+<td style="text-align: right;">8%</td>
+<td>成熟化路径</td>
+</tr>
+<tr>
+<td>经营利润率</td>
+<td style="text-align: right;">12%→14%</td>
+<td style="text-align: right;">15.5%→17.5%</td>
+<td style="text-align: right;">16%→20%</td>
+<td>adj. EBITDA 22% 目标扣除 D&amp;A 与 SBC</td>
+</tr>
+<tr>
+<td>实际税率</td>
+<td style="text-align: right;">20%</td>
+<td style="text-align: right;">20%</td>
+<td style="text-align: right;">20%</td>
+<td>瑞士/美国混合；config 统一 20%</td>
+</tr>
+<tr>
+<td>资本开支/收入</td>
+<td style="text-align: right;">5.0%</td>
+<td style="text-align: right;">5.5%</td>
+<td style="text-align: right;">5.5%</td>
+<td>门店 + 仓储自动化</td>
+</tr>
+<tr>
+<td>营运资金增量/收入增量</td>
+<td style="text-align: right;">15%</td>
+<td style="text-align: right;">15%</td>
+<td style="text-align: right;">15%</td>
+<td>批发扩张的历史区间；config 统一 15%</td>
+</tr>
+<tr>
+<td>折现率</td>
+<td style="text-align: right;">8.5%</td>
+<td style="text-align: right;">8.5%</td>
+<td style="text-align: right;">8.5%</td>
+<td>hurdle</td>
+</tr>
+<tr>
+<td>永续增长率</td>
+<td style="text-align: right;">3%</td>
+<td style="text-align: right;">3%</td>
+<td style="text-align: right;">3%</td>
+<td>长期通胀+</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="83-dcf-usd-3343m">8.3 DCF 结果（USD/股，按 334.3M 等效股本）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>情景</th>
+<th style="text-align: right;">企业价值</th>
+<th style="text-align: right;">净负债</th>
+<th style="text-align: right;">股权价值</th>
+<th style="text-align: right;">每股价值</th>
+<th style="text-align: right;">终值占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>悲观</td>
+<td style="text-align: right;">$6.77B</td>
+<td style="text-align: right;">-$0.52B</td>
+<td style="text-align: right;">$7.29B</td>
+<td style="text-align: right;"><strong>$21.67</strong></td>
+<td style="text-align: right;">62%</td>
+</tr>
+<tr>
+<td>中性</td>
+<td style="text-align: right;">$13.34B</td>
+<td style="text-align: right;">-$0.52B</td>
+<td style="text-align: right;">$13.86B</td>
+<td style="text-align: right;"><strong>$41.21</strong></td>
+<td style="text-align: right;">67%</td>
+</tr>
+<tr>
+<td>乐观</td>
+<td style="text-align: right;">$18.30B</td>
+<td style="text-align: right;">-$0.52B</td>
+<td style="text-align: right;">$18.83B</td>
+<td style="text-align: right;"><strong>$55.96</strong></td>
+<td style="text-align: right;">70%</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="84">8.4 交叉验证</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>结果</th>
+<th>与 DCF 的差异</th>
+<th>解释</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>反向 DCF（隐含增速）</td>
+<td>现价隐含增速比中性低 <strong>5.3pp</strong>（约 13% vs 18%）</td>
+<td>市场更保守</td>
+<td>现价已定价部分减速</td>
+</tr>
+<tr>
+<td>EV/EBIT</td>
+<td>21.0x（TTM EBIT $443.7M）</td>
+<td>中性 DCF $41.21 ≈ 32x 调整后 TTM EPS</td>
+<td>倍数法更保守</td>
+</tr>
+<tr>
+<td>P/E（调整后）</td>
+<td>22.8x（TTM 调整后 EPS $1.29）</td>
+<td>—</td>
+<td>对 20% 增速 PEG 1.14</td>
+</tr>
+<tr>
+<td>P/FCF</td>
+<td>27.6x（市值 $9.85B / FCF $356M）</td>
+<td>—</td>
+<td>3.6% FCF 收益率</td>
+</tr>
+<tr>
+<td>林奇 PEG</td>
+<td>0.88（26% 增速）/ 1.14（20% 增速）</td>
+<td>与 DCF 买点收敛在 $26–29</td>
+<td>两框架一致</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="85-usd">8.5 敏感性（中性情景，USD/股）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>折现率 \ 永续增长</th>
+<th style="text-align: right;">2.0%</th>
+<th style="text-align: right;">2.5%</th>
+<th style="text-align: right;">3.0%</th>
+<th style="text-align: right;">3.5%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7.5%</td>
+<td style="text-align: right;">44.3</td>
+<td style="text-align: right;">47.3</td>
+<td style="text-align: right;">51.1</td>
+<td style="text-align: right;">55.7</td>
+</tr>
+<tr>
+<td>8.0%</td>
+<td style="text-align: right;">40.3</td>
+<td style="text-align: right;">42.7</td>
+<td style="text-align: right;">45.6</td>
+<td style="text-align: right;">49.2</td>
+</tr>
+<tr>
+<td><strong>8.5%</strong></td>
+<td style="text-align: right;"><strong>36.9</strong></td>
+<td style="text-align: right;"><strong>38.9</strong></td>
+<td style="text-align: right;"><strong>41.2</strong></td>
+<td style="text-align: right;"><strong>44.0</strong></td>
+</tr>
+<tr>
+<td>9.0%</td>
+<td style="text-align: right;">34.0</td>
+<td style="text-align: right;">35.6</td>
+<td style="text-align: right;">37.5</td>
+<td style="text-align: right;">39.8</td>
+</tr>
+<tr>
+<td>9.5%</td>
+<td style="text-align: right;">31.5</td>
+<td style="text-align: right;">32.9</td>
+<td style="text-align: right;">34.4</td>
+<td style="text-align: right;">36.3</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>折现率 9.5%、永续 2.5% 时价值 $32.9，仍高于成交价 14.1%；估值对折现率的容忍度尚可，但对增速更敏感。</li>
+</ul>
+<h3 id="86">8.6 安全边际与仓位</h3>
+<ul>
+<li>中性内在价值：<strong>$41.21</strong></li>
+<li>成交价格：<strong>$28.85</strong></li>
+<li>安全边际：<strong>30.0%</strong></li>
+<li>可预测性档位：<strong>medium</strong>（10 年可预测性 2/4；误差缓冲 25%）</li>
+<li>资金性质：<strong>long_term</strong>（+5%）</li>
+<li>要求缓冲：<strong>30%</strong>（25% + 5%）</li>
+<li>买入价上限：41.21 × 0.70 = <strong>$28.85</strong></li>
+<li>隐含 10 年 IRR：<strong>10.66%</strong>（中性）/ 12.87%（乐观）/ 7.09%（悲观）；hurdle 8.5%</li>
+<li>本仓位：<strong>100 股 = $2,885 = 0.58%</strong>（目标 1.5%，上限 1.5%）</li>
+<li>组合约束：单票 1.5%（观察池升级标的）；行业（鞋类/运动服饰）合计上限 3%</li>
+<li>下行情景影响：若跌到悲观值 $21.67（-24.9%），本仓位对组合影响约 <strong>-0.14%</strong>；若加满 1.45% 后跌到悲观值，影响约 <strong>-0.36%</strong></li>
+</ul>
+<p><strong>加仓阶梯</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>档位</th>
+<th style="text-align: right;">触发价</th>
+<th style="text-align: right;">加仓股数</th>
+<th style="text-align: right;">累计股数</th>
+<th style="text-align: right;">累计成本</th>
+<th style="text-align: right;">占资金池</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第一批（已执行）</td>
+<td style="text-align: right;">$28.85</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">$2,885</td>
+<td style="text-align: right;">0.58%</td>
+</tr>
+<tr>
+<td>第二批</td>
+<td style="text-align: right;">≤$28.85</td>
+<td style="text-align: right;">+75</td>
+<td style="text-align: right;">175</td>
+<td style="text-align: right;">$5,049</td>
+<td style="text-align: right;">1.01%</td>
+</tr>
+<tr>
+<td>第三批</td>
+<td style="text-align: right;">≤$26.00</td>
+<td style="text-align: right;">+85</td>
+<td style="text-align: right;">260</td>
+<td style="text-align: right;">$7,259</td>
+<td style="text-align: right;">1.45%</td>
+</tr>
+<tr>
+<td>上限</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">260</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">1.5%（不突破）</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>若价格始终不回到 ≤$26，则维持 1.01% 的第二批仓位，不强行加满——<strong>加仓的条件是价格，不是“计划”</strong>。</p>
+</blockquote>
+<h3 id="87">8.7 估值结论</h3>
+<p>成交价 $28.85 相对中性价值折价 <strong>30.0%</strong>，恰好达到 30% 要求缓冲；隐含 IRR <strong>10.66%</strong> &gt; hurdle 8.5%。两套框架（DCF 与 PEG）都支持“$28.85 是可买价、$26 更安全”。<strong>结论：分批买入（第一批已执行），后续只在 ≤$28.85 / ≤$26 两个价位加仓。</strong></p>
+<hr />
+<h2 id="9">9. 风险与反方观点</h2>
+<h3 id="91">9.1 主要风险</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>风险</th>
+<th>发生概率</th>
+<th>影响程度</th>
+<th>缓释因素</th>
+<th>监测指标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>增速掉到 10% 以下</td>
+<td>中</td>
+<td>高（估值杀到 bear $21.67）</td>
+<td>30% 缓冲；1.5% 仓位上限</td>
+<td>季度 cc 增速</td>
+</tr>
+<tr>
+<td>竞争导致毛利率下滑</td>
+<td>中</td>
+<td>中高（GPM -3pp → EBIT -2pp）</td>
+<td>DTC 占比提升、全价销售纪律</td>
+<td>毛利率（剔除退款）</td>
+</tr>
+<tr>
+<td>CHF 升值/关税</td>
+<td>中</td>
+<td>中（报表增速与 EPS 承压）</td>
+<td>USD 计价、长期视角</td>
+<td>CHF/USD、关税政策</td>
+</tr>
+<tr>
+<td>创始人控制/资本配置</td>
+<td>低–中</td>
+<td>中（回购买贵、并购失误）</td>
+<td>双层结构已披露、董事会独立董事</td>
+<td>回购均价、并购公告</td>
+</tr>
+<tr>
+<td>数据质量（无同店披露）</td>
+<td>高</td>
+<td>低–中（估值精度下降）</td>
+<td>用 DTC 增速/存货替代</td>
+<td>DTC 增速、存货/收入</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="92-pre-mortem">9.2 Pre-mortem：三年后这笔投资失败了，最可能的原因</h3>
+<blockquote>
+<p>2029 年回看，ONON 从 $28.85 跌到 $18：2027 年 cc 增速掉到 10%，美洲批发连续负增长；Nike 与 HOKA 用更激进的产品和价格抢走跑鞋份额；GPM 因关税与促销跌到 62%；2029 年收入只做到 CHF 4.2B，管理层下修目标；P/E 从 22x 压缩到 14x。我们当时把“2029 目标打八折”当成了保守，其实打八折仍然建立在“品牌持续变热”的假设上。</p>
+</blockquote>
+<h3 id="93">9.3 我可能错在哪里</h3>
+<ol>
+<li><strong>把“增速放缓”当成周期性，而它可能是份额见顶。</strong> Q1 +26.4% → Q3 +17.8% cc，如果 2027 年继续下滑，中性情景的 18% 起点就不成立。</li>
+<li><strong>高估了 DTC 的利润率弹性。</strong> DTC 增长依赖新店，新店爬坡期租金/人力会先于收入；如果同店（未披露）转负，DTC 利润率会回落。</li>
+<li><strong>低估了汇率与关税的持续性。</strong> Q3 的 72.6% 毛利率有 570bp 来自关税退款；退款是一次性，2027 年若关税重新加征，GPM 可能跌破 63%。</li>
+</ol>
+<h3 id="94">9.4 空方观点</h3>
+<blockquote>
+<p>“On 是 2021 年之后最成功的运动品牌 IPO，也是最拥挤的交易之一。FMR 10%、Morgan Stanley 6.5%、两家巴西 PE 股东合计 12.8%，机构持仓已经充分定价了‘高增长’。它的 P/E 22–26x、FCF 收益率 3.6%，任何一次季度不及预期都会触发 20%–30% 的回撤。更要命的是，它不披露同店销售——你无法验证‘增长来自新店还是老店’，而这恰恰是零售股的生命线。2029 年 CHF 5.6B 的目标需要 17% 的三年 CAGR，在 Nike/HOKA 全力进攻的跑鞋市场，这个假设太乐观。”</p>
+</blockquote>
+<p><strong>我们的回应</strong>：同意“拥挤”，所以只给 1.5% 上限、只在 ≤$28.85/≤$26 加仓；同意“同店缺失”，所以用 DTC 增速 + 存货/收入 + 毛利率三个替代指标，并把“连续两季 cc &lt;12%”设为硬性止损条件。<strong>这不是“信仰仓位”，是“验证仓位”。</strong></p>
+<h3 id="95">9.5 什么情况说明逻辑已破坏</h3>
+<ul>
+<li>季度 cc 收入增速连续两季 <strong>&lt;12%</strong>，或美洲收入连续两季负增长；</li>
+<li>毛利率（剔除关税退款）<strong>&lt;63%</strong>，或 adj. EBITDA 利润率 <strong>&lt;18%</strong>；</li>
+<li>DTC 增速 <strong>&lt;15%</strong> 且占比跌破 38%（渠道质量恶化）；</li>
+<li>2029 年收入目标被下修至 <strong>&lt;CHF 5.0B</strong>；</li>
+<li>管理层出现诚信问题，或回购在明显高估时大额执行。</li>
+</ul>
+<hr />
+<h2 id="10">10. 跟踪与退出</h2>
+<h3 id="101">10.1 跟踪清单</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align: right;">当前值</th>
+<th style="text-align: right;">目标/警戒线</th>
+<th>频率</th>
+<th>数据来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>收入增速（cc）</td>
+<td style="text-align: right;">+21.8%（9M）</td>
+<td style="text-align: right;">≥15%；&lt;12% 警戒</td>
+<td>季度</td>
+<td>6-K</td>
+</tr>
+<tr>
+<td>DTC 占比 / 增速</td>
+<td style="text-align: right;">42.2% / +22.7%</td>
+<td style="text-align: right;">≥40% / ≥20%</td>
+<td>季度</td>
+<td>6-K</td>
+</tr>
+<tr>
+<td>毛利率（剔除退款）</td>
+<td style="text-align: right;">~65.7%（9M）</td>
+<td style="text-align: right;">≥65%；&lt;63% 警戒</td>
+<td>季度</td>
+<td>6-K</td>
+</tr>
+<tr>
+<td>adj. EBITDA 利润率</td>
+<td style="text-align: right;">22.9%（9M）</td>
+<td style="text-align: right;">≥20%；&lt;18% 警戒</td>
+<td>季度</td>
+<td>6-K</td>
+</tr>
+<tr>
+<td>经营现金流/净利润</td>
+<td style="text-align: right;">111%</td>
+<td style="text-align: right;">≥90%</td>
+<td>季度</td>
+<td>6-K</td>
+</tr>
+<tr>
+<td>净现金</td>
+<td style="text-align: right;">CHF 606.4M</td>
+<td style="text-align: right;">保持为正</td>
+<td>季度</td>
+<td>6-K</td>
+</tr>
+<tr>
+<td>存货/收入</td>
+<td style="text-align: right;">14.8%</td>
+<td style="text-align: right;">≤16%</td>
+<td>季度</td>
+<td>6-K</td>
+</tr>
+<tr>
+<td>SBC/收入</td>
+<td style="text-align: right;">1.9%</td>
+<td style="text-align: right;">≤2%</td>
+<td>季度</td>
+<td>6-K</td>
+</tr>
+<tr>
+<td>回购执行</td>
+<td style="text-align: right;">0（授权 $1B）</td>
+<td style="text-align: right;">低于内在价值执行</td>
+<td>季度/事件</td>
+<td>6-K/8-K</td>
+</tr>
+<tr>
+<td>PEG</td>
+<td style="text-align: right;">0.88–1.14</td>
+<td style="text-align: right;">≤1 加仓；≥1.5 复核</td>
+<td>价格触发</td>
+<td>lynch.json</td>
+</tr>
+<tr>
+<td>安全边际</td>
+<td style="text-align: right;">30.0%</td>
+<td style="text-align: right;">≥30% 持有；&lt;0 复核</td>
+<td>每月</td>
+<td>valuation.json</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="102">10.2 复核日历</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>时间</th>
+<th>动作</th>
+<th>负责人</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2027-03-31</td>
+<td>FY2026 全年结果 + 2027 指引复核（Q4 holiday 季）</td>
+<td>lead</td>
+</tr>
+<tr>
+<td>2027-05</td>
+<td>2027Q1 季报（验证美洲批发与 cc 增速）</td>
+<td>lead</td>
+</tr>
+<tr>
+<td>2027-08</td>
+<td>2027Q2 季报（半年逻辑检查）</td>
+<td>lead</td>
+</tr>
+<tr>
+<td>2028-03</td>
+<td>年度复检：护城河、2029 目标进度、回购执行</td>
+<td>lead</td>
+</tr>
+<tr>
+<td>价格触发</td>
+<td>≤$26 加仓；≤$23 复核补足至 1.5% 上限；≥$45 复核是否减仓</td>
+<td>lead</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="103">10.3 卖出条件</h3>
+<ul>
+<li><span class="check">☐</span> 投资逻辑被证伪：cc 增速连续两季 &lt;12%，或 2029 目标下修至 &lt;CHF 5.0B</li>
+<li><span class="check">☐</span> 护城河持续削弱：毛利率（剔除退款）连续两季 &lt;63%，DTC 占比跌破 38%</li>
+<li><span class="check">☐</span> 管理层诚信/资本配置出现重大问题：高位大额回购 + 基本面恶化</li>
+<li><span class="check">☐</span> 估值远超乐观情景（≥$56）且机会成本显著更优</li>
+<li><span class="check">☐</span> 出现确定性更高的替代标的（同赛道或更优风险收益）</li>
+</ul>
+<h3 id="104">10.4 当前逻辑状态</h3>
+<p><strong>稳定偏增强</strong>：DTC 占比、APAC、服装均在提升；增速在放缓但仍在 20% 附近；毛利率与经营利润率在扩张。<strong>强化因素</strong>：$1B 回购、净现金；<strong>削弱因素</strong>：美洲批发减速、Q3 关税退款不可持续。</p>
+<hr />
+<h2 id="11_1">11. 决策记录</h2>
+<h3 id="111">11.1 本次决策</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>决策日期</td>
+<td><strong>2026-12-14</strong></td>
+</tr>
+<tr>
+<td>决策动作</td>
+<td><strong>分批买入，第一批执行</strong></td>
+</tr>
+<tr>
+<td>成交价格</td>
+<td><strong>$28.85</strong></td>
+</tr>
+<tr>
+<td>成交数量</td>
+<td><strong>100 股</strong></td>
+</tr>
+<tr>
+<td>成交金额</td>
+<td><strong>$2,885</strong></td>
+</tr>
+<tr>
+<td>成交仓位</td>
+<td><strong>0.58%</strong>（资金池 $500,000）</td>
+</tr>
+<tr>
+<td>报告日浮盈</td>
+<td>+0.7%（$28.85 → $29.05，约 +$20）</td>
+</tr>
+<tr>
+<td>决策人</td>
+<td>研究者（账户持有人）</td>
+</tr>
+<tr>
+<td>复核人</td>
+<td>待第二人复核</td>
+</tr>
+<tr>
+<td>置信度</td>
+<td>中</td>
+</tr>
+<tr>
+<td>执行依据</td>
+<td>成交价 = DCF 30% 缓冲买入价上限；MOS 30.0%；隐含 IRR 10.66% &gt; hurdle 8.5%；林奇 PEG 0.88–1.14，两框架收敛</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="112">11.2 后续变更记录</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>日期</th>
+<th>版本</th>
+<th>变更内容</th>
+<th>变更理由</th>
+<th>变更人</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-14</td>
+<td>v1.0</td>
+<td>首次建仓报告；100 股 @ $28.85</td>
+<td>价格达到政策买点，执行第一批</td>
+<td>lead</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="a">附录 A：数据来源</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>数据</th>
+<th>来源</th>
+<th>链接/文件</th>
+<th>期间</th>
+<th>获取日期</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>年度与季度财务</td>
+<td>SEC 20-F（FY2025）、6-K（2026 Q1–Q3）</td>
+<td><code>research/ONON/data/financials.csv</code></td>
+<td>2021–2026Q3</td>
+<td>2026-12-13</td>
+</tr>
+<tr>
+<td>估值底稿</td>
+<td>三情景 DCF</td>
+<td><code>research/ONON/data/valuation.json</code></td>
+<td>2026-12-13</td>
+<td>2026-12-13</td>
+</tr>
+<tr>
+<td>林奇交叉验证</td>
+<td>PEG / 六分类 / 清单</td>
+<td><code>research/ONON/data/lynch.json</code></td>
+<td>2026-12-13</td>
+<td>2026-12-13</td>
+</tr>
+<tr>
+<td>价格 / 汇率</td>
+<td>Yahoo Finance chart API</td>
+<td>2026-12-11 收盘；CHF/USD 1.1594</td>
+<td>2026-12-11</td>
+<td>2026-12-13</td>
+</tr>
+<tr>
+<td>股东结构</td>
+<td>FY2025 20-F</td>
+<td>Item 7</td>
+<td>2025-12-31</td>
+<td>2026-12-13</td>
+</tr>
+<tr>
+<td>门店与批发门数</td>
+<td>FY2024/FY2025 20-F</td>
+<td>Item 4</td>
+<td>2024/2025</td>
+<td>2026-12-13</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="b">附录 B：假设日志</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>假设</th>
+<th>取值</th>
+<th>依据</th>
+<th>不确定性</th>
+<th>若错误的影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>中性收入增速</td>
+<td>18%→11%（前 5 年）</td>
+<td>2029 目标 17% 三年 CAGR</td>
+<td>中高</td>
+<td>增速 -5pp → 价值约 -20%</td>
+</tr>
+<tr>
+<td>中性经营利润率</td>
+<td>15.5%→17.5%</td>
+<td>adj. EBITDA 22% 目标扣 D&amp;A/SBC</td>
+<td>中</td>
+<td>利润率 -2pp → 价值约 -12%</td>
+</tr>
+<tr>
+<td>折现率 / 永续</td>
+<td>8.5% / 3%</td>
+<td>项目统一 hurdle</td>
+<td>低</td>
+<td>折现率 +1pp → 价值 -12%</td>
+</tr>
+<tr>
+<td>汇率</td>
+<td>1 USD = 1.1594 CHF</td>
+<td>2026-12-11</td>
+<td>中</td>
+<td>CHF +5% → 美元价值约 -5%</td>
+</tr>
+<tr>
+<td>资金池</td>
+<td>US$500,000</td>
+<td>研究者 2026-12-14 确认</td>
+<td>无</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="c">附录 C：版本历史</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>版本</th>
+<th>日期</th>
+<th>作者</th>
+<th>变更说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1.0</td>
+<td>2026-12-14</td>
+<td>lead</td>
+<td>首次建仓报告：100 股 @ $28.85，0.58%，分批计划与跟踪清单</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="d">附录 D：提交前检查清单</h2>
+<ul>
+<li><span class="check check-on">✓</span> 每个关键数字都有来源与期间</li>
+<li><span class="check check-on">✓</span> 至少 5 年财务数据</li>
+<li><span class="check check-on">✓</span> 护城河有证据、有反证、有趋势判断</li>
+<li><span class="check check-on">✓</span> 管理层承诺与兑现记录具体（2023 目标 vs 2026 结果）</li>
+<li><span class="check check-on">✓</span> 估值假设完整，三情景与敏感性分析齐全</li>
+<li><span class="check check-on">✓</span> 做过反向 DCF 与 PEG 交叉验证</li>
+<li><span class="check check-on">✓</span> 反方观点至少三条，且不是稻草人</li>
+<li><span class="check check-on">✓</span> 写清楚“什么情况说明我错了”</li>
+<li><span class="check check-on">✓</span> 买入区间、仓位、卖出条件明确</li>
+<li><span class="check">☐</span> 第二人复核（待）</li>
+</ul>
+  </main>
+  <footer class="report-footer">
+    <p>本报告由 Markdown 源文件自动渲染生成，源文件：<code>reports/ONON-20261214-建仓评估报告.md</code>。</p>
+    <p>数据与估值有明确截止日；报告不构成投资建议。生成时间：2026-12-22 16:07。</p>
+  </footer>
+</div>
+</body>
+</html>

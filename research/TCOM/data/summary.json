@@ -1,0 +1,41 @@
+{
+  "ticker": "TCOM",
+  "company": "Trip.com Group Limited",
+  "cik": "0001269238",
+  "as_of": "2026-09-30",
+  "source": "SEC XBRL company facts (20-F FY2017-FY2025) + Q1/Q2/Q3 2026 6-K earnings releases; price: CNBC quote 2026-12-18 close",
+  "currency": "USD",
+  "reporting_currency": "CNY",
+  "fx_rmb_per_usd": 6.7045,
+  "ttm": {
+    "revenue": 9921992691.475874,
+    "gross_profit": 8061152956.969199,
+    "operating_income": 2341263330.598851,
+    "reported_operating_income": 1568647923.0367663,
+    "net_income": 1360727869.341487,
+    "normalized_net_income": 2133343276.903572,
+    "cfo": 2144678946.9759116,
+    "capex": 126780520.545902,
+    "fcf": 2017898426.4300096,
+    "da": 122305913.93839958,
+    "sbc": 406294279.96122
+  },
+  "latest_balance": {
+    "equity": 23609366843.16504,
+    "cash": 7959728540.532477,
+    "short_term_investments": 4010888209.411589,
+    "long_term_investments": 7288090088.746364,
+    "debt": 4569020806.920725,
+    "lease_liabilities": 93817585.20396748,
+    "net_debt": -3296890148.4077854,
+    "minority_interest": 250876277.12730256
+  },
+  "non_operating_assets": 9958386158.550226,
+  "equity_investments_haircut": 0.3,
+  "shares": 618375290,
+  "diluted_shares": 639927928,
+  "ytd_revenue_growth": 0.08749016187700742,
+  "revenue_cagr_fy2017_fy2025": 0.1114684946624358,
+  "normalization": "ttm.operating_income = reported TTM EBIT + RMB5,180m SAMR anti-monopoly penalty; ttm.normalized_net_income likewise adds the penalty back. Q3 2025 net income included a RMB17.0bn partial-disposal gain that drops out of the TTM bridge. TTM CFO is proxied by FY2025 CFO because the quarterly 6-Ks do not include a cash-flow statement.",
+  "data_note": "2026 9M flows are transcribed from the three 2026 earnings releases; annual figures are from SEC XBRL. Non-operating assets = short-term investments + long-term deposits at book + 70% of strategic equity investments (30% liquidity/tax haircut). One ADS equals one ordinary share."
+}

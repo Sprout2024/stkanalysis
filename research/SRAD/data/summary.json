@@ -1,0 +1,44 @@
+{
+  "ticker": "SRAD",
+  "company": "Stelrad Group plc",
+  "as_of": "2026-06-30",
+  "source": "Stelrad Group plc Annual Reports 2021-2025, FY2025 preliminary announcement, H1 2026 interim report, November 2026 trading update; price: FT/LSE quote 2026-12-18",
+  "currency": "GBp",
+  "reporting_currency": "GBP",
+  "price_pence": 128.0,
+  "ttm": {
+    "revenue": 26712800000.0,
+    "gross_profit": 8735800000.0,
+    "operating_income": 3327300000.0,
+    "reported_operating_income": 2930300000.0,
+    "net_income": 1294700000.0,
+    "adjusted_net_income": 1796000000.0,
+    "cfo": 3174000000.0,
+    "capex": 505000000.0,
+    "fcf": 1850000000.0,
+    "fcf_simple": 2669000000.0,
+    "da": 1156000000.0
+  },
+  "latest_balance": {
+    "equity": 5468400000.0,
+    "cash": 1757600000.0,
+    "debt": 8107700000.0,
+    "lease_liabilities": 657100000.0,
+    "net_debt_before_leases": 5752400000.0,
+    "net_debt": 6409500000.0,
+    "minority_interest": 0.0
+  },
+  "non_operating_assets": 0.0,
+  "shares": 127400000.0,
+  "diluted_shares": 127800000.0,
+  "fy2026_guidance": {
+    "adjusted_operating_income": 2850000000.0,
+    "leverage": 1.3,
+    "note": "November 2026 trading update; consensus was GBP33.9m before the warning"
+  },
+  "ytd_revenue_growth": -0.09137204616230077,
+  "revenue_cagr_fy2020_fy2025": 0.07301445847210242,
+  "dividend_per_share_2025_pence": 8.09,
+  "normalization": "ttm.operating_income is adjusted operating profit (before exceptional items and amortisation of customer relationships). The FY2025 statutory result was hit by a GBP14.9m non-cash impairment/restructuring charge (Radiators SpA and Turkish/Danish restructuring); FY2026 H1 carries a GBP1.0m Turkish redundancy charge. Both are kept separately.",
+  "data_note": "Annual figures are manually transcribed from the audited accounts (no SEC XBRL). H1 2026 cash flow from operations is the reported GBP7.2m (after tax and interest), so TTM CFO is a simple FY+H1-H1 bridge and is not a statutory TTM figure. The company's own FCF (after tax, interest and lease payments) is shown as ttm.fcf; fcf_simple (CFO - capex) is shown for cross-checking."
+}

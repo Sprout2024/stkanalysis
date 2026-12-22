@@ -1,0 +1,48 @@
+{
+  "ticker": "CRCL",
+  "company": "Circle Internet Group, Inc.",
+  "as_of": "2026-12-10",
+  "price": 44.08,
+  "price_source": "Yahoo Finance chart API (CRCL, 2026-12-10 close)",
+  "shares": 256553000,
+  "diluted_shares": 276700000,
+  "net_cash": 2716412000,
+  "model": "ark_stablecoin_driver",
+  "base_usdc": 74000000000,
+  "forecast_years": 5,
+  "policy": {
+    "predictability": "low",
+    "capital_profile": "permanent",
+    "moat_score": 14,
+    "financial_score": 15
+  },
+  "scenarios": [
+    {
+      "name": "bear",
+      "probability": 0.30,
+      "usdc_cagr": 0.0,
+      "net_take_rate": 0.013,
+      "ebitda_margin": 0.40,
+      "exit_ev_ebitda": 8.0,
+      "rationale": "USDC 供给停滞、市场份额被 Tether/银行稳定币侵蚀，净 take rate 降至 1.3%，估值回到低增长金融基础设施。"
+    },
+    {
+      "name": "base",
+      "probability": 0.45,
+      "usdc_cagr": 0.15,
+      "net_take_rate": 0.016,
+      "ebitda_margin": 0.55,
+      "exit_ev_ebitda": 15.0,
+      "rationale": "USDC 供给 15% 复合增长、take rate 稳定在 1.6%，Arc/CPN/USYC 等平台收入逐步贡献，估值给平台溢价。"
+    },
+    {
+      "name": "bull",
+      "probability": 0.25,
+      "usdc_cagr": 0.30,
+      "net_take_rate": 0.018,
+      "ebitda_margin": 0.60,
+      "exit_ev_ebitda": 20.0,
+      "rationale": "稳定币市场向万亿美元级扩张、USDC 份额稳定，Arc 与 Agent 支付成为新增长曲线，估值给高增长平台。"
+    }
+  ]
+}

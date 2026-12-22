@@ -1,0 +1,49 @@
+{
+  "ticker": "TSLA",
+  "company": "Tesla, Inc.",
+  "as_of": "2026-12-19",
+  "price": 391.54,
+  "price_source": "Yahoo Finance chart API (TSLA, 2026-12-19 close)",
+  "shares": 3952757946,
+  "diluted_shares": 4050000000,
+  "net_debt": -37235000000,
+  "non_operating_assets": 10000000000,
+  "model": "ark_growth",
+  "base_revenue": 107000000000,
+  "forecast_years": 5,
+  "option_buffer": 0.25,
+  "risk_budget": 0.015,
+  "max_position": 0.03,
+  "hurdle": 0.15,
+  "policy": {
+    "framework": "ark_option",
+    "predictability": "low",
+    "capital_profile": "long_term"
+  },
+  "scenarios": [
+    {
+      "name": "bear",
+      "probability": 0.30,
+      "segments": [
+        {"name": "Tesla", "base_revenue": 107000000000, "revenue_cagr": 0.06, "exit_ev_sales": 3.5}
+      ],
+      "rationale": "汽车价格战持续、Robotaxi 扩张慢于预期、Optimus 仍无法量产；2031 收入约 $143B，退出倍数 3.5x。"
+    },
+    {
+      "name": "base",
+      "probability": 0.45,
+      "segments": [
+        {"name": "Tesla", "base_revenue": 107000000000, "revenue_cagr": 0.18, "exit_ev_sales": 6.0}
+      ],
+      "rationale": "汽车企稳、储能 20%+ 增长、Robotaxi 与 FSD 订阅贡献增量；2031 收入约 $245B，退出倍数 6x。"
+    },
+    {
+      "name": "bull",
+      "probability": 0.25,
+      "segments": [
+        {"name": "Tesla", "base_revenue": 107000000000, "revenue_cagr": 0.28, "exit_ev_sales": 9.0}
+      ],
+      "rationale": "Robotaxi 规模商业化、Optimus 出货、FSD 渗透率大幅提升；2031 收入约 $376B，退出倍数 9x。"
+    }
+  ]
+}

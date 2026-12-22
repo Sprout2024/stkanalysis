@@ -300,13 +300,86 @@ hr {
   th, td { padding: 7px 8px; }
 }
 
+/* 打印版：缩小字号、收紧间距，优先保证 A4 页数与可读性 */
+@page { size: A4; margin: 11mm 12mm 12mm; }
+
 @media print {
-  body { background: #fff; }
-  .page { box-shadow: none; border: 0; margin: 0; width: 100%; padding: 0; }
-  .no-print { display: none !important; }
-  h2, h3 { break-after: avoid; }
-  table, pre, blockquote { break-inside: avoid; }
-  a { color: inherit; text-decoration: underline; }
+  html, body {
+    background: #fff !important;
+    color: #111;
+    font-size: 10pt;
+    line-height: 1.42;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    box-shadow: none;
+    border: 0;
+    margin: 0;
+    width: 100%;
+    max-width: none;
+    padding: 0;
+  }
+  .no-print, .actions, button { display: none !important; }
+
+  .report-header {
+    border-bottom-width: 2px;
+    padding-bottom: 7px;
+    margin-bottom: 11px;
+  }
+  .eyebrow { font-size: 7.5pt; margin-bottom: 3px; letter-spacing: 0.12em; }
+  h1 { font-size: 19pt; line-height: 1.18; margin: 0 0 6px; }
+  h2 { font-size: 13pt; line-height: 1.22; margin: 14px 0 5px; padding-bottom: 3px; }
+  h3 { font-size: 11pt; line-height: 1.25; margin: 10px 0 4px; }
+  h4 { font-size: 10pt; line-height: 1.3; margin: 8px 0 3px; }
+  p { margin: 3px 0; orphans: 2; widows: 2; }
+  main > p:first-of-type { font-size: 10pt; }
+
+  .meta { gap: 4px; margin-top: 2px; }
+  .chip, .badge { font-size: 7.5pt; padding: 1px 6px; line-height: 1.3; }
+
+  .toc {
+    margin: 7px 0 10px;
+    padding: 5px 8px;
+    border-radius: 6px;
+  }
+  .toc-title { font-size: 8pt; margin-bottom: 3px; }
+  .toc > ul { columns: 3; column-gap: 16px; }
+  .toc li { font-size: 8.5pt; margin: 0; line-height: 1.3; }
+
+  blockquote {
+    margin: 6px 0;
+    padding: 5px 8px;
+    border-left-width: 3px;
+  }
+  blockquote p { margin: 2px 0; }
+
+  ul, ol { padding-left: 16px; margin: 3px 0 5px; }
+  li { margin: 1px 0; line-height: 1.35; }
+
+  .table-wrap { margin: 5px 0 8px; overflow: visible; }
+  table { font-size: 8.2pt; line-height: 1.22; break-inside: auto; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  th, td { padding: 2px 4px; }
+  th { font-size: 8pt; }
+  td, th { word-break: break-word; }
+
+  code { font-size: 8pt; padding: 0 2px; }
+  pre {
+    font-size: 8pt;
+    line-height: 1.28;
+    padding: 6px 8px;
+    margin: 5px 0 8px;
+    break-inside: avoid;
+  }
+
+  hr { margin: 10px 0; }
+  .report-footer { margin-top: 14px; padding-top: 6px; font-size: 7.5pt; }
+
+  h2, h3, h4 { break-after: avoid; }
+  pre, blockquote { break-inside: avoid; }
+  a { color: inherit; text-decoration: none; }
 }
 </style>
 </head>
@@ -317,7 +390,7 @@ hr {
     <h1>Netflix, Inc.（NFLX）研究笔记</h1>
     <div class="meta">
       <span class="badge draft">待复核</span>
-      <span class="chip">代码 NFLX</span><span class="chip">研究员 lead</span><span class="chip">市场 / 行业 美股 · 流媒体与娱乐</span><span class="chip">生成 2026-12-13 12:18</span>
+      <span class="chip">代码 NFLX</span><span class="chip">研究员 lead</span><span class="chip">市场 / 行业 美股 · 流媒体与娱乐</span><span class="chip">生成 2026-12-22 16:07</span>
     </div>
     <div class="actions no-print">
       <button type="button" onclick="window.print()">打印 / 保存 PDF</button>
@@ -335,7 +408,7 @@ hr {
 </nav>
   <main>
 <blockquote>
-<p>本笔记是研究过程记录；完整结论、估值与风险见 <a href="2026-12-11-研究报告.html">NFLX 研究报告</a>。</p>
+<p>本笔记是研究过程记录；完整结论、双轨估值与风险见 <a href="2026-12-14-研究报告-v1.1.html">NFLX 研究报告 v1.1</a>（历史版本：<a href="2026-12-11-研究报告.html">v1.0</a>）。</p>
 </blockquote>
 <div class="table-wrap"><table>
 <thead>
@@ -347,7 +420,7 @@ hr {
 <tbody>
 <tr>
 <td>研究日期</td>
-<td>2026-12-11</td>
+<td>2026-12-14（v1.1）</td>
 </tr>
 <tr>
 <td>研究员</td>
@@ -359,11 +432,11 @@ hr {
 </tr>
 <tr>
 <td>当前价格 / 市值</td>
-<td>$59.99 / $246.3B</td>
+<td>$60.11 / $246.8B</td>
 </tr>
 <tr>
 <td>股票池状态</td>
-<td>研究池（<code>close</code>）</td>
+<td>研究池（基准 <code>close</code>、AI 轨 <code>buy</code>）</td>
 </tr>
 <tr>
 <td>一句话生意</td>
@@ -373,24 +446,25 @@ hr {
 </table></div>
 <h2 id="_1">结论摘要</h2>
 <ul>
-<li>深度评分 <strong>85/100</strong>；中性价值 <strong>$68.49</strong>，要求缓冲 15%，买入价 <strong>$58.22</strong>；</li>
-<li>现价 $59.99，安全边际 12.4%，状态 <code>close</code>（高于买入价 3.0%）；</li>
-<li>TTM 收入 $49.73B、经营利润率 31.3%、FCF $11.38B、净负债/EBIT 0.28x；</li>
-<li>2026 年 9M 回购 $10.78B，稀释股数同比 -3.3%；</li>
-<li>核心变量：收入增速从 16% 降到 12%，广告层与 engagement 能否接力；</li>
-<li>结论：等待 ≤ $58.22，或 Q4 证明广告/engagement 超预期后重估。</li>
+<li>评分 <strong>84/100</strong>（基准）；AI 情景若被采纳为基准则 91。</li>
+<li>基准：中性 $68.49，买入价 <strong>$58.22</strong>，现价 $60.11 高 3.2%，<code>close</code>，IRR 9.24%。</li>
+<li>AI 情景（利润率 +2pp）：中性 <strong>$72.36</strong>，买入价 <strong>$61.51</strong>，现价低 2.3%，<code>buy</code>，IRR 9.58%。</li>
+<li>关键修正：TTM FCF $11.38B 含 <strong>$2.8B WBD 终止费</strong>，剔除后 <strong>$8.58B</strong>、FCF 利润率 17.2%、收益率 3.5%。</li>
+<li>AI 要让 $60.11 进入买入区间，需要 <strong>≥1.5pp 可持续经营利润率</strong>（内容摊销/收入 36.4% → 约 35%）。</li>
 </ul>
 <h2 id="_2">未解决问题</h2>
 <ol>
-<li>公司不再披露订阅数，engagement 只能用收入与第三方数据间接验证；</li>
-<li>2026 年 9M 回购均价是否理性，需核对 10-Q；</li>
-<li>2026Q4 内容摊销/营销的季节性幅度。</li>
+<li>AI 降本能否在 2027–2029 兑现 ≥1.5pp 利润率（公司尚无量化披露）；</li>
+<li>AI 是全行业降本，竞争/工会/版权是否把节省还回去；</li>
+<li>Q4 2027-01-20 财报能否给出内容摊销/收入、margin 指引、内容支出增速、量化口径四条中的 ≥3 条；</li>
+<li>2026 年 9M 回购 $10.78B 的均价是否理性；</li>
+<li>收入增速 2027 能否守住 8%。</li>
 </ol>
 <h2 id="_3">下一步</h2>
 <ul>
-<li><span class="check">☐</span> 2027-01-20 Q4/FY2026 财报后更新收入增速、广告、FCF 与回购；</li>
-<li><span class="check">☐</span> 核对内容摊销政策与内容资产；</li>
-<li><span class="check">☐</span> 价格触发 ≤ $58.22 时复核。</li>
+<li><span class="check">☐</span> 2027-01-20 Q4/FY2026 财报：按 §4.5 四条清单逐项核对；</li>
+<li><span class="check">☐</span> 满足 ≥3 条 → 把 AI 情景升级为基准，加仓至 2/3；≤2 条 → 回基准轨、保留 1/3 不加；</li>
+<li><span class="check">☐</span> 价格 ≤$58.22（基准）或 ≤$61.51（AI 轨）时复核。</li>
 </ul>
 <h2 id="_4">版本历史</h2>
 <div class="table-wrap"><table>
@@ -404,6 +478,12 @@ hr {
 </thead>
 <tbody>
 <tr>
+<td>v1.1</td>
+<td>2026-12-14</td>
+<td>lead</td>
+<td>AI 内容成本情景、双轨买入价、FCF 一次性项修正</td>
+</tr>
+<tr>
 <td>v1.0</td>
 <td>2026-12-11</td>
 <td>lead</td>
@@ -413,8 +493,8 @@ hr {
 </table></div>
   </main>
   <footer class="report-footer">
-    <p>本报告由 Markdown 源文件自动渲染生成，源文件：<code>research/NFLX/2026-12-11-研究笔记.md</code>。</p>
-    <p>数据与估值有明确截止日；报告不构成投资建议。生成时间：2026-12-13 12:18。</p>
+    <p>本报告由 Markdown 源文件自动渲染生成，源文件：<code>research/NFLX/2026-12-14-研究笔记.md</code>。</p>
+    <p>数据与估值有明确截止日；报告不构成投资建议。生成时间：2026-12-22 16:07。</p>
   </footer>
 </div>
 </body>

@@ -1,0 +1,250 @@
+{
+  "record_type": "position_opening",
+  "version": "v1.0",
+  "record_date": "2026-12-22",
+  "status": "pending_review",
+  "append_only": true,
+  "ticker": "NFLX",
+  "company": "Netflix, Inc.",
+  "market": "NASDAQ",
+  "currency": "USD",
+  "capital_pool_usd": 500000,
+  "capital_pool_confirmed": true,
+  "account": "personal_long_term_capital",
+  "leverage": false,
+  "redeemable": false,
+  "position": {
+    "shares": 400,
+    "avg_cost": 60.0,
+    "cost_basis_usd": 24000.0,
+    "fees_usd": 0.0,
+    "weight_pct": 4.8,
+    "target_weight_pct": 4.75,
+    "max_weight_pct": 6.0,
+    "max_cost_usd": 30000.0,
+    "pool": "持仓池",
+    "note": "按『一次性建到目标区间（4.5%–5.0%）』口径登记；高于研究报告 v1.1 的『首笔 ≤2%』指引 2.4 倍，属仓位口径偏差，待复核确认（方案 B 为减至 166 股/2.0%）"
+  },
+  "trade": {
+    "date": "2026-12-22",
+    "record_date": "2026-12-22",
+    "side": "buy",
+    "shares": 400,
+    "price_usd": 60.0,
+    "amount_usd": 24000.0,
+    "market_price_at_record_close_usd": 63.07,
+    "discount_to_close_pct": -4.87,
+    "note": "成交价 $60.00 低于 2026-12-21 收盘 $63.07 约 4.9%；若为盘前/限价成交，请以券商对账单为准，并在追加记录中更正；费用按 0 计（未含佣金，如有按账单补记）"
+  },
+  "add_ladder": [
+    {
+      "tier": 1,
+      "trigger": "60.00",
+      "shares": 400,
+      "cumulative_shares": 400,
+      "cumulative_cost_usd": 24000.0,
+      "weight_pct": 4.8,
+      "status": "executed",
+      "note": "AI 情景轨买入区内（≤61.51）、基准轨买入区外（>58.22）；MOS 基准 12.39% / AI 17.08%"
+    },
+    {
+      "tier": "q4_gate",
+      "trigger": "<=61.51 且 2027-01-20 四条清单 ≥3 条成立",
+      "shares": 100,
+      "cumulative_shares": 500,
+      "cumulative_cost_usd": 30000.0,
+      "weight_pct": 6.0,
+      "status": "planned",
+      "note": "剩余额度仅 $6,000（约 100 股）；未通过 Q4 验证前不得使用"
+    },
+    {
+      "tier": "cap",
+      "trigger": null,
+      "shares": null,
+      "cumulative_shares": 500,
+      "cumulative_cost_usd": 30000.0,
+      "weight_pct": 6.0,
+      "status": "hard_cap"
+    }
+  ],
+  "trim_rule": {
+    "condition": "2027-01-20 Q4 验证清单 ≤2 条成立",
+    "action": "减至 166 股（$9,960，1.99%），回到基准轨（买入价 ≤$58.22）",
+    "record": "新建带日期的减仓记录，不覆盖本记录"
+  },
+  "valuation_anchor": {
+    "bear_usd": 43.48,
+    "base_usd": 68.49,
+    "bull_usd": 82.95,
+    "ai_bear_usd": 45.01,
+    "ai_base_usd": 72.36,
+    "ai_bull_usd": 83.24,
+    "required_buffer": 0.15,
+    "predictability": "high",
+    "capital_profile": "permanent",
+    "buy_price_base_usd": 58.22,
+    "buy_price_ai_usd": 61.51,
+    "deep_value_usd": 36.96,
+    "margin_of_safety_base": 0.1239,
+    "margin_of_safety_ai": 0.1708,
+    "entry_vs_buy_base_pct": 0.0306,
+    "entry_vs_buy_ai_pct": -0.0246,
+    "implied_irr_base": 0.0925,
+    "implied_irr_ai": 0.0959,
+    "hurdle": 0.085,
+    "discount_rate": 0.085,
+    "terminal_growth": 0.03
+  },
+  "thesis": [
+    {
+      "id": 1,
+      "statement": "AI 降本带来 1.5–2pp 可持续经营利润率",
+      "evidence": "FY2025 内容摊销 $16.42B / 收入 $45.18B（36.4%）；AI 应用于后期/VFX/配音/本地化/素材",
+      "kpi": [
+        "content_amortization_to_revenue<=0.355",
+        "operating_margin_guide>=0.34"
+      ],
+      "falsifier": "2027 经营利润率 <33%，或内容摊销/收入上升 >1pp"
+    },
+    {
+      "id": 2,
+      "statement": "收入仍维持中个位数以上增长",
+      "evidence": "2026 年 9M 收入 +13.7%，Q3 +11.9%",
+      "kpi": [
+        "revenue_growth>=0.08"
+      ],
+      "falsifier": "连续两季收入增速 <5%"
+    },
+    {
+      "id": 3,
+      "statement": "剔除一次性后现金质量与回购支撑每股价值",
+      "evidence": "剔除 WBD $2.8B 终止费后 FCF $8.58B；9M 回购 $10.78B；股本 -3.3%",
+      "kpi": [
+        "fcf_ex_oneoff>=7.5bn",
+        "share_count_declining"
+      ],
+      "falsifier": "剔除后 FCF <$7.5B 且回购停止"
+    },
+    {
+      "id": 4,
+      "statement": "估值已反映增速放缓，AI 期权未被定价",
+      "evidence": "核心 P/E 20.1x、EV/EBIT 16.1x；较 52 周高点 -44.8%",
+      "kpi": [
+        "core_pe<=22",
+        "implied_irr>=0.085"
+      ],
+      "falsifier": "价格 >$72 且基本面未改善"
+    }
+  ],
+  "entry_gates": {
+    "price_ai": "<=61.51",
+    "price_base": "<=58.22",
+    "max_weight_pct": 6.0,
+    "q4_verification": "2027-01-20 四条清单 ≥3 条成立才可动用剩余 $6,000",
+    "portfolio_check": "NFLX ≤6% 成本上限；与现有持仓无 3pp 以上 IRR 差距的替代标的"
+  },
+  "business_gates": [
+    "连续两季收入增速 <5% → 停止加仓",
+    "2027 经营利润率 <33% 或内容摊销/收入上升 >1pp → 减至 2%",
+    "剔除一次性 FCF <$7.5B 且回购停止 → 复核减仓",
+    "高价大并购（>市值 10%）或重大内容会计问题 → 复核清仓"
+  ],
+  "risk_budget": {
+    "stress_price_usd": 43.48,
+    "stress_drop_pct": -0.2753,
+    "impact_now_pct": -1.32,
+    "impact_if_trim_2pct": -0.55,
+    "upside_base_pct": 0.68,
+    "upside_ai_pct": 0.99
+  },
+  "holding_terms": {
+    "horizon_years": "5-10",
+    "minimum_hold_years": 3,
+    "stop_loss": false,
+    "sell_only_on_fundamentals": true,
+    "leverage": false
+  },
+  "sell_conditions": [
+    {
+      "id": "S1",
+      "condition": "收入连续两季 <5% 且经营利润率 <28%",
+      "action": "复核减仓/清仓"
+    },
+    {
+      "id": "S2",
+      "condition": "2027 经营利润率 <33%，或内容摊销/收入上升 >1pp",
+      "action": "减至 2%，回到基准轨"
+    },
+    {
+      "id": "S3",
+      "condition": "剔除一次性 FCF <$7.5B 且回购停止",
+      "action": "减仓"
+    },
+    {
+      "id": "S4",
+      "condition": "重大内容会计/披露问题，或高价大并购",
+      "action": "清仓"
+    },
+    {
+      "id": "S5",
+      "condition": "价格 ≥$120 且出现 IRR 高 ≥3pp 的替代标的",
+      "action": "复核减仓"
+    }
+  ],
+  "review_calendar": [
+    {
+      "date": "2027-01-20",
+      "event": "2026Q4/FY2026 财报；Q4 四条验证清单",
+      "owner": "lead"
+    },
+    {
+      "date": "2027-04-20",
+      "event": "2027Q1 财报",
+      "owner": "lead"
+    },
+    {
+      "date": "2027-07-20",
+      "event": "2027Q2 财报",
+      "owner": "lead"
+    },
+    {
+      "date": "2027-10-20",
+      "event": "2027Q3 财报；年度复检 AI 降本兑现",
+      "owner": "lead"
+    }
+  ],
+  "evidence_hashes": {
+    "configs/NFLX.json": "19f304a7d895a53189ca8c6b549fdb85c1c2ad978e3c7c1730d13cd114a535bf",
+    "configs/NFLX-ai.json": "e9c7d6cce30c69162540d60dbf0ad7efcc55fa0bbb8409a8b5011b4fd387dee7",
+    "research/NFLX/data/valuation.json": "c8d437d2ca67bf72d4a0ddf6a6c6459477b518bef579832d6fa55facab73c510",
+    "research/NFLX/data/valuation-ai.json": "ae81821ee2dbc7ff626fd572c7bb04f37724d382175b09bd82b51f54695c6a11",
+    "research/NFLX/2026-12-14-研究报告-v1.1.md": "54bf44cf34e3e9bf7dabc4656a2a117ceae78d6f12eee62401e4efa660ec65d3",
+    "reports/NFLX-20261222-建仓评估报告.md": "6372b1c27384c22a95b34398d3f8a87be245eb520114098b6c79cc5b9203872c"
+  },
+  "signatories": {
+    "decision_maker": {
+      "name": "account_holder",
+      "date": "2026-12-22",
+      "status": "signed"
+    },
+    "reviewer": {
+      "name": "daniel",
+      "date": null,
+      "status": "pending"
+    }
+  },
+  "review": {
+    "reviewer": "daniel",
+    "date": null,
+    "result": "pending",
+    "scope": [
+      "trade",
+      "position_size_deviation",
+      "valuation_anchor",
+      "add_ladder",
+      "trim_rule",
+      "holding_terms",
+      "sell_conditions"
+    ]
+  }
+}

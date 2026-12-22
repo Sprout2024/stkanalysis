@@ -1,0 +1,224 @@
+公司名称,股票代码,所属指数,一句话公司介绍
+Apple Inc.,AAPL,NASDAQ-100 & S&P 500,全球消费电子、软件及数字服务巨头，核心产品包括 iPhone、Mac、iPad 及可穿戴设备。
+Microsoft Corporation,MSFT,NASDAQ-100 & S&P 500,全球领先的云计算（Azure）、操作系统（Windows）、办公软件及企业级 AI 服务提供商。
+NVIDIA Corporation,NVDA,NASDAQ-100 & S&P 500,全球人工智能计算与图形处理器（GPU）领导者，主导数据中心 AI 芯片市场。
+"Amazon.com, Inc.",AMZN,NASDAQ-100 & S&P 500,全球最大电子商务零售平台及云计算（AWS）基础设施服务龙头。
+Space Exploration Technologies Corp.,SPCX,NASDAQ-100,埃隆·马斯克创立的商业航天与星链（Starlink）卫星互联网巨头。
+"Meta Platforms, Inc.",META,NASDAQ-100 & S&P 500,全球最大社交媒体集团，旗下拥有 Facebook、Instagram、WhatsApp 及元宇宙硬件业务。
+Alphabet Inc. (Class A),GOOGL,NASDAQ-100 & S&P 500,谷歌（Google）母公司，业务涵盖全球最大搜索引擎、YouTube 视频、安卓系统及谷歌云。
+Broadcom Inc.,AVGO,NASDAQ-100 & S&P 500,全球领先的半导体与基础设施软件供应商，核心产品涵盖定制 AI 芯片及网络通信芯片。
+"Tesla, Inc.",TSLA,NASDAQ-100 & S&P 500,全球领先的纯电动汽车（EV）、储能电池系统及自动驾驶人工智能科技公司。
+Walmart Inc.,WMT,NASDAQ-100 & S&P 500,全球营收规模最大的连锁零售超市与仓储会员店（山姆会员店）巨头。
+"Micron Technology, Inc.",MU,NASDAQ-100 & S&P 500,全球领先的存储芯片制造商，核心产品包括 DRAM 内存、NAND 闪存及高带宽内存（HBM）。
+"Advanced Micro Devices, Inc.",AMD,NASDAQ-100 & S&P 500,高性能处理器（CPU）、显卡（GPU）及数据中心 AI 加速器设计制造商。
+ASML Holding N.V.,ASML,NASDAQ-100,全球唯一极紫外（EUV）光刻机供应商，半导体先进制程制造的核心设备龙头。
+Costco Wholesale Corporation,COST,NASDAQ-100 & S&P 500,全球会员制仓储式零售连锁超市龙头，以高性价比大包装商品闻名。
+"Cisco Systems, Inc.",CSCO,NASDAQ-100 & S&P 500,全球网络通信设备（路由器、交换机）及企业网络安全基础设施龙头。
+Palantir Technologies Inc.,PLTR,NASDAQ-100 & S&P 500,专注于大数据分析与人工智能操作系统的软件公司，服务于政府国防与商业机构。
+"Palo Alto Networks, Inc.",PANW,NASDAQ-100 & S&P 500,全球领先的企业级网络安全防火墙与零信任云安全解决方案提供商。
+Intel Corporation,INTC,NASDAQ-100 & S&P 500,老牌个人电脑与服务器处理器（x86 架构）芯片设计及晶圆制造企业。
+Amgen Inc.,AMGN,NASDAQ-100 & S&P 500,全球历史最悠久的独立生物技术公司之一，专注于肿瘤、心血管及骨科生物药。
+Texas Instruments Incorporated,TXN,NASDAQ-100 & S&P 500,全球领先的模拟芯片与嵌入式处理器制造商，产品广泛应用于工业与汽车电子。
+"CrowdStrike Holdings, Inc.",CRWD,NASDAQ-100 & S&P 500,基于云原生架构的终端网络安全与威胁情报防护龙头企业。
+"Netflix, Inc.",NFLX,NASDAQ-100 & S&P 500,全球流媒体视频订阅服务龙头及原创影视内容制作巨头。
+Qualcomm Incorporated,QCOM,NASDAQ-100 & S&P 500,全球无线通信技术与移动处理器（骁龙系列）芯片设计龙头。
+Intuit Inc.,INTU,NASDAQ-100 & S&P 500,为中小企业与个人提供财务、税务及会计软件（TurboTax、QuickBooks）的科技公司。
+"Applied Materials, Inc.",AMAT,NASDAQ-100 & S&P 500,全球最大的半导体制造设备与材料工程解决方案供应商之一。
+Lam Research Corporation,LRCX,NASDAQ-100 & S&P 500,专注于半导体晶圆制造刻蚀与沉积设备的核心供应商。
+KLA Corporation,KLAC,NASDAQ-100 & S&P 500,全球半导体制造工艺控制与良率检测设备领导者。
+Adobe Inc.,ADBE,NASDAQ-100 & S&P 500,全球创意设计软件（Photoshop、Premiere）与数字文档（PDF）解决方案龙头。
+Booking Holdings Inc.,BKNG,NASDAQ-100 & S&P 500,全球最大的在线旅游预订集团，旗下拥有 Booking.com、Agoda 及 Priceline。
+"PepsiCo, Inc.",PEP,NASDAQ-100 & S&P 500,全球饮料与休闲食品双料巨头，旗下拥有百事可乐、乐事薯片及桂格麦片。
+"T-Mobile US, Inc.",TMUS,NASDAQ-100 & S&P 500,美国市值最高的无线通信运营商，拥有全美覆盖最广的 5G 移动网络。
+"Intuitive Surgical, Inc.",ISRG,NASDAQ-100 & S&P 500,全球微创手术机器人（达芬奇手术系统）研发与制造绝对龙头。
+Vertex Pharmaceuticals Incorporated,VRTX,NASDAQ-100 & S&P 500,专注于囊性纤维化、基因编辑疗法及非阿片类镇痛药的生物制药公司。
+"Regeneron Pharmaceuticals, Inc.",REGN,NASDAQ-100 & S&P 500,专注于眼科、免疫及肿瘤单克隆抗体药物研发的生物科技公司。
+Arm Holdings plc,ARM,NASDAQ-100,全球移动设备与低功耗芯片架构（RISC）核心知识产权（IP）授权商。
+Honeywell International Inc.,HON,NASDAQ-100 & S&P 500,多元化高科技工业制造巨头，业务涵盖航空航天、楼宇自控及工业自动化。
+Comcast Corporation,CMCSA,NASDAQ-100 & S&P 500,美国最大的有线电视与家庭宽带网络运营商，旗下拥有 NBC 环球影视集团。
+"Analog Devices, Inc.",ADI,NASDAQ-100 & S&P 500,高性能模拟、混合信号和数字信号处理（DSP）集成电路设计制造商。
+"Automatic Data Processing, Inc.",ADP,NASDAQ-100 & S&P 500,全球最大的人力资源管理（HCM）软件与企业薪酬外包服务提供商。
+Starbucks Corporation,SBUX,NASDAQ-100 & S&P 500,全球最大的现磨咖啡连锁品牌与精品咖啡零售商。
+"Mondelez International, Inc.",MDLZ,NASDAQ-100 & S&P 500,全球知名零食与烘焙食品巨头，旗下拥有奥利奥、趣多多、吉百利等品牌。
+"Gilead Sciences, Inc.",GILD,NASDAQ-100 & S&P 500,全球领先的生物制药公司，在抗病毒（HIV、肝炎）及肿瘤细胞疗法领域领先。
+AppLovin Corporation,APP,NASDAQ-100,专注于移动应用营销变现与 AI 广告引擎技术的移动互联网科技公司。
+"Synopsys, Inc.",SNPS,NASDAQ-100 & S&P 500,全球排名第一的电子设计自动化（EDA）软件与芯片接口 IP 供应商。
+"Cadence Design Systems, Inc.",CDNS,NASDAQ-100 & S&P 500,全球核心电子设计自动化（EDA）软件与系统仿真解决方案提供商。
+"Marvell Technology, Inc.",MRVL,NASDAQ-100,专注于数据中心定制化 AI 芯片、高速光电互联与存储控制器的半导体企业。
+Cintas Corporation,CTAS,NASDAQ-100 & S&P 500,北美最大的企业制服租赁、商业设施清洁及安全急救用品服务商。
+"O'Reilly Automotive, Inc.",ORLY,NASDAQ-100 & S&P 500,美国领先的汽车售后零配件、工具及专业维修用品零售连锁集团。
+"PayPal Holdings, Inc.",PYPL,NASDAQ-100 & S&P 500,全球领先的在线数字钱包与跨境电商第三方支付平台（含 Venmo）。
+"Airbnb, Inc.",ABNB,NASDAQ-100 & S&P 500,全球知名的民宿短租与特色旅行体验在线预订平台。
+"DoorDash, Inc.",DASH,NASDAQ-100,美国市场份额第一的本地生活外卖配送与即时零售物流平台。
+"MercadoLibre, Inc.",MELI,NASDAQ-100,拉丁美洲最大的电子商务平台与数字金融科技（Mercado Pago）巨头。
+"Workday, Inc.",WDAY,NASDAQ-100,专注于企业级云端人力资源管理（HR）与财务规划软件的 SaaS 龙头。
+"Autodesk, Inc.",ADSK,NASDAQ-100 & S&P 500,全球建筑工程、制造业与数字传媒三维设计软件（AutoCAD）领导者。
+"Fortinet, Inc.",FTNT,NASDAQ-100 & S&P 500,全球领先的综合网络安全设备（FortiGate 防火墙）与安全网络融合方案商。
+"Roper Technologies, Inc.",ROP,NASDAQ-100 & S&P 500,专注于垂直行业专业应用软件与工程技术产品的多元化科技控股集团。
+NXP Semiconductors N.V.,NXPI,NASDAQ-100 & S&P 500,全球领先的汽车电子芯片、微控制器（MCU）及安全互联解决方案供应商。
+PACCAR Inc,PCAR,NASDAQ-100 & S&P 500,全球知名的重型商用卡车设计制造商，旗下拥有 Kenworth、Peterbilt 等品牌。
+CSX Corporation,CSX,NASDAQ-100 & S&P 500,美国东部地区核心的一级铁路货运与多式联运物流基础设施运营商。
+"American Electric Power Company, Inc.",AEP,NASDAQ-100 & S&P 500,美国大型电力公用事业集团，拥有全美规模领先的输电网络基础设施。
+Constellation Energy Corporation,CEG,NASDAQ-100 & S&P 500,美国最大的零碳清洁能源发电商，拥有全美最大规模的核电站运营资产。
+Exelon Corporation,EXC,NASDAQ-100 & S&P 500,美国服务用户数量最多的受监管电力与天然气输送公用事业公司。
+Xcel Energy Inc.,XEL,NASDAQ-100 & S&P 500,美国中西部及西部主要电力与天然气公用事业供应商，积极布局风电转型。
+Keurig Dr Pepper Inc.,KDP,NASDAQ-100 & S&P 500,北美大型饮料与咖啡机制造商，旗下拥有 Dr Pepper 碳酸饮料及 Keurig 胶囊咖啡。
+The Kraft Heinz Company,KHC,NASDAQ-100 & S&P 500,全球大型包装食品与调味品巨头，旗下拥有亨氏番茄酱及卡夫奶酪等品牌。
+Monster Beverage Corporation,MNST,NASDAQ-100 & S&P 500,全球领先的能量功能饮料品牌运营商，核心产品为魔爪（Monster Energy）。
+"Ross Stores, Inc.",ROST,NASDAQ-100 & S&P 500,美国最大的品牌折扣服装与家居百货零售连锁（Off-Price）运营商之一。
+Fastenal Company,FAST,NASDAQ-100 & S&P 500,北美领先的工业紧固件、建筑五金及制造工厂 MRO 耗材分销供应链企业。
+"Copart, Inc.",CPRT,NASDAQ-100 & S&P 500,全球最大的在线事故车及二手车拍卖交易平台，主要服务保险公司与车商。
+"Paychex, Inc.",PAYX,NASDAQ-100 & S&P 500,专注于为中小型企业提供薪酬发放、人力资源及员工福利外包服务的软件商。
+"Verisk Analytics, Inc.",VRSK,NASDAQ-100 & S&P 500,专注于为财产保险与能源行业提供风险评估数据分析与预测模型的服务商。
+Cognizant Technology Solutions Corp.,CTSH,NASDAQ-100 & S&P 500,全球大型信息技术（IT）咨询、数字工程与商业流程外包服务公司。
+Electronic Arts Inc.,EA,NASDAQ-100 & S&P 500,全球知名的互动娱乐视频游戏发行商，代表作包括 EA Sports FC、Apex 英雄等。
+"Take-Two Interactive Software, Inc.",TTWO,NASDAQ-100 & S&P 500,全球顶级视频游戏开发发行商，旗下拥有 Rockstar（GTA 系列）与 2K 游戏。
+Microchip Technology Incorporated,MCHP,NASDAQ-100 & S&P 500,全球领先的微控制器（MCU）、混合信号与模拟半导体解决方案供应商。
+ON Semiconductor Corporation,ON,NASDAQ-100 & S&P 500,专注于汽车电动化（碳化硅功率器件）与智能感知芯片的半导体制造商。
+GlobalFoundries Inc.,GFS,NASDAQ-100,全球主要特色工艺晶圆代工企业之一，专注射频、电源管理与汽车芯片制造。
+"Alnylam Pharmaceuticals, Inc.",ALNY,NASDAQ-100,全球 RNAi（RNA 干扰）创新疗法生物制药领域的绝对先驱与领导者。
+AstraZeneca PLC,AZN,NASDAQ-100,英瑞跨国大型生物制药巨头，在肿瘤靶向药、心血管及呼吸系统药物领域领先。
+Biogen Inc.,BIIB,NASDAQ-100 & S&P 500,专注于神经系统疾病（阿尔茨海默病、多发性硬化症）的生物科技企业。
+"DexCom, Inc.",DXCM,NASDAQ-100 & S&P 500,全球领先的实时持续葡萄糖监测（CGM）医疗器械研发与制造商。
+"IDEXX Laboratories, Inc.",IDXX,NASDAQ-100 & S&P 500,全球宠物医疗诊断设备、兽医实验室检测及动物健康软件领导者。
+GE HealthCare Technologies Inc.,GEHC,NASDAQ-100 & S&P 500,全球领先的医学影像设备（CT、核磁共振、超声）与精准医疗诊断集团。
+Baker Hughes Company,BKR,NASDAQ-100 & S&P 500,全球大型油田技术服务、能源工业设备及碳捕集能源转型解决方案提供商。
+"Diamondback Energy, Inc.",FANG,NASDAQ-100 & S&P 500,专注于美国二叠纪盆地（Permian Basin）的独立石油与天然气勘探开发商。
+"CoStar Group, Inc.",CSGP,NASDAQ-100 & S&P 500,全球商业地产信息数据、市场分析及在线房产交易平台（Apartments.com）龙头。
+"Old Dominion Freight Line, Inc.",ODFL,NASDAQ-100 & S&P 500,美国运营效率最高的零担货运（LTL）公路卡车物流承运商之一。
+"Axon Enterprise, Inc.",AXON,NASDAQ-100 & S&P 500,泰瑟电击枪（TASER）、执法记录仪及警用云端数字证据管理平台龙头。
+"Zscaler, Inc.",ZS,NASDAQ-100,全球领先的云原生零信任网络安全访问（SSE/SASE）基础设施服务商。
+"Datadog, Inc.",DDOG,NASDAQ-100,基于云端的企业级 IT 基础设施可观测性、应用性能监控与安全分析平台。
+Atlassian Corporation,TEAM,NASDAQ-100,全球知名的团队协作与敏捷开发软件提供商，核心产品包括 Jira 和 Confluence。
+"MongoDB, Inc.",MDB,NASDAQ-100,全球领先的现代通用型非关系型（NoSQL）文档数据库云平台开发商。
+"Trade Desk, Inc.",TTD,NASDAQ-100,全球独立程序化数字广告需求方平台（DSP）龙头，主导联网电视广告投放。
+Lululemon Athletica Inc.,LULU,NASDAQ-100 & S&P 500,源自加拿大的高端瑜伽运动服饰与休闲运动生活方式品牌。
+"Warner Bros. Discovery, Inc.",WBD,NASDAQ-100 & S&P 500,全球大型影视娱乐传媒集团，拥有华纳兄弟影业、HBO、CNN 及流媒体 Max。
+"Charter Communications, Inc.",CHTR,NASDAQ-100 & S&P 500,美国大型有线电视宽带与无线移动通信服务运营商（旗下品牌 Spectrum）。
+PDD Holdings Inc.,PDD,NASDAQ-100,拼多多及跨境电商平台 Temu 母公司，主营社交电商与全球低价零售网络。
+"Astera Labs, Inc.",ALAB,NASDAQ-100,专注于数据中心 AI 服务器高速互联芯片（PCIe/CXL 重定时器）的半导体新星。
+"Anthropic, PBC",ANT,NASDAQ-100 (2026.12新纳入),全球领先的前沿人工智能安全研究与大语言模型（Claude 系列）开发公司。
+General Motors Company,GM,NASDAQ-100 (2026.12新纳入) & S&P 500,美国最大的传统与电动整车制造商之一，旗下拥有雪佛兰、凯迪拉克等品牌。
+Hilton Worldwide Holdings Inc.,HLT,NASDAQ-100 (2026.12新纳入) & S&P 500,全球规模最大的跨国酒店管理与特许经营集团之一（旗下拥有希尔顿、华尔道夫）。
+Kimberly-Clark Corporation,KMB,NASDAQ-100 (2026.12新纳入) & S&P 500,全球知名个人护理与卫生纸品巨头，旗下拥有好奇纸尿裤、舒洁面巾纸等品牌。
+Medline Inc.,MDLN,NASDAQ-100 (2026.12新纳入),美国最大的私营/新上市医疗外科耗材制造商与医院供应链分销巨头。
+Berkshire Hathaway Inc.,BRK.B,S&P 500,沃伦·巴菲特执掌的多元化控股集团，业务涵盖保险、铁路、能源及大规模股票投资。
+JPMorgan Chase & Co.,JPM,S&P 500,美国资产规模最大的商业银行与投资银行，涵盖零售银行、资产管理及投行业务。
+Visa Inc.,V,S&P 500,全球最大的电子支付网络运营商，连接全球银行、商户与持卡人进行资金清算。
+Mastercard Incorporated,MA,S&P 500,全球第二大跨国支付技术与信用卡清算网络公司。
+Bank of America Corporation,BAC,S&P 500,美国领先的综合性商业银行，提供消费银行、财富管理及企业投行服务。
+Wells Fargo & Company,WFC,S&P 500,美国主要零售与商业银行之一，专注于个人房贷、储蓄及商业银行业务。
+"The Goldman Sachs Group, Inc.",GS,S&P 500,全球顶级投资银行与资产管理机构，专长于并购咨询、证券承销与机构交易。
+Morgan Stanley,MS,S&P 500,全球知名投资银行与财富管理巨头，在机构证券与高净值客户理财领域领先。
+Citigroup Inc.,C,S&P 500,业务遍及全球百余个国家的跨国银行集团，专长于跨境企业金融与机构服务。
+"BlackRock, Inc.",BLK,S&P 500,全球资产管理规模（AUM）最大的投资管理集团，旗下拥有 iShares 安硕 ETF 品牌。
+American Express Company,AXP,S&P 500,全球高端信用卡发卡机构、旅游服务及闭环商业支付网络巨头。
+The Charles Schwab Corporation,SCHW,S&P 500,美国最大的零售证券经纪商与个人财富管理平台之一。
+S&P Global Inc.,SPGI,S&P 500,全球权威信用评级（标普评级）、金融市场数据及道琼斯指数提供商。
+The Progressive Corporation,PGR,S&P 500,美国领先的财产与意外伤害保险公司，尤其在汽车保险领域占据高市场份额。
+Chubb Limited,CB,S&P 500,全球最大的上市财产及责任保险公司之一，服务跨国企业与高净值个人。
+"Marsh & McLennan Companies, Inc.",MMC,S&P 500,全球最大的保险经纪、风险管理及企业管理咨询集团（旗下拥有美世、奥纬）。
+Moody's Corporation,MCO,S&P 500,全球三大信用评级机构之一及金融风险分析软件与数据提供商。
+"Intercontinental Exchange, Inc.",ICE,S&P 500,纽约证券交易所（NYSE）母公司，全球主要金融衍生品与大宗商品交易所运营商。
+CME Group Inc.,CME,S&P 500,芝加哥商品交易所集团，全球最大的金融期货与期权衍生品交易市场。
+Blackstone Inc.,BX,S&P 500,全球规模最大的另类资产管理机构，业务涵盖私募股权、商业地产及信贷投资。
+KKR & Co. Inc.,KKR,S&P 500,全球顶级私募股权投资（PE）与另类资产管理巨头。
+Capital One Financial Corporation,COF,S&P 500,美国领先的信用卡发行商与消费金融商业银行。
+Eli Lilly and Company,LLY,S&P 500,全球市值最高的制药巨头之一，核心产品涵盖 GLP-1 减重与糖尿病药物及肿瘤药。
+UnitedHealth Group Incorporated,UNH,S&P 500,美国最大的健康保险与医疗保健服务集团（旗下拥有 Optum 医疗技术部门）。
+Johnson & Johnson,JNJ,S&P 500,全球多元化医疗保健巨头，专注于创新制药与高端医疗器械领域。
+AbbVie Inc.,ABBV,S&P 500,全球大型生物制药公司，核心产品覆盖免疫学、肿瘤学及医美（保妥适）领域。
+"Merck & Co., Inc.",MRK,S&P 500,全球领先的跨国制药企业，核心产品包括肿瘤免疫药物（K药）及各类疫苗。
+Thermo Fisher Scientific Inc.,TMO,S&P 500,全球最大的科学仪器、实验室设备及生物制药研发试剂服务供应商。
+Abbott Laboratories,ABT,S&P 500,全球多元化医疗健康企业，核心业务包括血糖监测仪、心血管器械与婴儿营养品。
+Danaher Corporation,DHR,S&P 500,专注于生命科学仪器、医学诊断及生物技术工艺解决方案的科技集团。
+Pfizer Inc.,PFE,S&P 500,全球知名跨国制药企业，业务涵盖疫苗、抗感染、肿瘤及心血管创新药物。
+Stryker Corporation,SYK,S&P 500,全球领先的骨科植入物、手术导航设备及神经技术医疗器械制造商。
+Boston Scientific Corporation,BSX,S&P 500,专注于微创介入医疗器械（心脏起搏器、血管支架、内窥镜）的跨国企业。
+Medtronic plc,MDT,S&P 500,全球最大的独立医疗器械公司之一，产品涵盖心脏节律管理、神经调控与手术器械。
+Bristol-Myers Squibb Company,BMY,S&P 500,全球大型生物制药企业，专注于肿瘤免疫治疗、血液学及心血管创新药物。
+"Elevance Health, Inc.",ELV,S&P 500,美国领先的大型商业健康保险公司（原 Anthem），服务全美数千万参保人。
+The Cigna Group,CI,S&P 500,美国主要医疗保险与药品福利管理（PBM，旗下 Express Scripts）服务商。
+CVS Health Corporation,CVS,S&P 500,美国最大的连锁药店零售商、药品福利管理商及健康保险（安泰保险）集团。
+McKesson Corporation,MCK,S&P 500,北美规模最大的医药批发分销商与医疗供应链技术解决方案提供商。
+Zoetis Inc.,ZTS,S&P 500,全球最大的伴侣动物（宠物）与畜牧业疫苗、药品及诊断产品制造商。
+"Illumina, Inc.",ILMN,S&P 500 (2026.09重返),全球基因测序仪器与生命科学基因组学分析芯片绝对领导者。
+Oracle Corporation,ORCL,S&P 500,全球大型企业级数据库软件及云基础设施（OCI）服务提供商。
+"Salesforce, Inc.",CRM,S&P 500,全球排名第一的客户关系管理（CRM）云端企业软件服务商。
+"ServiceNow, Inc.",NOW,S&P 500,专注于企业级 IT 服务管理与数字化工作流自动化的云计算软件公司。
+Accenture plc,ACN,S&P 500,全球规模最大的信息技术（IT）咨询、数字化转型与企业外包服务公司。
+International Business Machines Corp.,IBM,S&P 500,老牌企业级混合云、人工智能咨询（watsonx）及大型主机系统服务商。
+"Uber Technologies, Inc.",UBER,S&P 500,全球最大的网约车出行、外卖配送（Uber Eats）及货运匹配平台。
+"Arista Networks, Inc.",ANET,S&P 500,专注于超大规模云数据中心与 AI 集群高速网络交换机的硬件软件龙头。
+Amphenol Corporation,APH,S&P 500,全球领先的电子及光纤连接器、高速互连线缆与传感器制造商（AI 服务器核心组件）。
+TE Connectivity plc,TEL,S&P 500,全球工业、汽车及数据中心连接器与传感器技术解决方案领导者。
+"Motorola Solutions, Inc.",MSI,S&P 500,全球公共安全关键任务无线对讲通信系统、指挥调度软件与视频安防龙头。
+Corning Incorporated,GLW,S&P 500,全球特种玻璃与光纤光缆领导者，核心产品包括大猩猩手机玻璃及数据中心光纤。
+Dell Technologies Inc.,DELL,S&P 500,全球领先的企业级 AI 服务器、存储阵列及个人电脑硬件基础设施供应商。
+Hewlett Packard Enterprise Company,HPE,S&P 500,专注于企业级边缘计算、混合云、高性能超算及网络设备的 IT 基础设施公司。
+HP Inc.,HPQ,S&P 500,全球主要个人电脑（PC）、办公打印机及 3D 打印解决方案制造商。
+Fidelity National Information Services,FIS,S&P 500,全球领先的银行核心系统、资本市场及企业支付金融科技软件服务商。
+"Fiserv, Inc.",FI,S&P 500,全球主要支付处理与金融服务技术提供商，旗下拥有商户收单系统 Clover。
+"The Home Depot, Inc.",HD,S&P 500,全球最大的家居建材、装修工具及园艺用品零售连锁集团。
+The Procter & Gamble Company,PG,S&P 500,全球最大的日用消费品巨头，旗下拥有帮宝适、汰渍、海飞丝、SK-II 等品牌。
+The Coca-Cola Company,KO,S&P 500,全球最大的非酒精饮料品牌与浓缩液供应商，产品覆盖碳酸饮料、果汁及茶饮。
+McDonald's Corporation,MCD,S&P 500,全球门店数量最多、品牌知名度最高的快餐连锁特许经营巨头。
+The Walt Disney Company,DIS,S&P 500,全球娱乐传媒巨头，业务涵盖主题乐园、影视制作（漫威、皮克斯）及流媒体 Disney+。
+Philip Morris International Inc.,PM,S&P 500,全球大型跨国烟草及新型加热不燃烧无烟气产品（IQOS）制造商。
+"Altria Group, Inc.",MO,S&P 500,美国本土最大的烟草公司，拥有万宝路（Marlboro）在美销售权及无烟产品业务。
+"NIKE, Inc.",NKE,S&P 500,全球最大的运动鞋服及体育用品设计、品牌运营企业。
+"Lowe's Companies, Inc.",LOW,S&P 500,美国第二大家居装修与建筑材料零售连锁企业。
+"The TJX Companies, Inc.",TJX,S&P 500,全球最大的服装与家居时尚品牌折扣零售连锁集团（拥有 T.J. Maxx 等品牌）。
+"Chipotle Mexican Grill, Inc.",CMG,S&P 500,北美领先的快速休闲（Fast-Casual）墨西哥风味连锁餐饮品牌。
+Target Corporation,TGT,S&P 500,美国大型综合百货与折扣零售连锁超市集团。
+Colgate-Palmolive Company,CL,S&P 500,全球领先的口腔护理（高露洁牙膏）、个人护理及宠物食品消费品公司。
+"Marriott International, Inc.",MAR,S&P 500,全球客房数量最多的跨国酒店集团（旗下拥有万豪、丽思卡尔顿、喜来登）。
+Royal Caribbean Cruises Ltd.,RCL,S&P 500,全球第二大跨国邮轮度假运营商（旗下拥有皇家加勒比国际邮轮等品牌）。
+Carnival Corporation & plc,CCL,S&P 500,全球载客量规模最大的跨国邮轮旅游集团（旗下拥有嘉年华、公主邮轮等）。
+Ford Motor Company,F,S&P 500,美国历史悠久的汽车制造商，核心产品包括 F 系列皮卡、商用车及电动车。
+"Yum! Brands, Inc.",YUM,S&P 500,全球大型快餐特许经营集团，旗下拥有肯德基（KFC）、必胜客及塔可钟。
+The Estée Lauder Companies Inc.,EL,S&P 500,全球高端护肤品、彩妆与香水美妆集团（旗下拥有雅诗兰黛、海蓝之谜、MAC）。
+General Electric Company (GE Aerospace),GE,S&P 500,全球商用与军用航空发动机设计制造绝对领导者。
+Caterpillar Inc.,CAT,S&P 500,全球最大的工程机械（挖掘机、推土机）、矿用设备及工业燃气轮机制造商。
+RTX Corporation,RTX,S&P 500,全球大型航空航天与国防科技集团（原雷神技术），涵盖普惠发动机与防空系统。
+Lockheed Martin Corporation,LMT,S&P 500,全球营收规模最大的国防军工承包商，核心产品包括 F-35 隐形战斗机与导弹系统。
+The Boeing Company,BA,S&P 500,全球两大民用干线客机制造商之一，同时也是美国核心国防与航天承包商。
+Union Pacific Corporation,UNP,S&P 500,美国西部覆盖范围最广的铁路货运物流基础设施运营商。
+"United Parcel Service, Inc.",UPS,S&P 500,全球规模最大的快递包裹递送与供应链综合物流服务商之一。
+FedEx Corporation,FDX,S&P 500,全球领先的航空速递、重货运输及跨境供应链物流服务巨头。
+Eaton Corporation plc,ETN,S&P 500,全球智能电力管理与数据中心配电设备（UPS、变压器）制造领导者。
+Deere & Company,DE,S&P 500,全球最大的农业机械（约翰迪尔拖拉机、收割机）及精准农业科技制造商。
+General Dynamics Corporation,GD,S&P 500,美国核心国防航空航天承包商，业务涵盖湾流公务机、核潜艇及主战坦克。
+Northrop Grumman Corporation,NOC,S&P 500,全球领先的航空航天与国防科技公司，专长于隐形轰炸机（B-21）及太空系统。
+GE Vernova Inc.,GEV,S&P 500,从通用电气分拆独立的全球电力能源设备巨头，涵盖燃气轮机、风电及电网技术。
+Trane Technologies plc,TT,S&P 500,全球领先的商用暖通空调（HVAC）、数据中心液冷与冷链温控系统制造商。
+Carrier Global Corporation,CARR,S&P 500,全球知名的智能气候与能源解决方案提供商，核心产品为开利空调与热泵系统。
+"Waste Management, Inc.",WM,S&P 500,北美最大的固体废弃物收集、垃圾填埋场运营与可再生资源回收环保巨头。
+3M Company,MMM,S&P 500,全球多元化工业材料与消费品科技公司，涵盖工业粘合剂、研磨材料及医疗耗材。
+Emerson Electric Co.,EMR,S&P 500,全球工业自动化软件、过程控制仪器及智能制造解决方案提供商。
+Exxon Mobil Corporation,XOM,S&P 500,全球最大的跨国油气能源巨头之一，业务涵盖石油勘探开采、炼化及化工。
+Chevron Corporation,CVX,S&P 500,美国第二大综合性能源公司，从事全球原油与天然气勘探、生产及燃料销售。
+ConocoPhillips,COP,S&P 500,全球规模最大的独立石油和天然气勘探与生产（E&P）公司之一。
+SLB (Schlumberger Limited),SLB,S&P 500,全球最大的油田技术服务公司，为全球油气开采提供钻井、测井与数字化方案。
+"EOG Resources, Inc.",EOG,S&P 500,美国领先的页岩油气勘探开发生产商，以低成本高回报油田运营著称。
+Marathon Petroleum Corporation,MPC,S&P 500,美国最大的石油炼化、成品油营销及中游管道运输能源公司。
+"The Williams Companies, Inc.",WMB,S&P 500,美国核心天然气基础设施公司，运营全美约三分之一天然气的跨州输送管道。
+"Kinder Morgan, Inc.",KMI,S&P 500,北美最大的能源基础设施运营商之一，拥有庞大的天然气与成品油管道网络。
+Linde plc,LIN,S&P 500,全球最大的工业气体（氧气、氮气、氢气）及工程解决方案供应商。
+"Air Products and Chemicals, Inc.",APD,S&P 500,全球领先的工业气体与清洁氢能源基础设施项目开发运营商。
+The Sherwin-Williams Company,SHW,S&P 500,全球最大的建筑涂料、工业防护涂层及汽车修补漆制造与零售商。
+Freeport-McMoRan Inc.,FCX,S&P 500,全球最大的上市铜矿与钼矿生产商之一，受益于电气化与电网建设需求。
+Newmont Corporation,NEM,S&P 500,全球产量与储量最大的黄金开采公司，同时生产铜、银、锌等金属。
+"NextEra Energy, Inc.",NEE,S&P 500,全球最大的风能与太阳能可再生能源发电商及美国大型电力公用事业公司。
+The Southern Company,SO,S&P 500,美国东南部大型电力与天然气公用事业集团，运营全美新建大型核电机组。
+Duke Energy Corporation,DUK,S&P 500,美国规模领先的受监管电力与天然气公用事业公司，服务东南部及中西部多州。
+Bloom Energy Corporation,BE,S&P 500 (2026.09新纳入),专注于固体氧化物燃料电池（SOFC）与电解槽制氢的清洁分布式发电公司，广泛服务 AI 数据中心。
+AT&T Inc.,T,S&P 500,美国三大无线通信运营商与光纤宽带网络基础设施服务商之一。
+Verizon Communications Inc.,VZ,S&P 500,美国用户规模领先的无线通信网络（5G）与企业级电信服务运营商。
+"Prologis, Inc.",PLD,S&P 500,全球规模最大的现代物流仓储房地产投资信托基金（REIT），服务电商与供应链客户。
+American Tower Corporation,AMT,S&P 500,全球最大的无线通信铁塔与数据中心基础设施房地产投资信托基金（REIT）。
+"Equinix, Inc.",EQIX,S&P 500,全球最大的零售型主机托管数据中心与网络互联基础设施 REITs 龙头。
+"Digital Realty Trust, Inc.",DLR,S&P 500,全球大型超大规模数据中心房地产投资信托基金（REIT），为云巨头提供算力机房。
+Welltower Inc.,WELL,S&P 500,美国最大的医疗健康与养老社区房地产投资信托基金（REIT）。
+"Simon Property Group, Inc.",SPG,S&P 500,美国规模最大的高端购物中心与奥特莱斯商业地产 REITs 运营商。
+Realty Income Corporation,O,S&P 500,以“月度派息”闻名的美国大型单租户商业零售地产信托基金（REIT）。

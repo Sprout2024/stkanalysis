@@ -1,0 +1,59 @@
+{
+  "ticker": "BRK",
+  "company": "Berkshire Hathaway Inc. (BRK.B)",
+  "as_of": "2026-12-10",
+  "price": 560.72,
+  "price_source": "Yahoo Finance chart API (BRK-B, 2026-12-10 close)",
+  "b_equivalent_shares": 2124519594,
+  "model": "sotp",
+  "policy": {
+    "predictability": "very_high",
+    "capital_profile": "permanent",
+    "moat_score": 24,
+    "financial_score": 24,
+    "tier_note": "very_high（10%）：护城河 24、财务 24 满足质量门槛（23/24）；需求稳定、监管成熟、无技术颠覆、$352B 现金托底，10 年可预测性可按 4/4 主张。保险承保周期/巨灾是主要反证，已计入 -50% 心理测试。"
+  },
+  "sotp": {
+    "insurance_investments": 585113000000,
+    "corporate_cash": 116700000000,
+    "equity_method_investments": 20650000000,
+    "other_investments": 2305000000,
+    "insurance_float": 178500000000,
+    "non_operating_debt": 45767000000,
+    "equity_deferred_tax": 35000000000,
+    "noninsurance_after_tax_earnings": 27500000000,
+    "noninsurance_multiple": 14.0,
+    "underwriting_after_tax_earnings": 6500000000,
+    "underwriting_multiple": 12.0,
+    "float_value_multiple": 0.75,
+    "corporate_cash_note": "合并现金+短债(净) $352.3B − 保险业务 $230.9B − 铁路/公用事业 $4.7B ≈ 企业及其他 $116.7B"
+  },
+  "sensitivity": {
+    "noninsurance_multiples": [
+      12.0,
+      14.0,
+      16.0
+    ],
+    "underwriting_multiples": [
+      10.0,
+      12.0,
+      14.0
+    ],
+    "float_value_multiples": [
+      0.5,
+      0.75,
+      1.0
+    ]
+  },
+  "book_value": 763628000000,
+  "intrinsic_growth": 0.09,
+  "hurdle": 0.085,
+  "irr_years": 10,
+  "valuation_center": {
+    "central_per_share": 535.0,
+    "low_per_share": 500.05,
+    "high_per_share": 570.0,
+    "note": "保守锚 = SOTP base（14x 运营利润 / 0.75x 浮存金）$500.05；上端 = 16x/1.0x 情景约 $547、管理层 2026 年 9M 回购 $14.4B（价格区间约 $464–574）隐含着内在价值不低于回购价；中枢取两者的中值 $535。"
+  },
+  "growth_note": "2015–2025 每股账面价值 CAGR 约 12%（权益 10.9% + 回购贡献约 1.5%）；未来取 9% 中枢（8% 保守 / 10% 乐观），因为过去十年含大量未实现收益，且规模拖累增速。"
+}

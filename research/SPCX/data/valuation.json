@@ -1,0 +1,88 @@
+{
+  "ticker": "SPCX",
+  "company": "Space Exploration Technologies Corp.",
+  "currency": "USD",
+  "as_of": "2026-12-19",
+  "price": 151.77,
+  "price_source": "Yahoo Finance chart API (SPCX, 2026-12-19 close)",
+  "shares": 13581000000.0,
+  "diluted_shares": 14000000000.0,
+  "market_cap": 2061188370000.0002,
+  "net_debt": 8000000000.0,
+  "non_operating_assets": 0.0,
+  "operating_enterprise_value": 2069188370000.0002,
+  "model": "ark_growth",
+  "base_revenue": 44000000000.0,
+  "forecast_years": 5,
+  "weighted_value": 151.4655505095228,
+  "intrinsic_value": 151.4655505095228,
+  "scenarios": {
+    "bear": {
+      "name": "bear",
+      "probability": 0.3,
+      "segment_2031": {
+        "Space": 5934709265.625002,
+        "Connectivity": 30488511119.360012,
+        "SI": 44350425984.374985
+      },
+      "enterprise_value": 466837750419.285,
+      "equity_value": 458837750419.285,
+      "per_share": 32.77412502994893,
+      "rationale": "Starship 复用与 Starlink Mobile 进度慢，SI 云合同续约/集中度问题暴露；2031 收入约 $81B，退出倍数回到 3–6x。"
+    },
+    "base": {
+      "name": "base",
+      "probability": 0.45,
+      "segment_2031": {
+        "Space": 6832375557.120003,
+        "Connectivity": 39578209192.63999,
+        "SI": 98872937296.87503
+      },
+      "enterprise_value": 2091067384847.2805,
+      "equity_value": 2083067384847.2805,
+      "per_share": 148.79052748909146,
+      "rationale": "Starlink 用户 13.6M 继续增长、SI 云合同延续且 Grok/Cursor 订阅放量；2031 收入约 $145B，给平台溢价。"
+    },
+    "bull": {
+      "name": "bull",
+      "probability": 0.25,
+      "segment_2031": {
+        "Space": 8194888826.880003,
+        "Connectivity": 52795410156.25,
+        "SI": 167442187500.0
+      },
+      "enterprise_value": 4189944235305.03,
+      "equity_value": 4181944235305.03,
+      "per_share": 298.71030252178787,
+      "rationale": "Starship 完全复用、轨道 AI 算力与 Starlink Mobile 成为第二曲线，SI 收入五年 50% 复合；2031 收入约 $228B，给 15–20x 平台倍数。"
+    }
+  },
+  "policy": {
+    "framework": "ark_option",
+    "option_buffer": 0.25,
+    "buy_price": 113.59916288214211,
+    "price_status": "wait",
+    "bear_drawdown": -0.7840539959810969,
+    "bull_upside": 0.9681775220517088,
+    "asymmetry": 1.2348352626405732,
+    "risk_budget": 0.015,
+    "max_position": 0.03,
+    "position_by_risk": 0.01913133543976178,
+    "expected_5y_irr": -0.00040152082003175327,
+    "expected_return_multiple": 0.9979940074423325,
+    "required_buffer": 0.25,
+    "implied_irr_base": -0.00040152082003175327,
+    "implied_irr_bear": -0.2640148792195318,
+    "implied_irr_bull": 0.14501942253075795,
+    "hurdle": 0.15
+  },
+  "option_model": {
+    "description": "probability-weighted terminal value; position capped by loss budget",
+    "risk_budget": 0.015,
+    "max_position": 0.03,
+    "option_buffer": 0.25,
+    "bear_drawdown": -0.7840539959810969,
+    "bull_upside": 0.9681775220517088,
+    "asymmetry": 1.2348352626405732
+  }
+}

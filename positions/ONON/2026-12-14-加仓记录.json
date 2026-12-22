@@ -1,0 +1,119 @@
+{
+  "record_type": "position_addon",
+  "version": "v1.1",
+  "record_date": "2026-12-14",
+  "status": "reviewed",
+  "append_only": true,
+  "ticker": "ONON",
+  "sequence": 2,
+  "previous_record": "positions/ONON/2026-12-14-建仓记录.md",
+  "trade": {
+    "date": "2026-12-14",
+    "side": "buy",
+    "shares": 100,
+    "price": 28.85,
+    "amount_usd": 2885.0,
+    "fees_usd": 0.0
+  },
+  "cumulative": {
+    "shares": 200,
+    "cost_basis_usd": 5770.0,
+    "avg_cost": 28.85,
+    "weight_pct": 1.154,
+    "capital_pool_usd": 500000
+  },
+  "plan_vs_actual": {
+    "planned_shares": 75,
+    "actual_shares": 100,
+    "delta_shares": 25,
+    "delta_usd": 721.25,
+    "reason": "整手执行，价格与基本面闸门未变，未突破 1.5% 成本上限",
+    "cap_remaining_usd": 1730.0
+  },
+  "revised_ladder": [
+    {
+      "tier": 1,
+      "trigger": "28.85",
+      "shares": 100,
+      "cumulative_shares": 100,
+      "cumulative_cost_usd": 2885.0,
+      "weight_pct": 0.577,
+      "status": "executed"
+    },
+    {
+      "tier": 2,
+      "trigger": "28.85",
+      "shares": 100,
+      "cumulative_shares": 200,
+      "cumulative_cost_usd": 5770.0,
+      "weight_pct": 1.154,
+      "status": "executed"
+    },
+    {
+      "tier": 3,
+      "trigger": "<=26.00",
+      "shares": 65,
+      "cumulative_shares": 265,
+      "cumulative_cost_usd": 7460.0,
+      "weight_pct": 1.492,
+      "status": "planned"
+    },
+    {
+      "tier": "cap",
+      "trigger": null,
+      "shares": null,
+      "cumulative_shares": 265,
+      "cumulative_cost_usd": 7500.0,
+      "weight_pct": 1.5,
+      "status": "hard_cap"
+    }
+  ],
+  "gates": {
+    "price": "<=28.85",
+    "implied_irr": ">=0.085",
+    "max_weight_pct": 1.5,
+    "fundamentals_ok": true,
+    "no_new_falsifier": true,
+    "opportunity_cost_ok": true
+  },
+  "risk_budget": {
+    "bear_drop_pct": -0.249,
+    "impact_now_pct": -0.287,
+    "impact_at_max_pct": -0.37,
+    "impact_at_deep_value_at_max_pct": -0.71
+  },
+  "holding_intent_unchanged": true,
+  "sell_conditions": "unchanged (S1-S5 in opening record)",
+  "evidence_hashes": {
+    "positions/ONON/2026-12-14-建仓记录.md": "8b770f701a47267ce66d81c969d5033dda7225aa014a31bbbd0e32a99f849cdc",
+    "configs/ONON.json": "6f6056913b0355b6541e10354e43872defc4eece84a3b2f5c83b0f863a6ece5e",
+    "research/ONON/data/valuation.json": "7d2aa4070c0d1e9e0647b9d75448e7054e397bed834951f8bff59aa35b03eaaf"
+  },
+  "signatories": {
+    "decision_maker": {
+      "name": "account_holder",
+      "date": "2026-12-14",
+      "status": "signed"
+    },
+    "reviewer": {
+      "name": "daniel",
+      "date": "2026-12-15",
+      "status": "signed"
+    }
+  },
+  "review": {
+    "reviewer": "daniel",
+    "date": "2026-12-15",
+    "result": "approved",
+    "plan_vs_actual_accepted": true,
+    "revised_ladder_effective": true,
+    "scope": [
+      "trade",
+      "cumulative_position",
+      "plan_vs_actual_delta",
+      "revised_ladder",
+      "gates",
+      "holding_intent"
+    ]
+  }
+}

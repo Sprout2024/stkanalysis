@@ -1,0 +1,181 @@
+{
+  "ticker": "0700",
+  "company": "Tencent Holdings Limited",
+  "as_of": "2026-09-30",
+  "price": 347.2,
+  "price_source": "Yahoo Finance 0700.HK, 2026-12-11 close",
+  "shares": 9032821385,
+  "diluted_shares": 9125000000,
+  "base_revenue": 942500000000,
+  "net_debt": 16080000000,
+  "non_operating_assets": 915500000000,
+  "minority_interest": 101400000000,
+  "discount_rate": 0.1,
+  "terminal_growth": 0.025,
+  "tax_rate": 0.18,
+  "nwc_pct_incremental_revenue": 0.0,
+  "policy": {
+    "predictability": "high",
+    "capital_profile": "long_term",
+    "moat_score": 24,
+    "financial_score": 22
+  },
+  "scenarios": [
+    {
+      "name": "bear",
+      "revenue_growth": [
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.03,
+        0.03,
+        0.03,
+        0.03,
+        0.03,
+        0.03
+      ],
+      "ebit_margin": [
+        0.28,
+        0.28,
+        0.28,
+        0.29,
+        0.29,
+        0.29,
+        0.3,
+        0.3,
+        0.3,
+        0.3
+      ],
+      "da_pct_revenue": [
+        0.12,
+        0.14,
+        0.16,
+        0.17,
+        0.18,
+        0.18,
+        0.18,
+        0.18,
+        0.18,
+        0.18
+      ],
+      "capex_pct_revenue": [
+        0.28,
+        0.27,
+        0.25,
+        0.23,
+        0.21,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2
+      ],
+      "rationale": "AI \u8d44\u672c\u5f00\u652f\u957f\u671f\u7ef4\u6301\u9ad8\u4f4d\u4e14\u56de\u62a5\u4e0d\u8db3\uff1b\u7f8e\u56fd\u82af\u7247\u7ba1\u5236\u62d6\u6162\u6a21\u578b\u8fed\u4ee3\uff1b\u6838\u5fc3\u6e38\u620f/\u5e7f\u544a\u589e\u901f\u964d\u81f3 2%\u20133%\uff0c\u7ecf\u8425\u5229\u6da6\u7387\u56de\u843d\u81f3 28%\u201330%\uff0c\u8d44\u672c\u5f00\u652f\u957f\u671f\u5360\u6536\u5165 20%\u3002"
+    },
+    {
+      "name": "base",
+      "revenue_growth": [
+        0.08,
+        0.08,
+        0.07,
+        0.06,
+        0.05,
+        0.04,
+        0.035,
+        0.03,
+        0.03,
+        0.03
+      ],
+      "ebit_margin": [
+        0.32,
+        0.33,
+        0.34,
+        0.34,
+        0.34,
+        0.34,
+        0.33,
+        0.33,
+        0.33,
+        0.33
+      ],
+      "da_pct_revenue": [
+        0.12,
+        0.14,
+        0.16,
+        0.17,
+        0.18,
+        0.18,
+        0.18,
+        0.18,
+        0.18,
+        0.18
+      ],
+      "capex_pct_revenue": [
+        0.25,
+        0.22,
+        0.2,
+        0.19,
+        0.18,
+        0.18,
+        0.18,
+        0.18,
+        0.18,
+        0.18
+      ],
+      "rationale": "\u6838\u5fc3\u4e1a\u52a1\uff08\u56fd\u5185\u6e38\u620f +11%\u3001\u5e7f\u544a +19%\u3001\u4e91 +35%\uff09\u5ef6\u7eed\u4e2d\u4e2a\u4f4d\u6570\u81f3\u9ad8\u4e2a\u4f4d\u6570\u589e\u957f\uff1bAI \u8d44\u672c\u5f00\u652f 2026\u20132027 \u89c1\u9876\u540e\u56de\u843d\uff0c\u4f46\u957f\u671f\u8d44\u672c\u5f00\u652f/D&A \u7ef4\u6301 18%\uff0c\u4e0d\u518d\u5047\u8bbe\u201c\u4f4e\u8d44\u672c\u5f00\u652f\u6c38\u7eed\u201d\u3002"
+    },
+    {
+      "name": "bull",
+      "revenue_growth": [
+        0.1,
+        0.1,
+        0.09,
+        0.08,
+        0.07,
+        0.06,
+        0.05,
+        0.04,
+        0.03,
+        0.03
+      ],
+      "ebit_margin": [
+        0.33,
+        0.34,
+        0.35,
+        0.36,
+        0.36,
+        0.36,
+        0.36,
+        0.36,
+        0.36,
+        0.36
+      ],
+      "da_pct_revenue": [
+        0.12,
+        0.14,
+        0.16,
+        0.17,
+        0.18,
+        0.18,
+        0.18,
+        0.18,
+        0.18,
+        0.18
+      ],
+      "capex_pct_revenue": [
+        0.25,
+        0.21,
+        0.18,
+        0.16,
+        0.15,
+        0.15,
+        0.15,
+        0.15,
+        0.15,
+        0.15
+      ],
+      "rationale": "WorkBuddy/\u5fae\u4fe1 AI \u52a9\u624b\u6210\u529f\u53d8\u73b0\uff0c\u4e91\u6536\u5165\u8fde\u7eed 30%+ \u589e\u957f\uff1bAI \u8d44\u672c\u5f00\u652f\u66f4\u5feb\u6b63\u5e38\u5316\uff0c\u7ecf\u8425\u5229\u6da6\u7387\u5347\u81f3 36%\u3002"
+    }
+  ]
+}

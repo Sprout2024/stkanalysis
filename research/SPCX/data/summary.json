@@ -1,0 +1,31 @@
+{
+  "ticker": "SPCX",
+  "company": "Space Exploration Technologies Corp.",
+  "cik": "0001181412",
+  "as_of": "2026-09-30",
+  "source": "424B4 (FY2023-FY2025, Q1 2026) + 2026Q3 10-Q; TTM = FY2025 + 9M26 - 9M25",
+  "ttm": {
+    "revenue": 32043000000.0,
+    "operating_income": -668000000.0,
+    "net_income": -2760000000.0,
+    "cfo": 15762000000.0,
+    "capex": 54960000000.0,
+    "da": 10851000000.0,
+    "sbc": 4736000000.0,
+    "fcf": -39198000000.0
+  },
+  "latest_balance": {
+    "equity": 176768000000.0,
+    "cash": 51294000000.0,
+    "securities": 38561000000.0,
+    "debt": 38006000000.0,
+    "finance_leases": 983000000.0,
+    "cash_and_securities": 89855000000.0,
+    "net_debt": -50866000000.0
+  },
+  "non_operating_assets": 0,
+  "ytd_revenue_growth": 0.9748432259005395,
+  "revenue_cagr_fy2023_fy2025": 0.34082966976834417,
+  "fcf_margin": -1.2232936990918453,
+  "operating_margin": -0.020846986861404987
+}

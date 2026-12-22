@@ -1,0 +1,47 @@
+{
+  "ticker": "EWBC",
+  "company": "East West Bancorp, Inc.",
+  "cik": "0001069157",
+  "as_of": "2026-09-30",
+  "source": "SEC XBRL company facts (10-K/10-Q) + Q3 2026 10-Q transcription",
+  "ttm": {
+    "net_income": 1459963000.0000002,
+    "eps_diluted": 10.52,
+    "nii": 2732563999.9999995,
+    "provision": 144000000.0,
+    "noninterest_income": 413330999.9999999,
+    "noninterest_expense": 1115284000.0,
+    "revenue": 3145894999.9999995,
+    "efficiency_ratio": 0.35452041469915563,
+    "roe": 0.1627700462523923,
+    "roa": 0.01754270517832627
+  },
+  "reported": {
+    "nim_9m": 0.0347,
+    "nim_q3": 0.0349,
+    "roace_ttm": 0.1631,
+    "rotce_ttm": 0.1718,
+    "tce_ratio": 0.1002,
+    "cet1": 0.154
+  },
+  "latest_balance": {
+    "assets": 86011738000.0,
+    "loans_gross": 59728142000.0,
+    "allowance": 864631000.0,
+    "deposits": 71492639000.0,
+    "equity": 9039762000.0,
+    "goodwill": 465697000.0,
+    "tangible_equity": 8574065000.000001,
+    "shares": 137020000.0,
+    "diluted_shares": 138512000.0,
+    "bvps": 65.97,
+    "tbvps": 62.55,
+    "nonaccrual_loans": 174355000.0,
+    "nonperforming_assets": 256142000.0,
+    "alll_to_nonaccrual": 4.96,
+    "aoci": -905695000.0
+  },
+  "eps_cagr_fy2016_fy2025": 0.1381747437874692,
+  "net_income_cagr_fy2016_fy2025": 0.13272448203007747,
+  "data_note": "2026 9M/TTM figures are transcribed from the Q3 2026 10-Q; annual figures come from SEC XBRL. ROE uses average of beginning/ending equity; nii_to_avg_assets is an approximation (total assets, not earning assets) and should not be confused with the reported net interest margin."
+}

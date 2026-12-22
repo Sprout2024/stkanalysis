@@ -1,0 +1,1814 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="Investment Memo report renderer">
+<title>Netflix（NFLX）建仓评估报告（AI 情景轨 · 首笔已执行） · Investment Memo</title>
+<style>
+:root {
+  --ink: #1b2430;
+  --muted: #5d6b7a;
+  --line: #d9e1ea;
+  --soft: #f4f7fa;
+  --paper: #ffffff;
+  --accent: #164b78;
+  --accent-soft: #e8f0f7;
+  --warning: #8a5a00;
+  --warning-bg: #fff6df;
+  --danger: #9b2c2c;
+  --danger-bg: #fdecec;
+  --success: #1f6b45;
+  --success-bg: #e8f5ee;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: #edf1f5;
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.page {
+  width: min(1080px, calc(100% - 32px));
+  margin: 24px auto;
+  padding: 44px 56px 36px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 18px 50px rgba(25, 45, 70, 0.08);
+}
+
+.report-header {
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: 22px;
+  margin-bottom: 26px;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+h1 {
+  font-size: clamp(26px, 4vw, 38px);
+  line-height: 1.25;
+  margin: 0 0 14px;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 24px;
+  line-height: 1.35;
+  margin: 42px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  color: var(--accent);
+}
+
+h3 {
+  font-size: 19px;
+  line-height: 1.4;
+  margin: 28px 0 10px;
+}
+
+h4 {
+  font-size: 16px;
+  margin: 22px 0 8px;
+}
+
+p { margin: 10px 0; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.6;
+  background: var(--warning-bg);
+  color: var(--warning);
+  border: 1px solid #f0d99a;
+}
+.badge.approved { background: var(--success-bg); color: var(--success); border-color: #b7dfc7; }
+.badge.rejected { background: var(--danger-bg); color: var(--danger); border-color: #efc0c0; }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+button, .button {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+button:hover, .button:hover { background: #0f3b60; text-decoration: none; }
+.button.secondary {
+  background: #fff;
+  color: var(--accent);
+}
+.button.secondary:hover { background: var(--accent-soft); }
+
+.toc {
+  margin: 26px 0 34px;
+  padding: 18px 20px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.toc-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+.toc ul { margin: 0; padding-left: 18px; }
+.toc > ul { columns: 2; column-gap: 34px; }
+.toc li { margin: 2px 0; font-size: 14px; break-inside: avoid; }
+.toc ul ul { margin-top: 2px; }
+.toc a { color: var(--muted); }
+.toc a:hover { color: var(--accent); }
+
+main > p:first-of-type { font-size: 17px; }
+
+blockquote {
+  margin: 18px 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+  color: #2a4055;
+}
+blockquote p { margin: 4px 0; }
+
+ul, ol { padding-left: 26px; }
+li { margin: 4px 0; }
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 16px 0 22px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  display: table;
+}
+th, td {
+  border: 1px solid var(--line);
+  padding: 9px 11px;
+  vertical-align: top;
+}
+th {
+  background: var(--soft);
+  color: #294056;
+  font-weight: 700;
+  text-align: left;
+}
+tr:nth-child(even) td { background: #fbfcfd; }
+td[style*="text-align: right"], th[style*="text-align: right"] { text-align: right; }
+td[style*="text-align: center"], th[style*="text-align: center"] { text-align: center; }
+
+code {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.9em;
+  background: #f1f4f8;
+  border: 1px solid #e3e9f0;
+  border-radius: 5px;
+  padding: 1px 5px;
+}
+
+pre {
+  background: #0f1b28;
+  color: #e6edf5;
+  padding: 16px 18px;
+  border-radius: 10px;
+  overflow-x: auto;
+  line-height: 1.55;
+}
+pre code { background: none; border: 0; color: inherit; padding: 0; }
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 34px 0;
+}
+
+.check {
+  display: inline-block;
+  width: 1.35em;
+  color: var(--muted);
+  font-weight: 700;
+}
+.check-on { color: var(--success); }
+
+.report-footer {
+  margin-top: 44px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.report-footer p { margin: 4px 0; }
+
+.index-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin: 22px 0 30px;
+}
+.report-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px;
+  background: #fff;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+.report-card:hover {
+  box-shadow: 0 8px 24px rgba(25, 45, 70, 0.10);
+  transform: translateY(-1px);
+}
+.report-card .kind { color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; }
+.report-card h3 { margin: 6px 0 8px; font-size: 18px; }
+.report-card p { color: var(--muted); font-size: 13px; margin: 4px 0; }
+.report-card a { font-weight: 600; }
+
+.timeline-note {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: -8px;
+}
+
+@media (max-width: 760px) {
+  .page { margin: 0; width: 100%; border-radius: 0; padding: 28px 20px; }
+  .toc > ul { columns: 1; }
+  h2 { margin-top: 34px; }
+  table { font-size: 12.5px; }
+  th, td { padding: 7px 8px; }
+}
+
+/* 打印版：缩小字号、收紧间距，优先保证 A4 页数与可读性 */
+@page { size: A4; margin: 11mm 12mm 12mm; }
+
+@media print {
+  html, body {
+    background: #fff !important;
+    color: #111;
+    font-size: 10pt;
+    line-height: 1.42;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    box-shadow: none;
+    border: 0;
+    margin: 0;
+    width: 100%;
+    max-width: none;
+    padding: 0;
+  }
+  .no-print, .actions, button { display: none !important; }
+
+  .report-header {
+    border-bottom-width: 2px;
+    padding-bottom: 7px;
+    margin-bottom: 11px;
+  }
+  .eyebrow { font-size: 7.5pt; margin-bottom: 3px; letter-spacing: 0.12em; }
+  h1 { font-size: 19pt; line-height: 1.18; margin: 0 0 6px; }
+  h2 { font-size: 13pt; line-height: 1.22; margin: 14px 0 5px; padding-bottom: 3px; }
+  h3 { font-size: 11pt; line-height: 1.25; margin: 10px 0 4px; }
+  h4 { font-size: 10pt; line-height: 1.3; margin: 8px 0 3px; }
+  p { margin: 3px 0; orphans: 2; widows: 2; }
+  main > p:first-of-type { font-size: 10pt; }
+
+  .meta { gap: 4px; margin-top: 2px; }
+  .chip, .badge { font-size: 7.5pt; padding: 1px 6px; line-height: 1.3; }
+
+  .toc {
+    margin: 7px 0 10px;
+    padding: 5px 8px;
+    border-radius: 6px;
+  }
+  .toc-title { font-size: 8pt; margin-bottom: 3px; }
+  .toc > ul { columns: 3; column-gap: 16px; }
+  .toc li { font-size: 8.5pt; margin: 0; line-height: 1.3; }
+
+  blockquote {
+    margin: 6px 0;
+    padding: 5px 8px;
+    border-left-width: 3px;
+  }
+  blockquote p { margin: 2px 0; }
+
+  ul, ol { padding-left: 16px; margin: 3px 0 5px; }
+  li { margin: 1px 0; line-height: 1.35; }
+
+  .table-wrap { margin: 5px 0 8px; overflow: visible; }
+  table { font-size: 8.2pt; line-height: 1.22; break-inside: auto; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  th, td { padding: 2px 4px; }
+  th { font-size: 8pt; }
+  td, th { word-break: break-word; }
+
+  code { font-size: 8pt; padding: 0 2px; }
+  pre {
+    font-size: 8pt;
+    line-height: 1.28;
+    padding: 6px 8px;
+    margin: 5px 0 8px;
+    break-inside: avoid;
+  }
+
+  hr { margin: 10px 0; }
+  .report-footer { margin-top: 14px; padding-top: 6px; font-size: 7.5pt; }
+
+  h2, h3, h4 { break-after: avoid; }
+  pre, blockquote { break-inside: avoid; }
+  a { color: inherit; text-decoration: none; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="report-header">
+    <div class="eyebrow">Investment Memo · 建仓评估报告</div>
+    <h1>Netflix（NFLX）建仓评估报告（AI 情景轨 · 首笔已执行）</h1>
+    <div class="meta">
+      <span class="badge draft">**已执行首笔（待复核；仓位口径待确认）**</span>
+      <span class="chip">代码 NFLX</span><span class="chip">报告日期 2026-12-22</span><span class="chip">研究员 lead</span><span class="chip">市场 / 行业 美股 NASDAQ · 流媒体与娱乐</span>
+    </div>
+    <div class="actions no-print">
+      <button type="button" onclick="window.print()">打印 / 保存 PDF</button>
+      <a class="button secondary" href="index.html">报告索引</a>
+    </div>
+  </header>
+  <nav class="toc no-print"><div class="toc-title">目录</div><div class="toc">
+<ul>
+<li><a href="#1">1. 摘要与结论</a></li>
+<li><a href="#2">2. 基本信息</a></li>
+<li><a href="#3">3. 投资逻辑</a></li>
+<li><a href="#4">4. 商业模式</a></li>
+<li><a href="#5">5. 护城河</a></li>
+<li><a href="#6">6. 财务分析</a></li>
+<li><a href="#7">7. 管理层与资本配置</a></li>
+<li><a href="#8">8. 估值</a></li>
+<li><a href="#9">9. 风险与反方观点</a></li>
+<li><a href="#10">10. 跟踪与退出</a></li>
+<li><a href="#11_1">11. 决策记录</a></li>
+<li><a href="#12_1">12. 证据与来源</a></li>
+</ul>
+</div>
+</nav>
+  <main>
+<blockquote>
+<p>本报告为内部决策记录，不构成投资建议。完整研究见 <a href="../research/NFLX/2026-12-14-研究报告-v1.1.html">NFLX 研究报告 v1.1</a>。</p>
+</blockquote>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>报告版本</td>
+<td>v1.0</td>
+</tr>
+<tr>
+<td>报告日期</td>
+<td>2026-12-22</td>
+</tr>
+<tr>
+<td>数据截止日</td>
+<td>2026-09-30</td>
+</tr>
+<tr>
+<td>价格日期</td>
+<td>成交 2026-12-22；参考收盘 2026-12-21</td>
+</tr>
+<tr>
+<td>研究员</td>
+<td>lead</td>
+</tr>
+<tr>
+<td>复核人</td>
+<td>待第二人复核（daniel）</td>
+</tr>
+<tr>
+<td>市场 / 行业</td>
+<td>美股 NASDAQ · 流媒体与娱乐</td>
+</tr>
+<tr>
+<td>成交价格</td>
+<td><strong>$60.00</strong>（2026-12-22，400 股）</td>
+</tr>
+<tr>
+<td>参考市价</td>
+<td>$63.07（2026-12-21 收盘，持仓市值 $25,228）</td>
+</tr>
+<tr>
+<td>资金池</td>
+<td><strong>US$500,000</strong>（项目已确认口径）</td>
+</tr>
+<tr>
+<td>报告状态</td>
+<td><strong>已执行首笔（待复核；仓位口径待确认）</strong></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="1">1. 摘要与结论</h2>
+<h3 id="11">1.1 决策摘要</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>决策动作</td>
+<td><strong>买入（AI 情景轨，首笔已执行）</strong></td>
+</tr>
+<tr>
+<td>成交</td>
+<td><strong>400 股 @ $60.00 = $24,000</strong></td>
+</tr>
+<tr>
+<td>当前仓位</td>
+<td><strong>4.80%</strong>（$24,000 / $500,000）；按 2026-12-21 收盘 $63.07 计 <strong>5.05%</strong>（$25,228）</td>
+</tr>
+<tr>
+<td>建议目标 / 硬上限</td>
+<td>目标 <strong>4.5%–5.0%</strong>；硬上限 <strong>6%</strong>（$30,000），剩余额度 $6,000（约 100 股，仅在 Q4 验证通过且 ≤$61.51 时使用）</td>
+</tr>
+<tr>
+<td>买入区间（双轨）</td>
+<td>基准轨 <strong>≤$58.22</strong>；AI 情景轨 <strong>≤$61.51</strong></td>
+</tr>
+<tr>
+<td>成交价相对买入价</td>
+<td>AI 轨 <strong>-2.5%</strong>（在区间内）；基准轨 <strong>+3.1%</strong>（在区间外）</td>
+</tr>
+<tr>
+<td>成交价安全边际</td>
+<td>相对基准中性 <strong>12.4%</strong>；相对 AI 中性 <strong>17.1%</strong></td>
+</tr>
+<tr>
+<td>隐含 10 年 IRR</td>
+<td>基准 <strong>9.25%</strong>；AI 情景 <strong>9.59%</strong>（hurdle 8.5%）</td>
+</tr>
+<tr>
+<td>持有期限</td>
+<td>5–10 年（最短 3 年；不设止损）</td>
+</tr>
+<tr>
+<td>置信度</td>
+<td><strong>中</strong>（AI 降本幅度与时点尚未被财报验证）</td>
+</tr>
+<tr>
+<td>一句话逻辑</td>
+<td>用“基准价值 + AI 降本期权”买入全球流媒体龙头：基准轨只值 $58.22，但 AI 带来 ≥1.5pp 可持续利润率时，$60 已在 AI 轨买入区内；本笔即以 AI 情景为决策依据，并把 Q4 财报设为证伪点</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="12">1.2 估值锚与双轨</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>情景</th>
+<th style="text-align: right;">每股价值</th>
+<th style="text-align: right;">相对成交价 $60</th>
+<th>关键假设</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基准 · 悲观</td>
+<td style="text-align: right;">$43.48</td>
+<td style="text-align: right;">-27.5%</td>
+<td>增长降至低个位数、内容成本刚性，利润率回落至 29%</td>
+</tr>
+<tr>
+<td>基准 · 中性</td>
+<td style="text-align: right;"><strong>$68.49</strong></td>
+<td style="text-align: right;"><strong>+14.2%</strong></td>
+<td>收入增速收敛至 3%–4%，利润率 33%→35%</td>
+</tr>
+<tr>
+<td>基准 · 乐观</td>
+<td style="text-align: right;">$82.95</td>
+<td style="text-align: right;">+38.3%</td>
+<td>广告/直播超预期，利润率升至 38%</td>
+</tr>
+<tr>
+<td>AI · 悲观</td>
+<td style="text-align: right;">$45.01</td>
+<td style="text-align: right;">-25.0%</td>
+<td>AI 节省被竞争/工会抵消，利润率停在 30%</td>
+</tr>
+<tr>
+<td>AI · 中性</td>
+<td style="text-align: right;"><strong>$72.36</strong></td>
+<td style="text-align: right;"><strong>+20.6%</strong></td>
+<td>AI 降本兑现，利润率 34.5%→37%</td>
+</tr>
+<tr>
+<td>AI · 乐观</td>
+<td style="text-align: right;">$83.24</td>
+<td style="text-align: right;">+38.7%</td>
+<td>AI + 广告/直播双超预期</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>买入价（15% 缓冲）：基准 <strong>$58.22</strong> = 68.49×0.85；AI 情景 <strong>$61.51</strong> = 72.36×0.85。</li>
+<li>深度价值价：基准悲观 $36.96；AI 悲观 $38.26。</li>
+<li><strong>结论</strong>：成交价 $60.00 落在“AI 轨买入区内、基准轨买入区外”——这是一笔<strong>有条件的买入</strong>，不是“便宜到闭眼买”的仓位。</li>
+</ul>
+<h3 id="13">1.3 三条买入理由</h3>
+<ol>
+<li><strong>AI 降本是可量化的利润率期权</strong>：FY2025 内容摊销 $16.42B、占收入 36.4%；只要 AI 让内容摊销/收入降到约 35.0%（利润率 +1.5pp），中性价值即升至 $71.60、买入价 $60.86，$60 就进入买入区。我们采用的 AI 情景为 +2pp（中性 $72.36）。</li>
+<li><strong>现金质量与股东回报仍强（剔除一次性后）</strong>：TTM FCF 报表 $11.38B 含 WBD 终止费 $2.8B，剔除后 $8.58B（收益率 3.5%）；2026 年 9M 回购 $10.78B，稀释后股本同比 -3.3%；净负债/EBIT 0.28x（正常化 0.46x）。</li>
+<li><strong>估值已完成一轮压缩</strong>：核心 P/E 20x、EV/EBIT 16x、股价较 52 周高点 -44.8%；市场已定价“增速降到个位数”，但尚未定价“利润率因 AI 上移”。</li>
+</ol>
+<h3 id="14">1.4 三个主要风险</h3>
+<ol>
+<li><strong>AI 节省被竞争抵消</strong>：AI 降低全行业成本，内容供给增加→注意力竞争更激烈，提价/广告变现可能把节省还回去；工会、版权、监管也会限制 AI 使用。</li>
+<li><strong>“1–2 个季度见效”不成立</strong>：内容成本按观看模式加速摊销（&gt;90% 在 4 年内摊完），利润率体现更可能在 2027–2029；若 Q4 财报没有可验证口径，本笔就变成“提前押注”。</li>
+<li><strong>仓位口径偏差</strong>：本笔 4.8% 高于研究报告 v1.1 的“首笔 ≤2%”指引（2.4 倍），等于跳过“Q4 验证后加仓”的阶梯。详见 §1.5 与 §8.6。</li>
+</ol>
+<h3 id="15">1.5 资金池与仓位口径（需复核确认）</h3>
+<p>资金池 <strong>US$500,000</strong>（与 ONON、0700 记录一致）。本笔：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>口径</th>
+<th style="text-align: right;">数值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>成交金额</td>
+<td style="text-align: right;">$24,000</td>
+</tr>
+<tr>
+<td>占资金池</td>
+<td style="text-align: right;"><strong>4.80%</strong></td>
+</tr>
+<tr>
+<td>2026-12-21 收盘市值</td>
+<td style="text-align: right;">$25,228（<strong>5.05%</strong>）</td>
+</tr>
+<tr>
+<td>研究报告 v1.1 首笔指引</td>
+<td style="text-align: right;"><strong>≤2%</strong>（约 $10,000 / 166 股）</td>
+</tr>
+<tr>
+<td>偏差</td>
+<td style="text-align: right;"><strong>+2.4 倍首笔上限</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>两种处理方式（请复核人选择其一）：</p>
+<ul>
+<li><strong>A（本报告默认）</strong>：视为“一次性建到目标区间（4.5%–5.0%）”，保留 6% 硬上限；代价是<strong>跳过 Q4 验证</strong>，因此把“Q4 不达标就减至 2%”写成硬性条款（§10）。</li>
+<li><strong>B（更保守）</strong>：按 v1.1 指引减持至 <strong>166 股</strong>（$9,960，2.0%），保留 234 股至 Q4 验证通过后再决定；组合层面少承担 2.8pp 的 NFLX 暴露。</li>
+</ul>
+<blockquote>
+<p>本报告按 A 登记（尊重已执行成交），但把偏差与 B 方案明确留痕；若复核人选择 B，请新建一份带日期的“减仓记录”，不要覆盖本记录（positions 规则：只追加）。</p>
+</blockquote>
+<hr />
+<h2 id="2">2. 基本信息</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>股票代码</td>
+<td>NFLX（NASDAQ）</td>
+</tr>
+<tr>
+<td>公司全称</td>
+<td>Netflix, Inc.</td>
+</tr>
+<tr>
+<td>上市地 / 上市时间</td>
+<td>美国 NASDAQ / 2002 年 IPO（此前上市于 2002）</td>
+</tr>
+<tr>
+<td>所属行业</td>
+<td>流媒体与娱乐（订阅 + 广告）</td>
+</tr>
+<tr>
+<td>审计机构</td>
+<td>Ernst &amp; Young LLP（安永，自 2012 年起；10-K 披露）</td>
+</tr>
+<tr>
+<td>总股本 / 稀释后股本</td>
+<td>4.106B / 4.195B（2026Q3）</td>
+</tr>
+<tr>
+<td>成交价 / 52 周区间</td>
+<td>$60.00 / $56.56 – $108.95</td>
+</tr>
+<tr>
+<td>市值（成交价 / 参考价）</td>
+<td>$246.4B / $259.0B</td>
+</tr>
+<tr>
+<td>企业价值（成交价）</td>
+<td>$250.8B（净负债 $4.43B）</td>
+</tr>
+<tr>
+<td>净负债 / EBIT</td>
+<td>0.28x（含终止费现金；正常化约 0.46x）</td>
+</tr>
+<tr>
+<td>股息率</td>
+<td>0%（不分红，回购为主）</td>
+</tr>
+<tr>
+<td>2026 年 9M 回购</td>
+<td>$10.78B</td>
+</tr>
+<tr>
+<td>TTM 收入 / 经营利润</td>
+<td>$49.73B / $15.56B（经营利润率 31.3%）</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>一句话生意描述</strong>：向全球约 190 个市场的会员收取订阅费，并以广告层增加变现；用全球规模摊薄内容成本、用推荐数据提高内容命中率，再把注意力转化为会员费与广告费。</p>
+<hr />
+<h2 id="3">3. 投资逻辑</h2>
+<h3 id="31">3.1 核心逻辑表</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>逻辑</th>
+<th>证据</th>
+<th>验证指标</th>
+<th>证伪条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>AI 降本带来 1.5–2pp 可持续经营利润率</td>
+<td>内容摊销/收入 36.4%（FY2025 $16.42B/$45.18B）；AI 可用于后期/VFX/配音/本地化/素材</td>
+<td>2027 内容摊销/收入 ≤35.5%；2027 经营利润率指引 ≥34%</td>
+<td>2027 利润率 &lt;33%，或内容摊销/收入上升</td>
+</tr>
+<tr>
+<td>2</td>
+<td>收入仍能维持中个位数以上增长</td>
+<td>2026 年 9M 收入 +13.7%，Q3 +11.9%；广告层与提价贡献增量</td>
+<td>季度收入增速 ≥8%</td>
+<td>连续两季 &lt;5%</td>
+</tr>
+<tr>
+<td>3</td>
+<td>现金质量与回购支撑每股价值</td>
+<td>剔除终止费 FCF $8.58B；9M 回购 $10.78B；股本 -3.3%</td>
+<td>剔除后 FCF ≥$7.5B；股本继续下降</td>
+<td>FCF &lt;$7.5B 且回购停止</td>
+</tr>
+<tr>
+<td>4</td>
+<td>估值已反映增速放缓</td>
+<td>核心 P/E 20x、EV/EBIT 16x；较 52 周高点 -44.8%</td>
+<td>核心 P/E ≤22x 或 IRR ≥hurdle</td>
+<td>价格 &gt;$72 且基本面未改善</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="32">3.2 逻辑成立的前提</h3>
+<ol>
+<li><strong>AI 节省是“净”的</strong>：不是把省下的钱又投进更多内容（内容军备竞赛），而是转化为利润率；</li>
+<li><strong>收入增速不崩</strong>：2027 年仍 ≥8%，否则利润率提升被收入下滑抵消；</li>
+<li><strong>竞争不恶化</strong>：YouTube/TikTok 不进一步分流时长，广告变现不被价格战拖累；</li>
+<li><strong>资本配置不失控</strong>：回购价格理性、不再出现高价大并购（WBD 已终止，$2.8B 终止费已收）。</li>
+</ol>
+<h3 id="33">3.3 与市场共识的差异</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>议题</th>
+<th>市场共识</th>
+<th>我们的判断</th>
+<th>差异来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>增长</td>
+<td>2027 年降至个位数</td>
+<td>8% 左右，广告/提价仍有增量</td>
+<td>我们看的不是会员数（不披露），而是收入与广告</td>
+</tr>
+<tr>
+<td>利润率</td>
+<td>34%–35% 见顶</td>
+<td>AI 情景下 37%</td>
+<td>市场尚未把 AI 降本计入，但也没给溢价</td>
+</tr>
+<tr>
+<td>现金</td>
+<td>“FCF $11B 现金牛”</td>
+<td>剔除终止费 $8.6B，收益率 3.5%</td>
+<td>一次性项被忽略</td>
+</tr>
+<tr>
+<td>估值</td>
+<td>16.7x P/E 便宜</td>
+<td>剔除一次性 19.7x，合理但不便宜</td>
+<td>分母被一次性收益抬高</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="4">4. 商业模式</h2>
+<h3 id="41">4.1 收入结构</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>判断</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>收入主体</td>
+<td>订阅为主，广告为增量</td>
+<td>公司不披露分部收入；TTM 收入 $49.73B</td>
+</tr>
+<tr>
+<td>增长引擎</td>
+<td>提价、广告、密码共享转化、直播/游戏</td>
+<td>2026 年 9M +13.7%，Q3 +11.9%</td>
+</tr>
+<tr>
+<td>区域</td>
+<td>全球，美元计价，受汇率影响</td>
+<td>10-K 披露 190+ 市场</td>
+</tr>
+<tr>
+<td>定价</td>
+<td>分层订阅 + 广告低价层</td>
+<td>提价能力是护城河的一部分</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="42-fy2025b">4.2 成本结构与资本密集度（FY2025，$B）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>科目</th>
+<th style="text-align: right;">金额</th>
+<th style="text-align: right;">占收入</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>内容摊销</td>
+<td style="text-align: right;">16.42</td>
+<td style="text-align: right;">36.4%</td>
+</tr>
+<tr>
+<td>其他内容/交付成本</td>
+<td style="text-align: right;">6.85</td>
+<td style="text-align: right;">15.2%</td>
+</tr>
+<tr>
+<td>销售与市场</td>
+<td style="text-align: right;">3.30</td>
+<td style="text-align: right;">7.3%</td>
+</tr>
+<tr>
+<td>技术与发展</td>
+<td style="text-align: right;">3.39</td>
+<td style="text-align: right;">7.5%</td>
+</tr>
+<tr>
+<td>G&amp;A</td>
+<td style="text-align: right;">1.89</td>
+<td style="text-align: right;">4.2%</td>
+</tr>
+<tr>
+<td>合计成本</td>
+<td style="text-align: right;">31.86</td>
+<td style="text-align: right;">70.5%</td>
+</tr>
+<tr>
+<td>经营利润</td>
+<td style="text-align: right;">13.33</td>
+<td style="text-align: right;">29.5%</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>资本密集度低</strong>：TTM capex $0.93B，仅收入 1.9%；内容支出费用化（摊销），不进 capex。</li>
+<li><strong>负营运资本</strong>：内容负债先于现金支出，FCF 通常高于净利润。</li>
+<li><strong>成本刚性</strong>：内容投入是“半固定”的，收入放缓时利润率反而承压；这也是 AI 降本值得关注的原因。</li>
+</ul>
+<h3 id="43">4.3 客户与价值主张</h3>
+<p>会员付钱的理由：内容广度 + 推荐准确 + 全球同步 + 无广告（或低价广告层）+ 家庭共享。Netflix 的相对优势是“全球规模摊薄内容成本 + 数据驱动命中率 + 广告基础设施”。</p>
+<hr />
+<h2 id="5">5. 护城河</h2>
+<h3 id="51">5.1 护城河来源</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>支持证据</th>
+<th>反证</th>
+<th>强度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>规模经济</td>
+<td>全球内容库摊销、制作/采购议价、推荐数据规模</td>
+<td>内容成本随竞争上升，规模优势被通胀抵消</td>
+<td>强，稳定</td>
+</tr>
+<tr>
+<td>无形资产/品牌</td>
+<td>全球流媒体第一品牌，原创 IP</td>
+<td>品牌不能保证每部内容成功</td>
+<td>中强，稳定</td>
+</tr>
+<tr>
+<td>转换成本</td>
+<td>观看历史、推荐、下载、家庭共享</td>
+<td>取消订阅成本低</td>
+<td>弱到中</td>
+</tr>
+<tr>
+<td>网络效应</td>
+<td>数据改善推荐、广告规模吸引广告主</td>
+<td>渐进式优势，非赢家通吃</td>
+<td>中</td>
+</tr>
+<tr>
+<td>成本优势</td>
+<td>低 capex、负营运资本、内容支出可调</td>
+<td>内容支出半固定</td>
+<td>中强</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="52">5.2 护城河判断</h3>
+<ul>
+<li><strong>主要护城河</strong>：全球规模 + 品牌 + 数据/推荐 + 广告基础设施；它们让 Netflix 在同等内容投入下拥有更高全球收入上限。</li>
+<li><strong>最可能被攻破的方式</strong>：YouTube/TikTok 结构性分流时长；内容成本重新加速而提价遇阻；广告变现不及预期；爆款可被复制。</li>
+<li><strong>趋势</strong>：稳定，局部增强（广告/直播/游戏）。护城河评分 <strong>21/25</strong>。</li>
+</ul>
+<h3 id="53">5.3 竞争格局</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>竞争对手</th>
+<th>相对优势</th>
+<th>威胁</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>YouTube</td>
+<td>免费、UGC、短视频、观看时长</td>
+<td>高（时间争夺）</td>
+</tr>
+<tr>
+<td>TikTok</td>
+<td>算法、短视频、年轻用户</td>
+<td>高（时间争夺）</td>
+</tr>
+<tr>
+<td>Disney+</td>
+<td>家庭内容、IP、捆绑</td>
+<td>中高</td>
+</tr>
+<tr>
+<td>Amazon Prime Video</td>
+<td>电商捆绑、体育版权</td>
+<td>中高</td>
+</tr>
+<tr>
+<td>Max / Apple TV+</td>
+<td>头部内容、品牌</td>
+<td>中</td>
+</tr>
+<tr>
+<td>AI 生成内容平台（新兴）</td>
+<td>成本极低、供给海量</td>
+<td>中高（长期）</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="6">6. 财务分析</h2>
+<h3 id="61-5-ttmb">6.1 近 5 年及 TTM（$B）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align: right;">2021</th>
+<th style="text-align: right;">2022</th>
+<th style="text-align: right;">2023</th>
+<th style="text-align: right;">2024</th>
+<th style="text-align: right;">2025</th>
+<th style="text-align: right;">TTM 2026Q3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>收入</td>
+<td style="text-align: right;">29.70</td>
+<td style="text-align: right;">31.62</td>
+<td style="text-align: right;">33.72</td>
+<td style="text-align: right;">39.00</td>
+<td style="text-align: right;">45.18</td>
+<td style="text-align: right;">49.73</td>
+</tr>
+<tr>
+<td>收入增速</td>
+<td style="text-align: right;">18.8%</td>
+<td style="text-align: right;">6.5%</td>
+<td style="text-align: right;">6.7%</td>
+<td style="text-align: right;">15.6%</td>
+<td style="text-align: right;">15.9%</td>
+<td style="text-align: right;">+14.6%*</td>
+</tr>
+<tr>
+<td>经营利润</td>
+<td style="text-align: right;">6.19</td>
+<td style="text-align: right;">5.63</td>
+<td style="text-align: right;">6.95</td>
+<td style="text-align: right;">10.42</td>
+<td style="text-align: right;">13.33</td>
+<td style="text-align: right;">15.56</td>
+</tr>
+<tr>
+<td>经营利润率</td>
+<td style="text-align: right;">20.9%</td>
+<td style="text-align: right;">17.8%</td>
+<td style="text-align: right;">20.6%</td>
+<td style="text-align: right;">26.7%</td>
+<td style="text-align: right;">29.5%</td>
+<td style="text-align: right;">31.3%</td>
+</tr>
+<tr>
+<td>净利润</td>
+<td style="text-align: right;">5.12</td>
+<td style="text-align: right;">4.49</td>
+<td style="text-align: right;">5.41</td>
+<td style="text-align: right;">8.71</td>
+<td style="text-align: right;">10.98</td>
+<td style="text-align: right;">14.77</td>
+</tr>
+<tr>
+<td>经营现金流</td>
+<td style="text-align: right;">0.39</td>
+<td style="text-align: right;">2.03</td>
+<td style="text-align: right;">7.27</td>
+<td style="text-align: right;">7.36</td>
+<td style="text-align: right;">10.15</td>
+<td style="text-align: right;">12.31</td>
+</tr>
+<tr>
+<td>资本开支</td>
+<td style="text-align: right;">0.53</td>
+<td style="text-align: right;">0.41</td>
+<td style="text-align: right;">0.35</td>
+<td style="text-align: right;">0.44</td>
+<td style="text-align: right;">0.69</td>
+<td style="text-align: right;">0.93</td>
+</tr>
+<tr>
+<td>自由现金流</td>
+<td style="text-align: right;">-0.13</td>
+<td style="text-align: right;">1.62</td>
+<td style="text-align: right;">6.93</td>
+<td style="text-align: right;">6.92</td>
+<td style="text-align: right;">9.46</td>
+<td style="text-align: right;">11.38</td>
+</tr>
+<tr>
+<td>FCF 利润率</td>
+<td style="text-align: right;">-0.4%</td>
+<td style="text-align: right;">5.1%</td>
+<td style="text-align: right;">20.5%</td>
+<td style="text-align: right;">17.7%</td>
+<td style="text-align: right;">20.9%</td>
+<td style="text-align: right;">22.9%</td>
+</tr>
+<tr>
+<td>D&amp;A</td>
+<td style="text-align: right;">0.21</td>
+<td style="text-align: right;">0.34</td>
+<td style="text-align: right;">0.36</td>
+<td style="text-align: right;">0.33</td>
+<td style="text-align: right;">0.33</td>
+<td style="text-align: right;">0.39</td>
+</tr>
+<tr>
+<td>股权激励</td>
+<td style="text-align: right;">0.40</td>
+<td style="text-align: right;">0.58</td>
+<td style="text-align: right;">0.34</td>
+<td style="text-align: right;">0.27</td>
+<td style="text-align: right;">0.37</td>
+<td style="text-align: right;">0.54</td>
+</tr>
+<tr>
+<td>股东权益</td>
+<td style="text-align: right;">15.85</td>
+<td style="text-align: right;">20.78</td>
+<td style="text-align: right;">20.59</td>
+<td style="text-align: right;">24.74</td>
+<td style="text-align: right;">26.62</td>
+<td style="text-align: right;">29.29</td>
+</tr>
+<tr>
+<td>净负债</td>
+<td style="text-align: right;">8.67</td>
+<td style="text-align: right;">8.30</td>
+<td style="text-align: right;">7.01</td>
+<td style="text-align: right;">4.21</td>
+<td style="text-align: right;">4.40</td>
+<td style="text-align: right;">4.43</td>
+</tr>
+<tr>
+<td>ROIC</td>
+<td style="text-align: right;">20.0%</td>
+<td style="text-align: right;">15.3%</td>
+<td style="text-align: right;">19.9%</td>
+<td style="text-align: right;">28.4%</td>
+<td style="text-align: right;">33.9%</td>
+<td style="text-align: right;">36.5%</td>
+</tr>
+</tbody>
+</table></div>
+<p>* TTM 同比；2026 年 9M 同比 +13.7%，Q3 单季 +11.9%。TTM CFO/FCF 含 2026Q1 收到的 <strong>$2.8B WBD 终止费</strong>。</p>
+<h3 id="62">6.2 关键发现</h3>
+<ol>
+<li><strong>盈利能力</strong>：TTM 经营利润率 31.3%，2026Q3 34.6%；从 2022 年 17.8% 到 2026 年 31%+，规模效应与提价/广告在兑现。正常化利润率 32%–34%。</li>
+<li><strong>现金质量（修正后）</strong>：报表 FCF $11.38B，剔除终止费 <strong>$8.58B</strong>（FCF/正常化净利润约 68%）；现金转化仍良好，但没有报表显示的那么强。</li>
+<li><strong>资本回报</strong>：ROIC 36.5%；投入资本约 $33.7B（权益 29.3 + 债务 12.7 − 现金 8.2）。</li>
+<li><strong>资产负债表</strong>：净负债 $4.43B、/EBIT 0.28x；含终止费现金，正常化约 0.46x；利息覆盖极高。</li>
+<li><strong>股东回报</strong>：2025 年回购 $9.13B、2026 年 9M $10.78B；股本 -3.3%。回购价格纪律待核。</li>
+<li><strong>增长质量</strong>：仍双位数，但逐季放缓；2027 若 &lt;8%，估值中枢下移。</li>
+</ol>
+<h3 id="63">6.3 异常项与红旗</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>说明</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$2.8B WBD 终止费</td>
+<td>2026Q1 收妥，计入其他收入与经营现金流</td>
+<td>从 FCF/净利中剔除，做正常化</td>
+</tr>
+<tr>
+<td>不披露订阅数</td>
+<td>2025 年起取消季度订阅披露</td>
+<td>用收入/第三方 engagement 替代，给予披露折价</td>
+</tr>
+<tr>
+<td>2026Q1 净利 $5.28B</td>
+<td>含终止费，非经营常态</td>
+<td>季度净利不外推</td>
+</tr>
+<tr>
+<td>回购规模 &gt; 正常化 FCF</td>
+<td>9M 回购 $10.78B vs FCF $8.58B</td>
+<td>关注回购均价与现金余额</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="64">6.4 会计调整</h3>
+<ul>
+<li>终止费：税前 $2.8B，按 21% 税率估算税后约 $2.21B；TTM 正常化净利约 $12.6B。</li>
+<li>内容摊销：按观看模式加速摊销，&gt;90% 在 4 年内摊完；AI 节省会先进入内容资产再摊销，这是“1–2 季度不见利润”的会计原因。</li>
+</ul>
+<h3 id="65">6.5 所有者收益</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th style="text-align: right;">金额（$B）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>核心净利润（TTM 经营利润 × (1−21%)）</td>
+<td style="text-align: right;">12.30</td>
+</tr>
+<tr>
+<td>+ D&amp;A</td>
+<td style="text-align: right;">0.39</td>
+</tr>
+<tr>
+<td>− 维持性资本开支（以 D&amp;A 近似）</td>
+<td style="text-align: right;">0.39</td>
+</tr>
+<tr>
+<td>− 营运资金增量（负营运资本，近似 0）</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td><strong>所有者收益</strong></td>
+<td style="text-align: right;"><strong>约 12.30</strong></td>
+</tr>
+<tr>
+<td>剔除终止费后的实际 FCF</td>
+<td style="text-align: right;">8.58</td>
+</tr>
+</tbody>
+</table></div>
+<p>两者相差约 $3.7B，差额主要来自内容支出时间差、营运资金与季度波动；所有者收益更接近“正常年份”的现金创造能力。</p>
+<hr />
+<h2 id="7">7. 管理层与资本配置</h2>
+<h3 id="71">7.1 诚信与承诺</h3>
+<ul>
+<li><strong>CEO 结构</strong>：Ted Sarandos 与 Greg Peters 自 2023 年担任 co-CEO，Reed Hastings 转任执行董事长；交接平稳。</li>
+<li><strong>承诺兑现</strong>：2022 年“2023 年恢复正 FCF”兑现；2023 年打击密码共享、2024–2025 广告层推进，均按计划落地。</li>
+<li><strong>披露</strong>：2025 年起不再披露订阅数，透明度下降；WBD 交易终止与 $2.8B 终止费披露清楚。</li>
+<li><strong>诉讼/关联交易</strong>：未见重大财务造假或关联交易问题。</li>
+</ul>
+<h3 id="72">7.2 资本配置记录</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>年份</th>
+<th style="text-align: right;">回购</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2024</td>
+<td style="text-align: right;">$6.26B</td>
+<td>股价高位仍回购</td>
+</tr>
+<tr>
+<td>2025</td>
+<td style="text-align: right;">$9.13B</td>
+<td>均价较高</td>
+</tr>
+<tr>
+<td>2026 9M</td>
+<td style="text-align: right;">$10.78B</td>
+<td>股价下跌过程中回购，均价待核</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>判断</strong>：回购是每股价值的重要来源（股本 -3.3%），但 2024–2025 高位回购的价格纪律需要跟踪；2026 年在 $60–100 区间加大回购，方向正确但幅度偏大（超过正常化 FCF）。</li>
+</ul>
+<h3 id="73">7.3 评价</h3>
+<ul>
+<li><strong>评分</strong>：<strong>13/15</strong>。扣分项：披露透明度（不披露订阅数）与回购价格纪律。</li>
+</ul>
+<hr />
+<h2 id="8">8. 估值</h2>
+<h3 id="81">8.1 方法与假设</h3>
+<ul>
+<li>三情景 DCF，2026E 收入 $50.7B（9M $37.68B + Q4E 约 $13.0B）；</li>
+<li>折现率 8.5%，永续增长 3.0%，税率 21%；</li>
+<li>D&amp;A 约收入 1.0%，capex 约收入 2.0%，营运资金增量为 0；</li>
+<li>净负债 $4.43B 扣除；稀释后股本 4.195B；</li>
+<li>可预测性 <code>high</code>（3/4），资金性质 <code>permanent</code>，护城河 21/25、财务质量 23/25，达到 high 档门槛，要求缓冲 <strong>15%</strong>。</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>情景</th>
+<th style="text-align: right;">2027 增速</th>
+<th style="text-align: right;">2027 经营利润率</th>
+<th style="text-align: right;">2036 经营利润率</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基准 · 悲观</td>
+<td style="text-align: right;">+2%</td>
+<td style="text-align: right;">30%</td>
+<td style="text-align: right;">29%</td>
+<td>增长降档、内容成本刚性</td>
+</tr>
+<tr>
+<td>基准 · 中性</td>
+<td style="text-align: right;">+8%</td>
+<td style="text-align: right;">33%</td>
+<td style="text-align: right;">35%</td>
+<td>增长收敛至 3%–4%，广告/提价贡献</td>
+</tr>
+<tr>
+<td>基准 · 乐观</td>
+<td style="text-align: right;">+10%</td>
+<td style="text-align: right;">34%</td>
+<td style="text-align: right;">38%</td>
+<td>广告/直播超预期</td>
+</tr>
+<tr>
+<td>AI · 中性</td>
+<td style="text-align: right;">+8%</td>
+<td style="text-align: right;">34.5%</td>
+<td style="text-align: right;">37%</td>
+<td>AI 降本兑现，内容摊销/收入降至约 33%</td>
+</tr>
+<tr>
+<td>AI · 悲观</td>
+<td style="text-align: right;">+2%</td>
+<td style="text-align: right;">30%</td>
+<td style="text-align: right;">30%</td>
+<td>AI 节省被竞争抵消</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="82-dcf">8.2 DCF 结果</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>情景</th>
+<th style="text-align: right;">每股价值</th>
+<th style="text-align: right;">相对成交价 $60</th>
+<th style="text-align: right;">隐含 10 年 IRR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基准 · 悲观</td>
+<td style="text-align: right;">$43.48</td>
+<td style="text-align: right;">-27.5%</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>基准 · 中性</td>
+<td style="text-align: right;"><strong>$68.49</strong></td>
+<td style="text-align: right;"><strong>+14.2%</strong></td>
+<td style="text-align: right;">9.25%</td>
+</tr>
+<tr>
+<td>基准 · 乐观</td>
+<td style="text-align: right;">$82.95</td>
+<td style="text-align: right;">+38.3%</td>
+<td style="text-align: right;">10.47%</td>
+</tr>
+<tr>
+<td>AI · 悲观</td>
+<td style="text-align: right;">$45.01</td>
+<td style="text-align: right;">-25.0%</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>AI · 中性</td>
+<td style="text-align: right;"><strong>$72.36</strong></td>
+<td style="text-align: right;"><strong>+20.6%</strong></td>
+<td style="text-align: right;">9.59%</td>
+</tr>
+<tr>
+<td>AI · 乐观</td>
+<td style="text-align: right;">$83.24</td>
+<td style="text-align: right;">+38.7%</td>
+<td style="text-align: right;">10.50%</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="83">8.3 交叉验证</h3>
+<ul>
+<li><strong>P/E</strong>：报表 16.7x；剔除终止费约 <strong>19.7x</strong>；核心 P/E 20.1x。</li>
+<li><strong>EV/EBIT</strong>：16.1x；<strong>EV/Sales</strong> 5.0x。</li>
+<li><strong>FCF 收益率</strong>：报表 4.6%；剔除终止费 <strong>3.5%</strong>。</li>
+<li><strong>反向 DCF</strong>：现价隐含 10 年收入增速比基准中性低约 1.66pp（市场定价约 2.6% CAGR）。</li>
+<li><strong>与自身历史</strong>：2026 年初约 35x FCF → 现在 22x 报表 FCF（剔除一次性约 29x），倍数已压缩。</li>
+<li><strong>判断</strong>：基准轨“合理偏贵”，AI 轨“略有折价”；成交价 $60 处在两者之间。</li>
+</ul>
+<h3 id="84">8.4 敏感性：内容节省 → 利润率 → 买入价</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: right;">可持续利润率提升</th>
+<th style="text-align: right;">中性价值</th>
+<th style="text-align: right;">15% 缓冲买入价</th>
+<th>成交价 $60 状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0pp（基准）</td>
+<td style="text-align: right;">$68.49</td>
+<td style="text-align: right;">$58.22</td>
+<td>高于买入价 3.1%</td>
+</tr>
+<tr>
+<td style="text-align: right;">+1.0pp</td>
+<td style="text-align: right;">$70.57</td>
+<td style="text-align: right;">$59.98</td>
+<td>高于 0.03%</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>+1.5pp</strong></td>
+<td style="text-align: right;"><strong>$71.60</strong></td>
+<td style="text-align: right;"><strong>$60.86</strong></td>
+<td><strong>低于 1.4%</strong></td>
+</tr>
+<tr>
+<td style="text-align: right;">+2.0pp</td>
+<td style="text-align: right;">$72.64</td>
+<td style="text-align: right;">$61.75</td>
+<td>低于 2.8%</td>
+</tr>
+<tr>
+<td style="text-align: right;">+3.0pp</td>
+<td style="text-align: right;">$74.72</td>
+<td style="text-align: right;">$63.51</td>
+<td>低于 5.5%</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>结论：本笔在“+1.5pp 以上”的假设下才是纪律内买入；若 AI 只兑现 +1pp，$60 只是打平买入价，安全垫为 0。</p>
+</blockquote>
+<h3 id="85-dcf">8.5 敏感性（DCF，每股价值，美元）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>折现率 \ 永续增长</th>
+<th style="text-align: right;">2.0%</th>
+<th style="text-align: right;">2.5%</th>
+<th style="text-align: right;">3.0%</th>
+<th style="text-align: right;">3.5%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7.5%</td>
+<td style="text-align: right;">73.50</td>
+<td style="text-align: right;">78.33</td>
+<td style="text-align: right;">84.23</td>
+<td style="text-align: right;">91.61</td>
+</tr>
+<tr>
+<td>8.0%</td>
+<td style="text-align: right;">67.08</td>
+<td style="text-align: right;">70.94</td>
+<td style="text-align: right;">75.57</td>
+<td style="text-align: right;">81.23</td>
+</tr>
+<tr>
+<td>8.5%</td>
+<td style="text-align: right;">61.66</td>
+<td style="text-align: right;">64.79</td>
+<td style="text-align: right;">68.49</td>
+<td style="text-align: right;">72.93</td>
+</tr>
+<tr>
+<td>9.0%</td>
+<td style="text-align: right;">57.01</td>
+<td style="text-align: right;">59.59</td>
+<td style="text-align: right;">62.59</td>
+<td style="text-align: right;">66.14</td>
+</tr>
+<tr>
+<td>9.5%</td>
+<td style="text-align: right;">52.99</td>
+<td style="text-align: right;">55.13</td>
+<td style="text-align: right;">57.60</td>
+<td style="text-align: right;">60.49</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="86">8.6 安全边际与仓位</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th style="text-align: right;">基准轨</th>
+<th style="text-align: right;">AI 情景轨</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>中性价值</td>
+<td style="text-align: right;">$68.49</td>
+<td style="text-align: right;">$72.36</td>
+</tr>
+<tr>
+<td>15% 缓冲买入价</td>
+<td style="text-align: right;">$58.22</td>
+<td style="text-align: right;">$61.51</td>
+</tr>
+<tr>
+<td>成交价 $60 的安全边际</td>
+<td style="text-align: right;">12.4%</td>
+<td style="text-align: right;">17.1%</td>
+</tr>
+<tr>
+<td>成交价相对买入价</td>
+<td style="text-align: right;">+3.1%（区间外）</td>
+<td style="text-align: right;">-2.5%（区间内）</td>
+</tr>
+<tr>
+<td>隐含 IRR</td>
+<td style="text-align: right;">9.25%</td>
+<td style="text-align: right;">9.59%</td>
+</tr>
+<tr>
+<td>建议仓位（政策内）</td>
+<td style="text-align: right;">0%（未触发）</td>
+<td style="text-align: right;">4.5%–5.0%（已 4.8%）</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>仓位口径（需复核，见 §1.5）</strong>：
+- 已执行 400 股 = $24,000 = <strong>4.80%</strong>；硬上限 6%（$30,000）。
+- 剩余额度 $6,000（约 100 股），<strong>只在 Q4 验证通过且价格 ≤$61.51 时</strong>使用。
+- 当前市值 $25,228（$63.07），权重 <strong>5.05%</strong>，已略高于目标上沿；<strong>不因价格上涨加仓</strong>。</p>
+<p><strong>下行影响</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>情景</th>
+<th style="text-align: right;">相对 $60</th>
+<th style="text-align: right;">组合影响（4.8% 仓位）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基准悲观 $43.48</td>
+<td style="text-align: right;">-27.5%</td>
+<td style="text-align: right;"><strong>-1.32pp</strong></td>
+</tr>
+<tr>
+<td>AI 悲观 $45.01</td>
+<td style="text-align: right;">-25.0%</td>
+<td style="text-align: right;"><strong>-1.20pp</strong></td>
+</tr>
+<tr>
+<td>减至 2% 后基准悲观</td>
+<td style="text-align: right;">-27.5%</td>
+<td style="text-align: right;">-0.55pp</td>
+</tr>
+<tr>
+<td>基准中性 $68.49</td>
+<td style="text-align: right;">+14.2%</td>
+<td style="text-align: right;">+0.68pp</td>
+</tr>
+<tr>
+<td>AI 中性 $72.36</td>
+<td style="text-align: right;">+20.6%</td>
+<td style="text-align: right;">+0.99pp</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="87">8.7 估值结论</h3>
+<p><strong>成交价 $60.00 在 AI 情景轨内（买入价 $61.51，低 2.5%）、在基准轨外（买入价 $58.22，高 3.1%）。</strong> 这意味着本笔的正当性完全取决于“AI 降本 ≥1.5pp 可持续利润率”这一判断；若该判断不成立，本笔在 $60 没有安全边际（基准轨要求 ≤$58.22）。因此：<strong>持有，但不加仓；Q4 财报为证伪点。</strong></p>
+<hr />
+<h2 id="9">9. 风险与反方观点</h2>
+<h3 id="91">9.1 主要风险</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>风险</th>
+<th>概率</th>
+<th>影响</th>
+<th>监测指标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI 节省被竞争/工会抵消</td>
+<td>中高</td>
+<td>高</td>
+<td>2027 内容摊销/收入、margin 指引</td>
+</tr>
+<tr>
+<td>收入增速降至个位数</td>
+<td>中高</td>
+<td>高</td>
+<td>季度收入增速、广告占比</td>
+</tr>
+<tr>
+<td>内容成本重新加速（体育/剧集）</td>
+<td>中</td>
+<td>高</td>
+<td>内容现金支出、内容摊销</td>
+</tr>
+<tr>
+<td>YouTube/TikTok 分流时长</td>
+<td>中高</td>
+<td>中高</td>
+<td>第三方 engagement 数据</td>
+</tr>
+<tr>
+<td>回购价格不理性</td>
+<td>中</td>
+<td>中</td>
+<td>回购均价、股本变化</td>
+</tr>
+<tr>
+<td>AI 生成内容竞争（长期）</td>
+<td>中</td>
+<td>中高</td>
+<td>新平台内容供给、定价</td>
+</tr>
+<tr>
+<td>会计/披露问题</td>
+<td>低到中</td>
+<td>中</td>
+<td>内容资产、摊销政策</td>
+</tr>
+<tr>
+<td>汇率/宏观</td>
+<td>中</td>
+<td>低到中</td>
+<td>美元、新兴市场</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="92-pre-mortem">9.2 Pre-mortem：三年后这笔投资失败，最可能的原因</h3>
+<ol>
+<li>AI 只省了“制作费”但被内容军备竞赛吃掉，2027 年利润率仍 33%，$60 成为“买贵了”；</li>
+<li>收入增速降到 5% 以下，市场把 Netflix 重定价为成熟公用事业，估值中枢下移；</li>
+<li>体育/直播版权与头部内容成本重新加速，FCF 停滞；</li>
+<li>回购在高位消耗现金，股价继续下跌，资本配置被证明毁损；</li>
+<li>4.8% 的单笔仓位在 AI 证伪时放大回撤（组合 -1.3pp），且因已用满仓位无法在更低价格加仓。</li>
+</ol>
+<h3 id="93">9.3 我可能错在哪里</h3>
+<ul>
+<li>把“AI 降本”当成 2027–2029 的确定性，实际可能 2030 后才体现；</li>
+<li>高估 Netflix 相对竞争对手的 AI 应用优势（全行业降本）；</li>
+<li>低估内容军备竞赛：省下的钱被投入更多内容，利润率不升；</li>
+<li>低估 4.8% 仓位的心理成本：若跌到 $45（-25%），是否还能持有到 2027 验证；</li>
+<li>高估基准价值（$68.49）中的利润率假设，乐观情形需要广告/直播超预期。</li>
+</ul>
+<hr />
+<h2 id="10">10. 跟踪与退出</h2>
+<h3 id="101">10.1 季度跟踪指标</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align: right;">当前值</th>
+<th style="text-align: right;">警戒线</th>
+<th>频率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>总收入增速</td>
+<td style="text-align: right;">+13.7%（9M）</td>
+<td style="text-align: right;">连续两季 &lt;8%</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>经营利润率</td>
+<td style="text-align: right;">33.5%（9M）</td>
+<td style="text-align: right;">&lt;30%</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>内容摊销/收入</td>
+<td style="text-align: right;">36.4%（FY2025）</td>
+<td style="text-align: right;">未降至 35.5%，或上升 &gt;1pp</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>FCF（剔除一次性）</td>
+<td style="text-align: right;">$8.58B</td>
+<td style="text-align: right;">&lt;$7.5B</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>净负债/EBIT</td>
+<td style="text-align: right;">0.28x（正常化 0.46x）</td>
+<td style="text-align: right;">&gt;1.0x</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>稀释后股本</td>
+<td style="text-align: right;">4.195B</td>
+<td style="text-align: right;">同比不再下降</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>回购均价/金额</td>
+<td style="text-align: right;">9M $10.78B</td>
+<td style="text-align: right;">高位加速且 FCF 恶化</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>AI 降本口径</td>
+<td style="text-align: right;">未披露</td>
+<td style="text-align: right;">Q4 未给量化口径</td>
+<td>事件</td>
+</tr>
+<tr>
+<td>价格</td>
+<td style="text-align: right;">$63.07</td>
+<td style="text-align: right;">基准轨 ≤$58.22；AI 轨 ≤$61.51</td>
+<td>每周</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="102-q4-2027-01-20">10.2 Q4 验证清单（2027-01-20，硬性）</h3>
+<p>四条中至少三条成立 → 保留并可按 ≤$61.51 加至 6% 上限（仅剩 ~$6,000）；≤2 条 → <strong>减至 2%（166 股）并回到基准轨</strong>。</p>
+<ol>
+<li>2027 年内容摊销/收入指引 ≤35.5%；</li>
+<li>2027 年经营利润率指引 ≥34%；</li>
+<li>现金内容支出增速 &lt; 收入增速；</li>
+<li>管理层给出 AI 降本的量化口径（区间即可）。</li>
+</ol>
+<h3 id="103">10.3 卖出/减仓条件</h3>
+<ul>
+<li><strong>S1</strong>：收入连续两季 &lt;5% 且经营利润率 &lt;28% → 复核减仓/清仓；</li>
+<li><strong>S2</strong>：2027 年经营利润率 &lt;33%，或内容摊销/收入上升 &gt;1pp → 减至 2%，回到基准轨；</li>
+<li><strong>S3</strong>：剔除一次性 FCF &lt;$7.5B 且回购停止 → 减仓；</li>
+<li><strong>S4</strong>：出现重大内容会计/披露问题，或高价大并购 → 清仓；</li>
+<li><strong>S5</strong>：价格 ≥$120（接近 AI 乐观 $83.24 的 1.4 倍）且出现 IRR 高 ≥3pp 的替代标的 → 复核减仓。</li>
+</ul>
+<h3 id="104">10.4 复核日历</h3>
+<ul>
+<li>2027-01-20：2026Q4/FY2026 财报（Q4 验证清单）；</li>
+<li>2027-04-20：2027Q1；</li>
+<li>2027-07-20：2027Q2；</li>
+<li>2027-10-20：2027Q3（年度复检 AI 降本兑现程度）。</li>
+</ul>
+<hr />
+<h2 id="11_1">11. 决策记录</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>决策日期</td>
+<td>2026-12-22</td>
+</tr>
+<tr>
+<td>决策人</td>
+<td>账户持有人（研究者）</td>
+</tr>
+<tr>
+<td>成交日期 / 价格</td>
+<td>2026-12-22 / <strong>$60.00</strong></td>
+</tr>
+<tr>
+<td>数量 / 金额</td>
+<td><strong>400 股 / $24,000</strong></td>
+</tr>
+<tr>
+<td>成交仓位</td>
+<td><strong>4.80%</strong>（资金池 $500,000）</td>
+</tr>
+<tr>
+<td>参考收盘</td>
+<td>$63.07（2026-12-21），持仓市值 $25,228（5.05%）</td>
+</tr>
+<tr>
+<td>决策依据</td>
+<td>AI 情景轨（中性 $72.36、买入价 $61.51）；基准轨买入价 $58.22 仅作下限</td>
+</tr>
+<tr>
+<td>估值锚</td>
+<td>基准 $68.49；AI $72.36；悲观 $43.48 / $45.01</td>
+</tr>
+<tr>
+<td>安全边际</td>
+<td>基准 12.4%；AI 17.1%</td>
+</tr>
+<tr>
+<td>隐含 IRR</td>
+<td>基准 9.25%；AI 9.59%（hurdle 8.5%）</td>
+</tr>
+<tr>
+<td>仓位偏差</td>
+<td>高于 v1.1 首笔 ≤2% 指引；按“一次性建到目标区间”登记，待复核确认（§1.5）</td>
+</tr>
+<tr>
+<td>置信度</td>
+<td>中</td>
+</tr>
+<tr>
+<td>复核人</td>
+<td>待 daniel 复核（仓位口径、成交价、Q4 证伪条款）</td>
+</tr>
+<tr>
+<td>后续行动</td>
+<td>2027-01-20 按四条清单验证；≤2 条则减至 166 股</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>变更记录</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>版本</th>
+<th>日期</th>
+<th>作者</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1.0</td>
+<td>2026-12-22</td>
+<td>lead</td>
+<td>首笔 400 股 @ $60 建仓评估；双轨估值与 Q4 证伪条款</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="12_1">12. 证据与来源</h2>
+<ul>
+<li>研究报告 v1.1：<code>research/NFLX/2026-12-14-研究报告-v1.1.md</code></li>
+<li>估值底稿：<code>research/NFLX/data/valuation.json</code>（基准）、<code>research/NFLX/data/valuation-ai.json</code>（AI 情景）</li>
+<li>配置：<code>configs/NFLX.json</code>、<code>configs/NFLX-ai.json</code></li>
+<li>财务与披露：FY2025 10-K、2026Q3 10-Q（SEC EDGAR，CIK 0001065280）</li>
+<li>价格：Yahoo Finance chart API（NFLX，2026-12-21 收盘 $63.07；成交价 $60.00 由决策人提供）</li>
+<li>资金池：US$500,000（项目统一口径，见 <code>watchlist/positions.csv</code> 与既往建仓记录）</li>
+<li>审计底稿：<code>positions/NFLX/2026-12-22-建仓记录.md</code></li>
+</ul>
+  </main>
+  <footer class="report-footer">
+    <p>本报告由 Markdown 源文件自动渲染生成，源文件：<code>reports/NFLX-20261222-建仓评估报告.md</code>。</p>
+    <p>数据与估值有明确截止日；报告不构成投资建议。生成时间：2026-12-22 16:07。</p>
+  </footer>
+</div>
+</body>
+</html>

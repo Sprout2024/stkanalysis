@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="Investment Memo report renderer">
+<title>腾讯控股（0700.HK）建仓评估报告 v1.1（已执行） · Investment Memo</title>
+<style>
+:root {
+  --ink: #1b2430;
+  --muted: #5d6b7a;
+  --line: #d9e1ea;
+  --soft: #f4f7fa;
+  --paper: #ffffff;
+  --accent: #164b78;
+  --accent-soft: #e8f0f7;
+  --warning: #8a5a00;
+  --warning-bg: #fff6df;
+  --danger: #9b2c2c;
+  --danger-bg: #fdecec;
+  --success: #1f6b45;
+  --success-bg: #e8f5ee;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: #edf1f5;
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.page {
+  width: min(1080px, calc(100% - 32px));
+  margin: 24px auto;
+  padding: 44px 56px 36px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 18px 50px rgba(25, 45, 70, 0.08);
+}
+
+.report-header {
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: 22px;
+  margin-bottom: 26px;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+h1 {
+  font-size: clamp(26px, 4vw, 38px);
+  line-height: 1.25;
+  margin: 0 0 14px;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 24px;
+  line-height: 1.35;
+  margin: 42px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  color: var(--accent);
+}
+
+h3 {
+  font-size: 19px;
+  line-height: 1.4;
+  margin: 28px 0 10px;
+}
+
+h4 {
+  font-size: 16px;
+  margin: 22px 0 8px;
+}
+
+p { margin: 10px 0; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.6;
+  background: var(--warning-bg);
+  color: var(--warning);
+  border: 1px solid #f0d99a;
+}
+.badge.approved { background: var(--success-bg); color: var(--success); border-color: #b7dfc7; }
+.badge.rejected { background: var(--danger-bg); color: var(--danger); border-color: #efc0c0; }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+button, .button {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+button:hover, .button:hover { background: #0f3b60; text-decoration: none; }
+.button.secondary {
+  background: #fff;
+  color: var(--accent);
+}
+.button.secondary:hover { background: var(--accent-soft); }
+
+.toc {
+  margin: 26px 0 34px;
+  padding: 18px 20px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.toc-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+.toc ul { margin: 0; padding-left: 18px; }
+.toc > ul { columns: 2; column-gap: 34px; }
+.toc li { margin: 2px 0; font-size: 14px; break-inside: avoid; }
+.toc ul ul { margin-top: 2px; }
+.toc a { color: var(--muted); }
+.toc a:hover { color: var(--accent); }
+
+main > p:first-of-type { font-size: 17px; }
+
+blockquote {
+  margin: 18px 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+  color: #2a4055;
+}
+blockquote p { margin: 4px 0; }
+
+ul, ol { padding-left: 26px; }
+li { margin: 4px 0; }
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 16px 0 22px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  display: table;
+}
+th, td {
+  border: 1px solid var(--line);
+  padding: 9px 11px;
+  vertical-align: top;
+}
+th {
+  background: var(--soft);
+  color: #294056;
+  font-weight: 700;
+  text-align: left;
+}
+tr:nth-child(even) td { background: #fbfcfd; }
+td[style*="text-align: right"], th[style*="text-align: right"] { text-align: right; }
+td[style*="text-align: center"], th[style*="text-align: center"] { text-align: center; }
+
+code {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.9em;
+  background: #f1f4f8;
+  border: 1px solid #e3e9f0;
+  border-radius: 5px;
+  padding: 1px 5px;
+}
+
+pre {
+  background: #0f1b28;
+  color: #e6edf5;
+  padding: 16px 18px;
+  border-radius: 10px;
+  overflow-x: auto;
+  line-height: 1.55;
+}
+pre code { background: none; border: 0; color: inherit; padding: 0; }
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 34px 0;
+}
+
+.check {
+  display: inline-block;
+  width: 1.35em;
+  color: var(--muted);
+  font-weight: 700;
+}
+.check-on { color: var(--success); }
+
+.report-footer {
+  margin-top: 44px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.report-footer p { margin: 4px 0; }
+
+.index-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin: 22px 0 30px;
+}
+.report-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px;
+  background: #fff;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+.report-card:hover {
+  box-shadow: 0 8px 24px rgba(25, 45, 70, 0.10);
+  transform: translateY(-1px);
+}
+.report-card .kind { color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; }
+.report-card h3 { margin: 6px 0 8px; font-size: 18px; }
+.report-card p { color: var(--muted); font-size: 13px; margin: 4px 0; }
+.report-card a { font-weight: 600; }
+
+.timeline-note {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: -8px;
+}
+
+@media (max-width: 760px) {
+  .page { margin: 0; width: 100%; border-radius: 0; padding: 28px 20px; }
+  .toc > ul { columns: 1; }
+  h2 { margin-top: 34px; }
+  table { font-size: 12.5px; }
+  th, td { padding: 7px 8px; }
+}
+
+/* 打印版：缩小字号、收紧间距，优先保证 A4 页数与可读性 */
+@page { size: A4; margin: 11mm 12mm 12mm; }
+
+@media print {
+  html, body {
+    background: #fff !important;
+    color: #111;
+    font-size: 10pt;
+    line-height: 1.42;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    box-shadow: none;
+    border: 0;
+    margin: 0;
+    width: 100%;
+    max-width: none;
+    padding: 0;
+  }
+  .no-print, .actions, button { display: none !important; }
+
+  .report-header {
+    border-bottom-width: 2px;
+    padding-bottom: 7px;
+    margin-bottom: 11px;
+  }
+  .eyebrow { font-size: 7.5pt; margin-bottom: 3px; letter-spacing: 0.12em; }
+  h1 { font-size: 19pt; line-height: 1.18; margin: 0 0 6px; }
+  h2 { font-size: 13pt; line-height: 1.22; margin: 14px 0 5px; padding-bottom: 3px; }
+  h3 { font-size: 11pt; line-height: 1.25; margin: 10px 0 4px; }
+  h4 { font-size: 10pt; line-height: 1.3; margin: 8px 0 3px; }
+  p { margin: 3px 0; orphans: 2; widows: 2; }
+  main > p:first-of-type { font-size: 10pt; }
+
+  .meta { gap: 4px; margin-top: 2px; }
+  .chip, .badge { font-size: 7.5pt; padding: 1px 6px; line-height: 1.3; }
+
+  .toc {
+    margin: 7px 0 10px;
+    padding: 5px 8px;
+    border-radius: 6px;
+  }
+  .toc-title { font-size: 8pt; margin-bottom: 3px; }
+  .toc > ul { columns: 3; column-gap: 16px; }
+  .toc li { font-size: 8.5pt; margin: 0; line-height: 1.3; }
+
+  blockquote {
+    margin: 6px 0;
+    padding: 5px 8px;
+    border-left-width: 3px;
+  }
+  blockquote p { margin: 2px 0; }
+
+  ul, ol { padding-left: 16px; margin: 3px 0 5px; }
+  li { margin: 1px 0; line-height: 1.35; }
+
+  .table-wrap { margin: 5px 0 8px; overflow: visible; }
+  table { font-size: 8.2pt; line-height: 1.22; break-inside: auto; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  th, td { padding: 2px 4px; }
+  th { font-size: 8pt; }
+  td, th { word-break: break-word; }
+
+  code { font-size: 8pt; padding: 0 2px; }
+  pre {
+    font-size: 8pt;
+    line-height: 1.28;
+    padding: 6px 8px;
+    margin: 5px 0 8px;
+    break-inside: avoid;
+  }
+
+  hr { margin: 10px 0; }
+  .report-footer { margin-top: 14px; padding-top: 6px; font-size: 7.5pt; }
+
+  h2, h3, h4 { break-after: avoid; }
+  pre, blockquote { break-inside: avoid; }
+  a { color: inherit; text-decoration: none; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="report-header">
+    <div class="eyebrow">Investment Memo · 建仓评估报告</div>
+    <h1>腾讯控股（0700.HK）建仓评估报告 v1.1（已执行）</h1>
+    <div class="meta">
+      <span class="badge approved">已复核（已执行，daniel 2026-12-15 签署）</span>
+      <span class="chip">代码 0700</span><span class="chip">股票池 持仓池</span><span class="chip">报告日期 2026-12-15</span><span class="chip">研究员 lead</span><span class="chip">市场 / 行业 港股 · 互联网/游戏/广告/金融科技/云</span>
+    </div>
+    <div class="actions no-print">
+      <button type="button" onclick="window.print()">打印 / 保存 PDF</button>
+      <a class="button secondary" href="index.html">报告索引</a>
+    </div>
+  </header>
+  <nav class="toc no-print"><div class="toc-title">目录</div><div class="toc">
+<ul>
+<li><a href="#1">1. 摘要与结论</a></li>
+<li><a href="#2-v10-v11">2. v1.0 → v1.1 变更说明</a></li>
+<li><a href="#3">3. 成交与持仓</a></li>
+<li><a href="#4">4. 执行闸门核对（决策当时）</a></li>
+<li><a href="#5">5. 更新后的加仓阶梯（事前设定）</a></li>
+<li><a href="#6">6. 估值锚与压力测试</a></li>
+<li><a href="#7">7. 持有条款与卖出条件</a></li>
+<li><a href="#8-pre-mortem">8. 反方观点与 Pre-mortem（执行后复核）</a></li>
+<li><a href="#9">9. 跟踪与复核日历</a></li>
+<li><a href="#10">10. 决策记录</a></li>
+<li><a href="#11_1">11. 版本历史</a></li>
+<li><a href="#a">附录 A：数据来源</a></li>
+<li><a href="#b">附录 B：提交前检查清单</a></li>
+</ul>
+</div>
+</nav>
+  <main>
+<blockquote>
+<p>本报告为内部研究记录，不构成投资建议。完整研究、假设与数据来源见 <a href="../research/0700/2026-12-12-研究报告.html">腾讯研究报告</a>；v1.0 评估报告（2026-12-12）保留为历史版本，不覆盖。本版仅追加执行事实、更新仓位规则与复算估值锚。</p>
+</blockquote>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>报告版本</td>
+<td><strong>v1.1（执行确认版）</strong></td>
+</tr>
+<tr>
+<td>报告日期</td>
+<td>2026-12-15</td>
+</tr>
+<tr>
+<td>数据截止日</td>
+<td>2026-09-30</td>
+</tr>
+<tr>
+<td>价格日期</td>
+<td>2026-12-14 收盘（成交日）</td>
+</tr>
+<tr>
+<td>研究员</td>
+<td>lead</td>
+</tr>
+<tr>
+<td>复核人</td>
+<td><strong>daniel</strong>（2026-12-15 已签署）</td>
+</tr>
+<tr>
+<td>股票代码</td>
+<td>0700</td>
+</tr>
+<tr>
+<td>股票池</td>
+<td>持仓池</td>
+</tr>
+<tr>
+<td>市场 / 行业</td>
+<td>港股 · 互联网/游戏/广告/金融科技/云</td>
+</tr>
+<tr>
+<td>成交价格</td>
+<td><strong>HK$349.00</strong>（2026-12-14 执行；买入价上限 HK$427.21）</td>
+</tr>
+<tr>
+<td>成交数量 / 金额</td>
+<td><strong>100 股 / HK$34,900</strong>（折 US$4,457）</td>
+</tr>
+<tr>
+<td>总市值</td>
+<td>HK$3.15T（按 HK$349.00 × 90.33 亿股）</td>
+</tr>
+<tr>
+<td>资金池</td>
+<td><strong>US$500,000</strong>（折 HK$3,915,000，1 USD = 7.83 HKD）</td>
+</tr>
+<tr>
+<td>报告状态</td>
+<td>已复核（已执行，daniel 2026-12-15 签署）</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="1">1. 摘要与结论</h2>
+<h3 id="11">1.1 决策摘要（执行后）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>决策动作</td>
+<td><strong>分批买入（第一批已执行）</strong></td>
+</tr>
+<tr>
+<td>成交</td>
+<td><strong>100 股 @ HK$349.00 = HK$34,900</strong></td>
+</tr>
+<tr>
+<td>当前仓位</td>
+<td><strong>0.89%</strong>（HK$34,900 / HK$3,915,000）</td>
+</tr>
+<tr>
+<td>目标仓位 / 上限</td>
+<td><strong>4.5%–5.0% / 6%（HK$234,900）</strong></td>
+</tr>
+<tr>
+<td>后续加仓区间</td>
+<td>≤HK$330 加至 2.58%；≤HK$310 加至 3.37%；≤HK$294（深度价值）加至 4.12%；≤HK$270 补足至 4.81%</td>
+</tr>
+<tr>
+<td>成交价 / 安全边际</td>
+<td>HK$349.00 / <strong>34.65%</strong>（相对中性 HK$534.01）</td>
+</tr>
+<tr>
+<td>成交价相对买入价上限</td>
+<td>低 <strong>18.31%</strong>（未溢价买入）</td>
+</tr>
+<tr>
+<td>成交价相对悲观价值</td>
+<td>低 <strong>5.15%</strong>（HK$367.94；悲观情景尚未被定价）</td>
+</tr>
+<tr>
+<td>隐含 10 年 IRR</td>
+<td><strong>14.71%</strong>（中性）；悲观 10.48%、乐观 17.87%；hurdle <strong>10%</strong></td>
+</tr>
+<tr>
+<td>持有期限</td>
+<td>5–10 年（最短 3 年；不设止损）</td>
+</tr>
+<tr>
+<td>置信度</td>
+<td>中高</td>
+</tr>
+<tr>
+<td>一句话逻辑</td>
+<td>用“悲观情景的价格”买入一台核心业务仍在增长、投资组合与净现金提供硬底的现金流机器，赌的是 AI 资本开支 2027 年后回落、而非永久性价值毁灭。</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="12">1.2 估值锚（按成交价复算）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>情景</th>
+<th style="text-align: right;">每股价值（HK$）</th>
+<th style="text-align: right;">相对成交价 HK$349.00</th>
+<th>关键假设</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>悲观</td>
+<td style="text-align: right;"><strong>367.94</strong></td>
+<td style="text-align: right;"><strong>+5.42%</strong></td>
+<td>收入 +2%–3%、利润率 28%–30%、capex 长期 20%</td>
+</tr>
+<tr>
+<td>中性</td>
+<td style="text-align: right;"><strong>534.01</strong></td>
+<td style="text-align: right;"><strong>+53.0%</strong></td>
+<td>收入 +8%→3%、利润率 33%、capex 25%→18%</td>
+</tr>
+<tr>
+<td>乐观</td>
+<td style="text-align: right;"><strong>682.22</strong></td>
+<td style="text-align: right;"><strong>+95.5%</strong></td>
+<td>收入 +10%→3%、利润率 36%、capex 25%→15%</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>要求缓冲 <strong>20%</strong>（high 15% + long_term 5%）；买入价上限 <strong>HK$427.21</strong>；深度价值价（悲观 × 0.8）<strong>HK$294.35</strong>；</li>
+<li><strong>成交价低于买入价上限 18.31%，低于悲观价值 5.15%</strong>——价格处于“买入”区间（<code>buy</code>），而非“接近”；</li>
+<li>成交价对应 MOS <strong>34.65%</strong> ≥ 要求缓冲 20%；隐含 IRR <strong>14.71%</strong> ≥ hurdle 10%；即使在悲观现金流路径下，IRR 仍为 <strong>10.48%</strong>，刚好高于 hurdle。</li>
+</ul>
+<h3 id="13-v10">1.3 三条买入理由（与 v1.0 一致，执行时再次核对）</h3>
+<ol>
+<li><strong>核心业务没有恶化，AI 是唯一边际拖累。</strong> 2026Q3 收入 RMB 207.3B（+8%）；剔除新 AI 产品后的经营利润 <strong>RMB 83.3B（+8%）</strong>、利润率 40%；国内游戏 +11%、广告 +19%、云 +35%（来源：2026Q3 业绩公告，2026-11-18）。</li>
+<li><strong>估值极低，资产提供硬底。</strong> TTM P/E <strong>11.3x</strong>、扣除投资组合后的 EV/EBIT <strong>7.2x</strong>；上市投资 FV RMB 505.4B + 非上市账面 RMB 397.2B，合计约市值的 34%；净负债仅 RMB 13.7B；现价甚至低于悲观 DCF 价值。</li>
+<li><strong>AI 投入已有收入证据，capex 是周期而非永久。</strong> 云收入 +35%、WorkBuddy 年化毛收入 &gt;US$500M/10M DAU、微信 AI 助手（Xiaowei）30M DAU；管理层指引 capex 2026–2027 见顶、2028 改善。</li>
+</ol>
+<h3 id="14">1.4 三个主要风险（执行后不变）</h3>
+<ol>
+<li><strong>AI 资本开支长期不回落，回报低于资本成本。</strong> 若 2027–2030 年 capex 仍占收入 25%+、云增速降至 15% 以下，FCF 可能长期停在 RMB 100B 左右，中性价值降至 HK$350–400；此时成交价仅剩“不亏”的容错。</li>
+<li><strong>美国芯片管制实质削弱模型能力。</strong> 2026 年 11 月美国收紧海外 AI 芯片访问；腾讯承认下一代模型训练会放缓，若只能依赖国产芯片，长期可能被阿里/字节拉开。</li>
+<li><strong>监管与宏观。</strong> 游戏版号、金融科技整改、反垄断；中国消费疲软压制广告与金融科技；投资组合（尤其非上市）可能进一步减值。</li>
+</ol>
+<hr />
+<h2 id="2-v10-v11">2. v1.0 → v1.1 变更说明</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>v1.0（2026-12-12）</th>
+<th>v1.1（2026-12-15）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>决策状态</td>
+<td>买入候选，待复核</td>
+<td><strong>第一批已执行，已复核（daniel 签署）</strong></td>
+</tr>
+<tr>
+<td>价格基准</td>
+<td>现价 HK$347.20（2026-12-11 收盘）</td>
+<td><strong>成交价 HK$349.00（2026-12-14）</strong>；收盘 HK$351.20</td>
+</tr>
+<tr>
+<td>股票池</td>
+<td>研究池</td>
+<td><strong>持仓池</strong></td>
+</tr>
+<tr>
+<td>仓位</td>
+<td>建议 4%–5%、上限 6%（未拆股数）</td>
+<td><strong>已持 100 股 / 0.89%</strong>；阶梯拆为 5 档（含硬上限 6%）</td>
+</tr>
+<tr>
+<td>MOS</td>
+<td>35.0%（相对 347.20）</td>
+<td><strong>34.65%</strong>（相对 349.00）</td>
+</tr>
+<tr>
+<td>隐含 IRR（中性）</td>
+<td>14.79%（现价 347.20）</td>
+<td><strong>14.71%</strong>（成交价 349.00）</td>
+</tr>
+<tr>
+<td>估值锚</td>
+<td>bear 367.94 / base 534.01 / bull 682.22</td>
+<td><strong>不变</strong>（同一 DCF 与假设）</td>
+</tr>
+<tr>
+<td>v1.0 处理</td>
+<td>—</td>
+<td>原样保留为历史版本；本版不覆盖</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>为什么成交价高于 v1.0 的参考现价 HK$347.20 仍然可买</strong>：v1.0 的买入价上限是 HK$427.21（不是 347.20）。349.00 比上限低 18.31%，MOS 34.65% 仍高于要求缓冲 20%；差 1.80 港币只让中性 IRR 从 14.79% 降到 14.71%，不改变结论。</p>
+<hr />
+<h2 id="3">3. 成交与持仓</h2>
+<h3 id="31">3.1 成交明细</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>成交日期</td>
+<td><strong>2026-12-14</strong>（港股交易日；研究者 2026-12-15 盘前确认登记）</td>
+</tr>
+<tr>
+<td>方向 / 数量</td>
+<td>买入 / <strong>100 股</strong>（1 手，腾讯每手 100 股）</td>
+</tr>
+<tr>
+<td>成交价</td>
+<td><strong>HK$349.00</strong></td>
+</tr>
+<tr>
+<td>成交金额</td>
+<td><strong>HK$34,900.00</strong></td>
+</tr>
+<tr>
+<td>折合美元</td>
+<td><strong>US$4,457.22</strong>（1 USD = 7.83 HKD）</td>
+</tr>
+<tr>
+<td>费用</td>
+<td>按 HK$0 计（未含佣金/印花税 0.1%/交易征费；如有按账单补记，约 0.1%–0.2%）</td>
+</tr>
+<tr>
+<td>当日收盘</td>
+<td>HK$351.20（成交价低于收盘 0.63%）</td>
+</tr>
+<tr>
+<td>执行方式</td>
+<td>限价买入（价格低于政策买入价上限，未追价）</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="32">3.2 持仓与仓位</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th style="text-align: right;">数值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>持有股数 / 平均成本</td>
+<td style="text-align: right;"><strong>100 股 / HK$349.00</strong></td>
+</tr>
+<tr>
+<td>成本市值</td>
+<td style="text-align: right;">HK$34,900（US$4,457）</td>
+</tr>
+<tr>
+<td>资金池</td>
+<td style="text-align: right;">US$500,000（HK$3,915,000）</td>
+</tr>
+<tr>
+<td>当前仓位</td>
+<td style="text-align: right;"><strong>0.89%</strong></td>
+</tr>
+<tr>
+<td>目标仓位</td>
+<td style="text-align: right;">4.5%–5.0%</td>
+</tr>
+<tr>
+<td>硬上限</td>
+<td style="text-align: right;"><strong>6%（HK$234,900）</strong>，任何情况下不突破</td>
+</tr>
+<tr>
+<td>剩余可投额度</td>
+<td style="text-align: right;">HK$200,000（至 6% 上限）</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>第一批执行规模低于计划三分之一档（≈1.5%）的原因：整手执行、保留弹药给 2027 年 3 月 capex 指引公布后的波动，且当前价格仍高于深度价值价 HK$294.35。复核人 daniel 已接受。</p>
+</blockquote>
+<hr />
+<h2 id="4">4. 执行闸门核对（决策当时）</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>闸门</th>
+<th>条件</th>
+<th>当时状态</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G1 价格</td>
+<td>≤HK$427.21（中性 × 80%）</td>
+<td>成交 HK$349.00，低 18.31%</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>G2 回报</td>
+<td>隐含 10 年 IRR ≥10%</td>
+<td>中性 14.71%；悲观 10.48%</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>G3 仓位</td>
+<td>≤6%（HK$234,900）</td>
+<td>0.89%</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>G4 基本面</td>
+<td>逻辑未破坏（Q3 剔除 AI 后 +8%、云 +35%、净负债 13.7B）</td>
+<td>未出现失效信号</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>G5 机会成本</td>
+<td>无 IRR 高出 ≥3pp 且确定性更高的标的</td>
+<td>PDD 仍在买入区间，但行业与风险不同；不构成否决</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="5">5. 更新后的加仓阶梯（事前设定）</h2>
+<p>资金池 HK$3,915,000；目标 4.5%–5.0%；硬上限 6%。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>档位</th>
+<th style="text-align: right;">触发价</th>
+<th style="text-align: right;">加仓股数</th>
+<th style="text-align: right;">累计股数</th>
+<th style="text-align: right;">累计成本（HK$）</th>
+<th style="text-align: right;">占资金池</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>第一批（建仓）</strong></td>
+<td style="text-align: right;"><strong>HK$349.00（已成交）</strong></td>
+<td style="text-align: right;"><strong>100</strong></td>
+<td style="text-align: right;"><strong>100</strong></td>
+<td style="text-align: right;"><strong>34,900</strong></td>
+<td style="text-align: right;"><strong>0.89%</strong></td>
+<td>✅ 已执行</td>
+</tr>
+<tr>
+<td>第二批</td>
+<td style="text-align: right;">≤HK$330</td>
+<td style="text-align: right;">+200</td>
+<td style="text-align: right;">300</td>
+<td style="text-align: right;">100,900</td>
+<td style="text-align: right;">2.58%</td>
+<td>触发即执行</td>
+</tr>
+<tr>
+<td>第三批</td>
+<td style="text-align: right;">≤HK$310</td>
+<td style="text-align: right;">+100</td>
+<td style="text-align: right;">400</td>
+<td style="text-align: right;">131,900</td>
+<td style="text-align: right;">3.37%</td>
+<td>触发即执行</td>
+</tr>
+<tr>
+<td>第四批</td>
+<td style="text-align: right;">≤HK$294（深度价值价 294.35）</td>
+<td style="text-align: right;">+100</td>
+<td style="text-align: right;">500</td>
+<td style="text-align: right;">161,300</td>
+<td style="text-align: right;">4.12%</td>
+<td>触发即执行</td>
+</tr>
+<tr>
+<td>第五批（可选）</td>
+<td style="text-align: right;">≤HK$270</td>
+<td style="text-align: right;">+100</td>
+<td style="text-align: right;">600</td>
+<td style="text-align: right;">188,300</td>
+<td style="text-align: right;">4.81%</td>
+<td>复核后补足</td>
+</tr>
+<tr>
+<td>硬上限</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">≤234,900</td>
+<td style="text-align: right;">≤6.0%</td>
+<td>不突破</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>规则</strong>：</p>
+<ul>
+<li>每档加仓必须同时满足价格与基本面闸门；价格到了但逻辑破坏则停止加仓；</li>
+<li>加仓优先级低于现金与已持有的更优标的的机会成本；</li>
+<li>若价格不回到 ≤HK$294，停在 400 股 / 3.37% 或 500 股 / 4.12% 均可接受，不强行补足。</li>
+</ul>
+<hr />
+<h2 id="6">6. 估值锚与压力测试</h2>
+<h3 id="61">6.1 三情景与成交价</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>情景</th>
+<th style="text-align: right;">每股价值（HK$）</th>
+<th style="text-align: right;">相对 349.00</th>
+<th style="text-align: right;">隐含 IRR</th>
+<th style="text-align: right;">概率（主观）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>悲观</td>
+<td style="text-align: right;">367.94</td>
+<td style="text-align: right;">+5.42%</td>
+<td style="text-align: right;">10.48%</td>
+<td style="text-align: right;">25%</td>
+</tr>
+<tr>
+<td>中性</td>
+<td style="text-align: right;">534.01</td>
+<td style="text-align: right;">+53.0%</td>
+<td style="text-align: right;">14.71%</td>
+<td style="text-align: right;">50%</td>
+</tr>
+<tr>
+<td>乐观</td>
+<td style="text-align: right;">682.22</td>
+<td style="text-align: right;">+95.5%</td>
+<td style="text-align: right;">17.87%</td>
+<td style="text-align: right;">25%</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>注意：成交价 349.00 <strong>低于</strong>悲观 DCF 价值 367.94。这意味着 DCF 的 bear 情景并未把“AI capex 永久化 + 投资组合减值”的尾部风险全部计入；真正的压力测试应参考深度价值价 294.35（-15.7%）与“中性价值降至 350–400”的叙事（见 §8）。</p>
+</blockquote>
+<h3 id="62-hk">6.2 敏感性（中性情景，每股 HK$）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>折现率 \ 永续增长</th>
+<th style="text-align: right;">2.0%</th>
+<th style="text-align: right;">2.5%</th>
+<th style="text-align: right;">3.0%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>9.0%</td>
+<td style="text-align: right;">585.2</td>
+<td style="text-align: right;">608.3</td>
+<td style="text-align: right;">635.3</td>
+</tr>
+<tr>
+<td>9.5%</td>
+<td style="text-align: right;">549.3</td>
+<td style="text-align: right;">568.5</td>
+<td style="text-align: right;">590.7</td>
+</tr>
+<tr>
+<td><strong>10.0%</strong></td>
+<td style="text-align: right;"><strong>517.9</strong></td>
+<td style="text-align: right;"><strong>534.0</strong></td>
+<td style="text-align: right;"><strong>552.5</strong></td>
+</tr>
+<tr>
+<td>10.5%</td>
+<td style="text-align: right;">490.2</td>
+<td style="text-align: right;">503.9</td>
+<td style="text-align: right;">519.4</td>
+</tr>
+<tr>
+<td>11.0%</td>
+<td style="text-align: right;">465.7</td>
+<td style="text-align: right;">477.3</td>
+<td style="text-align: right;">490.5</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>即使折现率提到 11%、永续增长降到 2%，价值仍有 HK$465.7，比成交价高 33.4%。</p>
+</blockquote>
+<h3 id="63">6.3 组合风险预算</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>情景</th>
+<th style="text-align: right;">价格变动</th>
+<th style="text-align: right;">组合影响（当前 0.89%）</th>
+<th style="text-align: right;">组合影响（加满 4.81%）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>跌到深度价值价 294.35</td>
+<td style="text-align: right;">-15.66%</td>
+<td style="text-align: right;"><strong>-0.14%</strong></td>
+<td style="text-align: right;"><strong>-0.75%</strong></td>
+</tr>
+<tr>
+<td>跌到 250（极端）</td>
+<td style="text-align: right;">-28.4%</td>
+<td style="text-align: right;">-0.25%</td>
+<td style="text-align: right;">-1.36%</td>
+</tr>
+<tr>
+<td>涨到中性 534.01</td>
+<td style="text-align: right;">+53.0%</td>
+<td style="text-align: right;">+0.47%</td>
+<td style="text-align: right;">+2.55%</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>尾部回撤对组合的影响可控（≤1.4%），这是 6% 硬上限的意义所在。</p>
+</blockquote>
+<hr />
+<h2 id="7">7. 持有条款与卖出条件</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>条款</th>
+<th>约定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>持有期限</td>
+<td>5–10 年；最短 3 年（除非触发卖出条件）</td>
+</tr>
+<tr>
+<td>2</td>
+<td>资金性质</td>
+<td>自有资金、无杠杆、无赎回压力；<code>long_term</code>（+5% 溢价）</td>
+</tr>
+<tr>
+<td>3</td>
+<td>止损/止盈</td>
+<td>不设价格止损/止盈</td>
+</tr>
+<tr>
+<td>4</td>
+<td>卖出触发</td>
+<td>仅由基本面触发（下表 S1–S4）</td>
+</tr>
+<tr>
+<td>5</td>
+<td>复核≠交易</td>
+<td>每季度验证假设，不主动择时</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>卖出条件</th>
+<th>判定标准</th>
+<th>动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>投资逻辑证伪</td>
+<td>收入增速连续两季 &lt;3%；或 2027 capex 仍 &gt;25% 收入且云增速 &lt;15%</td>
+<td>复核后减仓/清仓</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>护城河持续削弱</td>
+<td>微信 MAU 连续两年下降；广告份额被字节持续侵蚀；剔除 AI 后经营利润率 &lt;36%</td>
+<td>减仓</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>管理层诚信/资本配置重大失误</td>
+<td>投资组合被大规模用于非核心并购/救助；高位大额回购同时基本面恶化</td>
+<td>清仓</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>估值极端且机会成本更优</td>
+<td>价格 ≥HK$682 且出现 IRR 高出 ≥3pp 的标的</td>
+<td>复核是否减仓</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="8-pre-mortem">8. 反方观点与 Pre-mortem（执行后复核）</h2>
+<h3 id="81">8.1 三条反方观点</h3>
+<ol>
+<li><strong>AI capex 是永久军备竞赛，不是周期。</strong> 若字节/阿里持续翻倍算力，腾讯必须跟进；AI 推理价格战使回报低于资本成本。此时 2025 年约 RMB 190B 的 FCF 是“最后的高点”，中性价值 350–400，成交价只剩“不亏”。</li>
+<li><strong>芯片管制削弱模型能力。</strong> 美国 2026 年 11 月收紧海外 AI 芯片访问；腾讯承认训练放缓，长期可能被阿里/字节拉开。</li>
+<li><strong>投资组合是账面价值。</strong> 上市 FV 从 RMB 800.8B（2025-09）跌到 505.4B（2026-09）；非上市 397.2B 流动性差。SOTP 的 780B 可能仍偏高。</li>
+</ol>
+<h3 id="82-pre-mortem">8.2 Pre-mortem（三年后这笔投资失败的最可能路径）</h3>
+<blockquote>
+<p>2027–2028 年 capex 未回落，云增速降到 10%，WorkBuddy 价格战使毛利转负；中国消费疲软使广告增速降到 5%；市场把腾讯重新定价为“公用事业”，P/E 降到 8x，股价在 HK$300–350 横盘三年。我们的 20% 缓冲被时间价值吃掉，0.89% 仓位虽不致命，但机会成本显著。</p>
+</blockquote>
+<p><strong>应对</strong>：不因下跌加杠杆；以 2027 年 capex 指引作为加仓/减仓触发；6% 硬上限不变。</p>
+<hr />
+<h2 id="9">9. 跟踪与复核日历</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>时间</th>
+<th>动作</th>
+<th>关键指标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2027-01 中旬</td>
+<td>2026Q4 业绩（春节前游戏/广告）</td>
+<td>收入增速、剔除 AI 后利润率、云增速、capex</td>
+</tr>
+<tr>
+<td><strong>2027-03-31</strong></td>
+<td><strong>FY2026 全年 + 2027 capex 指引</strong></td>
+<td>capex/收入是否见顶、FCF、回购、投资组合 FV</td>
+</tr>
+<tr>
+<td>2027-08</td>
+<td>2027Q2 半年报</td>
+<td>云 + WorkBuddy 收入、FCF 修复、净负债</td>
+</tr>
+<tr>
+<td>2028-03</td>
+<td>年度复检</td>
+<td>AI 增量 ROIC、投资组合、回购</td>
+</tr>
+<tr>
+<td>价格触发</td>
+<td>≤HK$330 / ≤HK$294 / ≥HK$640</td>
+<td>按 §5、§7 执行</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="10">10. 决策记录</h2>
+<h3 id="101">10.1 本次决策（执行）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>决策日期</td>
+<td><strong>2026-12-14</strong>（登记 2026-12-15）</td>
+</tr>
+<tr>
+<td>决策动作</td>
+<td><strong>分批买入（第一批已执行）</strong></td>
+</tr>
+<tr>
+<td>成交价格</td>
+<td><strong>HK$349.00</strong></td>
+</tr>
+<tr>
+<td>成交数量</td>
+<td><strong>100 股</strong></td>
+</tr>
+<tr>
+<td>成交金额</td>
+<td><strong>HK$34,900</strong></td>
+</tr>
+<tr>
+<td>成交仓位</td>
+<td><strong>0.89%</strong>（资金池 US$500,000 / HK$3,915,000）</td>
+</tr>
+<tr>
+<td>执行依据</td>
+<td>成交价低于政策买入价上限 HK$427.21 达 18.31%；MOS 34.65% ≥ 20% 缓冲；隐含 IRR 14.71% ≥ hurdle 10%；悲观 IRR 10.48% 亦达标</td>
+</tr>
+<tr>
+<td>复核人</td>
+<td><strong>daniel</strong>（2026-12-15 签署，同意执行）</td>
+</tr>
+<tr>
+<td>后续动作</td>
+<td>≤HK$330 加 200 股；≤HK$294 加 100 股；上限 6%</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="102">10.2 后续变更记录</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>日期</th>
+<th>版本</th>
+<th>变更</th>
+<th>作者</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-12</td>
+<td>v1.0</td>
+<td>首份建仓评估报告：买入候选，中性 HK$534、买入价 HK$427.21</td>
+<td>lead</td>
+</tr>
+<tr>
+<td>2026-12-15</td>
+<td>v1.1</td>
+<td>执行确认：100 股 @ HK$349.00，仓位 0.89%，转入持仓池，阶梯与风险预算更新</td>
+<td>lead（daniel 复核）</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="11_1">11. 版本历史</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>版本</th>
+<th>日期</th>
+<th>变更说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1.0</td>
+<td>2026-12-12</td>
+<td>初稿：买入候选，建议 4%–5%、上限 6%</td>
+</tr>
+<tr>
+<td><strong>v1.1</strong></td>
+<td><strong>2026-12-15</strong></td>
+<td><strong>执行确认版：成交 100 股 @ HK$349.00；仓位 0.89%；阶梯、风险预算与 IRR 复算；v1.0 保留</strong></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="a">附录 A：数据来源</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>数据</th>
+<th>来源</th>
+<th>日期</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FY2025 财务数据</td>
+<td>腾讯 FY2025 年度业绩公告（HKEX，2026-03-18）</td>
+<td>2026-12-12</td>
+</tr>
+<tr>
+<td>2026Q3 财务数据</td>
+<td>腾讯 2026Q3 业绩公告（HKEX，2026-11-18）</td>
+<td>2026-12-12</td>
+</tr>
+<tr>
+<td>估值底稿</td>
+<td><code>configs/0700.json</code> + <code>research/0700/data/valuation.json</code></td>
+<td>2026-12-12</td>
+</tr>
+<tr>
+<td>成交价 / 数量</td>
+<td>研究者成交回报（daniel 2026-12-15 确认）</td>
+<td>2026-12-14</td>
+</tr>
+<tr>
+<td>收盘价 / 汇率</td>
+<td>Yahoo Finance（0700.HK、USDHKD=X）</td>
+<td>2026-12-14</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="b">附录 B：提交前检查清单</h2>
+<ul>
+<li><span class="check check-on">✓</span> 成交价格、数量、金额、仓位与资金池口径一致</li>
+<li><span class="check check-on">✓</span> 估值锚与 v1.0 一致（未事后修改假设）</li>
+<li><span class="check check-on">✓</span> 卖出条件与持有期限事先写死</li>
+<li><span class="check check-on">✓</span> 反方观点与 pre-mortem 保留</li>
+<li><span class="check check-on">✓</span> 第二复核人 daniel 签署</li>
+<li><span class="check check-on">✓</span> v1.0 报告原样保留</li>
+</ul>
+<blockquote>
+<p>本报告为内部研究记录，不构成投资建议；估值与结论会随财报更新，历史版本不覆盖。</p>
+</blockquote>
+  </main>
+  <footer class="report-footer">
+    <p>本报告由 Markdown 源文件自动渲染生成，源文件：<code>reports/0700-20261212-建仓评估报告-v1.1.md</code>。</p>
+    <p>数据与估值有明确截止日；报告不构成投资建议。生成时间：2026-12-22 16:07。</p>
+  </footer>
+</div>
+</body>
+</html>
